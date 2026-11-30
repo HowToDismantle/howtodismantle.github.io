@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Missing in Action - Bringing the SAP Missing Parts List to the Shop Floor with Xtract Universal.iQ
-date: 2023-03-01 00:00:00 +0200
+date: 2026-11-30 00:00:00 +0000
 tags: sap usecase
 image: /assets/2026-11-30/title.jpg
 image_header: /assets/2026-11-30/title.jpg
