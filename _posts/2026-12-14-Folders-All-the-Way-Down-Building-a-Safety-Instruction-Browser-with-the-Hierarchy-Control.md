@@ -3,8 +3,8 @@ layout: post
 title: Folders All the Way Down - Building a Safety Instruction Browser with the Hierarchy Control
 date: 2023-03-01 00:00:00 +0200
 tags: ui peakboardhub dataflows
-image: /assets/2026-12-14/title.png
-image_header: /assets/2026-12-14/title.png
+image: /assets/2026-12-14/title.jpg
+image_header: /assets/2026-12-14/title.jpg
 bg_alternative: true
 read_more_links:
   - name: UI-related articles
