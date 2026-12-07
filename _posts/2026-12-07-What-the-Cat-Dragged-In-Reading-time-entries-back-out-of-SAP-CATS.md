@@ -1,7 +1,7 @@
 ---
 layout: post
 title: What the Cat Dragged In - Reading time entries back out of SAP CATS
-date: 2023-03-01 00:00:00 +0200
+date: 2026-12-07 00:00:00 +0000
 tags: sap usecase
 image: /assets/2026-12-07/title.png
 image_header: /assets/2026-12-07/title.png
