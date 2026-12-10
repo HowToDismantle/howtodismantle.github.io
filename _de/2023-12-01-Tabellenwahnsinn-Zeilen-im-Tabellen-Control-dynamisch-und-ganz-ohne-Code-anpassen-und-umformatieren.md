@@ -1,0 +1,65 @@
+---
+title: Tabellenwahnsinn - Zeilen im Tabellen-Control dynamisch und ganz ohne Code anpassen und umformatieren
+date: 2023-12-01 12:00:00 +0200
+en_url: /Table-madness-How-to-modify-and-re-format-table-rows-dynamically-without-any-code.html
+tags: bestpractice
+image: /assets/2023-12-01/title.png
+read_more_links:
+  - name: Zahlenformatierung zerlegt
+    url: /de/Zahlenformatierung-zerlegt.html
+downloads:
+  - name: TableRowFormatting.pbmx
+    url: /assets/2023-12-01/TableRowFormatting.pbmx
+---
+
+Tabellen-Controls sind die am häufigsten verwendeten Controls, um tabellarische Daten anzuzeigen. Trotzdem sehen wir oft, dass Designer ihr Potenzial nicht voll ausschöpfen.
+
+Tabellen-Controls lassen sich so anpassen, dass Endanwender die gesuchten Informationen so leicht wie möglich finden. Dieser Artikel zeigt Best Practices, um eine Tabellenzeile zur Laufzeit zu verändern und ihren Inhalt anzupassen.
+
+In [unserem Beispiel](/assets/2023-12-01/TableRowFormatting.pbmx) verwenden wir eine Liste von Auslieferungen. So wollen wir die Daten in der Tabelle verändern:
+
+1. Wenn die Spalte `Priority` einer Auslieferung auf `High` steht, soll die Zeile einen roten Hintergrund bekommen.
+
+2. Wenn das Gewicht einer Lieferung über 3 kg liegt, soll neben dem Gewicht ein Bizeps-Symbol erscheinen, um den Endanwender darauf hinzuweisen, dass diese Lieferung besonders schwer ist.
+
+![Tabelle mit rot markierten Zeilen hoher Priorität und Bizeps-Symbol](/assets/2023-12-01/060.png)
+
+## Die Daten vorbereiten
+
+Das Beispiel basiert auf einer einfachen CSV-Datei. Sie ist in der Projektdatei enthalten und zeigt einige Auslieferungen, unter anderem mit Name des Empfängers, Gewicht der Lieferung, Priorität usw.
+
+![CSV-Datenquelle mit den Auslieferungen](/assets/2023-12-01/010.png)
+
+Damit sich die Daten später leichter verarbeiten lassen, fügen wir der Datenquelle einen Dataflow hinzu. Wie im Screenshot zu sehen, ändern wir den Datentyp der Spalten `Weight` und `NumberOfPackages` auf `Number`. Das müssen wir manuell erledigen, weil jede Spalte einer CSV-Datei standardmäßig als String behandelt wird.
+
+![Dataflow, der den Datentyp der Spalten Weight und NumberOfPackages ändert](/assets/2023-12-01/020.png)
+
+## Das Tabellen-Control einrichten
+
+Um unser Tabellen-Control hinzuzufügen, ziehen wir den Dataflow per Drag-and-drop auf die Arbeitsfläche und wählen ein Tabellen-Control. Damit es etwas schöner aussieht, passen wir die Spaltenbeschriftungen, die Spaltenbreiten und den Titel des Controls an.
+
+Der wichtigste Teil ist das *Datarow loaded*-Event. Es wird zur Laufzeit jedes Mal ausgelöst, wenn eine Zeile auf die Arbeitsfläche gezeichnet wird. Nehmen wir an, unser Datensatz hat 10 Zeilen. Dann wird das Event 10-mal ausgelöst, einmal für jede Datenzeile.
+
+Sämtliche Manipulationen lassen sich in diesem Event erledigen. Sie können Attribute wie die Zellfarbe oder sogar die angezeigten Datenwerte verändern. Sehen wir uns diese Manipulationen genauer an.
+
+![Datarow loaded-Event in den Eigenschaften des Tabellen-Controls](/assets/2023-12-01/030.png)
+
+Im Event-Editor stehen für das *Datarow loaded*-Event mehrere Bausteine zur Verfügung. Angenommen, wir möchten den Inhalt der Spalte `Priority` der Datenzeile kennen, die gerade gezeichnet wird. Dann verwenden wir einfach den Baustein *Row value*.
+
+Dieses Skript zeigt, wie man den Wert einer Spalte ermittelt und in einer If-Anweisung verwendet. Es prüft, ob die Priorität der Lieferung hoch ist, und ändert in diesem Fall die Hintergrundfarbe auf Rot.
+
+![Skript, das bei hoher Priorität die Hintergrundfarbe auf Rot setzt](/assets/2023-12-01/040.png)
+
+Dieses Skript zeigt, wie man die in einer Zelle angezeigten Daten verändert. Hier prüfen wir, ob der Inhalt der Gewichtsspalte größer als 3 kg ist. Falls ja, fügen wir ein Unicode-Zeichen für den angespannten Bizeps hinzu: 💪.
+
+In Peakboard sind diese Unicode-Zeichen immer einfarbig. Wichtig: Wir verändern den Inhalt der Zelle in der Tabelle, nicht die eigentlichen Daten. Deshalb verwenden wir den Baustein *Set table cell*, um unseren angepassten Inhalt zu zeichnen.
+
+![Skript, das das Bizeps-Symbol mit Set table cell in die Zelle schreibt](/assets/2023-12-01/050.png)
+
+Hier ist das Endergebnis mit den roten Zeilen hoher Priorität und dem Muskel-Symbol:
+
+![Endergebnis mit roten Prioritätszeilen und Muskel-Symbol](/assets/2023-12-01/060.png)
+
+## Fazit
+
+Dieser Artikel zeigt, wie einfach sich die Ausgabe eines Tabellen-Controls mit wenigen Klicks verändern lässt. Manchmal sind aber komplexere Anpassungen nötig, für die das Tabellen-Control nicht die passenden Möglichkeiten bietet. In diesem Fall ist es besser, ein "Styled List"-Control zu verwenden, in dem man das Design einer Beispielzeile festlegt und Regeln definiert, die dann auf jede Zeile angewendet werden.

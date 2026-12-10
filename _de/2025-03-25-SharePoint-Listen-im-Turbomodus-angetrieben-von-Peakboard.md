@@ -1,0 +1,106 @@
+---
+title: SharePoint-Listen im Turbomodus - angetrieben von Peakboard
+date: 2025-03-25 00:00:00 +0000
+en_url: /SharePoint-Lists-in-Beast-Mode-Powered-by-Peakboard.html
+tags: office365
+image: /assets/2025-03-25/title.png
+image_header: /assets/2025-03-25/title_landscape.png
+bg_alternative: true
+read_more_links:
+  - name: Artikel rund um Office 365 (Englisch)
+    url: /category/office365
+  - name: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
+    url: /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
+downloads:
+  - name: Office365Sharepointlist.pbmx
+    url: /assets/2025-03-25/Office365Sharepointlist.pbmx
+---
+Mit dem ersten großen Update des Jahres 2025 hat das Peakboard-Entwicklerteam eine ganze Reihe neuer Office-365-Datenquellen hinzugefügt. Office 365 ist für viele Unternehmen als Backend immer wichtiger geworden, mit vielen unterschiedlichen Anwendungsfällen. Im heutigen Artikel sehen wir uns an, wie SharePoint-Listen aus Peakboard-Anwendungen gelesen und beschrieben werden. Weitere Beiträge finden sich unter unseren [Office-365-Artikeln](/category/office365).
+
+SharePoint-Listen können eine gute Wahl für die Datenhaltung sein, vor allem wenn die Daten innerhalb des Office-365-Ökosystems verwendet oder weiterverarbeitet werden (z. B. in Power Automate).
+
+Alle Office-365-Datenquellen handhaben die Authentifizierung auf die gleiche Weise. Wie die Authentifizierung gegenüber dem Office-365-Backend funktioniert, beschreibt unser [Leitfaden für den Einstieg](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html).
+
+Als Beispiel verwenden wir in diesem Artikel eine Issue-Tracker-Liste in SharePoint. In dieser Liste kann jeder Probleme in der Fabrik erfassen und verfolgen. Sie hat einen Titel und eine Beschreibung sowie einige interessantere Spalten:
+* `Assigned To` - ein Verweis auf einen SharePoint-Benutzer.
+* `Date Reported` - das Datum, an dem die Meldung erfasst wurde.
+* `Status` - ein Status-String, der in SharePoint in ein Symbol umgewandelt wird.
+
+In diesem Artikel erklären wir, wie all diese besonderen Spalten gelesen, verarbeitet und beschrieben werden.
+
+![Bild](/assets/2025-03-25/010.png)
+
+## Die Datenquelle konfigurieren
+
+Nach erfolgreicher Authentifizierung am Office-365-Backend geben wir über die Auswahlfelder den Namen unserer SharePoint-Site und SharePoint-Liste an. Unter diesen Auswahlfeldern gibt es die Option **Show user display name**. Darauf gehen wir später ein.
+
+Die erste Spalte jeder SharePoint-Liste ist immer `ID`. Sie enthält eine eindeutige Nummer, die die Zeile repräsentiert. Die `ID` brauchen wir, um Daten zu ändern oder zu löschen.
+
+![Bild](/assets/2025-03-25/020.png)
+
+## Datumswerte
+
+Die erste besondere Spalte ist `DateReported`. Das ursprüngliche Datumsformat hängt von den Spracheinstellungen der Site und der Benutzer ab (z. B. `1/30/2025 8:00:00 AM`).
+
+Um das Datum in einem Control sauber zu formatieren, verwenden wir den Standard-Formatter von Peakboard. Peakboard erkennt das Datumsformat automatisch und kommt problemlos damit zurecht. Der folgende Screenshot zeigt ein deutsches Datumsformat in der Tabelle:
+
+![Bild](/assets/2025-03-25/030.png)
+
+![Bild](/assets/2025-03-25/035.png)
+
+Dasselbe funktioniert beim Setzen eines Datums während der Anlage eines Datensatzes mit Building Blocks. Im folgenden Beispiel verwenden wir ein eher technisches Format (`YYYY-MM-DD`):
+
+![Bild](/assets/2025-03-25/036.png)
+
+## Verweise auf Benutzer
+
+Spalten mit Verweisen auf SharePoint-Benutzer liefern standardmäßig einen großen JSON-String, der den Benutzer beschreibt. Dieser String enthält den Namen des Benutzers, seine E-Mail-Adresse und vieles mehr.
+
+Wenn wir nur den Namen brauchen, können wir in unserer Datenquelle die Einstellung **Show user display name** aktivieren. Um weitere Attribute des Benutzers zu erhalten, deaktivieren wir die Einstellung. So sieht ein vollständiger JSON-String aus:
+
+{% highlight json %}
+{
+  "@odata.etag": "\"e8212151-de65-49b5-a2b5-073d4963d2f0,6\"",
+  "Title": "Walter White",
+  "Name": "i:0#.f|membership|X@X.com",
+  "EMail": "o365_test@peakboard.com",
+  "SipAddress": "dismantlebot@XX.com",
+  "IsSiteAdmin": false,
+  "Deleted": false,
+  "UserInfoHidden": false,
+  "Picture": {
+    "Description": "https://XX-my.sharepoint.com:443/User%20Photos/Profilbilder/5afad2cc-c72b-491a-8515-a062b91d514e_MThumb.jpg?t=63838484300",
+    "Url": "https://XX-my.sharepoint.com:443/User%20Photos/Profilbilder/5afad2cc-c72b-491a-8515-a062b91d514e_MThumb.jpg?t=63838484300"
+  },
+  "JobTitle": "X",
+  "FirstName": "Walter",
+[...]
+  "ContentTypeDisp": "Walter White"
+}
+{% endhighlight %}
+
+Um an die gewünschten Informationen zu kommen, fügen wir in einem Dataflow den Transformationsschritt "Parse table data from JSON" hinzu. Der folgende Screenshot zeigt, wie der `FirstName` aus dem JSON-String extrahiert und in eine eigene Spalte geschrieben wird.
+
+![Bild](/assets/2025-03-25/040.png)
+
+Um den Wert in einer SharePoint-Liste zu setzen, können wir die E-Mail-Adresse, den Anzeigenamen oder die interne ID der Person verwenden. In den meisten Fällen ist die E-Mail-Adresse der einfachste Weg:
+
+![Bild](/assets/2025-03-25/045.png)
+
+## Spalten mit Symbolen und Funktionen
+
+In unserer Beispielliste gibt es Spalten, die in Symbole umgewandelt werden oder andere Funktionen haben. Der Status-Wert `Blocked` färbt die Zeile in SharePoint rot.
+
+![Bild](/assets/2025-03-25/050.png)
+
+Intern sind diese Spalten einfache Strings, und die Peakboard-Datenquelle behandelt sie auch so. In der Tabellenausgabe von Peakboard haben sie daher keine Farbe und keine Formatierung:
+
+![Bild](/assets/2025-03-25/051.png)
+
+Dasselbe Prinzip gilt beim Setzen des Inhalts. Der Wert muss exakt passen, damit auf der SharePoint-Seite die Umwandlung in Symbole oder andere Effekte ausgelöst werden.
+
+![Bild](/assets/2025-03-25/055.png)
+
+## Fazit
+
+Mit den neuen Datenquellen lassen sich SharePoint-Listen jetzt einfach lesen und ändern. Bei bestimmten Spaltentypen müssen wir die internen Prinzipien verstehen und richtig anwenden.

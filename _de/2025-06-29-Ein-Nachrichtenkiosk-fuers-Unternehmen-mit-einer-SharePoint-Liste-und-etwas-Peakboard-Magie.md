@@ -1,0 +1,142 @@
+---
+title: Ein Nachrichtenkiosk fürs Unternehmen mit einer SharePoint-Liste (und etwas Peakboard-Magie)
+date: 2025-06-29 00:00:00 +0000
+en_url: /How-to-Build-a-Company-Newsstand-with-Just-a-SharePoint-List-(and-Peakboard-Magic).html
+tags: office365
+image: /assets/2025-06-29/title.png
+image_header: /assets/2025-06-29/title_landscape.png
+bg_alternative: true
+read_more_links:
+  - name: Artikel rund um Office 365 (Englisch)
+    url: /category/office365
+  - name: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
+    url: /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
+downloads:
+  - name: CompanyNewsFromSharepoint.pbmx
+    url: /assets/2025-06-29/CompanyNewsFromSharepoint.pbmx
+---
+Office 365 dient in vielen Unternehmen als Daten-Backend für unterschiedliche Anwendungen.
+In früheren Artikeln haben wir gezeigt, wie sich [Peakboard und Office-365-Apps](/category/office365) kombinieren lassen. In diesem Artikel erklären wir, wie wir mit SharePoint-Listen eine Kiosk-Anwendung bauen, die die neuesten Unternehmensnachrichten anzeigt.
+
+Vorab empfiehlt sich ein Blick in unseren [Leitfaden zu den Office-365-Datenquellen](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html). Der Authentifizierungsprozess hat seine Tücken, deshalb ist es wichtig, ihn zu verstehen.
+
+Außerdem gibt es einen weiteren [Leitfaden zu SharePoint-Listen](/de/SharePoint-Listen-im-Turbomodus-angetrieben-von-Peakboard.html), der erklärt, wie SharePoint-Listen in Peakboard genutzt werden. Jener Artikel ist allgemeiner gehalten, während dieser Artikel die folgenden speziellen Themen behandelt:
+* Wie wir mit formatiertem Rich Text umgehen.
+* Wie wir strukturierte Daten aus einer SharePoint-Liste mit unstrukturierten Daten (etwa Bildern) aus einer SharePoint-Dokumentbibliothek kombinieren.
+
+## Das große Ganze
+
+Wir bauen eine Peakboard-Anwendung, die die neuesten Unternehmensnachrichten präsentiert. So sieht das fertige Ergebnis aus:
+
+![Die fertige Nachrichtenkiosk-Anwendung in Peakboard](/assets/2025-06-29/010.png)
+
+Auffällig ist:
+* Links steht eine Liste der neuesten Nachrichtenartikel.
+* In der Mitte steht ein vollständiger Artikel - der "aktive" Artikel.
+* Rechts steht ein Bild zum aktiven Artikel.
+
+Der aktive Artikel und das zugehörige Bild wechseln automatisch alle 10 Sekunden und gehen so reihum durch die Liste der Nachrichtenartikel. Läuft die Anwendung auf einem Touchscreen, können Benutzer einen Artikel auch von Hand auswählen.
+
+Die Anwendung holt die Nachrichtenartikel aus einer SharePoint-Liste. Die Idee dahinter: Über diese SharePoint-Liste kann jeder die Nachrichtenartikel übernehmen und an anderer Stelle veröffentlichen. Zum Beispiel in einem Newsletter, einem Intranetportal oder einer Peakboard-Anwendung (entweder als Teil anderer Dashboards oder als eigenständiges Werkzeug).
+
+Die Bilder holt die Anwendung aus einer SharePoint-Dokumentbibliothek.
+
+## SharePoint konfigurieren
+
+Das ist auf der SharePoint-Seite zu tun.
+
+### Bilder ablegen
+
+Im ersten Schritt legen wir eine Dokumentbibliothek an, in der die Bilder für unsere Nachrichtenartikel liegen. Eine Dokumentbibliothek ist wie eine normale SharePoint-Dateibibliothek - aber mit einer zusätzlichen Spalte: `Media ID`. Diese Spalte enthält einen String, der die Datei identifiziert (zum Beispiel einen Dateinamen). Wir brauchen diese Spalte, damit Admins ganz einfach ein Bild für ihren Nachrichtenartikel auswählen können.
+
+![SharePoint-Dokumentbibliothek mit den Bildern für die Nachrichtenartikel](/assets/2025-06-29/020.png)
+
+### Nachrichtenartikel ablegen
+
+Als Nächstes legen wir eine normale SharePoint-Liste für unsere Nachrichtenartikel an. Wir brauchen die folgenden Spalten:
+
+| Spaltenname   | Spaltentyp             |
+| ------------- | ---------------------- |
+| `Title`       | Single line of text    |
+| `Subtitle`    | Single line of text    |
+| `ArticleText` | Multiple lines of text |
+| `PublishDate` | Date and Time          |
+| `Media`       | Lookup                 |
+
+<!-- | `NewsType` | Choice | -->
+
+![Spalten der SharePoint-Liste für die Nachrichtenartikel](/assets/2025-06-29/030.png)
+
+Beim Anlegen der Spalten sind zwei Dinge wichtig.
+
+Erstens aktivieren wir für die Spalte `ArticleText` die Option [*Enhanced rich text* ](https://support.microsoft.com/en-us/office/edit-a-rich-text-list-column-6ba62e7e-ee63-4716-9f95-f626770c3fff). Damit unterstützen wir Artikel mit formatiertem Text, etwa Kursivschrift, Bilder oder Hyperlinks.
+
+![Einstellung Enhanced rich text für die Spalte ArticleText](/assets/2025-06-29/040.png)
+
+Für die [Nachschlagespalte](https://support.microsoft.com/en-us/office/create-list-relationships-by-using-lookup-columns-80a3e0a6-8016-41fb-ad09-8bf16d490632) `Media` setzen wir als Quelle die Spalte `MediaID` unserer Bild-Dokumentbibliothek (`CompanyNewsMedia.MediaID`).
+
+![Konfiguration der Nachschlagespalte Media](/assets/2025-06-29/050.png)
+
+Hier ist unsere Liste mit einigen Beispieldaten. Gut zu sehen ist der fett gedruckte Text, der möglich ist, weil wir *Enhanced rich text* aktiviert haben.
+
+![SharePoint-Liste mit Beispiel-Nachrichtenartikeln](/assets/2025-06-29/060.png)
+
+## Die Peakboard-Anwendung bauen
+
+Jetzt sehen wir uns die Peakboard-Seite an.
+
+### Die Datenquelle für die Dokumentbibliothek anlegen
+
+Zuerst legen wir eine SharePoint-Listen-Datenquelle an, die die Bilder aus unserer Dokumentbibliothek `CompanyNewsMedia` holt. Wir brauchen diese Datenquelle, um eine Lookup-ID in einen Dateinamen zu übersetzen.
+
+![SharePoint-Listen-Datenquelle für die Bild-Dokumentbibliothek](/assets/2025-06-29/070.png)
+
+### Die Datenquelle für die Nachrichtenartikel anlegen
+
+Als Nächstes legen wir eine SharePoint-Listen-Datenquelle an, die die Nachrichtenartikel aus unserer SharePoint-Liste `CompanyNews` holt.
+
+![SharePoint-Listen-Datenquelle für die Nachrichtenartikel](/assets/2025-06-29/080.png)
+
+Im Screenshot oben ist zu sehen, dass die Spalte `Media` die `ID` eines Bildes aus unserer Dokumentbibliothek enthält. Für sich allein ist das nicht brauchbar, denn es ist nur eine Ganzzahl. Deshalb müssen wir die `ID` in einen Dateinamen übersetzen.
+
+Dafür legen wir einen Dataflow mit einem einzigen *Join*-Schritt an. Dieser Schritt verknüpft die Liste der Nachrichtenartikel mit der Liste der Bilder:
+
+![Dataflow mit Join-Schritt zwischen Nachrichtenartikeln und Bildern](/assets/2025-06-29/090.png)
+
+Danach legen wir einen weiteren Dataflow an, der auf dem ersten aufbaut (die Ausgabe des ersten Dataflows ist also die Eingabe dieses Dataflows). Mit diesem Dataflow filtern wir die Liste so, dass nur der aktive Nachrichtenartikel übrig bleibt. Jedes Mal, wenn wir den aktiven Nachrichtenartikel brauchen, führen wir also diesen Dataflow aus.
+
+![Dataflow, der auf den aktiven Nachrichtenartikel filtert](/assets/2025-06-29/100.png)
+
+### Die Oberfläche bauen
+
+Für die Liste der Nachrichtenartikel auf der linken Seite des Bildschirms fügen wir eine *Styled List* hinzu:
+
+![Styled List mit der Liste der Nachrichtenartikel](/assets/2025-06-29/110.png)
+
+Für das Bild zum aktiven Artikel auf der rechten Seite des Bildschirms fügen wir ein *Image-Control* hinzu. Dieses Image-Control bezieht sein Bild aus unserer Datenquelle für die Dokumentbibliothek. Außerdem legen wir ein Standardbild fest.
+
+![Image-Control für das Bild des aktiven Artikels](/assets/2025-06-29/120.png)
+
+### Den Artikelwechsel umsetzen
+
+Zwei Bedingungen können dazu führen, dass der aktive Artikel wechselt:
+1. Der 10-Sekunden-Timer läuft ab.
+1. Der Benutzer tippt auf einen der Nachrichtenartikel.
+
+Tritt eine der beiden ein, setzen wir die Variable `VarS_Selected_ID` auf die `ID` des neuen aktiven Artikels (des nächsten in der Liste oder desjenigen, auf den der Benutzer getippt hat). Außerdem laden wir die Datenquelle der Nachrichtenartikel neu, um den Dataflow auszulösen, der auf den aktiven Nachrichtenartikel filtert.
+
+![Skript, das den aktiven Artikel wechselt](/assets/2025-06-29/130.png)
+
+Das löst wiederum das Reload-Event des Dataflows aus. Um Nachrichtenartikel und Bild auf dem Bildschirm zu aktualisieren, legen wir deshalb ein Reload-Event für den Dataflow an.
+
+Unser Reload-Event setzt den Text des Nachrichtenartikels und den Dateinamen des Bildes. Um die übrigen Elemente auf dem Bildschirm - Titel und Untertitel - müssen wir uns in diesem Reload-Event nicht kümmern. Titel und Untertitel aktualisieren sich nämlich per Datenbindung automatisch. Das manuelle Skript brauchen wir nur für den formatierten HTML-Text und die Bildquelle.
+
+![Reload-Event des Dataflows, das Artikeltext und Bild setzt](/assets/2025-06-29/140.png)
+
+## Ergebnis und Fazit
+
+Einfache SharePoint-Listen und -Dokumente zu nutzen, ist leicht. In diesem Artikel haben wir aber einige raffiniertere Tricks gezeigt:
+* Wie wir Listeneinträge mit Dateien kombinieren und diese Beziehung in Peakboard abbilden.
+* Wie wir mit Rich-HTML-Text aus SharePoint umgehen.
+
+![Die fertige Nachrichtenkiosk-Anwendung in Aktion](/assets/2025-06-29/result.gif)

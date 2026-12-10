@@ -1,0 +1,91 @@
+---
+title: Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln
+date: 2024-04-16 00:00:00 +0200
+en_url: /Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html
+tags: sap lua
+image: /assets/2024-04-16/title.png
+read_more_links:
+  - name: Artikel rund um SAP (Englisch)
+    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+  - name: Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden
+    url: /de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html
+  - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
+    url: /de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html
+downloads:
+  - name: SAPExeptionHandling.pbmx
+    url: /assets/2024-04-16/SAPExeptionHandling.pbmx
+---
+Wer diesen Blog liest, weiß: Es gibt hier [jede Menge Artikel über SAP](/category/sap). Der letzte war [Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden](/de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html). In diesem Artikel fehlte allerdings noch etwas, das wir jetzt nachholen.
+
+Hier sehen wir uns an, wie wir ABAP-Exceptions behandeln, wenn wir aus Peakboard heraus RFC-Funktionsbausteine oder BAPIs in SAP aufrufen.
+
+## RFC-Exceptions
+
+SAP ABAP hat eine sehr eigene (manche würden sagen: altmodische) Art, Exceptions in Funktionsbausteinen zu behandeln. Werfen wir einen Blick in die Transaktion `SE37`, finden wir dort den Reiter **Exceptions**.
+
+Der folgende Screenshot zeigt einen einfachen Standard-RFC-Funktionsbaustein namens `SD_RFC_CUSTOMER_GET`. Er liefert eine Liste von Kunden, passend zum Suchmuster für Kundenname und Kundennummer (`NAME1` und `KUNNR`). Wie im Screenshot zu sehen ist, wirft der Funktionsbaustein zwei Exceptions (ja, wir sprechen hier tatsächlich von *werfen*).
+
+* `NOTHING_SPECIFIED` wird geworfen, wenn der Aufrufer keine brauchbaren Importparameter übergibt.
+* `NO_RECORD_FOUND` wird geworfen, wenn das Suchmuster zu keinen Datenzeilen in der Ergebnismenge führt.
+
+![Der Reiter Exceptions des Funktionsbausteins SD_RFC_CUSTOMER_GET in der Transaktion SE37](/assets/2024-04-16/010.png)
+
+## Exceptions in Lua behandeln
+
+Der Aufruf der Funktion `SD_RFC_CUSTOMER_GET` ist unkompliziert. Unsere Peakboard-Anwendung hat eine schlichte Oberfläche, die den Benutzer nach seiner Eingabe fragt. Der eigentliche SAP-Aufruf erfolgt, sobald der Button gedrückt wird. Für den Aufruf verwenden wir Lua.
+
+![Die Peakboard-Anwendung mit Eingabefeld für das Suchmuster und Button](/assets/2024-04-16/020.png)
+
+Hier der grundlegende Lua-Code für den Aufruf. Das XQL hat einen dynamischen Anteil, der über einen Platzhalter befüllt wird. Das XQL liefert eine Tabelle zurück, die sich leicht weiterverarbeiten lässt.
+
+{% highlight lua %}
+local con = connections.getfromid('As4kF5peAjw+3MIuEQf3Fc1kEeY=')
+
+local xql = [[
+EXECUTE FUNCTION 'SD_RFC_CUSTOMER_GET'
+  EXPORTS
+    NAME1   = '@MySearchPattern'
+   TABLES
+      CUSTOMER_T INTO @RetVal
+  ]]
+  
+xql = string.gsub(xql, '@MySearchPattern', screens['Screen1'].txtCustomerFilter.text)
+
+local returntable = con.execute(xql)  
+
+peakboard.log(returntable.count .. ' rows found')
+{% endhighlight %}
+
+Der Trick besteht darin, dass die Funktion `execute` in einen Try-Catch-Block gehört:
+
+{% highlight lua %}
+local res, ex = trycatch(function()
+	returntable = con.execute(xql)  
+end)
+{% endhighlight %}
+
+Der Try-Catch-Block gibt zwei Variablen zurück:
+
+- `res`: ein Boolean, der angibt, ob der Aufruf fehlerfrei durchlief (true) oder ein Fehler aufgetreten ist (false).
+- `ex`: ein Exception-Objekt, mit dem wir die Details des aufgetretenen Problems genauer untersuchen können.
+
+Ist ein Fehler aufgetreten (`res` ist false), lässt sich der Fehler über `ex.type` untersuchen. Enthält `ex.type` den Wert `SAP`, ist eine ABAP-Exception aufgetreten. In diesem Fall liefert `ex.code` den eigentlichen Exception-String, den wir vorhin in `SE37` gesehen haben. So können wir gezielt darauf reagieren, welche Exception geworfen wurde.
+
+Bei allen anderen Fehlern (zum Beispiel wenn die Verbindung zu SAP nicht aufgebaut werden kann oder das XQL einen Syntaxfehler enthält) schreiben wir mit `ex.message` eine allgemeine Fehlermeldung ins Log.
+
+{% highlight lua %}
+if res then
+  peakboard.log(returntable.count .. ' rows found')
+else
+  if ex.type == 'SAP' and ex.code == 'NO_RECORD_FOUND' then
+ 	  peakboard.log('No data rows found')
+  else
+    peakboard.log('Unexpected error of type: ' .. ex.type
+	  .. ', message: ' .. ex.message)
+  end   
+end
+{% endhighlight %}
+
+## Fazit
+
+Wann immer wir XQL in einem echten Projekt einsetzen, ist es eine gute Gewohnheit, die Fehlerobjekte so zu prüfen und zu verarbeiten, wie in diesem Artikel gezeigt. Selbst wenn ein RFC-Funktionsbaustein eigentlich keine ABAP-Exceptions werfen sollte, können sie durch unvorhersehbare Umstände trotzdem auftreten.

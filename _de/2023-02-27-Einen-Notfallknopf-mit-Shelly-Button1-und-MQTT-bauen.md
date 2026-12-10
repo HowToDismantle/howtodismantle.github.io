@@ -1,0 +1,59 @@
+---
+title: Einen Notfallknopf mit Shelly Button1 und MQTT bauen
+date: 2023-02-27 12:00:00 +0200
+en_url: /Building-an-emergency-button-with-Shelly-Button1-and-MQTT.html
+tags: hardware
+image: /assets/2023-02-27/title.jpg
+read_more_links:
+  - name: Shelly Button1 bei Amazon
+    url: https://www.amazon.de/Shelly-Button1-wei%C3%9F/dp/B08V22GWJS?th=1
+  - name: API-Dokumentation des Shelly Button1 (Englisch)
+    url: https://shelly-api-docs.shelly.cloud/gen1/#shelly-button1-overview
+downloads:
+  - name: ShellyButtonMQTT.pbmx
+    url: /assets/2023-02-27/ShellyButtonMQTT.pbmx
+---
+In [einem anderen Artikel](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html) haben wir uns einige Grundlagen rund um die Produkte von [Shelly](https://www.shelly.cloud/) angesehen.
+
+In diesem Artikel bauen wir mit einem Shelly Button1 ein Alarmsystem. Per Knopfdruck lassen sich zwei Notfallstufen an eine Peakboard-Anwendung senden und anschließend wieder auf den Normalzustand zurücksetzen. In einer professionellen Umgebung ließe sich mit diesem Muster zum Beispiel eine Möglichkeit schaffen, Hilfe zu rufen, fehlendes Material an einer Montagelinie anzufordern usw.
+
+## Die Weboberfläche des Shelly Button1
+
+Wie der Shelly Button ins lokale WLAN eingebunden wird, steht in der [offiziellen Dokumentation](https://www.shelly.cloud/documents/user_guide/shelly_button_1.pdf). Danach rufen wir die Weboberfläche des Buttons auf, um ihn zu konfigurieren.
+Unter _Actions_ lassen sich hinter die verschiedenen Tastendruck-Ereignisse (einfach, doppelt, dreifach, lang) HTTP-Aufrufe legen. Das wäre ideal, um den Shelly Button eine externe Peakboard-Funktion aufrufen zu lassen - dann wären wir in wenigen Minuten fertig. Das Problem: Eine externe Peakboard-Funktion muss per HTTP POST aufgerufen werden, Shelly unterstützt aber nur HTTP GET. Leider lässt sich das nicht lösen, es sei denn, man schaltet eine zusätzliche Schicht dazwischen, die den HTTP-GET-Aufruf in einen HTTP-POST-Aufruf umwandelt. Wir suchen uns also eine andere Möglichkeit und lassen diese Funktion links liegen.
+
+![Bild](/assets/2023-02-27/010.png)
+
+## MQTT beim Shelly konfigurieren
+
+Die zweitbeste Möglichkeit ist, Peakboard und Shelly über MQTT kommunizieren zu lassen. In der Weboberfläche des Shelly erreichen wir den MQTT-Bereich über _Internet & Security_ und _ADVANCED - DEVELOPER SETTINGS_. Wie im Screenshot zu sehen ist, verwenden wir den MQTT-Broker Mosquitto für den Nachrichtenaustausch und aktivieren MQTT.
+
+![Bild](/assets/2023-02-27/020.png)
+
+Sobald MQTT aktiviert ist, sendet der Button Statusnachrichten an den MQTT-Broker. Das Topic lautet `shellies/shellybutton1-<deviceid>/input_event/0`. Die Device-ID hängt vom jeweiligen Button ab und ist unter _Settings_ -> _Device Info_ zu finden. Die JSON-Nachricht sieht so aus:
+
+{% highlight json %}
+{
+    "event":"S",
+    "event_cnt":2
+}
+{% endhighlight %}
+
+Das Event kann _S_ für einen einfachen Klick, _SS_ für einen Doppelklick oder _L_ für einen langen Klick sein. Das Attribut _event_cnt_ zählt die Klicks seit dem letzten Neustart des Buttons. Mehr Informationen brauchen wir nicht, um weiterzumachen.
+
+## Die Peakboard-Anwendung bauen
+
+Auf der Peakboard-Seite passiert die Magie in einer MQTT-Datenquelle. Wir verbinden uns mit dem bekannten MQTT-Broker. Das zu abonnierende Topic haben wir oben erklärt, und wir geben einen Pfad an, der auf den _event_-Node im JSON zeigt. So müssen wir uns nicht darum kümmern, wie aus dem JSON verwertbare Informationen werden. In den Vorschaudaten ist zu sehen, dass der Wert _SS_ für den Doppelklick extrahiert und angezeigt wird.
+
+![Bild](/assets/2023-02-27/030.png)
+
+Die eigentliche Visualisierung übernimmt ein Icon-Control. Das Umschalten zwischen den drei Zuständen erledigt eine bedingte Formatierung - also kein Code, keine Skripte und keine Bausteine.
+
+![Bild](/assets/2023-02-27/040.png)
+![Bild](/assets/2023-02-27/050.png)
+![Bild](/assets/2023-02-27/051.png)
+![Bild](/assets/2023-02-27/052.png)
+
+Zum Schluss ist hier zu sehen, wie das Board in der Praxis funktioniert.
+
+{% include youtube.html id="sALXrWVR7f8" %}

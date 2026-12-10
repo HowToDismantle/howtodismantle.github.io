@@ -1,0 +1,67 @@
+---
+title: Zug um Zug durch die API - Peakboard trifft die Deutsche Bahn
+date: 2025-05-28 03:00:00 +0200
+en_url: /All-Aboard-the-API-Express-Peakboard-Meets-Deutsche-Bahn.html
+tags: api
+image: /assets/2025-05-28/title.png
+image_landscape: /assets/2025-05-28/title_landscape.png
+bg_alternative: true
+read_more_links:
+  - name: DBF
+    url: https://dbf.finalrewind.org/
+downloads:
+  - name: DBDepartures.pbmx
+    url: /assets/2025-05-28/DBDepartures.pbmx
+---
+In diesem Blog haben wir schon viele verschiedene APIs vorgestellt und erklärt, wie man sie in Peakboard nutzt. Heute sehen wir uns die [DBF-API](https://dbf.finalrewind.org) an. Das ist eine inoffizielle API, die die Ankunfts- und Abfahrtszeiten von Zügen in Deutschland liefert. Das Backend der API ist Open Source; mehr darüber findet sich im [GitHub-Repository](https://github.com/derf/db-fakedisplay).
+
+Mit dieser API bauen wir eine Anwendung, die alle Zugabfahrten einer deutschen Stadt anzeigt, genau wie eine Abfahrtstafel im Bahnhof. Das übergeordnete Ziel dieses Artikels ist es zu zeigen, wie wir die Antwort einer API verarbeiten und eine formatierte Version der Daten darstellen, mit Dataflows und bedingter Formatierung.
+
+## Der API-Aufruf
+
+Der API-Endpunkt sieht so aus:
+```url
+https://dbf.finalrewind.org/<xxx>.json
+```
+Wir ersetzen `<xxx>` durch den Namen des Bahnhofs. Den richtigen Bahnhofsnamen finden wir über die Suche auf der [DBF-Website](https://dbf.finalrewind.org/):
+
+![Bild](/assets/2025-05-28/010.png)
+
+Enthält der Bahnhofsname ein Leerzeichen, ersetzen wir es im Endpunkt durch `%20`. Der Endpunkt für den Stuttgarter Hauptbahnhof, "Stuttgart Hbf", sieht also so aus:
+```url
+https://dbf.finalrewind.org/Stuttgart%20Hbf.json
+```
+
+In Peakboard legen wir für unseren Endpunkt eine neue JSON-Datenquelle an. Den Bahnhofsnamen setzen wir dynamisch über eine Variable:
+
+![Bild](/assets/2025-05-28/020.png)
+
+## Die Daten verarbeiten
+
+Um die Daten der API zu verarbeiten, verwenden wir einen Dataflow. Zuerst filtern wir alle ausgefallenen Züge heraus, indem wir prüfen, ob die Spalte `isCancelled` gleich 0 ist:
+
+![Bild](/assets/2025-05-28/030.png)
+
+Dann entfernen wir alle Spalten, die wir nicht brauchen. Außerdem benennen wir die letzte Spalte von "Unknown" in "train" um, weil sie die Namen der Züge enthält.
+
+![Bild](/assets/2025-05-28/040.png)
+
+Zum Schluss filtern wir alle Züge heraus, die keine planmäßige Abfahrtszeit haben. Dazu prüfen wir, ob die Spalte `scheduleDeparture` ungleich dem leeren String ist.
+
+![Bild](/assets/2025-05-28/050.png)
+
+## Die Anzeige bauen
+
+Für die eigentliche Anzeige verwenden wir eine Styled List mit einigen Textboxen und Bildern. Mehr Details stecken im [PBMX](/assets/2025-05-28/DBDepartures.pbmx) zum Download.
+
+![Bild](/assets/2025-05-28/060.png)
+
+Der größte Teil der Logik steckt in der bedingten Formatierung. Dieser Screenshot zeigt, wie wir für Fernzüge und Nahverkehrszüge unterschiedliche Symbole verwenden:
+
+![Bild](/assets/2025-05-28/070.png)
+
+## Ergebnis
+
+Der folgende Screenshot zeigt das fertige Ergebnis mit all den verschiedenen Farben und weiteren Funktionen zur Darstellung der Informationen. Ein schönes Beispiel dafür, wie sich Daten formatieren lassen, ohne eine einzige Zeile Code zu schreiben!
+
+![Bild](/assets/2025-05-28/080.png)

@@ -1,0 +1,75 @@
+---
+title: Gute-Nacht-Geschichten - Drei Wege, eine Peakboard Box aus der Ferne herunterzufahren
+date: 2023-10-29 12:00:00 +0200
+en_url: /Bed-time-stories-Three-ways-to-shut-down-a-Peakboard-box-remotely.html
+tags: administration
+image: /assets/2023-10-29/title.png
+read_more_links:
+  - name: Wake me up before you go - Zwei praktische Wege, eine Peakboard Box per Wake-on-LAN zu starten
+    url: /de/Wake-me-up-before-you-go-Zwei-praktische-Wege-eine-Peakboard-Box-per-Wake-on-LAN-zu-starten.html
+downloads:
+  - name: ShutdownTimer.pbmx
+    url: /assets/2023-10-29/ShutdownTimer.pbmx
+---
+
+Peakboard Boxen hängen oft über Kopf in großen Werkshallen oder Lagern. Rund um die Uhr laufen müssen sie aber nicht. Werden sie nicht gebraucht, können sie genauso gut ausgeschaltet werden. In diesem Artikel stellen wir drei praktische Wege vor, eine Peakboard Box herunterzufahren, ohne den Stecker zu ziehen.
+
+Es gibt außerdem einen Artikel darüber, [wie sich eine Peakboard Box wieder aufwecken lässt](/de/Wake-me-up-before-you-go-Zwei-praktische-Wege-eine-Peakboard-Box-per-Wake-on-LAN-zu-starten.html).
+
+## Methode 1 - Ein Timer-Skript
+
+Die erste Methode kommt mit den Bordmitteln des Peakboard Designers aus. Wir legen einfach eine Timer-Datenquelle im Projekt an und fügen ein Timer-Skript hinzu (siehe Screenshot unten).
+
+Das Skript ist ziemlich einfach: Es prüft nur, ob die gewünschte Uhrzeit zum Herunterfahren bereits überschritten ist. Endet die Schicht zum Beispiel um 21 Uhr, kann das Skript prüfen, ob die aktuelle Uhrzeit nach `2130` (also 21:30 Uhr) liegt.
+
+Ist der Zeitpunkt erreicht, sendet das Skript einen Befehl zum Herunterfahren. Dieser Befehl steht als Building Block zur Verfügung. Wer lieber reines LUA schreibt, kann `peakboard.shutdown(X)` verwenden, wobei `X` die Anzahl der Sekunden ist, die bis zum tatsächlichen Herunterfahren der Box gewartet wird.
+
+![Timer-Skript mit dem Building Block zum Herunterfahren](/assets/2023-10-29/010.png)
+
+In der offiziellen Peakboard-Dokumentation gibt es einen [Artikel](https://help.peakboard.com/scripting/en-quick-tipp-restart.html), der einen etwas anderen Ansatz für ein zeitgesteuertes Skript zum Herunterfahren zeigt. Je nach Anwendungsfall kann diese Alternative die bessere Wahl sein.
+
+## Methode 2 - Eine globale Shared Function
+
+Hier verwenden wir denselben Building Block bzw. dieselbe LUA-Funktion wie zuvor. Allerdings packen wir sie in eine globale Funktion, die nicht nur global, sondern auch geteilt (shared) ist. Das bedeutet, dass die Peakboard Box einen REST-Endpunkt bereitstellt, der von außen aufgerufen werden kann.
+
+![Globale Funktion mit dem Befehl zum Herunterfahren](/assets/2023-10-29/020.png)
+
+![Die Funktion als Shared Function markiert](/assets/2023-10-29/030.png)
+
+Dieser öffentliche Endpunkt lässt sich über die Weboberfläche (Web Access) aufrufen.
+
+![Aufruf der Funktion über die Weboberfläche der Box](/assets/2023-10-29/040.png)
+
+Er kann aber auch von Drittanwendungen aufgerufen werden. Wie im folgenden Screenshot zu sehen ist, lautet der Endpunkt der Funktion:
+
+{% highlight url %}
+https://<MyBox>:40405/api/functions/ShutMeDown
+{% endhighlight %}
+
+Dabei müssen Basic-Credentials (Benutzer und Passwort der Box) mitgegeben werden. Außerdem muss der Aufruf ein HTTP-POST-Request sein. HTTP GET wird für den Aufruf einer Funktion nicht unterstützt.
+
+Im POST-Request muss zudem ein leerer JSON-String (`{ }`) übergeben werden. Der folgende Postman-Screenshot zeigt ein Beispiel für einen gültigen Aufruf.
+
+![Gültiger Aufruf des Endpunkts in Postman](/assets/2023-10-29/045.png)
+
+Diese Funktionen lassen sich auch in jede Systemlandschaft und jedes Administrations- oder Monitoring-Tool einbinden, das im Unternehmen ohnehin schon im Einsatz ist. Solche Tools unterstützen REST-Aufrufe in der Regel von Haus aus.
+
+## Methode 3 - Eine Netzwerksteckdose
+
+Manche erinnern sich vielleicht an den [Artikel über den Einsatz eines Shelly Plugs](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html). Darin geht es darum, wie sich der Stromverbrauch überwachen und der Strom mit einem Shelly Plug ein- und ausschalten lässt.
+
+Es liegt nahe, mit einem Shelly Plug nicht nur eine Peakboard Box, sondern auch den Bildschirm aus- oder einzuschalten. Ist der Plug eingesteckt, genügt ein Webbrowser, um ihn über diese URL auszuschalten:
+
+{% highlight url %}
+http://<MyShellyPlugIP>//relay/0?turn=off
+{% endhighlight %}
+
+Natürlich lässt sich auf diese Weise auch wieder einschalten.
+
+Wer Geräte wie Shelly für den industriellen Einsatz für ungeeignet hält, hat vielleicht recht. Für ein robusteres Gerät bieten sich Helfer wie diese Netzwerksteckdose an:
+
+[https://www.reichelt.de/pdu-1-x-schutzkontakt-gude-1105-1-p286109.html](https://www.reichelt.de/pdu-1-x-schutzkontakt-gude-1105-1-p286109.html)
+
+Oder man verzichtet ganz auf die Netzwerkinfrastruktur und nutzt eine funkgesteuerte Steckdose wie diese:
+
+[https://www.amazon.de/Sonsonai-Sockets-Controls-Decoration-Programmable/dp/B09GLSN1G3/ref=sr_1_1_sspa?crid=3L75E3G7J9NDL](https://www.amazon.de/Sonsonai-Sockets-Controls-Decoration-Programmable/dp/B09GLSN1G3/ref=sr_1_1_sspa?crid=3L75E3G7J9NDL)

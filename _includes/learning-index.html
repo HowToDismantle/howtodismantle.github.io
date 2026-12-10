@@ -1,0 +1,13 @@
+{%- include lang-alternates.html -%}
+
+<div class="mx-auto max-w-7xl px-6 lg:px-8 py-10">
+  {% include page-header-scifi.html title=ui.learning.index.title icon="fa-graduation-cap" description=ui.learning.index.intro %}
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for p in site.data.learning.learning %}
+      {% include micro-pillar.html pillar=p %}
+    {% endfor %}
+  </div>
+</div>
+
+

@@ -1,0 +1,62 @@
+---
+title: Einmal gebaut, überall genutzt - Wie Custom Components Stunden an Designarbeit sparen
+date: 2026-06-22 00:00:00 +0200
+en_url: /Stop-Repeating-Yourself-How-Custom-Components-Save-Hours-of-Design.html
+tags: ui
+image: /assets/2026-06-22/title.png
+image_header: /assets/2026-06-22/title.png
+bg_alternative: true
+read_more_links:
+  - name: Peakboard 4.3 - Optimiert, verfeinert und bereit zum Skalieren
+    url: /de/Peakboard-4.3-Optimiert-verfeinert-und-bereit-zum-Skalieren.html
+  - name: Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level
+    url: /de/Peakboard-UI-Hacks-Eigene-Dialoge-auf-dem-naechsten-Level.html
+  - name: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists
+    url: /de/Unendliche-Praezision-Hochwertige-UIs-mit-parametrisierten-Dataflows-und-verschachtelten-Styled-Lists.html
+  - name: Artikel rund um UI (Englisch)
+    url: /category/ui
+downloads:
+  - name: MyReuseableComponents.pbmx
+    url: /assets/2026-06-22/MyReuseableComponents.pbmx
+  - name: ReuseableMenuComponent.pbmx
+    url: /assets/2026-06-22/ReuseableMenuComponent.pbmx
+---
+Jeder Peakboard-Entwickler kennt diese Szene. Wir bauen eine saubere KPI-Kachel, feilen an der Typografie, treffen den Eckenradius genau richtig und kopieren das Ganze dann auf vier weitere Bildschirme. Eine Woche später wünscht sich jemand einen um 2px knapperen Schatten, und wir sitzen um Mitternacht wieder im Designer und suchen alle Kopien einzeln zusammen. Softwareentwickler haben für dieses Antipattern seit dreißig Jahren einen Namen - DRY, "Don't Repeat Yourself" - und die Antwort von Peakboard darauf sind [Custom Components](https://help.peakboard.com/controls/Basics/en-components.html): ein Master, viele Instanzen, eine Stelle zum Bearbeiten. Bauen wir eine.
+
+Für das Beispiel verwenden wir das Daten-Backend aus unserem [LoRaWAN-Artikel](/de/Vom-Sensor-auf-den-Bildschirm-LoRaWAN-ueber-The-Things-Network-an-Peakboard-anbinden.html) wieder - einen Sensor Dragino LHT65SE3, der Temperatur- und Feuchtigkeitswerte über The Things Network und MQTT an Peakboard liefert. Das fertige Peakboard-Projekt steht als Download bereit (`MyReuseableComponents.pbmx`), sodass wir es im Designer öffnen und mitbauen oder vorspringen und es auseinandernehmen können.
+
+## Eine eigene Komponente bauen
+
+In unserem Beispiel bauen wir eine kleine Komponente für eine KPI-Kachel. Sie besteht aus fünf Controls: einem Icon, einer Beschriftung, dem eigentlichen Wert, einem Feld für die Einheit und einem Rechteck, das als Hintergrund hinter allem anderen liegt. Sind alle fünf ausgewählt, öffnet ein Rechtsklick das Kontextmenü mit dem Eintrag **Create component**.
+
+![Alle Controls auswählen und das Kontextmenü öffnen, um eine Komponente anzulegen](/assets/2026-06-22/peakboard-designer-create-component-context-menu.png)
+
+Bis hierhin verhält sie sich wie eine normale Gruppe von Controls. Der Unterschied zeigt sich, nachdem wir der Komponente im folgenden Dialog einen Namen gegeben haben.
+
+![Die neue Custom Component im Dialog des Peakboard Designer benennen](/assets/2026-06-22/peakboard-designer-create-component-naming-dialog.png)
+
+Ab diesem Moment lebt die Komponente im Control-Bereich auf der linken Seite und kann wie jedes eingebaute Control auf jeden Bildschirm des Projekts gezogen werden.
+
+![Die neue Kachel-Komponente im Control-Bereich des Peakboard Designer, bereit zur Wiederverwendung](/assets/2026-06-22/peakboard-designer-control-pane-with-new-component.png)
+
+## Die Komponente verwenden
+
+Sobald die Komponente existiert, ziehen wir sie wie jedes andere Control per Drag-and-drop auf einen Bildschirm. Dort landet sie als vollständige Kopie des Masters und verhält sich auf den ersten Blick wie eine normale Gruppe von Controls. Spannend ist, dass wir innerhalb einer Instanz weiterhin einzelne Controls auswählen und deren Eigenschaften lokal überschreiben können. In unserem Beispiel klicken wir in das Wert-Control einer Kachel und binden es an einen anderen Sensorwert, und dasselbe machen wir mit dem Icon, der Beschriftung, den Farben und allem anderen, was sich vom Master unterscheiden soll.
+
+![Eine Instanz der Custom Component auf dem Bildschirm, deren einzelne Controls überschrieben sind und andere Werte, Icons und Farben zeigen](/assets/2026-06-22/peakboard-designer-component-instances-with-property-overrides.png)
+
+Jede Eigenschaft, die wir an einer Instanz ausdrücklich ändern, wird zu einer lokalen Überschreibung und bleibt so, wie wir sie gesetzt haben. Alles, was wir nicht anfassen, folgt weiterhin dem Master. Der Lohn zeigt sich in dem Moment, in dem wir zurückgehen und den Master bearbeiten: Jede Instanz übernimmt die Änderung automatisch, mit Ausnahme der Eigenschaften, die wir bereits überschrieben haben. Lokale Änderungen bleiben erhalten; der Rest bleibt synchron.
+
+## Ein zweites Beispiel: das Kopfzeilenmenü
+
+Als zweites Beispiel bauen wir ein typisches Kopfzeilenmenü - eine Navigationsleiste, die auf jedem Bildschirm des Projekts identisch aussehen soll, bis auf einen kleinen visuellen Hinweis, auf welcher Seite wir uns gerade befinden. Das vollständige Projekt steht als `ReuseableMenuComponent.pbmx` zum Download bereit. Auf dem Übersichtsbildschirm legen wir die Menüzeile an und machen das Ganze zu einer Komponente.
+
+![Master-Kopfzeilenmenü auf dem Übersichtsbildschirm, umgewandelt in eine Custom Component](/assets/2026-06-22/peakboard-designer-header-menu-master-component.png)
+
+Auf jedem anderen Bildschirm setzen wir dieselbe Komponente an die gleiche Stelle. Layout, Schriften und Grundfarben werden vom Master übernommen und bleiben automatisch im Gleichschritt. Das Einzige, worin sich jeder Bildschirm unterscheiden muss, ist die Markierung der aktiven Seite. Auf dem Auftragsbildschirm überschreiben wir die Farbe des Eintrags **Order** mit Orange, damit der Werker auf einen Blick sieht, welche Seite er gerade vor sich hat. Die Überschreibung ist lokal; der Master behält seine ursprüngliche Farbe, und jeder Bildschirm ohne Überschreibung bleibt synchron.
+
+![Dieselbe Menü-Komponente auf einem anderen Bildschirm wiederverwendet, der Eintrag 'Order' ist orange überschrieben und markiert die aktive Seite](/assets/2026-06-22/peakboard-designer-header-menu-instance-with-order-highlighted.png)
+
+## Fazit
+
+Custom Components nehmen den eintönigsten Teil der UI-Arbeit - ein Dutzend Bildschirme optisch einheitlich zu halten - und machen daraus ein Problem, das nur einmal gelöst werden muss. Wir gestalten den Master, setzen Instanzen dort ein, wo wir sie brauchen, und überlassen die kleinen Unterschiede, die immer auftauchen, den lokalen Überschreibungen. Wenn sich sechs Monate später eine Markenfarbe ändert oder ein Eckenradius noch einmal auf den Prüfstand kommt, bearbeiten wir den Master, und jeder Bildschirm wird auf einen Schlag aktualisiert. Und genau darum geht es natürlich, wenn wir uns nicht wiederholen.

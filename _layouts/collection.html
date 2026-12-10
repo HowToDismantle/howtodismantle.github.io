@@ -1,9 +1,10 @@
 ---
 layout: base
 ---
+{%- include lang-alternates.html -%}
 
 {% assign def = site.data.collections.collections | where: "id", page.collection_id | first %}
-{% assign def_text = site.data.ui_text.collections.definitions[page.collection_id] %}
+{% assign def_text = ui.collections.definitions[page.collection_id] %}
 
 <div class="mx-auto max-w-7xl px-6 lg:px-8 py-10">
   {% include page-header-scifi.html title=def_text.title icon=def.icon description=def_text.description %}
@@ -18,16 +19,16 @@ layout: base
           </div>
           <div>
             <div class="font-heading text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400">
-              {{ site.data.ui_text.collections.hardware_banner.eyebrow }}
+              {{ ui.collections.hardware_banner.eyebrow }}
             </div>
             <div class="text-sm text-gray-900 dark:text-white font-semibold">
-              {{ site.data.ui_text.collections.hardware_banner.title }}
+              {{ ui.collections.hardware_banner.title }}
             </div>
           </div>
         </div>
-        <a href="/hardwareguide"
+        <a href="{{ i18n_prefix }}/hardwareguide"
            class="inline-flex items-center justify-center px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-black font-bold text-sm uppercase tracking-wider hover:bg-accent-cyan hover:text-black dark:hover:bg-accent-cyan transition-colors">
-          {{ site.data.ui_text.collections.hardware_banner.cta }}
+          {{ ui.collections.hardware_banner.cta }}
           <svg class="w-5 h-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
           </svg>
@@ -44,7 +45,7 @@ layout: base
   {%- endcomment -%}
 
   {%- assign curated_keys = "" | split: "" -%}
-  {%- for post in site.posts -%}
+  {%- for post in i18n_posts -%}
     {%- if post.collections and post.collections[page.collection_id] -%}
       {%- assign order_num = post.collections[page.collection_id] | plus: 0 -%}
       {%- capture padded -%}00000{{ order_num }}{%- endcapture -%}
@@ -60,7 +61,7 @@ layout: base
   {%- for key in curated_keys -%}
     {%- assign parts = key | split: "|" -%}
     {%- assign url = parts[2] -%}
-    {%- assign match = site.posts | where: "url", url | first -%}
+    {%- assign match = i18n_posts | where: "url", url | first -%}
     {%- if match -%}
       {%- assign curated_posts = curated_posts | push: match -%}
     {%- endif -%}
@@ -70,7 +71,7 @@ layout: base
   {%- if posts_to_show.size == 0 -%}
     {%- assign tags = def.tags_fallback | default: "" -%}
     {%- assign filtered_posts = "" | split: "" -%}
-    {%- for post in site.posts -%}
+    {%- for post in i18n_posts -%}
       {%- for tag in post.tags -%}
         {%- if tags contains tag -%}
           {%- assign filtered_posts = filtered_posts | push: post -%}
@@ -96,9 +97,9 @@ layout: base
       <div class="mt-10 text-center">
         <button type="button"
                 data-load-more-button
-                data-load-more-label="{{ site.data.ui_text.pagination.load_more }}"
+                data-load-more-label="{{ ui.pagination.load_more }}"
                 class="inline-flex items-center justify-center px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black font-bold text-sm uppercase tracking-wider hover:bg-accent-cyan hover:text-black dark:hover:bg-accent-cyan transition-colors">
-          {{ site.data.ui_text.pagination.load_more }}
+          {{ ui.pagination.load_more }}
         </button>
       </div>
     {% endif %}

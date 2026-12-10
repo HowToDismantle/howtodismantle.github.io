@@ -1,5 +1,5 @@
 <div class="flex flex-wrap gap-2 mt-2">
   {% for tag in include.tags %}
-    <a href="/category/{{ tag | slugify }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-secondary">#{{ tag }}</a>
+    <a href="{{ i18n_prefix }}/category/{{ tag | slugify }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-secondary">#{{ tag }}</a>
   {% endfor %}
 </div>

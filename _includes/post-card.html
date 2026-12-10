@@ -1,3 +1,4 @@
+{%- assign card_date_format = t.card_date_format | default: "%B %d, %Y" -%}
 {% assign year = post.date | date: "%Y" %}
 {% assign month = post.date | date: "%m" %}
 
@@ -12,23 +13,23 @@
     <div class="flex flex-col justify-between flex-1 p-6">
         <div>
             <div class="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
-                <span>{{ include.post.date | date: "%B %d, %Y" }}</span>
+                <span>{{ include.post.date | date: card_date_format }}</span>
                 <span>•</span>
-                <span>{% include reading_time.html content=include.post.content %} read</span>
+                <span>{% include reading_time.html content=include.post.content %} {{ t.read | default: 'read' }}</span>
             </div>
             <h3 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
                 <a href="{{ include.post.url }}">{{ include.post.title }}</a>
             </h3>
             <div class="flex flex-wrap gap-2 mt-2">
                 {% for tag in include.post.tags %}
-                    <a href="/category/{{ tag | slugify }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-secondary">#{{ tag }}</a>
+                    <a href="{{ i18n_prefix }}/category/{{ tag | slugify }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-secondary">#{{ tag }}</a>
                 {% endfor %}
             </div>
             <p class="mt-4 text-gray-500 dark:text-gray-400">{{ include.post.content | strip_html | truncatewords: 50 }}</p>
         </div>
         <div class="mt-4">
             <a href="{{ include.post.url }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-secondary text-white hover:bg-secondary/90 transition-colors">
-                Read more
+                {{ t.read_more | default: 'Read more' }}
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 ml-2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
                 </svg>

@@ -1,0 +1,10 @@
+{%- comment -%} EN | DE switcher; needs i18n_* from lang-alternates.html. Rendered only when both language versions exist. {%- endcomment -%}
+{%- if i18n_en_url and i18n_de_url -%}
+<span class="hdr-nav-link hdr-lang{% if include.block %} block py-2{% endif %}" role="navigation" aria-label="{{ t.language_switch_label }}">
+    <span class="br">{% if include.block %}&gt;{% else %}[{% endif %}</span>
+    {% if i18n_lang == "en" %}<span class="hdr-lang-active" aria-current="true">EN</span>{% else %}<a href="{{ i18n_en_url }}" hreflang="en" lang="en" title="{{ t.switch_to_en }}">EN</a>{% endif %}
+    <span class="br">|</span>
+    {% if i18n_lang == "de" %}<span class="hdr-lang-active" aria-current="true">DE</span>{% else %}<a href="{{ i18n_de_url }}" hreflang="de" lang="de" title="{{ t.switch_to_de }}">DE</a>{% endif %}
+    {% unless include.block %}<span class="br">]</span>{% endunless %}
+</span>
+{%- endif -%}

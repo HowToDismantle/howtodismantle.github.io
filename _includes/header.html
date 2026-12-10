@@ -25,6 +25,10 @@
     .hdr-nav-link .br{color:rgba(46,196,255,.4);transition:color .2s}
     .hdr-nav-link:hover{color:#2EC4FF}
     .hdr-nav-link:hover .br{color:#2EC4FF}
+    .hdr-nav-link.hdr-lang:hover{color:#f2f5f8}
+    .hdr-lang a{color:inherit;transition:color .2s}
+    .hdr-lang a:hover{color:#2EC4FF}
+    .hdr-lang .hdr-lang-active{color:#2EC4FF}
     /* breakpoints (lg: variants are not in the pre-compiled Tailwind CSS) */
     .hdr-desktop-nav{display:none}
     .hdr-menu-btn{display:block}
@@ -46,23 +50,24 @@
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
         <div class="flex items-center justify-between h-16">
             <!-- Logo/Home: terminal lockup -->
-            <a href="/" class="flex flex-col leading-tight scifi-mono" style="white-space:nowrap" aria-label="{{ site.title }} — home">
+            <a href="{{ i18n_prefix }}/" class="flex flex-col leading-tight scifi-mono" style="white-space:nowrap" aria-label="{{ site.title }} - {{ t.nav.home_aria }}">
                 <span class="uppercase" style="font-size:10px;letter-spacing:.28em;color:#5d6b7d"><span class="hdr-dot"></span>Build &amp; deploy <span style="color:rgba(46,196,255,.5)">//</span> <span class="text-accent-cyan">processing....</span></span>
                 <span class="text-white uppercase" style="font-size:1.05rem;letter-spacing:.05em"><span class="hdr-glitch" data-text="HOW_TO_DISMANTLE_A_PEAKBOARD_BOX">HOW_TO_DISMANTLE_A_PEAKBOARD_BOX</span><span class="hdr-cursor"></span></span>
             </a>
 
             <!-- Navigation -->
             <nav class="hdr-desktop-nav items-center" style="gap:1.5rem">
-                <a href="/#categories-section" class="hdr-nav-link"><span class="br">[</span> Categories <span class="br">]</span></a>
-                <a href="/collections/" class="hdr-nav-link"><span class="br">[</span> Collections <span class="br">]</span></a>
-                <a href="/learning/" class="hdr-nav-link"><span class="br">[</span> Learning <span class="br">]</span></a>
-                <a href="/hardwareguide" class="hdr-nav-link"><span class="br">[</span> Hardware <span class="br">]</span></a>
-                <a href="/about" class="hdr-nav-link"><span class="br">[</span> About <span class="br">]</span></a>
-                <a href="/search" class="hdr-nav-link" aria-label="Search"><span class="br">[</span> <i class="fas fa-search" style="font-size:12px"></i> <span class="br">]</span></a>
+                <a href="{{ i18n_prefix }}/#categories-section" class="hdr-nav-link"><span class="br">[</span> {{ t.nav.categories }} <span class="br">]</span></a>
+                <a href="{{ i18n_prefix }}/collections/" class="hdr-nav-link"><span class="br">[</span> {{ t.nav.collections }} <span class="br">]</span></a>
+                <a href="{{ i18n_prefix }}/learning/" class="hdr-nav-link"><span class="br">[</span> {{ t.nav.learning }} <span class="br">]</span></a>
+                <a href="{{ i18n_prefix }}/hardwareguide" class="hdr-nav-link"><span class="br">[</span> {{ t.nav.hardware }} <span class="br">]</span></a>
+                <a href="{{ i18n_prefix }}/about" class="hdr-nav-link"><span class="br">[</span> {{ t.nav.about }} <span class="br">]</span></a>
+                <a href="{{ i18n_prefix }}/search" class="hdr-nav-link" aria-label="{{ t.nav.search }}"><span class="br">[</span> <i class="fas fa-search" style="font-size:12px"></i> <span class="br">]</span></a>
+                {% include lang-switch.html %}
             </nav>
 
             <!-- Mobile menu button -->
-            <button class="hdr-menu-btn text-gray-300 hover:text-accent-cyan transition-colors" aria-label="Menu" onclick="toggleMobileMenu()">
+            <button class="hdr-menu-btn text-gray-300 hover:text-accent-cyan transition-colors" aria-label="{{ t.nav.menu }}" onclick="toggleMobileMenu()">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
@@ -73,12 +78,13 @@
     <!-- Mobile menu -->
     <div id="mobile-menu" class="hidden relative" style="background:#0e1116;border-top:1px solid rgba(46,196,255,.2)">
         <div class="px-4 py-2 space-y-1">
-            <a href="/#categories-section" class="hdr-nav-link block py-2"><span class="br">&gt;</span> Categories</a>
-            <a href="/collections/" class="hdr-nav-link block py-2"><span class="br">&gt;</span> Collections</a>
-            <a href="/learning/" class="hdr-nav-link block py-2"><span class="br">&gt;</span> Learning</a>
-            <a href="/hardwareguide" class="hdr-nav-link block py-2"><span class="br">&gt;</span> Hardware Guide</a>
-            <a href="/about" class="hdr-nav-link block py-2"><span class="br">&gt;</span> About</a>
-            <a href="/search" class="hdr-nav-link block py-2"><span class="br">&gt;</span> Search</a>
+            <a href="{{ i18n_prefix }}/#categories-section" class="hdr-nav-link block py-2"><span class="br">&gt;</span> {{ t.nav.categories }}</a>
+            <a href="{{ i18n_prefix }}/collections/" class="hdr-nav-link block py-2"><span class="br">&gt;</span> {{ t.nav.collections }}</a>
+            <a href="{{ i18n_prefix }}/learning/" class="hdr-nav-link block py-2"><span class="br">&gt;</span> {{ t.nav.learning }}</a>
+            <a href="{{ i18n_prefix }}/hardwareguide" class="hdr-nav-link block py-2"><span class="br">&gt;</span> {{ t.nav.hardware_guide }}</a>
+            <a href="{{ i18n_prefix }}/about" class="hdr-nav-link block py-2"><span class="br">&gt;</span> {{ t.nav.about }}</a>
+            <a href="{{ i18n_prefix }}/search" class="hdr-nav-link block py-2"><span class="br">&gt;</span> {{ t.nav.search }}</a>
+            {% include lang-switch.html block=true %}
         </div>
     </div>
 

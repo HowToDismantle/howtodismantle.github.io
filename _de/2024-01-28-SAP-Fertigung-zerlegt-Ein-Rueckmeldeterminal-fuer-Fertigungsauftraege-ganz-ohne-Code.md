@@ -1,0 +1,103 @@
+---
+title: SAP-Fertigung zerlegt - Ein Rückmeldeterminal für Fertigungsaufträge ganz ohne Code
+date: 2024-01-28 12:00:00 +0200
+en_url: /SAP-Production-Build-a-Production-Order-Confirmation-Terminal-with-no-code.html
+tags: sap
+image: /assets/2024-01-28/title.png
+read_more_links:
+  - name: SAP-Fertigung zerlegt - Die Kapazität eines Arbeitsplatzes ermitteln
+    url: /de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html
+  - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
+    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+  - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
+    url: /de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html
+downloads:
+  - name: SAPProdOrderConfirmation.pbmx
+    url: /assets/2024-01-28/SAPProdOrderConfirmation.pbmx
+---
+
+Peakboard wird in der Produktion häufig zusammen mit SAP eingesetzt. Einer der häufigsten Anwendungsfälle sind interaktive Terminals, an denen Vorgänge von Fertigungsaufträgen rückgemeldet werden.
+
+Ein Vorgang eines Fertigungsauftrags kann mehrere Rückmeldungen erfordern. Zum Beispiel kann eine Rückmeldung für den Start des Vorgangs, für eine Zwischenmeldung und für den Abschluss des Vorgangs nötig sein.
+
+In der Regel verwendet der Werker eine Rückmeldenummer, um die Rückmeldung abzugeben. Diese Nummer ist oft als Barcode auf einem der Papiere aufgedruckt, die mit den Anweisungen zur Durchführung des Vorgangs mitkommen.
+
+Das folgende GIF zeigt unser fertiges interaktives Terminal. Der Werker gibt die Rückmeldenummer ein und bekommt einige Details aus SAP angezeigt (in diesem Fall die Nummer des Fertigungsauftrags und den Vorgang). Danach kann er Gutmenge, Ausschussmenge und Maschinenzeit melden.
+
+![Bild](/assets/2024-01-28/result.gif)
+
+Natürlich ist das ein Beispiel. In der Praxis werden vielleicht anspruchsvollere Werte gemeldet, und die Maschinenzeit würde von der Peakboard-Anwendung automatisch erfasst.
+
+## Auftragsdetails aus SAP holen
+
+Bevor wir uns um die SAP-Anbindung kümmern, werfen wir zuerst einen Blick auf die Oberfläche. Sie besteht aus einem Textfeld, in das der Werker die Rückmeldenummer eingibt, und einem Textfeld, das die Auftragsnummer anzeigt. Die Magie passiert hinter dem Button.
+
+![Bild](/assets/2024-01-28/005.png)
+
+Mit der Rückmeldenummer können wir über den Funktionsbaustein `BAPI_PRODORDCONF_GET_TT_PROP` weitere Informationen abrufen. Dazu legen wir eine SAP-Datenquelle an.
+
+Das folgende XQL füllt die Tabelle `TIMETICKETS` und bekommt den Rückgabewert von SAP in derselben Tabelle zurück. Die eigentliche Nummer wird über den Variablen-Platzhalter in das XQL eingesetzt. Es empfiehlt sich, die Variable zur Designzeit mit einer gültigen Rückmeldenummer vorzubelegen. So lassen sich über den Button zum Laden der Daten gleich ein paar Beispieldaten abrufen.
+ 
+{% highlight sql %}
+EXECUTE FUNCTION 'BAPI_PRODORDCONF_GET_TT_PROP'
+   TABLES
+      TIMETICKETS = ((CONF_NO),
+         ('#[ConfirmationNo]#'))
+      INTO @RETVAL;
+{% endhighlight %}
+
+![Bild](/assets/2024-01-28/010.png)
+
+Klickt der Werker auf **Load Information**, wird seine Eingabe in die Variable geschrieben und die Datenquelle neu geladen:
+
+![Bild](/assets/2024-01-28/020.png)
+
+Um die Daten, die die Datenquelle zurückliefert, in das Ausgabe-Textfeld zu schreiben, verwenden wir ein paar einfache Blöcke im *refreshed*-Skript. (Profi-Tipp: Die Daten lassen sich auch per Data Binding in die Textfelder bringen. Das funktioniert ebenfalls gut.)
+
+![Bild](/assets/2024-01-28/030.png)
+
+
+## Die Rückmeldung an SAP senden
+
+Um die Eingaben des Werkers an SAP zu übergeben, gehen wir nach demselben Muster vor wie im vorigen Teil.
+
+Das XQL ist etwas komplizierter. Wir verwenden den Funktionsbaustein `BAPI_PRODORDCONF_CREATE_TT`. Die eigentlichen Daten werden in der Tabelle `TIMETICKET` übergeben. Im XQL müssen wir verschiedene Spalten füllen. Die Felder `CONF_NO`, `YIELD` und `SCRAP` erklären sich von selbst.
+
+Für die Übergabe eines Zeitwerts (in unserem Fall die Maschinenzeit) bietet diese Tabelle dynamische Werte, die vom Vorgang abhängen. Wenn wir uns den Vorgang in der SAP-Oberfläche ansehen, erkennen wir, dass die Maschinenzeit das zweite Zeitattribut ist. Deshalb müssen wir die Spalte `ONF_ACTIVITY2` füllen. `CONF_ACTI_UNIT2` wird auf `H` für Stunde gesetzt. `CONF_TEXT` ist ein beliebiger Text mit zusätzlichen Informationen.
+
+![Bild](/assets/2024-01-28/040.png)
+
+Hier ist das fertige XQL. Wichtig: Wir müssen zusätzlich einen zweiten Funktionsbaustein namens `BAPI_TRANSACTION_COMMIT` aufrufen. Ohne diesen Aufruf rollt SAP den Befehl zurück und tut gar nichts.
+
+Die Tabelle `DETAIL_RETURN` enthält die Rückmeldung von SAP. Wir brauchen sie später und definieren sie deshalb als Ausgabe der Datenquelle.
+
+{% highlight sql %}
+EXECUTE FUNCTION 'BAPI_PRODORDCONF_CREATE_TT'
+   TABLES
+      TIMETICKETS = ((CONF_NO, YIELD, SCRAP, CONF_ACTIVITY2, CONF_ACTI_UNIT2, CONF_TEXT),
+         ('#[ConfirmationNo]#', '#[YieldQuantity]#', '#[ScrapQuantity]#', 
+            '#[MachineTime]#', 'H', 'Submitted by Peakboard')),
+      DETAIL_RETURN INTO @RETVAL;
+
+EXECUTE FUNCTION 'BAPI_TRANSACTION_COMMIT'
+{% endhighlight %}
+
+Die fertige Datenquelle sieht so aus:
+
+![Bild](/assets/2024-01-28/045.png)
+
+Auf der Arbeitsfläche ergänzen wir ein paar Textfelder für die Eingaben des Werkers sowie einen Button, mit dem die Rückmeldung abgeschickt wird.
+
+![Bild](/assets/2024-01-28/050.png)
+
+Hinter dem Button zum Absenden wandeln wir die Eingaben in Zahlen um, schreiben sie in die globalen Variablen und laden die Datenquelle neu, die die eigentliche Arbeit erledigt.
+
+![Bild](/assets/2024-01-28/060.png)
+
+Zum Schluss noch das *refreshed*-Skript des Aufrufs. Über die Ausgabe der Datenquelle reichen wir die Meldung von SAP an den Werker weiter. Dafür verwenden wir eine ganz normale Pop-up-Benachrichtigung.
+
+![Bild](/assets/2024-01-28/070.png)
+
+## Fazit
+
+Dieses Beispiel zeigt, wie einfach sich Rückmeldungen zu Fertigungsaufträgen mit den Standard-BAPIs von SAP lesen und schreiben lassen. Sie eignen sich hervorragend für den Einsatz mit Peakboard.

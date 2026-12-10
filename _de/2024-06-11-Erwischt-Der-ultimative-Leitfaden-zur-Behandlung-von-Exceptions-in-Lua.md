@@ -1,0 +1,100 @@
+---
+title: Erwischt! - Der ultimative Leitfaden zur Behandlung von Exceptions in Lua
+date: 2024-06-11 12:00:00 +0200
+en_url: /Catch-Me-If-You-Can-The-ultimate-Guide-on-how-to-handle-Exceptions-in-LUA.html
+tags: lua
+image: /assets/2024-06-11/title.png
+read_more_links:
+  - name: Artikel rund um Lua (Englisch)
+    url: https://how-to-dismantle-a-peakboard-box.com/category/lua
+  - name: Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln
+    url: /de/Erstens-kommt-es-anders-SAP-Exceptions-in-Lua-Skripten-behandeln.html
+  - name: Lua-Dokumentation - Fehlerbehandlung und Exceptions (Englisch)
+    url: https://www.lua.org/pil/8.4.html
+downloads:
+  - name: ExceptionHandling.pbmx
+    url: /assets/2024-06-11/ExceptionHandling.pbmx
+---
+Oft kommt es anders, als wir erwarten, und Dinge gehen unvorhergesehen kaputt - das gilt für den Alltag genauso wie für Software. Mit Problemen aus dem echten Leben befassen wir uns in diesem Artikel nicht, wohl aber mit Exceptions im Code.
+
+Wenn Code abbricht, sagen wir, dass eine Exception auftritt. Rechnet das Programm damit, kann es die Exception "abfangen" und entsprechend reagieren. Es kann dem Benutzer zum Beispiel eine Fehlermeldung anzeigen oder die Aktion wiederholen, die die Exception ausgelöst hat.
+
+Vor ein paar Monaten haben wir uns die [Exception-Behandlung im SAP-Kontext](/de/Erstens-kommt-es-anders-SAP-Exceptions-in-Lua-Skripten-behandeln.html) angesehen. In diesem Artikel geht es um die Exception-Behandlung in Lua.
+
+## Exceptions in Lua-Code
+
+In den meisten modernen Programmiersprachen gibt es einen eigenen Block, der Exceptions abfangen und behandeln kann (wie try-catch in C#). In Lua ist das etwas anders. Hier müssen wir den Code in eine `pcall`-Funktion kapseln. Die technischen Details sind in der [Lua-Dokumentation zur Fehlerbehandlung](https://www.lua.org/pil/8.4.html) gut erklärt. Es sieht komplizierter aus, als es ist. Hier ein Beispiel für die Fehlerbehandlung in LUA:
+
+{% highlight lua %}
+local success, result = trycatch(function()
+
+--- Here is the actual code to be monitored
+
+end)
+
+if success then
+  -- Everything work as expected
+else
+   -- The execution failed 
+   peakboard.log(result.message)
+   peakboard.log(result.type)
+end
+{% endhighlight %}
+
+Der eigentliche Code wird überwacht, und die Funktion gibt zwei Variablen zurück:
+* `success`, ein Boolean, der angibt, ob eine Exception aufgetreten ist oder nicht.
+* `result`, ein Objekt mit Informationen zur Exception, falls es eine gab. Es hat folgende Attribute:
+  * `message`, die Fehlermeldung.
+  * `type`, der Exception-Typ. Abgesehen von dem Typ, der im SAP-Kontext auftritt, gibt es zwei mögliche Typen:
+    * `LUA` bedeutet, dass die Exception im Lua-Code aufgetreten ist, zum Beispiel beim Versuch, auf ein nicht vorhandenes Element einer Liste zuzugreifen.
+    * `SYS:XXX` wird gesetzt, wenn die Exception `XXX` irgendwo in der Laufzeitumgebung auftritt. Versuchen wir zum Beispiel, uns mit einem Datenserver zu verbinden, der nicht antwortet, lautet der Wert `SYS:SqlException`. Anhand von `XXX` können wir sogar zwischen verschiedenen Arten oder Quellen von Laufzeit-Exceptions unterscheiden.
+
+Hier ein Praxisbeispiel, bei dem wir versuchen, uns mit einem nicht vorhandenen SQL Server zu verbinden:
+
+{% highlight lua %}
+local success, result = trycatch(function()
+      local con = connections.getfromid("bwV8uGLHlHv9ZgAc5FtzmqRrspU=")
+      con.open()
+      con.executenonquery('INSERT INTO [Machines] ([MachineName]) VALUES (\'MyMachine\')')
+      con.close()
+end)
+
+if success then
+   screens['Screen1'].txtOutput.text = 'Everything is good!'
+else
+   screens['Screen1'].txtOutput.text = 'Type: ' .. result.type .. '\nMessage: ' .. result.message
+end
+{% endhighlight %}
+
+Und so sieht das Ergebnis in der fertigen Peakboard-Anwendung aus:
+
+![Anzeige einer SYS:SqlException in der Peakboard-Anwendung](/assets/2024-06-11/010.png)
+
+Sehen wir uns noch ein Beispiel an, das keine `SYS`-, sondern eine `LUA`-Exception erzeugt, indem es auf ein nicht vorhandenes Datenelement zugreift.
+
+{% highlight lua %}
+local success, result = trycatch(function()
+      local Dummy = ''
+      Dummy = data.MyEmptyList[5].Column_1
+end)
+
+if success then
+   screens['Screen1'].txtOutput.text = 'Everything is good!'
+else
+   screens['Screen1'].txtOutput.text = 'Type: ' .. result.type .. '\nMessage: ' .. result.message
+end
+{% endhighlight %}
+
+Und das Ergebnis:
+
+![Anzeige einer LUA-Exception in der Peakboard-Anwendung](/assets/2024-06-11/020.png)
+
+## Try/catch in Building Blocks
+
+Der folgende Screenshot zeigt dasselbe Beispiel wie oben, diesmal aber mit Building Blocks gebaut. Der eigentliche Code steckt im try/catch-Rahmen (markiert mit **1**). Es gibt zwei Zweige: einen für den Erfolg und einen für den Fehlerfall. Außerdem gibt es drei generierte Variablen, die im Fehlerfall verwendet werden können (markiert mit **2**). **Error message** und **type** entsprechen dem Lua-Beispiel oben. **Code** wird nur im SAP-Kontext verwendet.
+
+![Der try/catch-Rahmen in den Building Blocks mit den generierten Fehlervariablen](/assets/2024-06-11/030.png)
+
+## Fazit
+
+Exceptions abzufangen ist in vielen Situationen sinnvoll, weil sich so Anwendungen bauen lassen, die auf unerwartete Ereignisse reagieren können. Mit den eingebauten Funktionen von Peakboard, sowohl in Building Blocks als auch in reinem Lua, lässt sich Code ganz einfach in try/catch-Blöcke packen, und auftretende Fehler lassen sich sauber behandeln.

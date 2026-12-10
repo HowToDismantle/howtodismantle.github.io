@@ -1,0 +1,49 @@
+---
+title: Peakboard Hub Online - Peakboard Boxen in die Cloud bringen
+date: 2023-09-27 12:00:00 +0200
+en_url: /Peakboard-Hub-Online-Bring-your-boxes-into-the-cloud.html
+tags: peakboardhub
+image: /assets/2023-09-27/title.png
+read_more_links:
+  - name: Peakboard Hub Online - Eine Einführung für absolute Einsteiger
+    url: /de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html
+---
+
+In diesem Artikel sehen wir uns an, wie wir eine Peakboard Box zu Peakboard Hub Online (PBHO) hinzufügen. So können wir die Box in PBHO verwalten und überwachen.
+
+Hier ein Überblick über die einzelnen Schritte:
+
+1. **Die Box mit der Cloud verbinden.** Damit kann sich PBHO mit der Box verbinden.
+1. **Die Box zu PBHO hinzufügen.**
+
+Die Grundlagen von PBHO erklärt [dieser Artikel](/de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html).
+
+
+## Die Box mit der Cloud verbinden
+
+Damit sich PBHO mit der Peakboard Box verbinden kann, müssen wir die Box zuerst mit der Cloud verbinden.
+
+Dazu öffnen wir im Peakboard Designer die Einstellungen der Peakboard Box.
+
+![Einstellungen der Peakboard Box im Peakboard Designer öffnen](/assets/2023-09-27/010.png)
+
+Dann wählen wir unsere Peakboard Box aus. Im Tab *General* klicken wir unter *Cloud Connection* auf das Cloud-Symbol. Jetzt ist unsere Box mit der Cloud verbunden.
+
+Zum Schluss kopieren wir die *Cloud ID*. Wir brauchen sie später noch.
+
+![Cloud Connection und Cloud ID im Tab General](/assets/2023-09-27/020.png)
+
+
+## Die Box zu PBHO hinzufügen
+
+Jetzt können wir die Peakboard Box zu PBHO hinzufügen.
+
+Zuerst öffnen wir PBHO und wechseln in den Tab *Peakboard Boxes*. Dann klicken wir auf *Add Peakboard Box*.
+
+![Tab Peakboard Boxes mit dem Button Add Peakboard Box in PBHO](/assets/2023-09-27/030.png)
+
+Als Nächstes geben wir die Cloud ID von vorhin ein. Danach tragen wir die Zugangsdaten eines Benutzers mit ausreichenden Berechtigungen ein. (Alle Benutzer sind im Tab *Users and roles* im Peakboard Designer aufgeführt.) Zum Schluss klicken wir auf *Save*.
+
+Damit ist unsere Box zu PBHO hinzugefügt. Wenn wir die Seite aktualisieren und auf unsere Box klicken, sehen wir alle möglichen Informationen über die Box sowie Bedienelemente, um sie zu verwalten.
+
+![Detailansicht der Box in PBHO](/assets/2023-09-27/040.png)

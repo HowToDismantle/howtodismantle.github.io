@@ -1,0 +1,79 @@
+---
+title: Pimp my GETT - Den GETT BlackLine Smart Panel PC in Peakboard integrieren
+date: 2024-11-02 12:00:00 +0200
+en_url: /Pimp-my-GETT-How-to-integrate-the-GETT-Blackline-Smart-Panel-PC-with-Peakboard.html
+tags: hardware
+image: /assets/2024-11-02/title.jpg
+read_more_links:
+  - name: Peakboard Hardware Guide
+    url: /de/hardwareguide.html
+  - name: Website von GETT (Englisch)
+    url: https://gett-group.com/panel-pc
+downloads:
+  - name: GettBlackLineShowcase.pbmx
+    url: /assets/2024-11-02/GettBlackLineShowcase.pbmx
+---
+
+Seit der offiziellen Veröffentlichung von Peakboard BYOD im Jahr 2023 installieren immer mehr Peakboard-Anwender die BYOD-Runtime auf ihren eigenen Geräten. Besonders beliebt ist das in Umgebungen mit besonderen Anforderungen an die Bildschirme, zum Beispiel in der Lebensmittelproduktion oder bei extremer Hitze oder starkem Schmutz.
+
+Zu den Bildschirmen, die in solchen Umgebungen häufig zu sehen sind, gehören die BlackLine Panel PCs des deutschen Herstellers [GETT](https://gett-group.com/panel-pc). Sie sind mit einem RFID-Leser und 6 Spezialtasten ausgestattet.
+
+In diesem Artikel zeigen wir, wie Peakboard-Anwendungen mit diesen Tasten interagieren können. Wer stolzer Besitzer eines BlackLine PC ist, kann [den Showcase](/assets/2024-11-02/GettBlackLineShowcase.pbmx) herunterladen und selbst ausprobieren.
+
+![Bild](/assets/2024-11-02/010.jpeg)
+
+## Das Tastendruck-Event abfangen
+
+GETT hat die Tasten so gebaut, dass sie einen normalen Tastendruck auf einer Tastatur simulieren. Dadurch lässt sich das Ereignis in der Peakboard-Anwendung ganz einfach über das globale Event "Key pressed" abfangen.
+
+![Bild](/assets/2024-11-02/020.png)
+
+Im Event "Key pressed" prüfen wir, ob die gedrückte Taste eine der Funktionstasten (`F1` bis `F6`) ist, und zeigen dann den passenden Bildschirm an. Das ist alles!
+
+![Bild](/assets/2024-11-02/030.png)
+
+## Die Tasten zum Leuchten bringen
+
+Der GETT BlackLine kann mehr als nur einen einfachen Tastendruck. Die Tasten haben außerdem eine LED-Beleuchtung.
+
+Damit Peakboard die Tastenbeleuchtung nutzen kann, brauchen wir die Extension "Gett HMI Keys". Sie wird wie jede andere Extension im Bereich **Extensions** der Datenquellen installiert.
+
+![Bild](/assets/2024-11-02/040.png)
+
+Um die Beleuchtung zu steuern, brauchen wir genau eine Instanz dieser Datenquelle im Projekt. Wir fügen die Datenquelle also hinzu und aktualisieren die Daten.
+
+Man kann sie als Schein-Datenquelle ohne echte Daten betrachten. Wir brauchen sie nur aus einem einzigen Grund: Sie gibt uns Zugriff auf die eingebauten Funktionen in den Building Blocks.
+
+![Bild](/assets/2024-11-02/050.png)
+
+Angenommen, die Tasten sollen weiß leuchten, und die Taste des gerade aktiven Bildschirms soll orange werden. Der folgende Screenshot zeigt, wie wir das umsetzen.
+
+Wir verwenden die Funktion `SetMultipleKeyColor`. Die fünf inaktiven Tasten setzen wir auf Weiß (Farbcode `#FFFFFF`), die aktive auf Orange (Farbcode `#FFA500`).
+
+Für die Umrechnung zwischen Hex-Codes und RGB-Werten gibt es übrigens [diese Website](https://www.rapidtables.com/convert/color/hex-to-rgb.html).
+
+![Bild](/assets/2024-11-02/060.png)
+
+In unserem Skript ändern wir die Farben nicht exakt im selben Moment, in dem wir den Bildschirm wechseln. Stattdessen starten wir im Aktivierungsevent eines Bildschirms einen Timer von 300 ms. Sobald dieser Timer abgelaufen ist, ändern wir die Farben.
+
+Der Grund dafür: Es dauert immer ein paar Sekundenbruchteile, bis der Bildschirm geladen ist. Durch die zusätzliche Verzögerung erscheint der Bildschirm genau in dem Moment, in dem die Tasten ihre Farbe wechseln.
+
+![Bild](/assets/2024-11-02/070.png)
+
+## Noch eine Sache
+
+Die Tastenfarben wie oben beschrieben zu setzen, ist mit Abstand der häufigste Anwendungsfall der GETT-Extension. Sie kann aber noch einiges mehr:
+
+- Den Blinkmodus aktivieren/deaktivieren (die Taste blinkt).
+- Den Schaltmodus aktivieren/deaktivieren (mit der Taste wird zwischen Zuständen umgeschaltet).
+- Einen langen Tastendruck erzwingen, damit die Taste auslöst.
+
+Ob eine solche Funktion sinnvoll ist, hängt in der Regel vom Anwendungsfall ab. Die meisten Kunden nutzen individuell gestaltete Tasten und nicht nur `F1` bis `F6` wie in unserem Beispiel.
+
+![Bild](/assets/2024-11-02/080.png)
+
+## Ergebnis
+
+Das folgende kurze Video zeigt das Skript von oben in Aktion auf einem GETT BlackLine PC.
+
+{% include youtube.html id="y2L8xzesbls" %}

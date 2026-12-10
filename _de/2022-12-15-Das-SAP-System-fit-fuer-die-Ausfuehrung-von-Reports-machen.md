@@ -1,0 +1,108 @@
+---
+title: Das SAP-System fit für die Ausführung von Reports machen
+date: 2022-12-15 12:00:00 +0200
+en_url: /How-to-make-the-SAP-system-fit-for-report-execution.html
+tags: sap
+image: /assets/2022-12-15/title.png
+read_more_links:
+  - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
+    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+downloads:
+  - name: Z_XTRACT_IS_REMOTE_REPORT.txt
+    url: /assets/2022-12-15/Z_XTRACT_IS_REMOTE_REPORT.txt
+---
+Peakboard unterstützt viele verschiedene Objekttypen, auf die sich in SAP zugreifen lässt. Neben RFC-Funktionsbausteinen, Queries, Tabellen und MDX-Befehlen ist es auch möglich, ABAP-Reports auszuführen und zu verarbeiten. Dafür muss im SAP-System ein kleiner, generischer Funktionsbaustein installiert werden. Wie das geht, erklärt dieser Artikel.
+
+Zuerst melden wir uns mit einem Benutzer an SAP an, der Entwicklerrechte hat und ABAP-Code installieren darf. Im Lauf des Vorgangs werden eine Entwicklungsklasse und gegebenenfalls ein Transportauftrag benötigt, in dem die neuen Objekte abgelegt werden. Wer nicht weiß, wie das geht, fragt am besten einen Kollegen oder Google.
+
+Der Name des Funktionsbausteins oder der DDIC-Struktur kann nach Bedarf angepasst werden (z. B. an den Namensraum des Unternehmens).
+
+## Die DDIC-Struktur anlegen
+
+Zuerst gehen wir in die Transaktion `SE11`. Dort legen wir eine neue DDIC-Struktur mit dem Namen `ZTAB1024` und einer Komponente an, wie im Screenshot zu sehen. Dann speichern und aktivieren wir das Objekt.
+
+![Bild](/assets/2022-12-15/010.png)
+
+## Den Funktionsbaustein anlegen
+
+In der Transaktion `SE37` oder `SE80` legen wir einen neuen Funktionsbaustein mit dem Namen `Z_XTRACT_IS_REMOTE_REPORT` an.
+Wichtig ist, dass er RFC-fähig ist.
+
+![Bild](/assets/2022-12-15/020.png)
+
+Das sind die Import-Parameter, die hinzugefügt werden müssen. Sie lassen sich einfach per Copy and Paste übernehmen. Möglicherweise erscheint eine Warnung, dass `LIKE`-Parameter nicht empfohlen werden. Diese Warnung ignorieren wir einfach und drücken Enter.
+
+{% highlight abap %}
+PROGRAM_NAME	LIKE	RPY_PROG-PROGNAME	                     
+ACTIONID	LIKE	RPY_PROG-PROG_TYPE	'0'
+VARIANT	LIKE	AQADEF-VARI	                     
+JOBNAME	LIKE	TBTCJOB-JOBNAME	'XTRACT'
+SPOOLID	LIKE	TSP01-RQIDENT	                     
+JOBCOUNT	LIKE	TBTCP-JOBCOUNT	                     
+SPOOLDESTINATION	LIKE	PRI_PARAMS-PDEST	'LOCL'`
+{% endhighlight %}
+
+![Bild](/assets/2022-12-15/030.png)
+
+Das sind die Export-Parameter:
+
+{% highlight abap %}
+JOBNUMBER	LIKE	TBTCJOB-JOBCOUNT
+JOBSPOOLID	LIKE	TBTCP-LISTIDENT
+JOBSTATUS	LIKE	TBTCO-STATUS`
+{% endhighlight %}
+
+![Bild](/assets/2022-12-15/040.png)
+
+Und das sind die Tabellen. Der zweite Parameter bezieht sich auf die neue DDIC-Struktur.
+
+{% highlight abap %}
+SELECTION_TABLE	LIKE	RSPARAMS
+LIST_OUTPUT	LIKE	ZTAB1024
+TEXTELEMENTS	LIKE	TEXTPOOL`
+{% endhighlight %}
+
+![Bild](/assets/2022-12-15/050.png)
+
+Und das sind die Ausnahmen:
+
+{% highlight abap %}
+REPORT_NOT_FOUND
+LIST_FROM_MEMORY_NOT_FOUND
+LIST_FROM_MEMORY_OTHERS
+LIST_TO_ASCI_EMPTY
+LIST_TO_ASCT_INDEX_INVALID
+LIST_TO_ASCT_OTHERS
+REFRESH_FROM_SELECTOPTIONS
+RPY_PROGRAM_READ_FAILURE
+NOT_AUTHORIZED
+JOB_CLOSE_EXCEPTION
+JOB_OPEN_EXCEPTION
+JOBID_NOT_FOUND_EXCEPTION
+JOBSTATUS_NOT_FOUND_EXCEPTION`
+{% endhighlight %}
+
+![Bild](/assets/2022-12-15/060.png)
+
+Den Quellcode gibt es in [dieser Datei](/assets/2022-12-15/Z_XTRACT_IS_REMOTE_REPORT.txt).
+
+![Bild](/assets/2022-12-15/070.png)
+
+Zum Schluss speichern und aktivieren wir den Funktionsbaustein.
+
+## Die RFC-Funktion in XQL verwenden
+
+Nachdem der Funktionsbaustein erfolgreich installiert ist, können wir ihn in unseren XQL-Anweisungen verwenden. Dieses Beispiel zeigt, wie sich ein einfacher Report mit einer Variante aufrufen lässt.
+
+{% highlight sql %}
+EXECUTE REPORT 'RLT10010' USING 'VAR01'
+{% endhighlight %}
+
+![Bild](/assets/2022-12-15/080.png)
+
+Wurde ein eigener Name oder Namensraum gewählt, ergänzen wir einfach die Erweiterung `With-Options`, wie in diesem Beispiel:
+ 
+{% highlight sql %}
+EXECUTE REPORT 'RQMELL10' USING 'OFFEN'
+With-Options (CustomFunction = 'Z_MY_REPORT_FUNCTION')
+{% endhighlight %}

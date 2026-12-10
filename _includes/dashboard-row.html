@@ -10,7 +10,7 @@
       {%- assign total_count = nil -%}
       {%- if include.collection_id -%}
         {%- assign curated_all_keys = "" | split: "" -%}
-        {%- for post in site.posts -%}
+        {%- for post in i18n_posts -%}
           {%- if post.collections and post.collections[include.collection_id] -%}
             {%- assign order_num = post.collections[include.collection_id] | plus: 0 -%}
             {%- capture padded -%}00000{{ order_num }}{%- endcapture -%}
@@ -27,7 +27,7 @@
         {%- assign curated_all = "" | split: "" -%}
         {%- for key in curated_all_keys -%}
           {%- assign url = key | split: "|" | last -%}
-          {%- assign match = site.posts | where: "url", url | first -%}
+          {%- assign match = i18n_posts | where: "url", url | first -%}
           {%- if match -%}
             {%- assign curated_all = curated_all | push: match -%}
           {%- endif -%}
@@ -39,7 +39,7 @@
           {%- assign def = site.data.collections.collections | where: "id", include.collection_id | first -%}
           {%- assign tags = def.tags_fallback | default: "" -%}
           {%- assign filtered_all = "" | split: "" -%}
-          {%- for post in site.posts -%}
+          {%- for post in i18n_posts -%}
             {%- for tag in post.tags -%}
               {%- if tags contains tag -%}
                 {%- assign filtered_all = filtered_all | push: post -%}
@@ -54,7 +54,7 @@
       <a href="{{ include.view_all_url }}"
          class="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-cyan hover:text-accent-cyan transition-colors whitespace-nowrap">
         <span class="relative">
-          {{ site.data.ui_text.dashboard_row.view_all_label }}
+          {{ ui.dashboard_row.view_all_label }}
           <span class="absolute left-0 -bottom-1 h-0.5 w-full bg-gradient-to-r from-accent-cyan to-transparent scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
         </span>
         {% if total_count != nil %}
@@ -84,7 +84,7 @@
       {%- assign posts_to_show = include.posts -%}
       {%- unless posts_to_show -%}
         {%- assign curated_keys = "" | split: "" -%}
-        {%- for post in site.posts -%}
+        {%- for post in i18n_posts -%}
           {%- if post.collections and include.collection_id and post.collections[include.collection_id] -%}
             {%- assign order_num = post.collections[include.collection_id] | plus: 0 -%}
             {%- capture padded -%}00000{{ order_num }}{%- endcapture -%}
@@ -100,7 +100,7 @@
         {%- for key in curated_keys -%}
           {%- assign parts = key | split: "|" -%}
           {%- assign url = parts[2] -%}
-          {%- assign match = site.posts | where: "url", url | first -%}
+          {%- assign match = i18n_posts | where: "url", url | first -%}
           {%- if match -%}
             {%- assign curated_posts = curated_posts | push: match -%}
           {%- endif -%}
@@ -112,7 +112,7 @@
           {%- assign def = site.data.collections.collections | where: "id", include.collection_id | first -%}
           {%- assign tags = def.tags_fallback | default: "" -%}
           {%- assign filtered_posts = "" | split: "" -%}
-          {%- for post in site.posts -%}
+          {%- for post in i18n_posts -%}
             {%- for tag in post.tags -%}
               {%- if tags contains tag -%}
                 {%- assign filtered_posts = filtered_posts | push: post -%}
@@ -147,7 +147,7 @@
             <div class="p-5">
               <!-- Metadata -->
               <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">
-                <span>{{ post.date | date: "%b %d" }}</span>
+                <span>{{ post.date | date: t.short_date_format }}</span>
                 <span class="w-1 h-1 bg-accent-cyan rounded-full"></span>
                 <span>{% include reading_time.html content=post.content %}</span>
               </div>
@@ -174,7 +174,7 @@
               <!-- Read Link -->
               <a href="{{ post.url }}" 
                  class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white hover:text-accent-cyan transition-colors">
-                Read →
+                {{ t.read_short }}
               </a>
             </div>
           </div>

@@ -1,0 +1,36 @@
+---
+title: Bedingte Formatierung mit Icons für Maschinenzustände - ohne Skript, ohne Code
+date: 2023-05-08 12:00:00 +0200
+en_url: /Use-Conditional-Formatting-with-icons-for-machine-states-no-script-no-code.html
+tags: basics
+image: /assets/2023-05-08/title.png
+---
+
+
+In einem anderen [Artikel](/de/Maschinenzustaende-in-SQL-Server-speichern-und-einen-Data-Historian-aufbauen-Best-Practice.html) haben wir gesehen, wie wir den Zustand eines Objekts (Maschine, Person usw.) mit einer SQL-Server-Datenbank erfassen, speichern und überwachen können. Das eigentliche Ziel ist aber natürlich, dem Endanwender klare und nützliche Informationen über diesen Zustand zu geben. Dieser Artikel erklärt deshalb ein sehr einfaches Best-Practice-Muster, mit dem sich ein Zustand ganz ohne Skripte visualisieren lässt. Dafür verwenden wir die bedingte Formatierung (Conditional Formatting, CF).
+
+Zur Erinnerung, so sehen die Ausgangsdaten aus: Wir haben eine Zeile pro Maschine und eine Spalte `State`, die den aktuellen Zustand enthält. `State` ist entweder `RUN` oder  `STOP`.
+
+![Die Ausgangsdaten mit einer Zeile pro Maschine](/assets/2023-05-08/010.png)
+
+Diese beiden Zustände wollen wir nun mit dem Icon-Control visualisieren.
+Der Ausgangszustand dieses Icon-Controls ist ein grauer Kreis (keine Daten verfügbar), wie im Screenshot zu sehen. Den grauen Kreis legen wir über die Suchleiste und den Farbwähler fest.
+
+![Das Icon-Control mit einem grauen Kreis als Ausgangszustand](/assets/2023-05-08/020.png)
+
+Damit dieser Kreis automatisch den tatsächlichen Zustand der Maschine anzeigt, wenden wir bedingte Formatierung an. Der CF-Bereich öffnet sich über den CF-Button im Eigenschaftenbereich.
+
+![Der Button für die bedingte Formatierung im Eigenschaftenbereich](/assets/2023-05-08/030.png)
+
+Die Grundidee der bedingten Formatierung ist, einen Satz von Regeln anzuwenden. Es kann beliebig viele Regeln geben. Jedes Mal, wenn sich der Zustand ändert, geht Peakboard alle Regeln (von oben beginnend) durch, prüft die Bedingung und führt die Aktion aus, wenn die Bedingung zutrifft.
+
+Eine Regel besteht aus zwei Teilen. Zuerst die Bedingung, unter der die Regel greifen soll (z. B. "Wenn die Spalte `State` in Zeile 0 der Datenquelle `MyMachines` gleich `RUN` ist"). Dann die Aktion, die ausgeführt werden soll, wenn die Bedingung zutrifft. In unserem Fall setzt die Aktion die Eigenschaft `Icon`.  Ist der Zustand `RUN`, setzen wir `Icon` auf einen grünen Haken.  Ist der Zustand `STOP`, setzen wir `Icon` auf ein rotes Kreuz.
+
+![Regel für den Zustand RUN](/assets/2023-05-08/title.png)
+![Regel für den Zustand STOP](/assets/2023-05-08/041.png)
+
+Und das war's - kein Code, keine komplizierte Formel.
+
+So sieht das Icon in der Vorschau aus:
+
+![Das Icon in der Vorschau](/assets/2023-05-08/050.png)

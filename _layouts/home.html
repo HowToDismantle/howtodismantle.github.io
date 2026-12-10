@@ -1,10 +1,11 @@
 ---
 layout: base
 ---
+{%- include lang-alternates.html -%}
 
 <!-- Hero Feature Block - Full Width -->
 <div class="mb-16">
-  {%- assign featured_candidates = site.posts | where: "home_featured", true -%}
+  {%- assign featured_candidates = i18n_posts | where: "home_featured", true -%}
   {%- assign featured_keys = "" | split: "" -%}
   {%- for post in featured_candidates -%}
     {%- assign order_num = post.home_featured_order | default: 999 | plus: 0 -%}
@@ -21,10 +22,10 @@ layout: base
   {%- assign featured_post = nil -%}
   {%- if featured_keys.size > 0 -%}
     {%- assign parts = featured_keys[0] | split: "|" -%}
-    {%- assign featured_post = site.posts | where: "url", parts[2] | first -%}
+    {%- assign featured_post = i18n_posts | where: "url", parts[2] | first -%}
   {%- endif -%}
   {%- unless featured_post -%}
-    {%- assign featured_post = site.posts | first -%}
+    {%- assign featured_post = i18n_posts | first -%}
   {%- endunless -%}
   {% include hero-feature.html post=featured_post %}
 </div>
@@ -38,7 +39,7 @@ layout: base
   <section class="py-8 -mx-6 lg:-mx-8 px-6 lg:px-8">
     <div class="mb-8 flex items-center">
       <h2 class="font-heading text-2xl md:text-3xl font-bold text-gray-900 dark:text-white uppercase tracking-tight">
-        <span class="text-accent-cyan">//</span> Latest Articles
+        <span class="text-accent-cyan">//</span> {{ t.home.latest }}
       </h2>
       <div class="ml-6 flex-1 h-0.5 bg-gradient-to-r from-accent-cyan/50 to-transparent"></div>
     </div>
@@ -46,7 +47,7 @@ layout: base
     <!-- Magazine Grid - Minimal gaps -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-white dark:bg-blackground">
       {%- assign latest = "" | split: "" -%}
-      {%- for post in site.posts -%}
+      {%- for post in i18n_posts -%}
         {%- if latest.size >= 6 -%}{%- break -%}{%- endif -%}
         {%- if used contains post.url -%}{%- continue -%}{%- endif -%}
         {%- assign latest = latest | push: post -%}
@@ -59,9 +60,9 @@ layout: base
     
     <!-- Archive link -->
     <div class="mt-6 text-center">
-      <a href="/archive" 
+      <a href="{{ i18n_prefix }}/archive" 
          class="inline-flex items-center text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 hover:text-accent-cyan transition-colors group">
-        View all articles in archive
+        {{ t.home.view_archive }}
         <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
         </svg>
@@ -75,10 +76,10 @@ layout: base
 
     {%- for def in site.data.collections.collections -%}
       {%- assign collection_id = def.id -%}
-      {%- assign def_text = site.data.ui_text.collections.definitions[collection_id] -%}
+      {%- assign def_text = ui.collections.definitions[collection_id] -%}
       {%- assign selected = "" | split: "" -%}
       {%- assign curated_keys = "" | split: "" -%}
-      {%- for post in site.posts -%}
+      {%- for post in i18n_posts -%}
         {%- if post.collections and post.collections[collection_id] and used contains post.url -%}{%- continue -%}{%- endif -%}
         {%- if post.collections and post.collections[collection_id] -%}
           {%- assign order_num = post.collections[collection_id] | plus: 0 -%}
@@ -96,7 +97,7 @@ layout: base
       {%- for key in curated_keys -%}
         {%- if selected.size >= limit -%}{%- break -%}{%- endif -%}
         {%- assign url = key | split: "|" | last -%}
-        {%- assign match = site.posts | where: "url", url | first -%}
+        {%- assign match = i18n_posts | where: "url", url | first -%}
         {%- if match and used contains match.url -%}{%- continue -%}{%- endif -%}
         {%- if match -%}
           {%- assign selected = selected | push: match -%}
@@ -105,7 +106,7 @@ layout: base
       {%- endfor -%}
       {%- if selected.size < limit -%}
         {%- assign tags = def.tags_fallback | default: "" -%}
-        {%- for post in site.posts -%}
+        {%- for post in i18n_posts -%}
           {%- if selected.size >= limit -%}{%- break -%}{%- endif -%}
           {%- if used contains post.url -%}{%- continue -%}{%- endif -%}
           {%- for tag in post.tags -%}
@@ -117,7 +118,7 @@ layout: base
           {%- endfor -%}
         {%- endfor -%}
       {%- endif -%}
-      {%- capture view_url -%}/collections/{{ collection_id }}{%- endcapture -%}
+      {%- capture view_url -%}{{ i18n_prefix }}/collections/{{ collection_id }}{%- endcapture -%}
       {% include dashboard-row.html
         title=def_text.title
         collection_id=collection_id
@@ -131,7 +132,7 @@ layout: base
   <section class="py-8">
     <div class="mb-8 flex items-center">
       <h2 class="font-heading text-2xl md:text-3xl font-bold text-gray-900 dark:text-white uppercase tracking-tight">
-        <span class="text-accent-cyan">//</span> Learning Paths
+        <span class="text-accent-cyan">//</span> {{ t.home.learning_paths }}
       </h2>
       <div class="ml-6 flex-1 h-0.5 bg-gradient-to-r from-accent-cyan/50 to-transparent"></div>
     </div>
@@ -157,17 +158,22 @@ layout: base
   <section id="categories-section" class="py-8 scroll-mt-20 blueprint-grid">
     <div class="mb-8 flex items-center">
       <h2 class="font-heading text-2xl md:text-3xl font-bold text-gray-900 dark:text-white uppercase tracking-tight">
-        <span class="text-accent-cyan">//</span> Explore by Category
+        <span class="text-accent-cyan">//</span> {{ t.home.explore_categories }}
       </h2>
       <div class="ml-6 flex-1 h-0.5 bg-gradient-to-r from-accent-cyan/50 to-transparent"></div>
     </div>
 
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-      {% assign sorted_tags = site.pages | where: 'layout', 'category' | sort: 'weight' %}
+      {% assign sorted_tags = site.pages | where: 'layout', 'category' | where: 'lang', i18n_lang | sort: 'weight' %}
       {% for tag_page in sorted_tags %}
-        {% assign tag = site.tags[tag_page.category] %}
+        {% if i18n_lang == "de" %}
+          {% assign tag = i18n_posts | where_exp: "p", "p.tags contains tag_page.category" %}
+          {% if tag.size == 0 %}{% assign tag = nil %}{% endif %}
+        {% else %}
+          {% assign tag = site.tags[tag_page.category] %}
+        {% endif %}
         {% if tag %}
-          <a href="/category/{{ tag_page.category | slugify }}"
+          <a href="{{ i18n_prefix }}/category/{{ tag_page.category | slugify }}"
              class="catov-card group relative border border-gray-200 dark:border-gray-700 bg-white dark:bg-blackground p-5 transition-all duration-300 hover:border-accent-cyan hover:shadow-[0_0_8px_rgba(46,196,255,0.15)] hover:-translate-y-1">
             <!-- Module index -->
             <span class="catov-mono absolute" style="top:8px;right:10px;font-size:10px;letter-spacing:.15em;color:rgba(46,196,255,.45)">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
@@ -183,7 +189,7 @@ layout: base
 
             <!-- Article Count -->
             <p class="catov-mono uppercase text-gray-500 dark:text-gray-400" style="font-size:11px;letter-spacing:.12em">
-              <span class="text-accent-cyan" style="opacity:.6">&gt;</span> {{ tag.size }} {% if tag.size == 1 %}article{% else %}articles{% endif %}
+              <span class="text-accent-cyan" style="opacity:.6">&gt;</span> {{ tag.size }} {% if tag.size == 1 %}{{ t.home.article }}{% else %}{{ t.home.articles }}{% endif %}
             </p>
 
             <!-- Bottom accent line -->
@@ -196,9 +202,9 @@ layout: base
     
   <!-- Archive CTA -->
   <section class="py-12 text-center">
-      <a href="/archive" 
+      <a href="{{ i18n_prefix }}/archive" 
        class="inline-flex items-center px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black font-bold text-sm uppercase tracking-wider hover:bg-accent-cyan hover:text-black dark:hover:bg-accent-cyan transition-all duration-300 border-2 border-gray-900 dark:border-white hover:border-accent-cyan group">
-      Browse Complete Archive
+      {{ t.home.browse_archive }}
       <svg class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
         </svg>
