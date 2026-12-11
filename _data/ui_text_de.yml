@@ -1,0 +1,84 @@
+# German counterpart of ui_text.yml, used on pages with `lang: de`.
+# Keep the structure identical to ui_text.yml.
+collections:
+  index:
+    title: "Sammlungen"
+    intro: "Kuratierte Wege durch das Peakboard-Ökosystem. Jede Sammlung fasst zusammengehörige Artikel zu einem Pfad von den Grundlagen bis zur Meisterschaft zusammen."
+    card_cta: "Entdecken →"
+  definitions:
+    sap-mastery:
+      title: "SAP Mastery"
+      description: "Von einfachen RFC-Bausteinen bis zu BAPIs und OData. Alles, was es braucht, um Peakboard mit der SAP-Welt zu verbinden."
+    microsoft-integration:
+      title: "Microsoft-Integration"
+      description: "Teams, SharePoint, Graph API, Power BI, Dataverse - das gesamte Microsoft-Ökosystem griffbereit."
+    factory-floor:
+      title: "Shopfloor"
+      description: "SPS, Sensoren, IoT-Geräte, MQTT, OPC UA und Anwendungsfälle aus der Praxis für die industrielle Konnektivität."
+    hub-ecosystem:
+      title: "Hub-Ökosystem"
+      description: "Verwaltung des Peakboard Hub, API-Integration und Automatisierung mit Flows für skalierbare Installationen."
+    build-extend:
+      title: "Bauen & Erweitern"
+      description: "Extensions, Lua-Skripte, Tutorials und Best Practices für alle, die mit Peakboard entwickeln."
+  hardware_banner:
+    eyebrow: "Hardware-Guide"
+    title: "Verkabelung, Geräte und Sensor-Grundlagen gesucht? Dafür gibt es einen eigenen Guide."
+    cta: "Hardware-Guide öffnen"
+
+learning:
+  index:
+    title: "Lernpfade"
+    intro: "Kurze, kuratierte Pfade von „Wo fange ich an?“ bis „Das läuft in Produktion.“"
+  definitions:
+    hub-flows:
+      title: "Hub Flows"
+      description: "Skalierbare Hub-Workflows und Integrationen bauen, die in der Industrie wirklich etwas bewegen."
+    hardware-sensors:
+      title: "Hardware & Sensoren"
+      description: "Geräte, Sensoren und SPS anbinden. Zum Sprechen bringen. Zuverlässig machen."
+    sap:
+      title: "SAP"
+      description: "Von SAP-Daten zum Dashboard - saubere Muster, stabile Integrationen, Tipps aus der Praxis."
+    ui-design:
+      title: "UI-Design"
+      description: "Gut lesbare Industrie-Dashboards gestalten, die sich wie ein Leitstand anfühlen und nicht wie eine Diashow."
+  page:
+    start_here_label: "Der Einstieg:"
+    start_here_text: "Einen Artikel unten auswählen und dem Pfad von Anfang bis Ende folgen. Jeder Schritt baut auf dem vorherigen auf."
+    see_also_prefix: "Siehe auch:"
+  link_labels:
+    hub_api: "Hub API"
+    integrations: "Integrationen"
+    best_practices: "Best Practices"
+    use_cases: "Anwendungsfälle"
+    tutorials: "Tutorials"
+    hardware: "Hardware"
+    mqtt: "MQTT"
+    twincat: "TwinCAT"
+    ui: "UI"
+  common:
+    start_here_cta: "Hier starten"
+
+dashboard_row:
+  view_all_label: "Alle ansehen"
+
+micro_pillar:
+  see_also_prefix: "Siehe auch:"
+
+pagination:
+  load_more: "Mehr laden"
+
+site:
+  nav:
+    back_to_home: "zurück zur Startseite"
+    side_menu_home: "Startseite"
+    side_menu_about: "Über"
+    side_menu_hardwareguide: "Hardware-Guide"
+    side_menu_categories: "Kategorien"
+    side_menu_archive: "Archiv"
+  side_menu:
+    title: "Worum geht es in diesem Blog?"
+    text: "How to dismantle a Peakboard Box ist ein Blog mit Tipps, Tricks und Hacks rund um Peakboard Boxen."
+    contact_title: "Kontakt"
+    contact_text: "Fragen gerne an info@how-to-dismantle-a-peakboard-box.com"

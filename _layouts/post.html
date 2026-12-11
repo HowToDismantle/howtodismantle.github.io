@@ -1,6 +1,7 @@
 ---
 layout: base
 ---
+{%- include lang-alternates.html -%}
 
 {%- assign hero_image = page.image_header | default: page.image -%}
 
@@ -23,23 +24,23 @@ layout: base
                 {% endif %}
 
                     {% if page.tags and page.tags.size > 0 %}
-                    <a href="/category/{{ page.tags[0] | slugify }}"
+                    <a href="{{ i18n_prefix }}/category/{{ page.tags[0] | slugify }}"
                        class="inline-flex items-center px-4 py-1.5 mb-4 text-xs font-bold uppercase tracking-widest bg-accent-cyan text-black w-fit hover:text-white transition-colors">
                         {{ page.tags[0] }}
                     </a>
                     {% endif %}
 
                     <p class="text-[10px] font-bold uppercase tracking-widest {% unless page.bg_alternative %}text-white/80{% else %}text-gray-600 dark:text-gray-400{% endunless %} mb-3">
-                        Published in
+                        {{ t.published_in }}
                         {% if page.tags and page.tags.size > 0 %}
                             {% for tag in page.tags %}
-                                <a href="/category/{{ tag | slugify }}"
+                                <a href="{{ i18n_prefix }}/category/{{ tag | slugify }}"
                                    class="{% unless page.bg_alternative %}text-white hover:text-accent-cyan{% else %}text-gray-900 dark:text-white hover:text-accent-cyan{% endunless %} transition-colors">
                                     {{ tag }}
                                 </a>{% unless forloop.last %}, {% endunless %}
                             {% endfor %}
                         {% else %}
-                            <span class="{% unless page.bg_alternative %}text-white{% else %}text-gray-900 dark:text-white{% endunless %}">Uncategorized</span>
+                            <span class="{% unless page.bg_alternative %}text-white{% else %}text-gray-900 dark:text-white{% endunless %}">{{ t.uncategorized }}</span>
                         {% endif %}
                     </p>
 
@@ -67,13 +68,13 @@ layout: base
     <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-10">
         <div class="border border-gray-200 dark:border-gray-800 bg-white dark:bg-blackground p-8">
             <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">
-                Published in
+                {{ t.published_in }}
                 {% if page.tags and page.tags.size > 0 %}
                     {% for tag in page.tags %}
-                        <a href="/category/{{ tag | slugify }}" class="text-gray-900 dark:text-white hover:text-accent-cyan transition-colors">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+                        <a href="{{ i18n_prefix }}/category/{{ tag | slugify }}" class="text-gray-900 dark:text-white hover:text-accent-cyan transition-colors">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
                     {% endfor %}
                 {% else %}
-                    <span class="text-gray-900 dark:text-white">Uncategorized</span>
+                    <span class="text-gray-900 dark:text-white">{{ t.uncategorized }}</span>
                 {% endif %}
             </p>
             <h1 class="font-heading text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight">
@@ -97,14 +98,14 @@ layout: base
             <div class="border-b border-gray-200 dark:border-gray-800 px-6 py-5 md:px-8">
                 <div class="flex items-center justify-between gap-4">
                     <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
-                        <span>{{ page.date | date: "%b %d, %Y" }}</span>
+                        <span>{{ page.date | date: t.date_format }}</span>
                         <span class="w-1 h-1 bg-accent-cyan rounded-full"></span>
-                        <span>{% include reading_time.html content=page.content %} read</span>
+                        <span>{% include reading_time.html content=page.content %} {{ t.read }}</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <button onclick="copyPageUrl()"
                                 class="inline-flex items-center justify-center w-9 h-9 border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 hover:text-accent-cyan hover:border-accent-cyan/60 transition-colors"
-                                title="Copy link">
+                                title="{{ t.copy_link }}">
                             <i class="fas fa-link"></i>
                         </button>
                     </div>
@@ -127,7 +128,7 @@ layout: base
                         <div class="break-words min-w-0">
                             <div class="mb-5 flex items-center gap-3">
                                 <h3 class="font-heading text-xs font-bold uppercase tracking-widest text-gray-900 dark:text-white whitespace-nowrap">
-                                    Resources
+                                    {{ t.resources }}
                                 </h3>
                                 <div class="flex-1 h-0.5 bg-gradient-to-r from-accent-cyan/50 to-transparent"></div>
                             </div>
@@ -140,7 +141,7 @@ layout: base
                         <div class="break-words min-w-0 pr-2">
                             <div class="mb-5 flex items-center gap-3">
                                 <h3 class="font-heading text-xs font-bold uppercase tracking-widest text-gray-900 dark:text-white whitespace-nowrap">
-                                    Keep Reading
+                                    {{ t.keep_reading }}
                                 </h3>
                                 <div class="flex-1 h-0.5 bg-gradient-to-r from-accent-cyan/50 to-transparent"></div>
                             </div>
@@ -149,7 +150,7 @@ layout: base
                                 <a href="{{ page.previous.url }}" 
                                    title="{{ page.previous.title }}"
                                    class="group block">
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">← Previous Article</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">{{ t.previous_article }}</p>
                                     <h3 class="font-heading text-sm font-bold text-gray-900 dark:text-white group-hover:text-accent-cyan transition-colors leading-snug line-clamp-3">
                                         {{ page.previous.title }}
                                     </h3>
@@ -160,7 +161,7 @@ layout: base
                                 <a href="{{ page.next.url }}" 
                                    title="{{ page.next.title }}"
                                    class="group block">
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">Next Article →</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">{{ t.next_article }}</p>
                                     <h3 class="font-heading text-sm font-bold text-gray-900 dark:text-white group-hover:text-accent-cyan transition-colors leading-snug line-clamp-3">
                                         {{ page.next.title }}
                                     </h3>
@@ -208,7 +209,7 @@ layout: base
     // Copy URL functionality
     function copyPageUrl() {
         navigator.clipboard.writeText(window.location.href).then(() => {
-            alert('Link copied to clipboard!');
+            alert({{ t.link_copied | jsonify }});
         }).catch(err => {
             console.error('Failed to copy link:', err);
         });

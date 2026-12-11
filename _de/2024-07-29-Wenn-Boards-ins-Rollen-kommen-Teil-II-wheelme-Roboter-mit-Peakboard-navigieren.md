@@ -1,0 +1,83 @@
+---
+title: Wenn Boards ins Rollen kommen - Teil II - wheel.me-Roboter mit Peakboard navigieren
+date: 2024-07-29 00:00:00 +0200
+en_url: /When-Boards-Meet-Wheels-Part-II-Navigate-wheel.me-robots-with-Peaboard.html
+tags: hardware
+image: /assets/2024-07-29/title.png
+read_more_links:
+  - name: Wenn Boards ins Rollen kommen - Teil I - Peakboard und wheel.me-Roboter verbinden
+    url: /de/Wenn-Boards-ins-Rollen-kommen-Teil-I-Peakboard-und-wheelme-Roboter-verbinden.html
+  - name: Website von wheel.me (Englisch)
+    url: https://www.wheel.me/
+  - name: Peakboard-Extension für wheel.me (Englisch)
+    url: https://templates.peakboard.com/extensions/Wheel-Me/en
+downloads:
+  - name: WheelMePlayground.pbmx
+    url: /assets/2024-07-29/WheelMePlayground.pbmx
+---
+Im [ersten Teil](/de/Wenn-Boards-ins-Rollen-kommen-Teil-I-Peakboard-und-wheelme-Roboter-verbinden.html) unserer Serie über Peakboard-Anwendungen mit wheel.me haben wir gelernt, wie wir uns mit der wheel.me-API verbinden und Informationen über Stockwerke, Positionen und Roboter abrufen.
+
+In diesem Artikel lernen wir, wie wir die Roboter bewegen und einen Leitstand für die wheel.me-Flotte in einer Produktionsumgebung bauen.
+Zur Erinnerung: Wir bleiben beim Stockwerk und den Positionen der Simulationsumgebung, wie sie diese Karte aus dem wheel.me-Portal zeigt:
+
+![Bild](/assets/2024-07-29/010.png)
+
+## Den Roboter bewegen
+
+Ein Fahrbefehl an den Roboter wird über eine Funktion gesendet, die die wheel.me-Extension bereitstellt. Genauer gesagt ist die Funktion Teil der Roboter-Datenquelle. Um die Funktion mit Building Blocks auszulösen, verwenden wir den Block **Run Function** und wählen die Roboter-Liste aus. Daraufhin werden alle verfügbaren Funktionen angezeigt.
+
+Um den Roboter zu einer bestimmten Position fahren zu lassen, stehen zwei Funktionen zur Verfügung, je nachdem, ob wir den Namen oder die ID der Position verwenden wollen. In unserem Fall geben wir den Namen an und nehmen daher `NavigateToPositionName`.
+
+![Bild](/assets/2024-07-29/020.png)
+
+
+So funktioniert das Skript:
+1. Die ID des Roboters wird aus der ersten Zeile der Roboter-Datenquelle genommen.
+2. Die ID des Stockwerks kommt aus einer Variablen, damit das Ganze etwas dynamischer wird.
+3. Die Zielposition ist einfach der Name. In unserem Beispiel ist WH1 der Startpunkt, also schicken wir den Roboter damit zurück zum Startpunkt.
+
+Für alle Skript-Fans hier dieselbe Funktion in LUA:
+
+{% highlight lua %}
+data.MyRobots.NavigateToPositionName(data.MyRobots.first.ID, data.MyFloorID, 'WH1')
+{% endhighlight %}
+
+## Eine Anwendung bauen
+
+In diesem Teil sehen wir uns eine einfache Anwendung an. Angenommen, die Mission des Roboters beginnt immer an der Position WH1, und er soll vier weitere Punkte, WP01 bis WP04, im Kreis anfahren.
+
+Wie der folgende Screenshot zeigt, kann der Benutzer einzelne Positionen aktivieren oder deaktivieren. Ist eine Position deaktiviert, überspringt der Roboter sie und fährt zur nächsten verfügbaren Position. Wenn der Werker an einem Arbeitsplatz fertig ist, klicken wir auf den Button **Next Goal**, um den Roboter zur nächsten Position zu schicken.
+
+Ein Icon neben der Position zeigt an, wo sich der Roboter gerade befindet. Auf der rechten Seite werden die aktuellen Metadaten des Roboters angezeigt (etwa die Koordinaten, die nächste Position und der aktuelle Zustand).
+
+![Bild](/assets/2024-07-29/030.png)
+
+Die Roboter-Informationen auf der rechten Seite sind direkt an die Roboter-Datenquelle gebunden. Sie zeigen, wie sich der Roboter bewegt und an welcher Position er sich gerade befindet.
+
+![Bild](/assets/2024-07-29/040.png)
+
+Sehen wir uns an, was hinter dem Button **Start Mission** passiert. In den Building Blocks sehen wir, dass das Skript so arbeitet:
+1. Wir prüfen, ob einer der Toggle-Buttons für die Arbeitsplätze aktiv ist.
+2. Wir setzen `NextPosition` entsprechend.
+3. Wir senden über die wheel.me-API einen Befehl, damit der Roboter zu `NextPosition` fährt.
+4. Wir setzen eine separate Variable auf `NextPosition`.
+
+![Bild](/assets/2024-07-29/050.png)
+
+Die anderen Arbeitsplätze funktionieren ähnlich, prüfen aber nur die jeweils verbleibenden Toggle-Buttons und Arbeitsplätze.
+
+![Bild](/assets/2024-07-29/060.png)
+
+Der folgende Screenshot zeigt das Icon. An jeder Position gibt es ein Icon, und wir setzen es auf `visible = true`, wenn die Position des Icons mit der Position des Roboters übereinstimmt.
+
+![Bild](/assets/2024-07-29/070.png)
+
+## Ergebnis
+
+Im folgenden Video sehen wir, wie die App funktioniert. Links ist die Peakboard-App, rechts das wheel.me-Webportal.
+1. Die Mission wird per Klick auf den Button gestartet.
+2. Der Befehl geht an die wheel.me-API, und der Roboter fährt zur neuen Position WP01.
+3. Sobald der Roboter die Position WH1 verlassen hat, verschwindet das Icon, und die X/Y-Koordinaten ändern sich laufend.
+3. Kurz bevor der Roboter an WP01 ankommt, taucht das Icon auch an der Stelle WP01 in der App auf.
+
+![Bild](/assets/2024-07-29/result.gif)

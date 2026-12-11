@@ -1,0 +1,39 @@
+---
+title: Zahlenformatierung zerlegt
+date: 2023-04-10 12:00:00 +0200
+en_url: /Dismantle-Number-Value-Formatting.html
+tags: bestpractice basics
+image: /assets/2023-04-10/title.png
+outdated: true
+---
+**Hinweis: Der Inhalt dieses Artikels entspricht möglicherweise nicht mehr der aktuellen Version von Peakboard Designer oder Runtime, sondern bezieht sich auf eine ältere Version.**
+
+Zahlen im richtigen Format anzuzeigen, gehört zu den grundlegenden Aufgaben beim Bau eines Boards. Die Grundfunktionen der Zahlenformatierung in Peakboard sind recht einfach und gut dokumentiert. Wer das Formatierungs-Kombinationsfeld, das überall auftaucht, noch nicht kennt, findet alles Nötige in der [Dokumentation](https://help.peakboard.com/misc/en-formating-values.html).
+Dieser Artikel geht etwas tiefer und zeigt, wie wir eine Zahl formatieren, wenn die Optionen im Kombinationsfeld nicht ausreichen.
+
+*Hinweis: Auf der Roadmap für 2023 steht eine Überarbeitung des gesamten Systems zur Zahlenformatierung in Peakboard. Dieser Artikel verwendet die Version von Peakboard vom März 2023.*
+
+Neben der Standardformatierung aus dem Kombinationsfeld gibt es die Möglichkeit, ein eigenes Formatierungsmuster zu bauen. Ein Formatierungsmuster besteht aus dem eigentlichen Muster (dargestellt durch Zeichen wie `#`, `0` usw.) und dem _Gebietsschema_ (Locale). Das _Gebietsschema_ steht für den kulturellen Hintergrund des Formats; Deutsche verwenden zum Beispiel ein `,` als Dezimaltrennzeichen, Amerikaner dagegen einen `.`.
+
+Beginnen wir mit einem einfachen Beispiel. Das Muster `##.##` besagt, dass wir zwei Stellen vor und zwei Stellen nach dem Dezimaltrennzeichen haben wollen.
+
+![Bild](/assets/2023-04-10/010.png)
+
+Ist das Gebietsschema `de-DE` für Deutschland, ergibt sich also `12,34`. Ist es `en-US` für die USA, ergibt sich `12.34`.
+
+Das nächste Formatierungszeichen, das wir verstehen sollten, ist `0`. `0` verhält sich fast wie `#`, gibt aber eine `0` aus, wenn die ursprüngliche Zahl nicht genug Stellen hat. Die Zahl `12` wird mit `###` zu `12`, mit `000` dagegen zu `012`. So lassen sich ganz einfach führende Nullen erzeugen, wenn sie gebraucht werden.
+
+![Bild](/assets/2023-04-10/020.png)
+
+In vielen Fällen muss zusammen mit der Zahl auch eine Einheit angezeigt werden. Die kann einfach mit ins Muster geschrieben werden. Das funktioniert sogar mit Unicode-Zeichen wie dem Gradzeichen.
+
+![Bild](/assets/2023-04-10/030.png)
+
+Hier ist unser Beispiel in Aktion. Übrigens: Die Quelle ist ein öffentlicher OPC-UA-Server; die Beispiel-pbmx eignet sich also gut, um selbst ein wenig damit herumzuspielen...
+
+![Bild](/assets/2023-04-10/title.png)
+
+## Gibt es noch mehr Formatierungswahnsinn?
+
+Ja, es gibt noch viel mehr Möglichkeiten, Zahlen so perfekt wie möglich zu formatieren.
+Die Formatzeichenfolgen aus diesem Artikel sind nur ein kleiner Ausschnitt dessen, was möglich ist. Mehr dazu steht in der [offiziellen Dokumentation von Microsoft](https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings). Alle dort beschriebenen Optionen sind auch in Peakboard verfügbar.

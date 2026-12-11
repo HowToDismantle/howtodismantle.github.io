@@ -1,16 +1,17 @@
 ---
 layout: base
 ---
+{%- include lang-alternates.html -%}
 
 <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="mt-10">
         <!-- Back Link -->
         <div class="mb-8">
-            <a href="/" class="inline-flex items-center text-sm text-secondary hover:opacity-90">
+            <a href="{{ i18n_prefix }}/" class="inline-flex items-center text-sm text-secondary hover:opacity-90">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18" />
                 </svg>
-                {{ site.data.ui_text.site.nav.back_to_home }}
+                {{ ui.site.nav.back_to_home }}
             </a>
         </div>
 
@@ -18,34 +19,29 @@ layout: base
         {% include page-header-scifi.html title=page.title icon=page.icon %}
 
         <!-- Posts Grid -->
+        {%- if i18n_lang == "de" -%}
+            {%- assign cat_posts = i18n_posts | where_exp: "p", "p.tags contains page.category" -%}
+        {%- else -%}
+            {%- assign cat_posts = site.tags[page.category] -%}
+        {%- endif %}
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {% for tag in site.tags %}
-                {% if tag[0] == page.category %}
-                    {% for post in tag[1] %}
-                        {% include post-card.html post=post %}
-                    {% endfor %}
-                {% endif %}
+            {% for post in cat_posts %}
+                {% include post-card.html post=post %}
             {% endfor %}
         </div>
 
         <!-- Empty State -->
-        {% assign has_posts = false %}
-        {% for tag in site.tags %}
-            {% if tag[0] == page.category %}
-                {% assign has_posts = true %}
-            {% endif %}
-        {% endfor %}
-
-        {% unless has_posts %}
+        {% if cat_posts == nil or cat_posts.size == 0 %}
             <div class="text-center py-12 bg-white dark:bg-blackground rounded-lg border border-gray-200 dark:border-gray-800">
                 <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                 </svg>
-                <h3 class="text-lg font-semibold text-gray-900 dark:text-light mb-2">No posts found</h3>
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-light mb-2">{{ t.category.empty_title }}</h3>
                 <p class="text-gray-500 dark:text-gray-400">
-                    There are currently no posts in this category.
+                    {{ t.category.empty_text }}
+                    {% if i18n_lang == "de" and page.en_url %}<a href="{{ page.en_url | replace: '.html', '' }}" hreflang="en" class="text-secondary hover:opacity-90">Englische Artikel zu {{ page.title }}</a>{% endif %}
                 </p>
             </div>
-        {% endunless %}
+        {% endif %}
     </div>
 </div>

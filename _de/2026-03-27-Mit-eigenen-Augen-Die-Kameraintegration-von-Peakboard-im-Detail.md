@@ -1,0 +1,50 @@
+---
+title: Mit eigenen Augen - Die Kameraintegration von Peakboard im Detail
+date: 2026-03-27 00:00:00 +0000
+en_url: /The-Eyes-On-Interface-A-Deep-Dive-into-Peakboard-Camera-Integration.html
+tags: peakboardhub image
+image: /assets/2026-03-27/title.png
+image_header: /assets/2026-03-27/title.png
+bg_alternative: true
+read_more_links:
+  - name: Artikel rund um Bildverarbeitung (Englisch)
+    url: /category/image
+downloads:
+  - name: Camera.pbmx
+    url: /assets/2026-03-27/Camera.pbmx
+---
+Mit Version 4.2 ist ein lang erwartetes Feature endlich Wirklichkeit geworden: Jede Kamera, die Windows erkennt, kann jetzt als Quelle für das Video-Control dienen, egal ob es eine per USB angeschlossene externe Kamera ist oder eine, die fest im Gerät verbaut ist. Das reine Anzeigen des Kamerabilds hat für sich genommen nur begrenzten Nutzen, aber es ist auch ganz einfach, das aufgenommene Bild weiterzuverarbeiten und viele spannende Dinge damit anzustellen: es per E-Mail verschicken, in SharePoint oder den Peakboard Hub hochladen oder sogar an eine externe API weiterreichen. In diesem Artikel sehen wir uns genauer an, wie das Video-Control im Zusammenspiel mit einer angeschlossenen Kamera funktioniert.
+
+## Die Eigenschaften des Controls im Überblick
+
+Um das Control mit einer Kamera zu verbinden, setzen wir den Typ auf `Capture Device`. Die Eigenschaft darunter ist der Index der Kamera, der dann wichtig wird, wenn mehr als eine Kamera angeschlossen ist, zum Beispiel bei einem Tablet mit Front- und Rückkamera. Kennen wir den genauen Index nicht, fangen wir bei `0` an und arbeiten uns nach oben. Dabei ist zu beachten, dass sich der Index unterscheiden kann, sobald die Anwendung vom Rechner mit dem Designer auf eine Peakboard Box übertragen wird; nach dem Deployment lohnt sich also ein kurzer Kontrollblick.
+
+Die Auflösung der Kamera will mit Bedacht gewählt sein. Die höchste Auflösung ist nicht automatisch die beste Wahl, denn das Rendern eines hochaufgelösten Streams braucht ordentlich Rechenleistung. Geht es um ein flüssiges, ruckelfreies Bild, fangen wir besser mit einer niedrigeren Auflösung an, vor allem wenn das Control auf der Arbeitsfläche insgesamt nicht sehr groß ist. Für ein Standbild, das später weiterverarbeitet werden soll, lässt sich die Auflösung separat einstellen; dazu mehr im nächsten Abschnitt.
+
+Mit der Option `Show camera settings` kann der Endanwender direkt auf dem Board zwischen mehreren Kameras wechseln. Je nach Anwendungsfall kann es sinnvoll sein, diese Option anzubieten. Zum Schluss braucht das Control noch einen Namen, damit wir es später aus Building Blocks heraus ansprechen können.
+
+![Kamera-Eigenschaften des Video-Controls in Peakboard](/assets/2026-03-27/peakboard-video-control-camera-properties.png)
+
+## Das Bild weiterverarbeiten
+
+Das Kamerabild nur als Teil der Anwendung anzuzeigen, ist erst dann wirklich nützlich, wenn wir mit dem aufgenommenen Bild auch etwas anfangen. Peakboard bringt mehrere eingebaute Building Blocks mit, mit denen sich Workflows zur Bildverarbeitung ganz ohne eigenen Code bauen lassen. In jedem dieser Building Blocks lässt sich außerdem die Auflösung des versendeten oder hochgeladenen Bilds anpassen, sodass die Dateigrößen im Rahmen bleiben, ohne dort an Qualität einzubüßen, wo es darauf ankommt.
+
+Die einfachste Möglichkeit ist eine E-Mail. Von Haus aus wird das Versenden einer E-Mail unterstützt, bei der das aufgenommene Bild direkt im Text der E-Mail eingebettet ist, wie im Screenshot unten zu sehen. Das Bild als Anhang zu verschicken, geht ebenfalls; was besser passt, hängt vom Anwendungsfall und von den Bedürfnissen des Empfängers ab.
+
+![Building Block in Peakboard zum Versenden des Kamerabilds per E-Mail](/assets/2026-03-27/peakboard-camera-send-image-email-building-block.png)
+
+Das Bild lässt sich auch direkt in eine SharePoint-Dokumentbibliothek oder einen OneDrive-Ordner hochladen. In Unternehmensumgebungen dürfte SharePoint die häufigere Wahl sein, weil es sich nahtlos in bestehende Abläufe der Dokumentenverwaltung einfügt. Bevor der passende Building Block aus dem Screenshot unten verwendet werden kann, muss eine gültige Office-365-SharePoint-Verbindung eingerichtet sein, wie [in diesem Artikel](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html) beschrieben.
+
+![Building Block in Peakboard zum Hochladen des Kamerabilds nach SharePoint](/assets/2026-03-27/peakboard-camera-upload-image-sharepoint-building-block.png)
+
+Wer die Dateiverwaltung des Peakboard Hub nutzt, findet einen eigenen Building Block, der das aufgenommene Bild direkt in den Hub-Speicher hochlädt:
+
+![Building Block in Peakboard zum Hochladen des Kamerabilds in den Hub](/assets/2026-03-27/peakboard-camera-upload-image-hub-building-block.png)
+
+Die letzte Möglichkeit besteht darin, das Bild in einen Base64-codierten String umzuwandeln, damit es an externe APIs übergeben werden kann, meistens an KI-gestützte Backends. Praktisch jedes KI-Vision-System akzeptiert Base64-codierte Bilddaten und weiß, wie es sie für die Analyse decodiert. Das eröffnet eine breite Palette an Möglichkeiten, etwa Fehlererkennung, OCR, Objekterkennung oder Qualitätskontrolle, alles direkt aus der Peakboard-Anwendung mit einem einzigen Building-Block-Aufruf ausgelöst.
+
+![Building Block in Peakboard zur Base64-Codierung des Kamerabilds für eine API](/assets/2026-03-27/peakboard-camera-image-base64-api-building-block.png)
+
+## Fazit
+
+Eine Kamera in eine Peakboard-Anwendung einzubinden, ist mit dem Video-Control unkompliziert, egal ob sie per USB angeschlossen oder im Gerät verbaut ist. Die verfügbaren Building Blocks zur Verarbeitung des aufgenommenen Bilds decken mit minimaler Konfiguration und einem einzigen Aufruf den Großteil der Anwendungsfälle aus der Praxis ab, ob das Bild nun geteilt, abgelegt oder zur weiteren Analyse an ein intelligentes Backend geschickt werden soll.

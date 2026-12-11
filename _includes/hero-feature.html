@@ -3,7 +3,7 @@
 <!-- height: 16/9 of viewport width, capped at 70vh; min-height lets the text stack stretch it on short viewports so the title never clips -->
 <div class="relative w-full overflow-hidden group flex flex-col justify-end" style="height:min(56.25vw,70vh);min-height:max-content">
   <!-- Make the entire hero clickable (without nesting links) -->
-  <a href="{{ featured.url }}" class="absolute inset-0 z-0" aria-label="Read: {{ featured.title }}"></a>
+  <a href="{{ featured.url }}" class="absolute inset-0 z-0" aria-label="{{ t.home.hero_read_aria }} {{ featured.title }}"></a>
 
   <!-- Image (static) -->
   <div class="absolute inset-0">
@@ -20,7 +20,7 @@
   <div class="relative z-10 flex flex-col justify-end p-8 md:p-12 lg:p-14">
     <!-- Category Chip -->
     {% if featured.tags and featured.tags.size > 0 %}
-    <a href="/category/{{ featured.tags[0] | slugify }}"
+    <a href="{{ i18n_prefix }}/category/{{ featured.tags[0] | slugify }}"
        class="inline-flex items-center px-4 py-1.5 mb-4 text-xs font-bold uppercase tracking-widest bg-accent-cyan text-black w-fit hover:text-white transition-colors">
       {{ featured.tags[0] }}
     </a>
@@ -35,9 +35,9 @@
     
     <!-- Metadata -->
     <div class="flex items-center gap-4 text-sm font-medium text-gray-300 mb-6">
-      <span>{{ featured.date | date: "%B %d, %Y" }}</span>
+      <span>{{ featured.date | date: t.card_date_format }}</span>
       <span class="w-1 h-1 bg-accent-cyan rounded-full"></span>
-      <span>{% include reading_time.html content=featured.content %} read</span>
+      <span>{% include reading_time.html content=featured.content %} {{ t.read }}</span>
     </div>
     
     <!-- Excerpt (desktop only) -->
@@ -48,7 +48,7 @@
     <!-- CTA Button -->
     <a href="{{ featured.url }}"
        class="inline-flex items-center px-6 py-3 bg-white text-black font-bold text-sm uppercase tracking-wider hover:bg-accent-cyan transition-colors w-fit group/btn">
-      Read More
+      {{ t.read_more }}
       <svg class="w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
       </svg>

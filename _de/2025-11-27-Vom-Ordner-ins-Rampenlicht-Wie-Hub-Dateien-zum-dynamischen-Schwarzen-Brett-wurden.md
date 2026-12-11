@@ -1,0 +1,126 @@
+---
+title: Vom Ordner ins Rampenlicht - Wie Hub-Dateien zum dynamischen Schwarzen Brett wurden
+date: 2025-11-27 00:00:00 +0000
+en_url: /From-Folder-to-Fame-How-Hub-Files-Became-a-Dynamic-Infoboard.html
+tags: peakboardhub usecase
+image: /assets/2025-11-27/title.png
+image_header: /assets/2025-11-27/title.png
+bg_alternative: true
+read_more_links:
+  - name: Vorlage für die Schwarzes-Brett-Anwendung (Englisch)
+    url: https://templates.peakboard.com/Company_Information_PDF/en
+---
+Viele nutzen den Peakboard Hub schon länger als Dateiablage. Mit [Peakboard Version 4.1](/de/Peakboard-4.1-ist-da-und-veraendert-alles.html) lassen sich Hub-Dateien jetzt auch direkt in Peakboard-Anwendungen verwenden, und zwar über die neue *Hub-Files-Datenquelle*. Das eröffnet eine ganze Reihe spannender Möglichkeiten.
+
+In diesem Artikel zeigen wir, wie die neue Hub-Files-Datenquelle funktioniert. Dazu bauen wir eine dynamische Schwarzes-Brett-Anwendung, mit der sich Info-PDFs anzeigen lassen.
+
+Wer direkt mitbauen möchte, kann die offizielle Peakboard-[Vorlage für das Schwarze Brett](https://templates.peakboard.com/Company_Information_PDF/en) herunterladen.
+
+## Die PDFs in den Peakboard Hub laden
+
+Im ersten Schritt laden wir unsere Info-PDFs in den Peakboard Hub hoch. Wir öffnen also den Peakboard Hub und klicken auf den Reiter *Files*. Dort legen wir einen neuen Ordner für die PDFs unseres Schwarzen Bretts an:
+```
+Template_Company_Information_PDF/
+```
+
+Als Nächstes legen wir in `Template_Company_Information_PDF/` Unterordner an, um die PDFs nach Kategorien zu gruppieren. Das sorgt für Ordnung und hat einen weiteren Vorteil: Unsere Peakboard-Anwendung kann daran erkennen, zu welcher Kategorie ein PDF gehört.
+
+In unserer Demo-Anwendung gibt es drei PDF-Kategorien:
+* Allgemeine Ankündigungen
+* Kantinenpläne
+* Schichtpläne
+
+Wir legen also für jede PDF-Kategorie einen Unterordner an:
+```
+Template_Company_Information_PDF/
+├── Announcements/
+├── Lunch/
+└── Shifts/
+```
+
+### Eine zweite Sprache
+
+Nehmen wir nun an, wir arbeiten in einem zweisprachigen Betrieb, und zu allen PDFs gibt es auch eine deutsche Fassung. Die deutschen PDFs wollen wir ebenfalls im Peakboard Hub ablegen, damit unsere Schwarzes-Brett-Anwendung darauf zugreifen kann. Also bekommt jede PDF-Kategorie zusätzlich einen deutschen Unterordner:
+
+```
+Template_Company_Information_PDF/
+├── Announcements/
+├── Lunch/
+├── Shifts/
+├── Ankuendigungen/
+├── Kantinenplan/
+└── Schichtplan/
+```
+
+Der Einfachheit halber verwenden wir die deutschen PDFs in unserer Demo-Anwendung allerdings nicht.
+
+### Die PDFs hinzufügen
+
+Jetzt legen wir alle PDFs in die passenden Unterordner:
+![Ordnerstruktur nach Kategorien im Peakboard Hub](/assets/2025-11-27/peakboard-hub-category-folder-structure.png)
+
+Bei der Benennung der PDFs halten wir uns an dieses Schema:
+```
+YYYY_MM_TITLE.pdf
+```
+So kann die Anwendung Datum und Titel jedes PDFs direkt aus dem Dateinamen ablesen.
+
+## Die Peakboard-Anwendung erstellen
+
+Jetzt geht es an die Peakboard-Anwendung.
+
+### Eine Hub-Files-Datenquelle hinzufügen
+Zuerst fügen wir eine Hub-Files-Datenquelle hinzu. Als *Path* der Datenquelle tragen wir den PDF-Hauptordner ein, den wir im Peakboard Hub angelegt haben, also `Template_Company_Information_PDF/`. Dann aktivieren wir *Check subfolders*, damit die Datenquelle auch alle Unterordner einbezieht, in denen die PDFs tatsächlich liegen.
+
+![Hub-Files-Datenquelle im Peakboard Designer](/assets/2025-11-27/peakboard-hub-files-data-source.png)
+
+
+### Einen Dataflow hinzufügen
+
+Als Nächstes erstellen wir einen Dataflow, der die Ausgabe der Datenquelle weiterverarbeitet. Mit dem Dataflow bereinigen wir die Daten, sortieren die Zeilen und ermitteln die Titel. So sieht der fertige Dataflow aus:
+
+![Dataflow zur Bereinigung der Daten](/assets/2025-11-27/peakboard-data-flow-cleanup.png)
+
+Die ersten Schritte des Dataflows sind recht einfach. (Wie sie funktionieren, zeigt die [Vorlage zum Herunterladen](https://templates.peakboard.com/Company_Information_PDF/en).) Wir springen deshalb direkt zu dem Schritt, in dem wir den Titel des PDFs aus dem Dateinamen gewinnen.
+
+#### Den Titel ermitteln
+
+Im Schritt *Update column* holen wir den Titel aus dem Dateinamen und schreiben ihn in die Spalte `Name`. Aus der Datei `2025-05-MyAnnouncement.pdf` wird so zum Beispiel `My Announcement`. Dafür kürzen wir Anfang und Ende des Dateinamens, um das Datum (`2025-05-`) und die Dateiendung (`.pdf`) zu entfernen. Mit einem `if`-Block prüfen wir dabei, ob der Dateiname überhaupt mit einem Datum beginnt. Fehlt das Datum, muss nur die Dateiendung entfernt werden.
+
+![Update-column-Schritt, der den Monat aus dem Dateinamen herausschneidet](/assets/2025-11-27/peakboard-update-column-extract-month.png)
+
+
+Das Ergebnis sind saubere, gut lesbare Titel:
+
+![Gut lesbare Dateinamen in der Vorschau](/assets/2025-11-27/peakboard-human-readable-file-names.png)
+
+#### Dataflows für die Kategorien hinzufügen
+
+Unterhalb des Haupt-Dataflows legen wir für jede PDF-Kategorie einen weiteren Dataflow an. Diese Dataflows filtern die Ausgabe des Haupt-Dataflows und liefern nur die Dateien ihrer jeweiligen Kategorie. In unserem Kantinen-Dataflow filtern wir zum Beispiel auf die Zeilen, bei denen die Spalte `Path` gleich `Lunch` ist.
+
+![Filter im Kantinen-Dataflow](/assets/2025-11-27/peakboard-lunch-data-flow-filter.png)
+
+## Das Dashboard bauen
+
+Jetzt bauen wir das Dashboard der Anwendung.
+
+Im linken Bereich des Dashboards platzieren wir drei Styled Lists, die die verfügbaren PDFs der einzelnen Kategorien anzeigen - eine Styled List pro Kategorie. Als Datenquelle der Styled Lists wählen wir jeweils die Kategorie-Dataflows, die wir angelegt haben.
+
+Im rechten Bereich des Dashboards fügen wir ein PDF-Control hinzu, das das ausgewählte PDF anzeigt. Als Standard-PDF setzen wir `placeholder.pdf`, eine leere PDF-Datei, die wir in unserem Hauptverzeichnis abgelegt haben. So wird anfangs nichts angezeigt.
+
+![Layout des Schwarzen Bretts in der Vorschau](/assets/2025-11-27/peakboard-infoboard-layout-preview.png)
+
+## Die Tapped-Events der Styled Lists behandeln
+
+Zum Schluss kümmern wir uns um die Tapped-Events unserer Styled Lists. Angezeigt werden soll das PDF, auf das der Benutzer geklickt hat. Dazu öffnen wir für jede Styled List den Template-Editor und fügen ein Skript hinzu, das das PDF-Control auf das ausgewählte PDF umstellt.
+
+Außerdem speichern wir den Index der Dokument-ID. Damit können wir die Farbe des PDF-Titels ändern und so kenntlich machen, welcher Eintrag ausgewählt ist. Das ist optional, aber eine schöne Komfortverbesserung.
+
+![Tapped-Event-Skript und bedingte Formatierung](/assets/2025-11-27/peakboard-tapped-event-conditional-formatting.png)
+
+## Ergebnis
+
+Bei Peakboard-Anwendungen, die mit Hub-Dateien arbeiten, lohnt es sich, die Dateien im Hub nach einem einheitlichen Schema zu benennen. So kann die Anwendung Metadaten direkt aus dem Dateinamen lesen, und auch die Pflege der Dateien wird deutlich einfacher.
+
+So sieht die fertige Anwendung aus:
+![Die fertige Schwarzes-Brett-Anwendung in Aktion](/assets/2025-11-27/result.gif)

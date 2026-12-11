@@ -1,0 +1,93 @@
+---
+title: Der knallharte Leitfaden zum Datenhandling - Peakboard-Hub-Listen per SQL aggregieren und verknüpfen
+date: 2023-11-14 12:00:00 +0200
+en_url: /The-badass-guide-to-data-handling-Using-SQL-to-aggregate-and-join-Peakboard-Hub-List-data.html
+tags: sqlserver peakboardhub
+image: /assets/2023-11-14/title.png
+read_more_links:
+  - name: SQL-Joins (Englisch)
+    url: https://www.w3schools.com/sql/sql_join.asp
+  - name: Die Funktionen Min und Max (Englisch)
+    url: https://www.w3schools.com/sql/sql_min_max.asp
+  - name: Peakboard Hub Online - Eine Einführung für absolute Einsteiger
+    url: /de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html
+downloads:
+  - name: HUBSQLHacks.pbmx
+    url: /assets/2023-11-14/HUBSQLHacks.pbmx
+---
+
+In diesem Artikel sehen wir uns an, wie wir SQL-Anweisungen mit Aggregatfunktionen und Tabellen-Joins nutzen, um Daten aus Peakboard-Hub-Tabellen abzufragen.
+
+Auch in anderen Artikeln haben wir uns bereits mit verschiedenen Themen rund um Peakboard-Hub-Listen beschäftigt (die Links dazu stehen am Ende dieser Seite).
+
+
+## Warum Aggregation und Joins, wenn sich Daten auch mit Dataflows bearbeiten lassen?
+
+Der naheliegendste Grund ist, den Netzwerkverkehr zu begrenzen. Angenommen, wir haben mehr als 10.000 Zeilen Sensordaten und wollen nur wissen, wie viele Zeilen es sind. Dann ergibt es keinen Sinn, alle 10.000 Zeilen herunterzuladen, nur um sie zu zählen. Stattdessen lassen wir den Peakboard Hub zählen und laden lediglich eine einzige Zeile herunter, die das Ergebnis enthält.
+
+Bei Tabellen-Joins ist es dasselbe: Nehmen wir an, wir haben Aufträge und Auftragspositionen. Der Auftrag hat eine Datumsspalte, wir wollen aber die Positionen der Aufträge eines bestimmten Datums sehen. Natürlich könnten wir alle Aufträge und alle Positionen herunterladen, sie verknüpfen und alle Positionen verwerfen, die nicht zu Aufträgen am gewünschten Datum gehören. Oder wir lösen das Problem mit einem Tabellen-Join direkt an der Quelle und vermeiden so, zu viele Daten über das Netzwerk zu übertragen.
+
+## Daten mit Aggregatfunktionen verdichten
+
+Sehen wir uns an einem Beispiel an, wie wir Daten mit Aggregatfunktionen verdichten können.
+
+Grundlage des Beispiels ist eine einfache Tabelle mit Sensordaten, genauer gesagt eine Liste von Temperaturwerten. Sie hat zwei Spalten:
+
+* **TS** - Datum und Uhrzeit, zu der die Temperatur gemessen wurde
+* **Temperature** - die eigentliche Temperatur
+
+![Tabelle mit Temperaturwerten im Peakboard Hub](/assets/2023-11-14/010.png)
+
+Nehmen wir an, uns interessieren nicht alle Daten. Wir wollen nur wissen (und später auf unserem Dashboard anzeigen), welche Höchst- und welche Tiefsttemperatur heute gemessen wurde. Dazu übergeben wir dem Hub diese SQL-Anweisung:
+
+{% highlight sql %}
+select 
+min(temperature) as MinTemperature, 
+max(temperature) as MaxTemperature
+from temperaturedata
+where cast(TS as date) = cast(getdate() as date)
+{% endhighlight %}
+
+Um in der Peakboard-Hub-List-Datenquelle direktes, reines SQL zu verwenden, aktivieren wir den SQL-Modus mit einem Klick auf den Button "Select with SQL":
+
+![Button Select with SQL in der Peakboard-Hub-List-Datenquelle](/assets/2023-11-14/020.png)
+
+Dann können wir die obige Anweisung eintragen und das Ergebnis auf der rechten Seite prüfen. Damit haben wir tausende Zeilen auf genau die zwei Zahlen verdichtet, die uns interessieren:
+
+![Ergebnis der Abfrage mit Minimal- und Maximaltemperatur](/assets/2023-11-14/030.png)
+
+## Peakboard-Hub-Listen verknüpfen
+
+Als Nächstes sehen wir uns an, wie wir zwei Peakboard-Hub-Listen per Join verknüpfen.
+
+In diesem Beispiel gibt es eine sehr einfache relationale Beziehung zwischen zwei Tabellen:
+
+* **"Products"** enthält die Produkte, die wir auf Lager haben. Sie hat eine Spalte für die Produktnummer und eine Spalte für die Menge dieses Produkts im Lager.
+
+* **"ProductTexts"** enthält zu jeder Produktnummer eine kurze Produktbeschreibung in verschiedenen Sprachen (Englisch, Deutsch und Chinesisch).
+
+Das ist die Tabelle "Products":
+
+![Tabelle Products im Peakboard Hub](/assets/2023-11-14/040.png)
+
+Und das ist die Tabelle "ProductTexts":
+
+![Tabelle ProductTexts im Peakboard Hub](/assets/2023-11-14/050.png)
+
+In unserer Peakboard-Anwendung wollen wir eine einzige Tabelle, die die aktuellen Lagermengen jedes Produkts **und** die deutschen Beschreibungstexte enthält. Das erreichen wir mit dieser SQL-Anweisung:
+
+{% highlight sql %}
+select p.ProductNo, Quantity, Producttext
+from
+Products as p inner join ProductTexts as pt
+on p.ProductNo = pt.ProductNo
+where Language = 'DE'
+{% endhighlight %}
+
+Und so sieht das Ergebnis aus:
+
+![Ergebnis des Joins mit Mengen und deutschen Produkttexten](/assets/2023-11-14/060.png)
+
+## Fazit
+
+Daten schon an der Quelle aufzubereiten, bevor sie in die Peakboard-Anwendung kommen, ist eine kluge Entscheidung, weil es die Performance steigert und die Netzwerkbandbreite schont. Neben Peakboard-Hub-Listen (wie in diesem Artikel gezeigt) funktioniert das mit nahezu jeder Datenbank und jeder SQL-basierten Umgebung. Diese Option lohnt sich bei jeder neuen Datenquelle in einem Peakboard-Projekt zu prüfen.

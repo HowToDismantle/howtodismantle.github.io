@@ -19,7 +19,7 @@
   <div class="p-6">
     <!-- Metadata -->
     <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">
-      <span>{{ include.post.date | date: "%b %d, %Y" }}</span>
+      <span>{{ include.post.date | date: t.date_format }}</span>
       <span class="w-1 h-1 bg-gray-400"></span>
       <span>{% include reading_time.html content=include.post.content %}</span>
     </div>
@@ -32,7 +32,7 @@
     <!-- Tags -->
     <div class="flex flex-wrap gap-2 mb-4">
       {% for tag in include.post.tags limit:2 %}
-        <a href="/category/{{ tag | slugify }}" 
+        <a href="{{ i18n_prefix }}/category/{{ tag | slugify }}" 
            class="text-[10px] font-bold uppercase tracking-wider text-accent-cyan hover:text-accent-amber transition-colors">
           #{{ tag }}
         </a>
@@ -47,7 +47,7 @@
     <!-- Read More Link -->
     <a href="{{ include.post.url }}" 
        class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white hover:text-accent-cyan transition-colors">
-      Read Article →
+      {{ t.read_article }}
     </a>
   </div>
   

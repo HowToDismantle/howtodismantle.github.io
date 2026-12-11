@@ -1,0 +1,81 @@
+---
+title: Versionskontrolle ohne Git - Ablage der Projektdateien im Hub
+date: 2025-09-09 05:00:00 +0300
+en_url: /Version-Control-Without-Git-Store-your-project-files-in-the-Hub.html
+tags: administration
+image: /assets/2025-09-09/title.png
+image_header: /assets/2025-09-09/title_landscape.png
+bg_alternative: true
+read_more_links:
+  - name: Artikel rund um Organisation & Administration (Englisch)
+    url: /category/administration
+---
+Jede Peakboard-Anwendung und jeder Peakboard Flow ist ein Entwicklungsartefakt, das ordentlich verwaltet werden sollte. Dazu gehört, es zu dokumentieren und Änderungen mit einem Versionskontrollsystem nachzuverfolgen.
+
+Was die Dokumentation angeht, bringt ein Peakboard-Projekt (eine Anwendung oder ein Flow) bereits eingebaute Möglichkeiten mit, etwa Beschreibungstexte und Kommentare, die sich an Controls und andere Teile des Projekts binden lassen.
+
+Bei der Versionskontrolle ist die Sache dagegen etwas komplizierter...
+
+## Was ist Versionskontrolle?
+
+Ein [Versionskontrollsystem](https://about.gitlab.com/topics/version-control/) verfolgt sämtliche Änderungen an den Entwicklungsartefakten nach - vom Projektstart bis zur aktuellsten Version. Das bekannteste Versionskontrollsystem ist [Git](https://git-scm.com/). Git ist allerdings komplex und nicht ganz einfach zu bedienen. Zum Glück bietet Peakboard Hub eine einfache Alternative zu Git.
+
+[Peakboard Hub](https://www.peakboard.com/en/product/peakboard-hub) ermöglicht eine schlanke und unkomplizierte Versionskontrolle für Peakboard-Projekte (sowohl Anwendungen als auch Flows). Den Hub gibt es online und on-prem. In diesem Artikel zeigen wir, wie wir Peakboard Hub für die Versionskontrolle unserer Peakboard-Projekte nutzen.
+
+## Projekte im Peakboard Hub speichern
+
+Normalerweise speichern wir unser Projekt im Peakboard Designer lokal auf dem eigenen Rechner. Um die Projekte mit Peakboard Hub zu versionieren, müssen wir sie lediglich stattdessen im Peakboard Hub speichern:
+
+![Speichern eines Projekts im Peakboard Hub aus dem Peakboard Designer](/assets/2025-09-09/020.png)
+
+Wir wählen einen Ordner im Peakboard Hub aus, in dem die Projektdatei abgelegt werden soll, und klicken auf *OK*:
+
+![Auswahl eines Ordners im Peakboard Hub](/assets/2025-09-09/025.png)
+
+Dadurch wird die Projektdatei (PBMX für Anwendungen, PFX für Flows) in den gewählten Ordner im Peakboard Hub hochgeladen und dort automatisch versioniert.
+
+## Projekte aus dem Peakboard Hub laden
+
+Um ein Projekt aus dem Peakboard Hub zu laden, klicken wir auf *Open from Peakboard Hub*:
+
+![Öffnen eines Projekts aus dem Peakboard Hub](/assets/2025-09-09/027.png)
+
+## Projektdateien im Peakboard Hub verwalten
+
+Um alle Projektdateien zu sehen, die wir in den Peakboard Hub hochgeladen haben, öffnen wir den Peakboard Hub und wechseln auf den Tab *Files*. Wir verwenden hier Peakboard Hub Online, mit der On-Prem-Version funktioniert es aber genauso.
+
+![Tab Files im Peakboard Hub](/assets/2025-09-09/010.png)
+
+Die Dateien lassen sich über Ordner beliebig organisieren. Denkbar ist zum Beispiel ein Ordner für Peakboard-Anwendungen, die in der Werkshalle laufen, und ein Ordner für Peakboard-Anwendungen, die im Büro laufen. Innerhalb dieser Ordner kann es weitere Unterordner geben, zum Beispiel `/office/sap/` für Peakboard-Apps mit SAP-Anbindung.
+
+
+## Versionierung
+
+Alle im Peakboard Hub gespeicherten Dateien werden automatisch versioniert. Um zu einer früheren Version einer Datei zurückzukehren, klicken wir mit der rechten Maustaste auf die Datei und wählen *Manage Versions*:
+
+![Kontextmenü einer Datei mit dem Eintrag Manage Versions](/assets/2025-09-09/030.png)
+
+Jede frühere Version der Datei lässt sich wiederherstellen:
+![Wiederherstellen einer früheren Dateiversion](/assets/2025-09-09/040.png)
+
+## Berechtigungen
+
+Aus Sicherheitsgründen empfiehlt es sich, den Zugriff - vor allem den Schreibzugriff - auf möglichst wenige Benutzer zu beschränken. Die Berechtigungen lassen sich für einzelne Ordner und Benutzergruppen festlegen.
+
+Im folgenden Screenshot konfigurieren wir die Berechtigungen für den Ordner `Misc Projects`. Alle dürfen die Dateien lesen und herunterladen, aber nur Entwickler dürfen in das Verzeichnis schreiben und Dateien ändern.
+
+![Berechtigungen für den Ordner Misc Projects](/assets/2025-09-09/050.png)
+
+## Deployment
+
+Eine Anwendung lässt sich direkt aus dem Peakboard Hub auf eine Peakboard Box deployen. Dazu klicken wir mit der rechten Maustaste auf die PBMX-Datei und wählen *Upload to box*. Voraussetzung ist, dass die Ziel-Box [mit dem Peakboard Hub verbunden](/de/Peakboard-Hub-Online-Peakboard-Boxen-in-die-Cloud-bringen.html) ist.
+
+![Kontextmenü einer PBMX-Datei mit dem Eintrag Upload to box](/assets/2025-09-09/060.png)
+
+Der klassische Weg, Projekte aus dem Peakboard Designer auf die Box oder eine BYOD-Instanz zu deployen, steht aber natürlich weiterhin zur Verfügung.
+
+## Fazit
+
+Wir haben gesehen, wie sich die Dateiverwaltung von Peakboard Hub nutzen lässt, um Peakboard-Projektdateien zu speichern, zu organisieren und zu versionieren. Für Teams, die noch keinen Git-Workflow etabliert haben, ist das eine hervorragende, schlanke Option.
+
+Git bietet allerdings auch Funktionen, die der Hub nicht nachbilden kann, etwa Pull Requests und weitere Entwicklungswerkzeuge, die über reines Speichern und Versionieren hinausgehen. Die Dateiverwaltung von Peakboard Hub eignet sich daher vor allem für kleine Teams, die die komplexeren Funktionen von Git nicht brauchen und einfach nur ihre Peakboard-Dateien unkompliziert ablegen und versionieren möchten.

@@ -19,6 +19,27 @@ plugins:
   - jekyll-redirect-from
   - jekyll-sitemap
 
+# German translations: one file per English post in _de/, served under /de/.
+# The German filename (ASCII only: ae/oe/ue/ss) gives the German URL slug;
+# front matter `en_url` points to the English original and drives the
+# language switcher and the hreflang tags. See EDITOR_GUIDE.md.
+collections:
+  de:
+    output: true
+    permalink: /de/:title:output_ext
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: en
+  - scope:
+      path: ""
+      type: de
+    values:
+      layout: post
+      lang: de
+
 include:
   - llms.txt
   - llms-full.txt

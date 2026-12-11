@@ -39,6 +39,7 @@ SKIP_PREFIXES = (
     "/collections/",
     "/learning/",
     "/archive/",
+    "/de/",  # German translations; llms-full.txt stays English
     "/assets/",
     "/about.html",
     "/search.html",

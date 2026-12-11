@@ -3,15 +3,4 @@ layout: base
 title: Learning
 permalink: /learning/
 ---
-
-<div class="mx-auto max-w-7xl px-6 lg:px-8 py-10">
-  {% include page-header-scifi.html title=site.data.ui_text.learning.index.title icon="fa-graduation-cap" description=site.data.ui_text.learning.index.intro %}
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-    {% for p in site.data.learning.learning %}
-      {% include micro-pillar.html pillar=p %}
-    {% endfor %}
-  </div>
-</div>
-
-
+{% include learning-index.html %}

@@ -1,0 +1,56 @@
+{%- comment -%}
+  Works out the language of the current page and its counterpart in the
+  other language. Sets:
+    i18n_lang      "en" or "de" (front matter `lang`, default en)
+    i18n_en_url    English URL of this page
+    i18n_de_url    German URL of this page
+    i18n_alt       true when both URLs are real translations of each other
+                   (drives the hreflang tags). An English article without a
+                   German version still gets i18n_de_url = /de/ so the
+                   language switch always leads somewhere, but no hreflang.
+    i18n_prefix    "" or "/de", put in front of site-internal links
+    i18n_posts     the article list of this language (site.posts or the
+                   _de collection, newest first)
+    t              UI labels from _data/i18n.yml
+    ui             UI texts from _data/ui_text.yml or _data/ui_text_de.yml
+  Safe to include more than once. Layouts and pages render before base.html,
+  so every layout or page that uses these variables includes this file
+  itself at the top.
+  - German page or article (lang: de): its own URL plus front matter `en_url`.
+  - English page: the _de document or /de/ page whose `en_url` is this
+    page's URL, else front matter `de_url`, else /de/.
+{%- endcomment -%}
+{%- assign i18n_lang = page.lang | default: "en" -%}
+{%- assign i18n_en_url = nil -%}
+{%- assign i18n_de_url = nil -%}
+{%- assign i18n_alt = false -%}
+{%- if i18n_lang == "de" -%}
+  {%- assign i18n_de_url = page.url -%}
+  {%- assign i18n_en_url = page.en_url | default: "/" -%}
+  {%- if page.en_url -%}{%- assign i18n_alt = true -%}{%- endif -%}
+  {%- assign i18n_prefix = "/de" -%}
+  {%- assign i18n_posts = site.de | sort: "date" | reverse -%}
+{%- else -%}
+  {%- assign i18n_en_url = page.url -%}
+  {%- assign i18n_de_doc = site.de | where: "en_url", page.url | first -%}
+  {%- unless i18n_de_doc -%}
+    {%- assign i18n_de_doc = site.pages | where: "lang", "de" | where: "en_url", page.url | first -%}
+  {%- endunless -%}
+  {%- if i18n_de_doc -%}
+    {%- assign i18n_de_url = i18n_de_doc.url -%}
+    {%- assign i18n_alt = true -%}
+  {%- elsif page.de_url -%}
+    {%- assign i18n_de_url = page.de_url -%}
+    {%- assign i18n_alt = true -%}
+  {%- else -%}
+    {%- assign i18n_de_url = "/de/" -%}
+  {%- endif -%}
+  {%- assign i18n_prefix = "" -%}
+  {%- assign i18n_posts = site.posts -%}
+{%- endif -%}
+{%- assign t = site.data.i18n[i18n_lang] | default: site.data.i18n.en -%}
+{%- if i18n_lang == "de" -%}
+  {%- assign ui = site.data.ui_text_de -%}
+{%- else -%}
+  {%- assign ui = site.data.ui_text -%}
+{%- endif -%}

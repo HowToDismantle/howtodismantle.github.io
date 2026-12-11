@@ -2,7 +2,7 @@
 <div class="space-y-5 not-prose">
   {% if include.downloads %}
     <div>
-      <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">Downloads</h4>
+      <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">{{ t.downloads | default: 'Downloads' }}</h4>
       <div class="space-y-2">
         {% for link in include.downloads %}
           <a href="{{ link.url }}" 
@@ -22,7 +22,7 @@
 
   {% if include.rml %}
     <div>
-      <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">Related Links</h4>
+      <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3">{{ t.related_links | default: 'Related Links' }}</h4>
       <div class="space-y-2">
         {% for link in include.rml %}
           <a href="{{ link.url }}" 

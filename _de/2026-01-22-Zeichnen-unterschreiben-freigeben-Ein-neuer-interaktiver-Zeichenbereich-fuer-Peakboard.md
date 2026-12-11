@@ -1,0 +1,53 @@
+---
+title: Zeichnen, unterschreiben, freigeben - Ein neuer interaktiver Zeichenbereich für Peakboard
+date: 2026-01-22 00:00:00 +0000
+en_url: /Draw-Sign-Approve-A-New-Interactive-Drawing-Area-for-Peakboard.html
+tags: peakboardhub image
+image: /assets/2026-01-22/title.jpg
+image_header: /assets/2026-01-22/title.jpg
+bg_alternative: true
+read_more_links:
+  - name: Artikel rund um Bildverarbeitung (Englisch)
+    url: /category/image
+  - name: Digitale Kontrollrundgänge Teil I - Eine Audit-App bauen
+    url: /de/Digitale-Kontrollrundgaenge-Teil-I-Eine-Audit-App-bauen.html
+downloads:
+  - name: SignBoard.pbmx
+    url: /assets/2026-01-22/SignBoard.pbmx
+---
+Mit der neuen Version 4.1, die Ende 2025 erschienen ist, hat das Peakboard-Team ein neues visuelles Control eingeführt: die Drawing Area. Mit diesem Control können Endanwender auf einem Touchscreen zeichnen, je nach Gerät mit dem Finger oder mit einem Stift. Es eignet sich zum Unterschreiben von Dokumenten, zum Anfertigen von Skizzen oder für ähnliche Aufgaben. Die Unterschrift dürfte dabei der häufigste Anwendungsfall sein. Manche Leser erinnern sich vielleicht an den [Audit-Anwendungsfall](/de/Digitale-Kontrollrundgaenge-Teil-I-Eine-Audit-App-bauen.html), der perfekt dazu passen würde: Mit dem Zeichenbereich könnten die Benutzer dort die Endergebnisse des Audits unterschreiben.
+
+## Das Drawing-Area-Control
+
+Das Control bringt eine Reihe von Einstellungen mit. Über eingebaute Buttons können Endanwender Farbe und Stärke der Zeichenlinie wählen. Außerdem gibt es einen Button, der den Bereich leert, sowie einen, der das Zeichnen aktiviert oder deaktiviert. Ob diese Optionen dem Endanwender angezeigt oder ausgeblendet werden, wird über die jeweilige Eigenschaft festgelegt.
+
+In unserem Beispiel blenden wir alle diese Buttons aus und bieten dem Endanwender für seine Unterschrift nur eine schwarze Zeichenlinie an.
+
+![Eigenschaften des Drawing-Area-Controls](/assets/2026-01-22/010.png)
+
+## Den Bildschirm vorbereiten
+
+Für unser Beispiel nehmen wir an, dass der Benutzer einen Auftrag unterschreiben muss. Die Auftragsnummer ist in einer Variablen gespeichert. Um die Unterschrift weiterverarbeiten zu können, müssen wir das Drawing-Area-Control in eine Gruppe legen und diese Gruppe `SignGroup` nennen. 
+
+![Das Drawing-Area-Control in der Gruppe SignGroup](/assets/2026-01-22/020.png)
+
+## Die Zeichnung verarbeiten
+
+Zum Verarbeiten einer Zeichnung verwenden wir eine Universal Function. Peakboard bietet mehrere Building Blocks, um einen Screenshot einer Gruppe weiterzuverarbeiten. Unsere Gruppe `SignGroup` besteht nur aus einem einzigen Control: dem Drawing-Area-Control. Zum Hochladen der Unterschrift nutzen wir das Dateisystem des Peakboard Hub als Ablage. Genauso gut könnten wir andere Ziele wie SharePoint oder E-Mail wählen (siehe rechter Bereich des Screenshots). Bei Bedarf können wir die Unterschrift auch Base64-kodiert an eine externe, generische API übergeben, um das Bild dort verarbeiten zu lassen.
+
+In unserem Beispiel wird die Unterschrift in einem eigenen Ordner im Dateisystem des Hub gespeichert, mit einem Zeitstempel und der Auftragsnummer im Dateinamen. Danach wird der Bereich für die nächste Unterschrift geleert.
+
+![Building Blocks zum Speichern der Unterschrift im Peakboard Hub](/assets/2026-01-22/030.png)
+
+## Ergebnis
+
+Für unseren Test unterschreiben wir den Auftrag ...
+
+![Unterschrift auf dem Zeichenbereich](/assets/2026-01-22/040.png)
+
+... und prüfen im Dateisystem des Peakboard Hub, ob die Unterschrift erfolgreich gespeichert wurde.
+
+![Die gespeicherte Unterschrift im Dateisystem des Peakboard Hub](/assets/2026-01-22/050.png)
+
+
+

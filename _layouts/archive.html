@@ -1,21 +1,22 @@
 ---
 layout: base
 ---
+{%- include lang-alternates.html -%}
 
 <div class="mx-auto max-w-7xl px-6 lg:px-8">
   <div class="mt-10">
-    {% include page-header-scifi.html title="Article Archive" icon="fa-box-open" %}
+    {% include page-header-scifi.html title=t.archive.title icon="fa-box-open" %}
 
-    {% assign postsByYear = site.posts | group_by_exp:"post", "post.date | date: '%Y'" %}
+    {% assign postsByYear = i18n_posts | group_by_exp:"post", "post.date | date: '%Y'" %}
     
     {% for year in postsByYear %}
       <div class="mb-12">
         <h2 class="font-heading text-2xl font-bold uppercase tracking-tight mb-6"><span class="text-accent-cyan">//</span> {{ year.name }}</h2>
         
-        {% assign postsByMonth = year.items | group_by_exp:"post", "post.date | date: '%B'" %}
+        {% assign postsByMonth = year.items | group_by_exp:"post", "post.date | date: '%m'" %}
         {% for month in postsByMonth %}
           <div class="mb-8">
-            <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">{{ month.name }}</h3>
+            <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">{% assign month_idx = month.name | plus: 0 | minus: 1 %}{{ t.months[month_idx] }}</h3>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               {% for post in month.items %}
@@ -23,9 +24,9 @@ layout: base
                   <div class="flex flex-1">
                     <div class="flex-1">
                       <div class="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400 mb-2">
-                        <span>{{ post.date | date: "%B %d, %Y" }}</span>
+                        <span>{{ post.date | date: t.card_date_format }}</span>
                         <span>•</span>
-                        <span>{% include reading_time.html content=post.content %} read</span>
+                        <span>{% include reading_time.html content=post.content %} {{ t.read }}</span>
                       </div>
                       
                       <h4 class="text-lg font-semibold">

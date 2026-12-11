@@ -1,0 +1,68 @@
+---
+title: SharePoint zerlegt - Technische Zeichnungen in einer Dokumentbibliothek ablegen und dynamisch in Peakboard laden
+date: 2023-11-24 12:00:00 +0200
+en_url: /Dismantle-Sharepoint-How-to-use-a-document-library-to-store-techical-drawings-and-download-them-to-Peakboard-dynamically.html
+tags: bestpractice office365
+image: /assets/2023-11-24/title.png
+read_more_links:
+  - name: Was ist eine Dokumentbibliothek? (Englisch)
+    url: https://support.microsoft.com/en-us/office/what-is-a-document-library-3b5976dd-65cf-4c9e-bf5a-713c10ca2872
+---
+
+In Fabriken sehen wir oft Bildschirme, auf denen technische Zeichnungen der eigenen Produkte angezeigt werden. Am häufigsten ist das in der manuellen oder teilautomatisierten Fertigung und im Qualitätsmanagement der Fall.
+
+Neben reinen technischen Zeichnungen werden auch andere unstrukturierte Daten angezeigt: Schritt-für-Schritt-Anleitungen, Prüfanweisungen für die Qualitätskontrolle und weitere Dokumentation. Das De-facto-Standardformat für all diese Dokumente ist PDF.
+
+Dieser Artikel zeigt, wie sich diese PDFs in einer SharePoint-Dokumentbibliothek ablegen und im Peakboard Designer herunterladen lassen, um sie den Endanwendern anzuzeigen.
+
+## Die SharePoint-Dokumentbibliothek
+
+Der folgende Screenshot zeigt eine Standard-Dokumentbibliothek in einer typischen Office-365-Umgebung. Innerhalb der Bibliothek gibt es ein Unterverzeichnis namens "Current", das alle aktuellen Dokumente enthält. Die alten liegen in "Archive".
+
+Nehmen wir an, unser Unternehmen stellt drei verschiedene Produkte her, P01 bis P03. Wir legen also für jedes Produkt eine technische Zeichnung an und benennen die PDF-Datei entsprechend. Die Datei `x.pdf` enthält nur ein rotes Kreuz und dient als Platzhalter für den Fall, dass keine sinnvollen Daten angezeigt werden.
+
+![Bild](/assets/2023-11-24/010.png)
+
+## Das Peakboard-Projekt mit SharePoint verbinden
+
+Nachdem wir ein neues Peakboard-Projekt angelegt haben, fügen wir dem Projekt eine neue Ressource hinzu (Rechtsklick auf Resources -> Cloud Resource -> SharePoint). Dafür ist eine Anmeldung mit dem O365-Konto nötig, und das Konto braucht ausreichende Berechtigungen für den Zugriff auf den Dokumentenspeicher.
+
+In großen Organisationen mit vielen SharePoint-Sites oder OneDrive-Instanzen kann die hierarchische Ablage unübersichtlich werden. Wie im Screenshot zu sehen, findet sich die gewünschte Dokumentbibliothek, wenn man nur tief genug gräbt. Als Platzhalterdatei für das Projekt wählen wir `x.pdf`.
+
+![Bild](/assets/2023-11-24/020.png)
+
+Jetzt ziehen wir die PDF-Ressource einfach per Drag-and-drop auf die Arbeitsfläche.
+
+![Bild](/assets/2023-11-24/030.png)
+
+## Die Datenstruktur für das dynamische Laden aufbauen
+
+Angenommen, der Werker soll das PDF aus einer Liste von Dokumentnummern auswählen können. Dafür legen wir im Project Explorer eine einfache Liste mit diesen Nummern als Datentyp "List" an.
+
+![Bild](/assets/2023-11-24/040.png)
+
+Nun braucht der Anwender eine Möglichkeit, eine Produktnummer aus der Liste auszuwählen. Wir binden die Liste an eine Combobox, die wir über dem PDF-Control platzieren.
+
+![Bild](/assets/2023-11-24/050.png)
+
+Damit wir die Combobox im Skript verwenden können, geben wir ihr einen passenden Namen.
+
+![Bild](/assets/2023-11-24/060.png)
+
+## Das Skript für das dynamische Laden
+
+Die ganze Magie passiert im Event "Selection changed". Die Logik ist denkbar einfach:
+
+1. Aus dem Wert der Combobox wird der Dateipfad des gewünschten PDFs relativ zum Stammverzeichnis der Dokumentbibliothek gebildet, zum Beispiel `"/Current/" + "p01" + ".pdf"`.
+2. Die Quelle des PDF-Controls wird auf den neu gebildeten Dateipfad gesetzt.
+3. Das löst einen Reload aus, und das PDF-Control lädt das Dokument aus SharePoint herunter und zeigt es an.
+
+![Bild](/assets/2023-11-24/070.png)
+
+Hier eine Animation des Ergebnisses. Jedes Mal, wenn sich der Wert in der Combobox ändert, wird der Reload ausgelöst und das PDF wechselt. Natürlich haben wir hier eine feste Liste von Produkten. In der Praxis könnte die Produktliste auch dynamisch aus einem ERP-System wie SAP kommen.
+
+![Bild](/assets/2023-11-24/080.gif)
+
+## Fazit
+
+Dieser Artikel zeigt, wie einfach sich mit Peakboard unstrukturierte Daten wie technische Zeichnungen darstellen lassen. Eine SharePoint-Bibliothek ist nur eine von vielen Möglichkeiten, solche Dokumente abzulegen. Weitere gängige Wege sind freigegebene Verzeichnisse, Cloud-Speicher-Blobs, SAP und so weiter. Die Liste ist endlos, aber das Muster für die Peakboard-Seite ist immer ähnlich.

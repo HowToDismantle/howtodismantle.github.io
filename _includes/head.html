@@ -33,6 +33,13 @@
 {% if page.author %}<meta property="article:author" content="{{ page.author }}">{% endif %}
 {% if page.tags.size > 0 %}<meta property="article:tag" content="{% for tag in page.tags %}{{ tag }}{% unless forloop.last %},{% endunless %}{% endfor %}">{% endif %}
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
+<meta property="og:locale" content="{{ t.locale }}">
+{%- if i18n_alt %}
+<meta property="og:locale:alternate" content="{% if i18n_lang == 'de' %}{{ site.data.i18n.en.locale }}{% else %}{{ site.data.i18n.de.locale }}{% endif %}">
+<link rel="alternate" hreflang="en" href="{{ i18n_en_url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
+<link rel="alternate" hreflang="de" href="{{ i18n_de_url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ i18n_en_url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
+{%- endif %}
 
 <link href="{{ '/assets/css/main.css' | relative_url }}?{{ site.time | date: '%s%N' }}" rel="stylesheet">
 <link href="{{ '/assets/css/simpleLightbox.min.css' | relative_url }}?{{ site.time | date: '%s%N' }}" rel="stylesheet">

@@ -1,0 +1,123 @@
+# UI labels per language. English is the default; German is used on
+# pages with `lang: de` (everything in _de/ and under de/).
+# Longer page texts (collections, learning paths) live in ui_text.yml
+# and ui_text_de.yml.
+en:
+  locale: en_US
+  published_in: Published in
+  uncategorized: Uncategorized
+  resources: Resources
+  downloads: Downloads
+  related_links: Related Links
+  keep_reading: Keep Reading
+  previous_article: "← Previous Article"
+  next_article: "Next Article →"
+  read: read
+  minute: min
+  minutes: mins
+  read_more: Read more
+  read_article: "Read Article →"
+  read_short: "Read →"
+  copy_link: Copy link
+  link_copied: Link copied to clipboard!
+  date_format: "%b %d, %Y"
+  card_date_format: "%B %d, %Y"
+  short_date_format: "%b %d"
+  language_switch_label: Language
+  switch_to_en: English version
+  switch_to_de: Deutsche Version
+  # month names for the archive (January = first entry)
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  nav:
+    home_aria: home
+    categories: Categories
+    collections: Collections
+    learning: Learning
+    hardware: Hardware
+    hardware_guide: Hardware Guide
+    about: About
+    search: Search
+    archive: Archive
+    menu: Menu
+  home:
+    latest: Latest Articles
+    view_archive: View all articles in archive
+    learning_paths: Learning Paths
+    explore_categories: Explore by Category
+    article: article
+    articles: articles
+    browse_archive: Browse Complete Archive
+    hero_read_aria: "Read:"
+  footer:
+    about_text: Technical documentation, tutorials, and guides for Peakboard development, hardware integration, and industrial IoT solutions.
+    quick_links: Quick Links
+    top_categories: Top Categories
+    rights: All rights reserved
+  archive:
+    title: Article Archive
+  category:
+    empty_title: No posts found
+    empty_text: There are currently no posts in this category.
+  search:
+    title: Search Articles
+    placeholder: Type to search articles...
+    no_results: No results found for
+de:
+  locale: de_DE
+  published_in: Veröffentlicht in
+  uncategorized: Ohne Kategorie
+  resources: Ressourcen
+  downloads: Downloads
+  related_links: Weiterführende Links
+  keep_reading: Weiterlesen
+  previous_article: "← Vorheriger Artikel"
+  next_article: "Nächster Artikel →"
+  read: Lesezeit
+  minute: Min.
+  minutes: Min.
+  read_more: Weiterlesen
+  read_article: "Artikel lesen →"
+  read_short: "Lesen →"
+  copy_link: Link kopieren
+  link_copied: Link in die Zwischenablage kopiert!
+  date_format: "%d.%m.%Y"
+  card_date_format: "%d.%m.%Y"
+  short_date_format: "%d.%m."
+  language_switch_label: Sprache
+  switch_to_en: English version
+  switch_to_de: Deutsche Version
+  months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+  nav:
+    home_aria: Startseite
+    categories: Kategorien
+    collections: Sammlungen
+    learning: Lernpfade
+    hardware: Hardware
+    hardware_guide: Hardware-Guide
+    about: Über
+    search: Suche
+    archive: Archiv
+    menu: Menü
+  home:
+    latest: Neueste Artikel
+    view_archive: Alle Artikel im Archiv ansehen
+    learning_paths: Lernpfade
+    explore_categories: Nach Kategorie stöbern
+    article: Artikel
+    articles: Artikel
+    browse_archive: Zum vollständigen Archiv
+    hero_read_aria: "Lesen:"
+  footer:
+    about_text: Technische Anleitungen, Tutorials und Hintergründe rund um die Entwicklung mit Peakboard, die Anbindung von Hardware und industrielle IoT-Lösungen.
+    quick_links: Schnellzugriff
+    top_categories: Top-Kategorien
+    rights: Alle Rechte vorbehalten
+  archive:
+    title: Artikelarchiv
+  category:
+    empty_title: Noch keine deutschen Artikel
+    empty_text: "In dieser Kategorie gibt es noch keine deutschen Artikel. Die englischen Artikel stehen hier:"
+  search:
+    title: Artikel durchsuchen
+    placeholder: Suchbegriff eingeben...
+    no_results: Keine Treffer für

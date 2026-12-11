@@ -1,0 +1,124 @@
+---
+title: Mission RFC Possible - Eigene Funktionsbausteine mit Integration Flows ausführen
+date: 2025-06-07 03:00:00 +0200
+en_url: /Mission-RFC-Possible-Executing-Custom-Function-Modules-with-Integration-Flows.html
+tags: sap
+image: /assets/2025-06-05/title.png
+image_landscape: /assets/2025-06-05/title_landscape.png
+bg_alternative: true
+read_more_links:
+  - name: Das Eis ist gebrochen - Wie SAP Integration Suite und Peakboard Hub beste Freunde wurden
+    url: /de/Das-Eis-ist-gebrochen-Wie-SAP-Integration-Suite-und-Peakboard-Hub-beste-Freunde-wurden.html
+  - name: Cloud Connector herunterladen (Englisch)
+    url: https://tools.hana.ondemand.com/#cloud
+downloads:
+  - name: Iflow Z_PB_DELIVERY_MONITOR.zip
+    url: /assets/2025-06-05/Z_PB_DELIVERY_MONITOR.zip
+  - name: SAPDeliveries.pbmx
+    url: /assets/2025-06-05/SAPDeliveries.pbmx
+---
+Vor ein paar Wochen haben wir SAP BTP und die SAP Integration Suite vorgestellt und gezeigt, wie sich ein [Integration Flow mit dem Peakboard Hub verbinden](/de/Das-Eis-ist-gebrochen-Wie-SAP-Integration-Suite-und-Peakboard-Hub-beste-Freunde-wurden.html) lässt.
+In diesem Artikel bauen wir einen Integration Flow, der einen JSON-Endpunkt bereitstellt, den Peakboard aufrufen kann.
+
+Dieser Integration Flow ruft einen RFC-Funktionsbaustein in SAP auf. Das SAP-System ist über einen Cloud Connector an die BTP angebunden. Dieses Setup ist typisch für Kunden, die SAP-Systeme on-prem betreiben, aber BTP und die Integration Suite nutzen möchten, um mit Nicht-SAP-Programmen (etwa einer Peakboard-Anwendung) zu kommunizieren.
+
+## Der RFC-Funktionsbaustein
+
+In unserem Beispiel verwenden wir einen einfachen kundeneigenen Funktionsbaustein namens `Z_PB_DELIVERY_MONITOR`. Er hat einen Importparameter, `I_VSTEL`, der für eine Versandstelle steht. Zurück kommt eine Tabelle mit den Lieferungen, die sich an dieser Versandstelle im Versandprozess befinden.
+
+Die folgenden Screenshots zeigen einen Aufruf in der Testumgebung der Transaktion SE37. Übergeben wir die Versandstelle `I_VTEL = 1000`, liefert der Baustein 11 Lieferungen zurück, die kurz vor dem Versand stehen. Wir wollen einen Integration Flow bauen, der Folgendes tut:
+1. Die Versandstelle `I_VSTEL` als Query-Parameter entgegennehmen.
+2. Die Lieferungen als JSON-Tabelle zurückgeben.
+
+![Bild](/assets/2025-06-05/010.png)
+
+![Bild](/assets/2025-06-05/020.png)
+
+## Den Cloud Connector einrichten
+
+Der [SAP Cloud Connector](https://tools.hana.ondemand.com/#cloud) muss auf der On-prem-Seite des SAP-Systems installiert werden. Um ihn mit dem BTP-Portal zu verbinden, gehen wir so vor:
+
+1. Die installierte Instanz des Cloud Connectors wird über `https://localhost:8443/` konfiguriert.
+2. In der Konfiguration des Cloud Connectors tragen wir den Subaccount der BTP-Instanz ein, mit der wir uns verbinden wollen. Dafür brauchen wir die ID und die Region. Beides lässt sich direkt in der BTP nachschlagen.
+3. Im Untermenü des Subaccounts wählen wir **Cloud to on-premises** und legen ein neues **Mapping virtual to Internal System** an. In unserem Fall ist das System ein ABAP-System.
+4. Wir tragen alle Standardattribute ein, etwa Anwendungsserver, Instanznummer und Anmeldedaten.
+5. Unterhalb des Systemeintrags geben wir die Ressourcen an, auf die zugegriffen werden soll. Das ist der Name unseres Funktionsbausteins. Der folgende Screenshot zeigt den konfigurierten Subaccount, das gemappte System und die Ressource.
+   ![Bild](/assets/2025-06-05/030.png)
+6. Im BTP-Portal wählen wir den zugehörigen Subaccount und dort den Reiter **Cloud Connectors**. Unter **Exposed Back-End Systems** ist die aktive Verbindung zu sehen.
+   ![Bild](/assets/2025-06-05/040.png)
+7. Wir wählen **Destination** und tragen die Standardattribute wie Anwendungsserver, Instanznummer usw. ein. Später im Integration Flow verweisen wir auf den Namen dieser Destination. Der Integration Flow findet seine Verbindung über die entsprechenden Attribute und damit auch den Weg durch den Cloud Connector.
+   ![Bild](/assets/2025-06-05/050.png)
+8. Mit dem Button **Check Connection** prüfen wir, ob die Verbindung funktioniert.
+   ![Bild](/assets/2025-06-05/060.png)
+
+## Den Integration Flow bauen
+
+Unser Integration Flow übersetzt einen eingehenden HTTP-Aufruf in einen RFC-Aufruf. Hier ein Überblick über die einzelnen Schritte:
+
+1. Den eingehenden HTTP-Aufruf konfigurieren.
+2. Das XML für den RFC-Aufruf vorbereiten.
+3. Den RFC-Aufruf ausführen.
+4. Die Antwort des RFC-Aufrufs von XML nach JSON übersetzen.
+5. Den JSON-String an den Aufrufer zurückgeben.
+
+Dieser Screenshot zeigt den gesamten Integration Flow:
+
+![Bild](/assets/2025-06-05/070.png)
+
+Sehen wir uns die einzelnen Schritte nun genauer an.
+
+### Den eingehenden HTTP-Aufruf konfigurieren
+
+Wir legen die Route für den externen Aufruf fest. In unserem Fall verwenden wir dafür den Namen des Funktionsbausteins.
+
+![Bild](/assets/2025-06-05/080.png)
+
+Wichtig ist außerdem, dass der Parameter `i_vstel` vom externen Aufrufer in einen Header innerhalb des Integration Flows weitergereicht werden darf.
+
+![Bild](/assets/2025-06-05/075.png)
+
+### Das XML für den RFC-Aufruf vorbereiten
+
+Die Payload, die den RFC-Aufruf darstellt, ist XML. Für unseren relativ einfachen Funktionsbaustein sieht das XML so aus. Der tatsächliche Wert der Versandstelle für den Parameter `I_VSTEL` wird über den Skriptausdruck `${header.i_vstel}` gefüllt, also dynamisch aus dem Header übernommen.
+
+{% highlight xml %}
+<ns1:Z_PB_DELIVERY_MONITOR xmlns:ns1="urn:sap-com:document:sap:rfc:functions">
+     <I_VSTEL>${header.i_vstel}</I_VSTEL>
+</ns1:Z_PB_DELIVERY_MONITOR>
+{% endhighlight %}
+
+![Bild](/assets/2025-06-05/090.png)
+
+Bei komplexeren Funktionsbausteinen sind andere Schritte nötig, um [das XML aufzubauen](https://community.sap.com/t5/technology-blog-posts-by-sap/cloud-integration-creating-xml-structure-for-remote-function-call-rfc-that/ba-p/13559556).
+
+### Den RFC-Aufruf ausführen
+
+Wir senden den RFC-Aufruf mit einem Request-Reply-Schritt. Konfigurieren müssen wir dabei nur den Namen der Destination (siehe oben). Die Payload und der Name des aufzurufenden Funktionsbausteins sind im XML festgelegt.
+
+![Bild](/assets/2025-06-05/100.png)
+
+### Die Antwort des RFC-Aufrufs übersetzen
+
+Die Antwort des RFC-Aufrufs kommt als XML im Message Body zurück. In Peakboard lässt sich mit JSON leichter arbeiten als mit RFC. Deshalb übersetzen wir den XML-Code mit einem XML-to-JSON-Converter nach JSON.
+
+![Bild](/assets/2025-06-05/110.png)
+
+## Authentifizierung
+
+Der Aufrufer des Service muss authentifiziert sein. Am einfachsten geht das, indem wir im BTP-Portal zur Integration Runtime wechseln und dort ein Paar Service Keys erzeugen. Mit Client-ID und Client-Secret lässt sich der Aufruf dann per Basic Authentication authentifizieren.
+
+![Bild](/assets/2025-06-05/120.png)
+
+## Die Peakboard-Anwendung
+
+Im Peakboard Designer legen wir eine neue JSON-Datenquelle an. Sie ruft unseren Integration Flow mit einem Query-Parameter namens `I_VSTEL` auf. Um den richtigen Pfad zu den Tabellendaten im JSON-String auszuwählen, klicken wir auf die drei Punkte. Damit öffnet sich ein Assistent, der die Sache deutlich einfacher macht.
+
+Bei einem komplizierteren Funktionsbaustein kann auch der Pfad zur Verarbeitung des Body komplizierter ausfallen. In unserem Fall ist die eigentliche Payload aber einfach die Tabelle der Lieferungen.
+
+![Bild](/assets/2025-06-05/130.png)
+
+## Ergebnis
+
+Zur Darstellung der Daten verwenden wir ein Tabellen-Control mit etwas schicker Formatierung. Dieser Screenshot zeigt das Endergebnis der Peakboard-Anwendung:
+
+![Bild](/assets/2025-06-05/140.png)

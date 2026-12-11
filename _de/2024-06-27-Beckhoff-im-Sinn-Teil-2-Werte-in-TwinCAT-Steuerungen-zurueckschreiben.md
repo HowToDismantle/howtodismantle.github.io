@@ -1,0 +1,58 @@
+---
+title: Beckhoff im Sinn - Teil 2 - Werte in TwinCAT-Steuerungen zurückschreiben
+date: 2024-06-27 00:00:00 +0200
+en_url: /Beckhoff-on-my-mind-Part-2-Writing-back-to-Twincat-PLCs.html
+tags: hardware twincat
+image: /assets/2024-06-27/title.png
+read_more_links:
+  - name: Beckhoff im Sinn - Teil 1 - TwinCAT-Steuerungen anbinden
+    url: /de/Beckhoff-im-Sinn-Teil-1-TwinCAT-Steuerungen-anbinden.html
+  - name: Beckhoff Information System (die Hilfeseite)
+    url: https://infosys.beckhoff.com/
+downloads:
+  - name: BeckhoffTwincatCalculcator.pbmx
+    url: /assets/2024-06-27/BeckhoffTwincatCalculcator.pbmx
+---
+Willkommen zum zweiten Teil unserer Serie über Beckhoff TwinCAT. In [Teil 1 - TwinCAT-Steuerungen anbinden](/de/Beckhoff-im-Sinn-Teil-1-TwinCAT-Steuerungen-anbinden.html) ging es um die Grundlagen, wie TwinCAT und Peakboard verbunden werden. Im heutigen Artikel geht es darum, Werte nach TwinCAT zurückzuschreiben. Verglichen mit der recht kniffligen Router- und Verbindungsaufgabe aus dem ersten Teil ist das Zurückschreiben ziemlich einfach.
+
+## Das TwinCAT-Programm
+
+In diesem Artikel bauen wir einen Taschenrechner. So funktioniert er:
+1. Der Benutzer gibt zwei Zahlen in die Peakboard-Anwendung ein.
+2. Peakboard sendet die Zahlen an eine TwinCAT-SPS.
+3. Die TwinCAT-SPS addiert die beiden Zahlen und schreibt das Ergebnis in eine dritte Variable.
+4. Die Peakboard-Anwendung liest die dritte Variable, um das Ergebnis zurückzubekommen.
+
+Der folgende Screenshot zeigt das TwinCAT-Programm: drei Integer-Variablen und genau eine Zeile echter Code, die sie addiert.
+
+![Das TwinCAT-Programm mit drei Integer-Variablen und einer Additionszeile](/assets/2024-06-27/010.png)
+
+## Die Peakboard-Seite
+
+Wir wechseln in den Peakboard Designer. Wir richten die Datenquelle ein und können problemlos auf die drei Variablen zugreifen. Obwohl wir nur `iResult` brauchen, wählen wir der Übersichtlichkeit und des Loggings wegen alle drei aus.
+
+![Die TwinCAT-Datenquelle mit den drei Variablen im Peakboard Designer](/assets/2024-06-27/020.png)
+
+Der folgende Screenshot zeigt die Arbeitsfläche. Wir haben drei Text-Controls: zwei für die Eingabe und eines für das Ergebnis. Das Ergebnisfeld ist direkt an die entsprechende Spalte der Datenquelle gebunden. Die Tabelle darunter dient nur dazu, das Verhalten der Rohdaten zu prüfen. Für unser Beispiel ist sie eigentlich nicht nötig. Die ganze Magie steckt hinter dem Button **Calculate**.
+
+![Die Arbeitsfläche mit Eingabefeldern, Ergebnisfeld und Tabelle](/assets/2024-06-27/030.png)
+
+Sehen wir uns jetzt den Prozess an, der tatsächlich schreibt. Wir verwenden dafür einen Building Block **Beckhoff Write variable**. Er erwartet drei Argumente:
+* Die Verbindung.
+* Den Namen der Zielvariable.
+* Den eigentlichen Wert, der direkt aus dem Textfeld kommt.
+
+![Der Building Block Beckhoff Write variable hinter dem Button Calculate](/assets/2024-06-27/040.png)
+
+Wer lieber mit LUA arbeitet, findet hier dieselbe Funktion als reine LUA-Anweisungen:
+
+{% highlight lua %}
+connections.getfromid('fgl8+PJgAZEtwwxF/W6yR7VW7aI=').writevariable('MAIN', 'iInput1', screens['Screen1'].txtInput1.text)
+connections.getfromid('fgl8+PJgAZEtwwxF/W6yR7VW7aI=').writevariable('MAIN', 'iInput2', screens['Screen1'].txtInput2.text)
+{% endhighlight %}
+
+## Fazit und Ergebnis
+
+Das folgende GIF zeigt die Anwendung zur Laufzeit. Die Benutzereingabe wird an TwinCAT gesendet, dort berechnet und beim nächsten Aktualisieren der Datenquelle angezeigt.
+
+![Der Taschenrechner zur Laufzeit](/assets/2024-06-27/result.gif)

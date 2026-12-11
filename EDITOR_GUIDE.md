@@ -66,3 +66,18 @@ learning:
 - **Hub-only:** Posts with `collections`/`learning` appear on hub pages even if not on homepage rows
 
 
+
+## German Translations (`/de/`)
+
+English is the main language and keeps its URLs. Every German article is one file in `_de/`, published at `/de/<German-slug>.html`.
+
+- **Filename:** `_de/YYYY-MM-DD-German-Title-Slug.md`, same date prefix as the English post. ASCII only (ä → ae, ö → oe, ü → ue, ß → ss); the filename becomes the German URL.
+- **Front matter:** same as the English post (`date`, `tags`, `image`, `image_header`, `bg_alternative`, `downloads`) with a German `title` (and `description`, if any), plus `en_url: /<English-URL>.html`. `layout: post` and `lang: de` are set automatically.
+- **Pairing:** `en_url` is the only link between the two versions. From it the site builds the EN | DE switcher in the header (shown only when both versions exist) and the `hreflang` tags on both pages.
+- **Drafts:** the German file follows the same date convention as the English one; publish both on the same day.
+- **Links:** `read_more_links` and links in the body point to the German version when one exists, otherwise to the English article.
+- **Whole site in German:** every page has a German twin under `de/` (home `/de/`, `de/category/*`, `de/collections/*`, `de/learning/*`, archive, search, about, hardware guide). Each carries `lang: de` and `en_url:` pointing to its English page. A new category, collection or learning path needs its German page there too.
+- **Switcher:** EN | DE is shown on every page. On an English article without a German version, DE leads to `/de/` (no hreflang tags then).
+- **German lists show German articles only:** home, categories, collections, learning paths, archive and search on `/de/` are fed from `_de/`. An empty German category links to its English page.
+- **Labels and texts:** short UI labels in `_data/i18n.yml` (en/de), longer texts in `_data/ui_text.yml` and `_data/ui_text_de.yml` (same structure). Templates get them via `_includes/lang-alternates.html` (`t`, `ui`, `i18n_prefix` for internal links, `i18n_posts` for the article list).
+- Feed and `llms-full.txt` stay English.
