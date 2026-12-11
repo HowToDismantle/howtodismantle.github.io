@@ -9,7 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -19,11 +18,16 @@ jobs:
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           compressOnly: true
-      - name: Create New Pull Request If Needed
+      # Commit straight to main; the blog does not use branches or pull requests
+      - name: Commit compressed images (if any)
         if: steps.compress.outputs.markdown != ''
-        uses: peter-evans/create-pull-request@v4
-        with:
-          title: Compressed Images Nightly
-          branch-suffix: timestamp
-          commit-message: Compressed Images
-          body: ${{ steps.compress.outputs.markdown }}
+        run: |
+          if git diff --quiet; then
+            echo "No images changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Compressed Images"
+          git push
