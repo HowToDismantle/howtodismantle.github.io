@@ -1,6 +1,7 @@
 ---
 layout: post
-title: MS Graph API - Send messages to Teams group
+title: "Send Teams messages with the Graph API from Peakboard"
+description: "Send a Teams message with the Microsoft Graph API from Peakboard: find group and channel IDs, then post to a channel. With steps, screenshots and a download."
 date: 2023-07-11 12:00:00 +0200
 tags: msgraph office365
 image: /assets/2023-07-11/title.png
@@ -13,6 +14,8 @@ downloads:
   - name: GraphSendMessageToTeamsGroup.pbmx
     url: /assets/2023-07-11/GraphSendMessageToTeamsGroup.pbmx
 ---
+To send a Teams message with the Microsoft Graph API, we post a JSON body to the endpoint `/teams/{group-id}/channels/{channel-id}/messages`, using a delegated user with the `ChannelMessage.Send` permission. In this article, we look up the group and channel IDs in Graph Explorer and send the message from a Peakboard application with the MS Graph extension.
+
 Teams is one of the best communication tools for companies. This article explains how to send a Teams message from a Peakboard application using the MS Graph API.
 
 Please make sure to read through the basics of using MS Graph API in Peakboard: [MS Graph API - Understand the basis and get started]({% post_url 2023-06-09-MS-Graph-API-Understand-the-basis-and-get-started %})

@@ -1,5 +1,7 @@
 ---
-title: Erwischt! - Der ultimative Leitfaden zur Behandlung von Exceptions in Lua
+title: "Lua try catch mit pcall und Fehlerbehandlung in Peakboard - Erwischt!"
+seo_title: "Lua try catch mit pcall und Fehlerbehandlung in Peakboard"
+description: "Lua kennt kein try catch, aber pcall und die Peakboard-Funktion trycatch fangen Fehler in Skripten und Building Blocks ab. Mit Codebeispielen und Download."
 date: 2024-06-11 12:00:00 +0200
 en_url: /Catch-Me-If-You-Can-The-ultimate-Guide-on-how-to-handle-Exceptions-in-LUA.html
 tags: lua
@@ -15,6 +17,8 @@ downloads:
   - name: ExceptionHandling.pbmx
     url: /assets/2024-06-11/ExceptionHandling.pbmx
 ---
+Lua hat keine eingebaute try-catch-Anweisung: Standard-Lua fängt Fehler mit `pcall` ab, und Peakboard ergänzt eine eigene Funktion `trycatch`, die den überwachten Code ausführt und ein Erfolgskennzeichen sowie ein Ergebnisobjekt mit Fehlermeldung und Fehlertyp zurückgibt. In diesem Artikel nutzen wir Lua try catch in Peakboard-Skripten und in Building Blocks, mit Beispielen für einen Lua-Fehler und eine fehlgeschlagene SQL-Server-Verbindung.
+
 Oft kommt es anders, als wir erwarten, und Dinge gehen unvorhergesehen kaputt - das gilt für den Alltag genauso wie für Software. Mit Problemen aus dem echten Leben befassen wir uns in diesem Artikel nicht, wohl aber mit Exceptions im Code.
 
 Wenn Code abbricht, sagen wir, dass eine Exception auftritt. Rechnet das Programm damit, kann es die Exception "abfangen" und entsprechend reagieren. Es kann dem Benutzer zum Beispiel eine Fehlermeldung anzeigen oder die Aktion wiederholen, die die Exception ausgelöst hat.

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: How to use RFC_READ_TEXT to handle SAP production order operation texts with Peakboard
+title: "RFC_READ_TEXT explained with production order texts in Peakboard"
+seo_title: "RFC_READ_TEXT explained: SAP long texts in Peakboard"
+description: "RFC_READ_TEXT reads SAP long texts remotely, here the operation texts of a production order in Peakboard. With parameters, Lua script and a download."
 date: 2024-12-03 12:00:00 +0200
 tags: sap
 image: /assets/2024-12-03/title.png
@@ -16,6 +18,8 @@ downloads:
   - name: SAPPOOperationText.pbmx
     url: /assets/2024-12-03/SAPPOOperationText.pbmx
 ---
+`RFC_READ_TEXT` is an SAP function module that reads long texts from outside SAP: we fill its `TEXT_LINES` table with the text object (`TDOBJECT`), the text ID (`TDID`) and the text name (`TDNAME`), and SAP returns the text lines in the same table. In this article, we use it in Peakboard to read the long text of a production order operation (object `AUFK`, text ID `AVOT`).
+
 SAP connectivity is a [big topic](https://how-to-dismantle-a-peakboard-box.com/category/sap) on this blog---especially when it comes to production and production planning. In this article, we'll take a look at long texts.
 
 The term "long text" refers to a pattern that is used in many SAP contexts and business objects. A long text lets you store additional information to an object, without any length restriction. All SAP modules handle long texts in the same way.

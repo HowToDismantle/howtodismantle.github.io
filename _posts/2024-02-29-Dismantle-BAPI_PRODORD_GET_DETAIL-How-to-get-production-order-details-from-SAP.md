@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
+title: "BAPI_PRODORD_GET_DETAIL explained with an example in Peakboard"
+seo_title: "BAPI_PRODORD_GET_DETAIL explained with a Peakboard example"
+description: "BAPI_PRODORD_GET_DETAIL reads SAP production order details such as components into Peakboard. With parameters, XQL call, screenshots and a download."
 date: 2024-02-29 12:00:00 +0200
 tags: sap
 image: /assets/2024-02-29/title.png
@@ -15,6 +17,8 @@ downloads:
   - name: SAPProdOrderGetDetails.pbmx
     url: /assets/2024-02-29/SAPProdOrderGetDetails.pbmx
 ---
+`BAPI_PRODORD_GET_DETAIL` is a standard SAP BAPI that returns the details of a production order: the import parameter `NUMBER` takes the order number, and the `ORDER_OBJECTS` structure selects which parts come back, such as the header, the operations or the components. In this article, we call it from Peakboard with an XQL statement and show the components of a production order in a table.
+
 Peakboard works well with a lot of things relating to SAP production. In this, article, we will learn how to access the components of a production order in SAP.
 
 The term *components* refers to products that are needed to fulfill a production order, such as:

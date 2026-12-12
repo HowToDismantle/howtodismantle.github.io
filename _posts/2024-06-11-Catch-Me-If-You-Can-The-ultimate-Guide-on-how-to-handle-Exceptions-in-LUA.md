@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Catch Me If You Can - The ultimate Guide on how to handle Exceptions in Lua
+title: "Lua try catch with pcall and error handling in Peakboard - Catch Me If You Can"
+seo_title: "Lua try catch with pcall and error handling in Peakboard"
+description: "Lua has no try catch, but pcall and the Peakboard trycatch function catch errors in scripts and Building Blocks. With code examples and a download."
 date: 2024-06-11 12:00:00 +0200
 tags: lua
 image: /assets/2024-06-11/title.png
@@ -15,6 +17,8 @@ downloads:
   - name: ExceptionHandling.pbmx
     url: /assets/2024-06-11/ExceptionHandling.pbmx
 ---
+Lua has no built-in try catch statement: standard Lua catches errors with `pcall`, and Peakboard adds its own `trycatch` function that runs the monitored code and returns a success flag plus a result object with the error message and type. In this article, we use Lua try catch in Peakboard scripts and in Building Blocks, with examples for a Lua error and a failed SQL Server connection.
+
 Things often don't turn out as we expect them to, and they end up breaking unexpectedly---this is true for everyday life, as well as for software. We won't deal with real life problems in this article, but we will tackle exceptions in code.
 
 When code breaks, we say that an exception occurs. And when the program expects this to happen, it can "catch" the exception and react accordingly. For example, it can present the user with an error message, or it can retry the action that caused the exception.

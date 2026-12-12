@@ -1,5 +1,6 @@
 ---
-title: MS Graph API - Nachrichten an eine Teams-Gruppe senden
+title: "Teams-Nachrichten mit der Graph API aus Peakboard senden"
+description: "Teams-Nachrichten mit der Graph API aus Peakboard senden: Gruppen- und Kanal-ID ermitteln, dann im Kanal posten. Mit Schritten, Screenshots und Download."
 date: 2023-07-11 12:00:00 +0200
 en_url: /MS-Graph-Send-messages-to-Teams-group.html
 tags: msgraph office365
@@ -13,6 +14,8 @@ downloads:
   - name: GraphSendMessageToTeamsGroup.pbmx
     url: /assets/2023-07-11/GraphSendMessageToTeamsGroup.pbmx
 ---
+Um mit der Microsoft Graph API eine Teams-Nachricht zu senden, schicken wir einen JSON-Body an den Endpunkt `/teams/{group-id}/channels/{channel-id}/messages`, mit einem delegierten Benutzer und der Berechtigung `ChannelMessage.Send`. In diesem Artikel ermitteln wir Gruppen- und Kanal-ID im Graph Explorer und senden die Nachricht aus einer Peakboard-Anwendung mit der MS Graph Extension.
+
 Teams ist eines der besten Kommunikationswerkzeuge für Unternehmen. Dieser Artikel zeigt, wie sich mit der MS Graph API eine Teams-Nachricht aus einer Peakboard-Anwendung heraus senden lässt.
 
 Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt dieser Artikel: [MS Graph API - Grundlagen und erste Schritte](/de/MS-Graph-API-Grundlagen-und-erste-Schritte.html)
