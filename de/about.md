@@ -7,6 +7,7 @@ hero:
   title: Über mich
   subtitle: Worum es in diesem Blog geht
   image_header: /assets/img/michelleheader.png
+description: "Über How to dismantle a Peakboard Box: wer diesen Blog schreibt, warum es ihn gibt und wie dir die Peakboard-Tutorials beim Bau von Fabrik-Apps helfen."
 ---
 
 ## Willkommen!

@@ -1,7 +1,26 @@
 <meta charset="utf-8">
 <meta http-equiv="x-ua-compatible" content="ie=edge">
 
-<title>{% if page.title %}{{ page.title | escape }} - {% endif %}</title>
+{%- comment -%}
+  Title tag: `seo_title` (50-60 characters) wins over the visible `title`;
+  the blog name is appended. The home pages show the blog name alone.
+  Drafts carry the placeholder date 2023-03-01 (00:00 at +0000 or +0200)
+  until publish day; they get noindex below.
+{%- endcomment -%}
+{%- if page.layout == "home" -%}
+  {%- if page.lang == "de" -%}{%- capture seo_full_title -%}{{ site.title }} | Peakboard-Tipps auf Deutsch{%- endcapture -%}
+  {%- else -%}{%- capture seo_full_title -%}{{ site.title }} | Peakboard tips, tricks and hacks{%- endcapture -%}{%- endif -%}
+{%- elsif page.seo_title or page.title -%}
+  {%- capture seo_full_title -%}{{ page.seo_title | default: page.title }} | {{ site.title }}{%- endcapture -%}
+{%- else -%}
+  {%- assign seo_full_title = site.title -%}
+{%- endif -%}
+{%- assign seo_is_draft = false -%}
+{%- if page.date -%}
+  {%- assign seo_ts = page.date | date: "%s" | plus: 0 -%}
+  {%- if seo_ts >= 1677621600 and seo_ts <= 1677628800 -%}{%- assign seo_is_draft = true -%}{%- endif -%}
+{%- endif %}
+<title>{{ seo_full_title | escape }}</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="article">
@@ -20,25 +39,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ site.url }}/assets/img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ site.url }}/assets/img/favicon-16x16.png">
 <meta name="title" content="{{ page.title }}">
-<meta property="og:title" content="{{ page.title }} - How to dismantle a Peakboard box">
-<meta name="twitter:title" content="{{ page.title }} - How to dismantle a Peakboard box">
+<meta property="og:title" content="{{ seo_full_title | escape }}">
+<meta name="twitter:title" content="{{ seo_full_title | escape }}">
 <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
 <meta property="og:description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
 <meta name="twitter:description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
-<meta property="og:url" content="{{ page.url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
+<meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
 <meta property="og:image" content="{{ site.url }}{% if page.hero.image_header %}{{ page.hero.image_header }}{% elsif page.image %}{{ page.image }}{% else %}/assets/img/og.png{% endif %}">
 <meta name="twitter:image" content="{{ site.url }}{% if page.hero.image_header %}{{ page.hero.image_header }}{% elsif page.image %}{{ page.image }}{% else %}/assets/img/og.png{% endif %}">
-{% if page.date %}<meta property="article:published_time" content="{{ site.time | date_to_xmlschema }}">{% endif %}
+{% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
 {% if page.last_modified_at %}<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
 {% if page.author %}<meta property="article:author" content="{{ page.author }}">{% endif %}
 {% if page.tags.size > 0 %}<meta property="article:tag" content="{% for tag in page.tags %}{{ tag }}{% unless forloop.last %},{% endunless %}{% endfor %}">{% endif %}
-<link rel="canonical" href="{{ page.url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 <meta property="og:locale" content="{{ t.locale }}">
 {%- if i18n_alt %}
 <meta property="og:locale:alternate" content="{% if i18n_lang == 'de' %}{{ site.data.i18n.en.locale }}{% else %}{{ site.data.i18n.de.locale }}{% endif %}">
-<link rel="alternate" hreflang="en" href="{{ i18n_en_url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
-<link rel="alternate" hreflang="de" href="{{ i18n_de_url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
-<link rel="alternate" hreflang="x-default" href="{{ i18n_en_url | replace:'index.html','' | replace:'.html','' | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ i18n_en_url | replace:'index.html','' | absolute_url }}">
+<link rel="alternate" hreflang="de" href="{{ i18n_de_url | replace:'index.html','' | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ i18n_en_url | replace:'index.html','' | absolute_url }}">
 {%- endif %}
 
 <link href="{{ '/assets/css/main.css' | relative_url }}?{{ site.time | date: '%s%N' }}" rel="stylesheet">
@@ -62,6 +81,5 @@
 </script>
 <!-- End Matomo Code -->
 
-{% if page.noindex %}<meta name='robots' content='noindex,nofollow' />
-{% elsif page.draft %}<meta name='robots' content='noindex,nofollow' />
-{$ else $}<meta name="robots" content="index, follow">{% endif %}
+{% if page.noindex or page.draft or seo_is_draft %}<meta name="robots" content="noindex,nofollow">
+{% else %}<meta name="robots" content="index, follow">{% endif %}

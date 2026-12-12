@@ -5,6 +5,7 @@ hero:
   title: Hardware Guide
   subtitle: Comprehensive information about hardware compatibility and setup
   image_header: /assets/img/hardwareheader.png
+description: "Hardware guide for Peakboard: which sensors, I/O modules, PLCs, printers and displays work with Peakboard, and how to set them up step by step."
 ---
 
 ## Peakboard Hardware Guide
