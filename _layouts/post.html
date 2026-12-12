@@ -4,6 +4,16 @@ layout: base
 {%- include lang-alternates.html -%}
 
 {%- assign hero_image = page.image_header | default: page.image -%}
+{%- comment -%} Breadcrumb category: the category page of the first tag, in this page's language {%- endcomment -%}
+{%- assign crumb_cat = nil -%}
+{%- if page.tags and page.tags.size > 0 -%}
+  {%- assign crumb_tag = page.tags[0] | slugify -%}
+  {%- assign crumb_cat = site.pages | where: "layout", "category" | where: "category", crumb_tag | where: "lang", i18n_lang | first -%}
+{%- endif -%}
+<style>
+  .dm-meta-link a{color:inherit;transition:color .2s}
+  .dm-meta-link a:hover{color:#2EC4FF}
+</style>
 
 <!-- Hero -->
 <section class="mb-10">
@@ -96,11 +106,20 @@ layout: base
         <div class="border border-gray-200 dark:border-gray-800 bg-white dark:bg-blackground">
             <!-- Article metadata -->
             <div class="border-b border-gray-200 dark:border-gray-800 px-6 py-5 md:px-8">
+                <nav aria-label="{{ t.breadcrumb }}" class="dm-meta-link truncate mb-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                    <a href="{{ i18n_prefix }}/">{{ t.home_label }}</a>
+                    <span aria-hidden="true">&rsaquo;</span>
+                    {% if crumb_cat %}<a href="{{ crumb_cat.url }}">{{ crumb_cat.title }}</a>
+                    <span aria-hidden="true">&rsaquo;</span>
+                    {% endif %}<span aria-current="page">{{ page.title }}</span>
+                </nav>
                 <div class="flex items-center justify-between gap-4">
-                    <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                    <div class="dm-meta-link flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
                         <span>{{ page.date | date: t.date_format }}</span>
                         <span class="w-1 h-1 bg-accent-cyan rounded-full"></span>
                         <span>{% include reading_time.html content=page.content %} {{ t.read }}</span>
+                        <span class="w-1 h-1 bg-accent-cyan rounded-full"></span>
+                        <span>{{ t.by_author }} <a href="{{ i18n_prefix }}/about.html" rel="author">{{ site.author.name }}</a></span>
                     </div>
                     <div class="flex items-center gap-3">
                         <button onclick="copyPageUrl()"
@@ -176,6 +195,8 @@ layout: base
         </div>
     </div>
 </div>
+
+{% include structured-data.html type="post" crumb_cat=crumb_cat %}
 
 <script>
     var imgs = document.getElementById("article-content").getElementsByTagName("img");

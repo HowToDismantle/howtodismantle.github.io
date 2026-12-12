@@ -1,0 +1,64 @@
+{%- comment -%}
+  JSON-LD for search engines. Needs lang-alternates.html to have run.
+  include.type: "post" (BlogPosting + BreadcrumbList) or "category"
+  (BreadcrumbList only). include.crumb_cat is the category page of the
+  article's first tag (may be empty).
+  URLs use the same form as the canonical tag (.html kept).
+{%- endcomment -%}
+{%- assign sd_home = i18n_prefix | append: "/" | absolute_url -%}
+{%- assign sd_url = page.url | replace: "index.html", "" | absolute_url -%}
+{%- if include.type == "post" -%}
+{%- assign sd_desc = page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- assign sd_image = page.image_header | default: page.image | default: "/assets/img/og.png" | absolute_url -%}
+{%- assign sd_modified = page.last_modified_at | default: page.date -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ sd_desc | jsonify }},
+  "image": {{ sd_image | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ sd_modified | date_to_xmlschema | jsonify }},
+  "inLanguage": {{ i18n_lang | jsonify }},
+  "mainEntityOfPage": {{ sd_url | jsonify }},
+  "url": {{ sd_url | jsonify }},
+  {%- if page.tags.size > 0 %}
+  "keywords": {{ page.tags | join: ", " | jsonify }},
+  {%- endif %}
+  "author": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ i18n_prefix | append: "/about.html" | absolute_url | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ "/assets/img/logo_transparent.png" | absolute_url | jsonify }}
+    }
+  }
+}
+</script>
+{%- endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ t.home_label | jsonify }}, "item": {{ sd_home | jsonify }} }
+    {%- if include.type == "post" -%}
+      {%- if include.crumb_cat %},
+    { "@type": "ListItem", "position": 2, "name": {{ include.crumb_cat.title | jsonify }}, "item": {{ include.crumb_cat.url | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }} }
+      {%- else %},
+    { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }} }
+      {%- endif -%}
+    {%- else %},
+    { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }} }
+    {%- endif %}
+  ]
+}
+</script>

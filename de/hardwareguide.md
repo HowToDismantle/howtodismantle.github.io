@@ -7,7 +7,7 @@ hero:
   title: Hardware-Guide
   subtitle: Alles Wichtige zu kompatibler Hardware und ihrer Einrichtung
   image_header: /assets/img/hardwareheader.png
-description: "Hardware-Guide für Peakboard: welche Sensoren, I/O-Module, SPSen, Drucker und Displays mit Peakboard funktionieren und wie du sie einrichtest."
+description: "Hardware-Guide für Peakboard: welche Sensoren, I/O-Module, SPSen, Drucker und Displays mit Peakboard funktionieren und wie wir sie einrichten."
 ---
 
 ## Der Peakboard Hardware-Guide

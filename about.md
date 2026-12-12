@@ -5,7 +5,7 @@ hero:
   title: About Me
   subtitle: Learn more about the mission of this blog
   image_header: /assets/img/michelleheader.png
-description: "About How to dismantle a Peakboard Box: who writes this blog, why it exists and how its hands-on Peakboard tutorials help you build better factory apps."
+description: "About How to dismantle a Peakboard Box: who writes this blog, why it exists and how its hands-on Peakboard tutorials help build better factory apps."
 ---
 
 ## Dear visitor!

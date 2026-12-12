@@ -4,6 +4,9 @@
 # and ui_text_de.yml.
 en:
   locale: en_US
+  home_label: Home
+  breadcrumb: Breadcrumb
+  by_author: by
   published_in: Published in
   uncategorized: Uncategorized
   resources: Resources
@@ -64,6 +67,9 @@ en:
     no_results: No results found for
 de:
   locale: de_DE
+  home_label: Startseite
+  breadcrumb: Brotkrumen-Navigation
+  by_author: von
   published_in: Veröffentlicht in
   uncategorized: Ohne Kategorie
   resources: Ressourcen

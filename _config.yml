@@ -2,6 +2,10 @@ title: How to dismantle a Peakboard Box
 description: "Hands-on Peakboard tutorials: connect SAP, OPC UA, MQTT, Modbus, SQL and Microsoft 365, build dashboards and use Peakboard Hub in factory practice."
 baseurl: ""
 url: "https://how-to-dismantle-a-peakboard-box.com"
+
+# Author shown on every article and in the structured data (BlogPosting).
+author:
+  name: Michelle Wu
 permalink: /:title:output_ext
 port: 4001
 
