@@ -1,19 +1,22 @@
 ---
 title: Schnurstracks aus dem SAP DMS - Dokumente nach Peakboard holen
 date: 2026-09-28 00:00:00 +0000
-en_url: /Straight-from-the-SAP-DMS-Bringing-Documents-to-Peakboard.html
+en_url: /sap/sap-dms/
 tags: sap usecase
 image: /assets/2026-09-28/title.png
 image_header: /assets/2026-09-28/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: /category/sap
+  - name: Artikel rund um SAP
+    url: /de/sap/
 downloads:
   - name: Z_PB_DOC_GET_BASE64.abap
     url: /assets/2026-09-28/Z_PB_DOC_GET_BASE64.abap
   - name: SAPTechnicalDrawingWithpdf.pbmx
     url: /assets/2026-09-28/SAPTechnicalDrawingWithpdf.pbmx
+redirect_from:
+  - /de/Schnurstracks-aus-dem-SAP-DMS-Dokumente-nach-Peakboard-holen.html
+permalink: /de/sap/sap-dms/
 ---
 SAP speichert nicht nur Stammdaten und Bewegungsdaten, sondern verwaltet über sein Document Management System (DMS) auch Dokumente. Oft sind das technische Zeichnungen, genauso gut können es aber Arbeitsanweisungen, Montageanleitungen, Prüfblätter oder Qualitätszertifikate sein. Jedes Dokument ist mit den Geschäftsobjekten verknüpft, zu denen es gehört, etwa mit einem Material oder einem Auftrag. So hängen immer die richtigen Unterlagen am richtigen Teil.
 

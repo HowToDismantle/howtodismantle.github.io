@@ -8,14 +8,17 @@ image_header: /assets/2026-11-30/title.jpg
 bg_alternative: true
 read_more_links:
   - name: SAP-related articles
-    url: /category/sap
+    url: /sap/
   - name: How to make the SAP system fit for report execution
-    url: /How-to-make-the-SAP-system-fit-for-report-execution.html
+    url: /sap/report-execution/
   - name: Open the Pod Bay Doors - Peakboard Hub Learns to Speak MCP
     url: /Open-the-Pod-Bay-Doors-Peakboard-Hub-Learns-to-Speak-MCP.html
 downloads:
   - name: SAPMissingParts.pbmx
     url: /assets/2026-11-30/SAPMissingParts.pbmx
+redirect_from:
+  - /Missing-in-Action-Bringing-the-SAP-Missing-Parts-List-to-the-Shop-Floor-with-Xtract-Universal-iQ.html
+permalink: /sap/missing-parts-list/
 ---
 Peakboard has excellent SAP capabilities. The built-in SAP data source calls RFC function modules and BAPIs, reads tables, runs queries and even executes ABAP reports, and we have used all of that many times on this blog. So why would we put another product between Peakboard and SAP?
 
@@ -43,7 +46,7 @@ Now let's think about how to get this into Peakboard. There's no released BAPI t
 In XIQ, every piece of SAP data is published as a **service**. A service has a source (the SAP connection), a type, and a destination. For our use case we create a new service called `MissingParts` with the type **Report** and the destination **http-json**, so the result is available as JSON over HTTP. With the **Select Report** button we search for `PPCMP000` and pick it.
 ![Report service MissingParts in Xtract Universal.iQ with the ABAP report PPCMP000](/assets/2026-11-30/xiq-missingparts-report.jpg)
 
-Like Peakboard's own report support, the Report service relies on a small helper function module in SAP that executes the report in a background job and fetches the spool. If it isn't installed yet, have a look at [this article](/How-to-make-the-SAP-system-fit-for-report-execution.html).
+Like Peakboard's own report support, the Report service relies on a small helper function module in SAP that executes the report in a background job and fetches the spool. If it isn't installed yet, have a look at [this article](/sap/report-execution/).
 
 Now comes the interesting part. A list report is just text, so XIQ has to know where one column ends and the next one starts. The **Detect Columns** button runs the report once and derives the columns from the list header, including their names and lengths. On top of that, we tell XIQ to skip the first three lines (the separator line, the column header and the line below it) and the last line (the closing separator). What's left are the pure data lines.
 ![Output rows and output columns of the Report service in Xtract Universal.iQ](/assets/2026-11-30/xiq-missingparts-rows-columns.jpg)

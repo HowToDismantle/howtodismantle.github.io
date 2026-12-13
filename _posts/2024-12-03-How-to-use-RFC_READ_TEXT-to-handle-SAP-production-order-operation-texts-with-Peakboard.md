@@ -9,18 +9,21 @@ image: /assets/2024-12-03/title.png
 image_header: /assets/2024-12-03/title_landscape.png
 read_more_links:
   - name: Dismantle SAP Production - How to determine workplace capacity
-    url: /Dismantle-SAP-Production-How-to-determine-workplace-capacity.html
+    url: /sap/work-center-capacity/
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
   - name: Dismantle SAP Production - How to get the next work orders of a workplace by using COOIS transaction
-    url: /Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html
+    url: /sap/coois/
 downloads:
   - name: SAPPOOperationText.pbmx
     url: /assets/2024-12-03/SAPPOOperationText.pbmx
+redirect_from:
+  - /How-to-use-RFC_READ_TEXT-to-handle-SAP-production-order-operation-texts-with-Peakboard.html
+permalink: /sap/rfc-read-text/
 ---
 `RFC_READ_TEXT` is an SAP function module that reads long texts from outside SAP: we fill its `TEXT_LINES` table with the text object (`TDOBJECT`), the text ID (`TDID`) and the text name (`TDNAME`), and SAP returns the text lines in the same table. In this article, we use it in Peakboard to read the long text of a production order operation (object `AUFK`, text ID `AVOT`).
 
-SAP connectivity is a [big topic](https://how-to-dismantle-a-peakboard-box.com/category/sap) on this blog---especially when it comes to production and production planning. In this article, we'll take a look at long texts.
+SAP connectivity is a [big topic](https://how-to-dismantle-a-peakboard-box.com/sap/) on this blog---especially when it comes to production and production planning. In this article, we'll take a look at long texts.
 
 The term "long text" refers to a pattern that is used in many SAP contexts and business objects. A long text lets you store additional information to an object, without any length restriction. All SAP modules handle long texts in the same way.
 

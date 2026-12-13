@@ -12,7 +12,7 @@ read_more_links:
   - name: Snowflake-Dokumentation zum Download des ODBC-Treibers (Englisch)
     url: https://docs.snowflake.com/en/developer-guide/odbc/odbc-download
   - name: SAP Hana trifft Peakboard - ODBC-Integration Schritt für Schritt meistern
-    url: /de/SAP-Hana-trifft-Peakboard-ODBC-Integration-Schritt-fuer-Schritt-meistern.html
+    url: /de/sap/sap-hana-odbc/
 downloads:
   - name: Snowflake.pbmx
     url: /assets/2025-11-19/Snowflake.pbmx
@@ -30,7 +30,7 @@ Im ersten Schritt laden wir den [ODBC-Treiber für Windows](https://www.snowflak
 * Dem Rechner mit dem Peakboard Designer. Auf diesem Rechner bauen wir die Peakboard-Anwendung.
 * Der Peakboard Box bzw. der Peakboard-BYOD-Instanz. Auf diesem Rechner läuft später die Peakboard-Anwendung.
 
-Den [ODBC-Einrichtungsprozess für Peakboard](/de/SAP-Hana-trifft-Peakboard-ODBC-Integration-Schritt-fuer-Schritt-meistern.html) haben wir bereits in einem früheren Artikel erklärt. Dort steht die vollständige Schritt-für-Schritt-Anleitung.
+Den [ODBC-Einrichtungsprozess für Peakboard](/de/sap/sap-hana-odbc/) haben wir bereits in einem früheren Artikel erklärt. Dort steht die vollständige Schritt-für-Schritt-Anleitung.
 
 Bei der Installation ist darauf zu achten, die passende Architektur (32 oder 64 Bit) für die Peakboard-Runtime zu wählen. Außerdem sollte der Treiber immer aktuell gehalten werden - Snowflake veröffentlicht regelmäßig neue Treiber mit Sicherheitspatches und Performance-Verbesserungen.
 

@@ -8,11 +8,11 @@ tags: sap
 image: /assets/2024-02-29/title.png
 read_more_links:
   - name: Dismantle SAP Production - How to determine workplace capacity
-    url: /Dismantle-SAP-Production-How-to-determine-workplace-capacity.html
+    url: /sap/work-center-capacity/
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
   - name: Dismantle SAP Production - How to get the next work orders of a workplace by using COOIS transaction
-    url: /Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html
+    url: /sap/coois/
 downloads:
   - name: SAPProdOrderGetDetails.pbmx
     url: /assets/2024-02-29/SAPProdOrderGetDetails.pbmx

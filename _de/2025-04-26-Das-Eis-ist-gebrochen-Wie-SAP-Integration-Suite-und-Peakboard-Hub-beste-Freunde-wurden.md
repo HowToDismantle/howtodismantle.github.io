@@ -1,7 +1,7 @@
 ---
 title: Das Eis ist gebrochen - Wie SAP Integration Suite und Peakboard Hub beste Freunde wurden
 date: 2025-04-26 03:00:00 +0200
-en_url: /Breaking-the-Ice-How-SAP-Integration-Suite-and-Peakboard-Hub-Became-Best-Friends.html
+en_url: /sap/sap-integration-suite/
 tags: peakboardhub peakboardhubapi sap
 image: /assets/2025-04-26/title.png
 image_landscape: /assets/2025-04-26/title_landscape.png
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: Iflow TransferOrderToPeakboardHub.zip
     url: /assets/2025-04-26/TransferOrderToPeakboardHub.zip
+redirect_from:
+  - /de/Das-Eis-ist-gebrochen-Wie-SAP-Integration-Suite-und-Peakboard-Hub-beste-Freunde-wurden.html
+permalink: /de/sap/sap-integration-suite/
 ---
 Die Zukunft von SAP ist klar: Alles wird in der Cloud laufen. Die Zeit der On-prem-SAP-Systeme ist vorbei. Und wenn es darum geht, Systeme miteinander zu verbinden, SAP wie Nicht-SAP, ist SAP BTP (Business Technology Platform) die beste Lösung.
 

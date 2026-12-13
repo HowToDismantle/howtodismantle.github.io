@@ -8,16 +8,19 @@ image_header: /assets/2026-12-07/title.png
 bg_alternative: true
 read_more_links:
   - name: SAP-related articles
-    url: /category/sap
+    url: /sap/
   - name: Nine Lives, Forty Hours - Submitting time entries to SAP CATS
-    url: /Nine-Lives-Forty-Hours-Submitting-time-entries-to-SAP-CATS.html
+    url: /sap/sap-cats/
   - name: From Empty to Full - How to Fire SAP Kanban Events from a Peakboard Box
-    url: /From-Empty-to-Full-How-to-Fire-SAP-Kanban-Events-from-a-Peakboard-Box.html
+    url: /sap/sap-kanban/
 downloads:
   - name: SAPTimeSheetCATS.pbmx
     url: /assets/2026-12-07/SAPTimeSheetCATS.pbmx
+redirect_from:
+  - /What-the-Cat-Dragged-In-Reading-time-entries-back-out-of-SAP-CATS.html
+permalink: /sap/sap-cats-read/
 ---
-In the [last article](/Nine-Lives-Forty-Hours-Submitting-time-entries-to-SAP-CATS.html) we built a shop floor terminal that posts hours into the SAP Cross-Application Time Sheet. Three fields, one button, and the time is in CATS with the right cost centre and activity type behind it.
+In the [last article](/sap/sap-cats/) we built a shop floor terminal that posts hours into the SAP Cross-Application Time Sheet. Three fields, one button, and the time is in CATS with the right cost centre and activity type behind it.
 
 That is half of a time sheet. The other half is the question every operator asks the moment the button has been pressed: *and what is on my sheet now?* A posting terminal that only ever swallows input is a letterbox. People trust it a lot more when it shows them what went in - and they notice their own mistakes long before the supervisor does, which is the real win.
 
@@ -185,4 +188,4 @@ And the warning in the status line is still there: `W: Number of hours recorded 
 
 The terminal now does both directions over the same connection: it writes hours into CATS through one BAPI and reads them back through another, with the table underneath as a fallback when the BAPI's output is more than we want to carry.
 
-From here, the useful next step is less code than context. Once the personnel number comes from a badge instead of a keyboard - as sketched at the end of the [posting article](/Nine-Lives-Forty-Hours-Submitting-time-entries-to-SAP-CATS.html) - the list card stops being a confirmation and becomes something closer to a personal dashboard: scan in, see the week, book the job, see it land. Nobody has to go looking for a PC to find out whether yesterday's hours made it.
+From here, the useful next step is less code than context. Once the personnel number comes from a badge instead of a keyboard - as sketched at the end of the [posting article](/sap/sap-cats/) - the list card stops being a confirmation and becomes something closer to a personal dashboard: scan in, see the week, book the job, see it land. Nobody has to go looking for a PC to find out whether yesterday's hours made it.

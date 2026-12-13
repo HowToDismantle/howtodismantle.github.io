@@ -1,7 +1,7 @@
 ---
 title: Neue Wege zu SAP - Wie OData in der SAP-Seifenoper den Tag rettet
 date: 2024-05-18 12:00:00 +0200
-en_url: /New-ways-to-access-SAP-How-OData-saves-the-Day-in-the-SAP-Soap-Opera.html
+en_url: /sap/sap-odata/
 tags: sap
 image: /assets/2024-05-18/title.png
 read_more_links:
@@ -9,15 +9,18 @@ read_more_links:
     url: https://www.techippo.com/search/label/OData%20Service?&max-results=8
   - name: Einen einfachen OData-Service in SAP anlegen (Englisch)
     url: https://community.sap.com/t5/technology-blogs-by-members/introduction-to-odata-and-how-to-implement-them-in-abap/ba-p/13474383
-  - name: Artikel rund um SAP (Englisch)
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+  - name: Artikel rund um SAP
+    url: https://how-to-dismantle-a-peakboard-box.com/de/sap/
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
 downloads:
   - name: SAPOdata.pbmx
     url: /assets/2024-05-18/SAPOdata.pbmx
+redirect_from:
+  - /de/Neue-Wege-zu-SAP-Wie-OData-in-der-SAP-Seifenoper-den-Tag-rettet.html
+permalink: /de/sap/sap-odata/
 ---
-Auf diesem Blog haben wir schon viel darüber geschrieben, wie sich [Peakboard und SAP](/category/sap) verbinden lassen. Dabei haben wir immer die eingebaute SAP-Integration von Peakboard genutzt, die auf dem RFC-Protokoll von SAP basiert. In mehr als 95 % aller Fälle ist das die beste Wahl für eine perfekte, reibungslose und schnelle SAP-Anbindung.
+Auf diesem Blog haben wir schon viel darüber geschrieben, wie sich [Peakboard und SAP](/de/sap/) verbinden lassen. Dabei haben wir immer die eingebaute SAP-Integration von Peakboard genutzt, die auf dem RFC-Protokoll von SAP basiert. In mehr als 95 % aller Fälle ist das die beste Wahl für eine perfekte, reibungslose und schnelle SAP-Anbindung.
 
 Es gibt aber Situationen, in denen es sinnvoll ist, OData statt RFC zu verwenden. Zum Beispiel, wenn OData der Unternehmensstandard ist und externe Systeme keine direkte SAP-Verbindung aufbauen dürfen.
 
@@ -36,7 +39,7 @@ Der folgende Screenshot zeigt zwei Entitäten unseres Beispiel-Services.
 * Die eine stellt die Tabelle `SFLIGHT` bereit.
 * Die andere basiert auf der RFC-Funktion `Z_PB_DELIVERY_MONITOR`, die die Tabelle `T_DELIVERIES` enthält.
 
-Die internen Details von `Z_PB_DELIVERY_MONITOR` haben wir in [Den perfekten RFC-Funktionsbaustein für Peakboard bauen](/de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html) besprochen.
+Die internen Details von `Z_PB_DELIVERY_MONITOR` haben wir in [Den perfekten RFC-Funktionsbaustein für Peakboard bauen](/de/sap/rfc-funktionsbaustein/) besprochen.
 
 Unten links sind die Operationen zu sehen, die auf ein Entity Set angewendet werden können. Zum Abfragen von Daten (unser Hauptzweck) ist das die Operation `GetEntitySet`.
 

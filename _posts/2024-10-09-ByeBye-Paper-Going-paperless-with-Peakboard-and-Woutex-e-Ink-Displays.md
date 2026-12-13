@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: WoutexDemoboard.pbmx
     url: /assets/2024-10-09/WoutexDemoboard.pbmx
+redirect_from:
+  - /ByeBye-Paper-Going-paperless-with-Peakboard-and-Woutex-e-Ink-Displays.html
+permalink: /sap/woutex/
 ---
 Peakboard applications are often used in paperless environments. But what if a piece of paper is necessary to identify a pallet, a package, or a warehouse bin? One answer is to use a paperless e-ink display.
 
@@ -21,7 +24,7 @@ Most Woutex e-ink displays have a low-energy architecture. This means the batter
 
 ## Get data from SAP
 
-We've discussed [SAP connectivity](https://how-to-dismantle-a-peakboard-box.com/category/sap) many times in this blog. For our dashboard, we let the user provide a delivery number (for example, by scanning a barcode). The delivery data is then queried from SAP with the push of a button.
+We've discussed [SAP connectivity](https://how-to-dismantle-a-peakboard-box.com/sap/) many times in this blog. For our dashboard, we let the user provide a delivery number (for example, by scanning a barcode). The delivery data is then queried from SAP with the push of a button.
 
 ![image](/assets/2024-10-09/020.png)
 
@@ -29,7 +32,7 @@ The following is the LUA code that gets the data from SAP. It reads two tables:
 1. It reads LIKP, the delivery header data, with the given delivery number.
 2. It reads KNA1, which contains customer master data, with the customer number from the first table query.
 
-The resulting columns, like customer number, shipping point, weight, and customer name, are written to the text boxes on the screen. For more details on Lua and SAP, see our article on [integrating LUA scripting with SAP](https://how-to-dismantle-a-peakboard-box.com/SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html).
+The resulting columns, like customer number, shipping point, weight, and customer name, are written to the text boxes on the screen. For more details on Lua and SAP, see our article on [integrating LUA scripting with SAP](https://how-to-dismantle-a-peakboard-box.com/sap/lua-scripting/).
 
 {% highlight lua %}
 local vals = {}

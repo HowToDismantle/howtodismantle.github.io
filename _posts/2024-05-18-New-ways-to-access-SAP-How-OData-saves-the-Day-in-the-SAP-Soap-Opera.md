@@ -10,14 +10,17 @@ read_more_links:
   - name: Creating a simple OData service in SAP
     url: https://community.sap.com/t5/technology-blogs-by-members/introduction-to-odata-and-how-to-implement-them-in-abap/ba-p/13474383
   - name: More fancy SAP articles
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+    url: https://how-to-dismantle-a-peakboard-box.com/sap/
   - name: How to build the Z_PB_DELIVERY_MONITOR function
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
 downloads:
   - name: SAPOdata.pbmx
     url: /assets/2024-05-18/SAPOdata.pbmx
+redirect_from:
+  - /New-ways-to-access-SAP-How-OData-saves-the-Day-in-the-SAP-Soap-Opera.html
+permalink: /sap/sap-odata/
 ---
-In this blog, we've talked a lot about how to connect [Peakboard and SAP](https://how-to-dismantle-a-peakboard-box.com/category/sap). We've always used Peakboard's built-in SAP integration, which is based on SAP's RFC protocol. In more than 95% of all cases, this is the best choice for a perfect, smooth, and fast SAP connection.
+In this blog, we've talked a lot about how to connect [Peakboard and SAP](https://how-to-dismantle-a-peakboard-box.com/sap/). We've always used Peakboard's built-in SAP integration, which is based on SAP's RFC protocol. In more than 95% of all cases, this is the best choice for a perfect, smooth, and fast SAP connection.
 
 However, there are times when it makes sense to use OData instead of RFC. For example, it makes sense to use OData if the company standard is to use Odata, and if external systems are not allowed to use a direct SAP connection. 
 
@@ -36,7 +39,7 @@ The following screenshot shows two entities of our example service.
 * One exposes the `SFLIGHT` table.
 * The other is based on the RFC function `Z_PB_DELIVERY_MONITOR`, which has the table `T_DELIVERIES`.
 
-We've discussed the internal details of `Z_PB_DELIVERY_MONITOR` in [How to build a perfect RFC function module to use in Peakboard](/SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html).
+We've discussed the internal details of `Z_PB_DELIVERY_MONITOR` in [How to build a perfect RFC function module to use in Peakboard](/sap/rfc-function-module/).
 
 In the bottom-left corner, you can see the operations that can be applied on an entity set. To query data (which is our main purpose), the operation is `GetEntitySet`.
 

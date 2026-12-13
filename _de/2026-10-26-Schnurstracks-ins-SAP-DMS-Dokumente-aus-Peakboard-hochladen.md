@@ -1,23 +1,26 @@
 ---
 title: Schnurstracks ins SAP DMS - Dokumente aus Peakboard hochladen
 date: 2026-10-26 00:00:00 +0000
-en_url: /Straight-into-the-SAP-DMS-Uploading-Documents-from-Peakboard.html
+en_url: /sap/sap-dms-upload/
 tags: sap usecase
 image: /assets/2026-10-26/title.png
 image_header: /assets/2026-10-26/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: /category/sap
+  - name: Artikel rund um SAP
+    url: /de/sap/
   - name: Schnurstracks aus dem SAP DMS - Dokumente nach Peakboard holen
-    url: /de/Schnurstracks-aus-dem-SAP-DMS-Dokumente-nach-Peakboard-holen.html
+    url: /de/sap/sap-dms/
 downloads:
   - name: Z_PB_DOC_CREATE_BASE64.abap
     url: /assets/2026-10-26/Z_PB_DOC_CREATE_BASE64.abap
   - name: SAPDMSUpload.pbmx
     url: /assets/2026-10-26/SAPDMSUpload.pbmx
+redirect_from:
+  - /de/Schnurstracks-ins-SAP-DMS-Dokumente-aus-Peakboard-hochladen.html
+permalink: /de/sap/sap-dms-upload/
 ---
-In unserem [letzten Artikel zum SAP DMS](/de/Schnurstracks-aus-dem-SAP-DMS-Dokumente-nach-Peakboard-holen.html) haben wir technische Zeichnungen aus dem SAP Document Management System geholt und auf einen Shopfloor-Bildschirm gebracht. Damit ist die lesende Seite abgedeckt: Der Werker sieht die aktuelle, freigegebene Zeichnung zu dem Teil, das vor ihm liegt.
+In unserem [letzten Artikel zum SAP DMS](/de/sap/sap-dms/) haben wir technische Zeichnungen aus dem SAP Document Management System geholt und auf einen Shopfloor-Bildschirm gebracht. Damit ist die lesende Seite abgedeckt: Der Werker sieht die aktuelle, freigegebene Zeichnung zu dem Teil, das vor ihm liegt.
 
 Aber auch auf dem Shopfloor entstehen Dokumente. Ein Qualitätsprüfer fotografiert ein Teil, das eine Prüfung bestanden hat oder durchgefallen ist, ein Werker scannt ein unterschriebenes Prüfblatt, oder eine Station erzeugt am Ende einer Charge einen kleinen Bericht. All das gehört ins SAP, verknüpft mit dem Material, das es beschreibt, damit jeder, der sich dieses Material später ansieht, die Dokumente direkt neben der Zeichnung findet.
 
@@ -183,7 +186,7 @@ Der Rest ist Stringverarbeitung. Die Schleife schneidet den String in Stücke zu
 Wir starten die Vorschau, geben eine Materialnummer ein und tippen auf **UPLOAD IMAGE**. Nach einem Moment zeigt die Anwendung die Nummer des neuen Dokuments, die Statusmeldung von SAP, den Dateinamen und die Größe an. Unser 36 KB großes Foto ist in 193 Stücken nach SAP gereist und mit exakt 36.776 Bytes angekommen, der Größe der Originaldatei.
 ![Die Peakboard-Anwendung nach dem erfolgreichen Upload des Prüffotos zum Material R-1340](/assets/2026-10-26/peakboard-upload-app-result.png)
 
-Um das Ergebnis auf der SAP-Seite zu sehen, öffnen wir das Dokument in `CV03N` oder starten die Anwendung aus unserem [letzten Artikel](/de/Schnurstracks-aus-dem-SAP-DMS-Dokumente-nach-Peakboard-holen.html) mit derselben Materialnummer: Sie lädt das Foto herunter, das wir gerade hochgeladen haben. Die Dokumentnummer kommt im internen SAP-Format mit führenden Nullen zurück, genau wie im Download-Artikel.
+Um das Ergebnis auf der SAP-Seite zu sehen, öffnen wir das Dokument in `CV03N` oder starten die Anwendung aus unserem [letzten Artikel](/de/sap/sap-dms/) mit derselben Materialnummer: Sie lädt das Foto herunter, das wir gerade hochgeladen haben. Die Dokumentnummer kommt im internen SAP-Format mit führenden Nullen zurück, genau wie im Download-Artikel.
 
 ## Zusammenfassung
 

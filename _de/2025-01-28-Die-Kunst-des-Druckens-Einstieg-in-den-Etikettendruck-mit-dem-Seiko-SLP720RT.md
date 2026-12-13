@@ -18,7 +18,7 @@ downloads:
   - name: ESCPOSPrinter.pbmx
     url: /assets/2025-01-28/ESCPOSPrinter.pbmx
 ---
-In industriellen Anwendungen sind Peakboard Boxen häufig mit anderen Geräten verbunden. Das gilt für große Fertigungsmaschinen und Förderanlagen, aber auch für kleinere Geräte wie Drucker. Wir haben bereits gezeigt, wie sich Peakboard mit [E-Ink-Displays](/de/Tschuess-Papier-Papierlos-mit-Peakboard-SAP-und-Woutex-E-Ink-Displays.html) einsetzen lässt, doch in modernen Logistikprozessen finden sich nach wie vor oft gedruckte Anhänger, Papiere und Etiketten. Im heutigen Artikel geht es darum, wie wir einen Etikettendrucker in Peakboard einbinden.
+In industriellen Anwendungen sind Peakboard Boxen häufig mit anderen Geräten verbunden. Das gilt für große Fertigungsmaschinen und Förderanlagen, aber auch für kleinere Geräte wie Drucker. Wir haben bereits gezeigt, wie sich Peakboard mit [E-Ink-Displays](/de/sap/woutex/) einsetzen lässt, doch in modernen Logistikprozessen finden sich nach wie vor oft gedruckte Anhänger, Papiere und Etiketten. Im heutigen Artikel geht es darum, wie wir einen Etikettendrucker in Peakboard einbinden.
 
 Für unser Beispiel verwenden wir einen SLP720RT-Drucker von Seiko. Peakboard basiert auf Microsoft Windows, daher läge es nahe, für die Kommunikation mit dem Drucker einen Windows-Treiber zu verwenden. Das tun wir aber aus Performancegründen nicht. Reaktionsschnelligkeit ist bei jeder Mensch-Maschine-Interaktion entscheidend. Unsere Peakboard-Anwendung kommuniziert daher direkt über eine TCP/IP-Verbindung mit dem Drucker. Das ist mit Abstand der schnellste Kommunikationsweg.
 

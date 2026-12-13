@@ -6,23 +6,26 @@ tags: sap
 image: /assets/2024-01-03/title.png
 read_more_links:
   - name: Dismantle SAP Production - How to determine workplace capacity
-    url: /Dismantle-SAP-Production-How-to-determine-workplace-capacity.html
+    url: /sap/work-center-capacity/
   - name: How to make the SAP system fit for report execution
-    url: /How-to-make-the-SAP-system-fit-for-report-execution.html
+    url: /sap/report-execution/
   - name: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
     url: /sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPWorkplaceOperations.pbmx
     url: /assets/2024-01-03/SAPWorkplaceOperations.pbmx
+redirect_from:
+  - /Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html
+permalink: /sap/coois/
 ---
 
-In another article, we discussed [how to get the capacity of a workplace](/Dismantle-SAP-Production-How-to-determine-workplace-capacity.html). This article covers a common way to list or process the work orders of a workplace.
+In another article, we discussed [how to get the capacity of a workplace](/sap/work-center-capacity/). This article covers a common way to list or process the work orders of a workplace.
 
 We will use the data from a transaction COOIS to get the work orders. Technically, we are executing the report behind the COOIS transaction. This report is called `PPIO_ENTRY`.
 
 If you don't know how to find the name of the report from the transaction name, just call the transaction and go to the menu system -> status and find the text field for `program`. That's the report name. If you do this for a COOIS transaction, you will find `PPIO_ENTRY`.
 
-To execute a report in Peakboard, you need to do a small installation on the SAP side to get it working. All the details are explained in [this article](/How-to-make-the-SAP-system-fit-for-report-execution.html).
+To execute a report in Peakboard, you need to do a small installation on the SAP side to get it working. All the details are explained in [this article](/sap/report-execution/).
 
 ## Understanding COOIS
 

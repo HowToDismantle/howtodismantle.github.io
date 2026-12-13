@@ -6,16 +6,19 @@ tags: sap lua
 image: /assets/2024-03-31/title.png
 read_more_links:
   - name: More fancy SAP articles
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+    url: https://how-to-dismantle-a-peakboard-box.com/sap/
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
   - name: Expect the Unexpected - How to handle SAP exceptions in LUA scripting
-    url: /Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html
+    url: /sap/exception-handling-lua/
 downloads:
   - name: SAPBAPICallsInScripting.pbmx
     url: /assets/2024-03-31/SAPBAPICallsInScripting.pbmx
+redirect_from:
+  - /SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html
+permalink: /sap/lua-scripting/
 ---
-Because SAP is one of the top 3 systems used with Peakboard, there are already [a lot of SAP articles](https://how-to-dismantle-a-peakboard-box.com/category/sap) available on this blog. But those articles cover how to access SAP for reading and writing from a data source.
+Because SAP is one of the top 3 systems used with Peakboard, there are already [a lot of SAP articles](https://how-to-dismantle-a-peakboard-box.com/sap/) available on this blog. But those articles cover how to access SAP for reading and writing from a data source.
 
 In this article, we will learn how to make sophisticated SAP calls directly from a LUA script, without creating a data source.
 

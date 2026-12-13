@@ -1,21 +1,24 @@
 ---
 title: Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden
 date: 2024-03-31 12:00:00 +0200
-en_url: /SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html
+en_url: /sap/lua-scripting/
 tags: sap lua
 image: /assets/2024-03-31/title.png
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+  - name: Artikel rund um SAP
+    url: https://how-to-dismantle-a-peakboard-box.com/de/sap/
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
   - name: Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln
-    url: /de/Erstens-kommt-es-anders-SAP-Exceptions-in-Lua-Skripten-behandeln.html
+    url: /de/sap/fehlerbehandlung-lua/
 downloads:
   - name: SAPBAPICallsInScripting.pbmx
     url: /assets/2024-03-31/SAPBAPICallsInScripting.pbmx
+redirect_from:
+  - /de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html
+permalink: /de/sap/lua-scripting/
 ---
-Da SAP zu den drei Systemen gehört, die am häufigsten zusammen mit Peakboard eingesetzt werden, gibt es auf diesem Blog bereits [viele SAP-Artikel](/category/sap). Diese Artikel behandeln aber den lesenden und schreibenden Zugriff auf SAP über eine Datenquelle.
+Da SAP zu den drei Systemen gehört, die am häufigsten zusammen mit Peakboard eingesetzt werden, gibt es auf diesem Blog bereits [viele SAP-Artikel](/de/sap/). Diese Artikel behandeln aber den lesenden und schreibenden Zugriff auf SAP über eine Datenquelle.
 
 In diesem Artikel sehen wir uns an, wie wir anspruchsvolle SAP-Aufrufe direkt aus einem Lua-Skript heraus absetzen, ganz ohne Datenquelle.
 

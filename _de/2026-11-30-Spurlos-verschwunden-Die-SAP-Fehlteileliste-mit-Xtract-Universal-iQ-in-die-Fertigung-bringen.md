@@ -1,21 +1,24 @@
 ---
 title: Spurlos verschwunden - Die SAP-Fehlteileliste mit Xtract Universal.iQ in die Fertigung bringen
 date: 2026-11-30 00:00:00 +0000
-en_url: /Missing-in-Action-Bringing-the-SAP-Missing-Parts-List-to-the-Shop-Floor-with-Xtract-Universal-iQ.html
+en_url: /sap/missing-parts-list/
 tags: sap usecase
 image: /assets/2026-11-30/title.jpg
 image_header: /assets/2026-11-30/title.jpg
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: /category/sap
+  - name: Artikel rund um SAP
+    url: /de/sap/
   - name: Das SAP-System fit für die Ausführung von Reports machen
-    url: /de/Das-SAP-System-fit-fuer-die-Ausfuehrung-von-Reports-machen.html
+    url: /de/sap/reports-ausfuehren/
   - name: Die Schleusentore öffnen sich - Peakboard Hub lernt, MCP zu sprechen
     url: /de/Die-Schleusentore-oeffnen-sich-Peakboard-Hub-lernt-MCP-zu-sprechen.html
 downloads:
   - name: SAPMissingParts.pbmx
     url: /assets/2026-11-30/SAPMissingParts.pbmx
+redirect_from:
+  - /de/Spurlos-verschwunden-Die-SAP-Fehlteileliste-mit-Xtract-Universal-iQ-in-die-Fertigung-bringen.html
+permalink: /de/sap/fehlteilliste/
 ---
 Peakboard bringt hervorragende SAP-Fähigkeiten mit. Die eingebaute SAP-Datenquelle ruft RFC-Funktionsbausteine und BAPIs auf, liest Tabellen, führt Queries aus und startet sogar ABAP-Reports, und all das haben wir in diesem Blog schon oft genutzt. Warum sollten wir also ein weiteres Produkt zwischen Peakboard und SAP schalten?
 
@@ -43,7 +46,7 @@ Das Ergebnis ist eine Liste mit einer Zeile pro fehlender Komponente. In unserem
 In XIQ wird jedes Stück SAP-Daten als **Service** veröffentlicht. Ein Service hat eine Quelle (die SAP-Verbindung), einen Typ und ein Ziel. Für unseren Anwendungsfall legen wir einen neuen Service namens `MissingParts` mit dem Typ **Report** und dem Ziel **http-json** an, sodass das Ergebnis als JSON über HTTP verfügbar ist. Mit dem Button **Select Report** suchen wir nach `PPCMP000` und wählen ihn aus.
 ![Report-Service MissingParts in Xtract Universal.iQ mit dem ABAP-Report PPCMP000](/assets/2026-11-30/xiq-missingparts-report.jpg)
 
-Wie die Report-Unterstützung von Peakboard selbst stützt sich auch der Report-Service auf einen kleinen Hilfs-Funktionsbaustein in SAP, der den Report in einem Hintergrundjob ausführt und den Spool abholt. Falls er noch nicht installiert ist, beschreibt [dieser Artikel](/de/Das-SAP-System-fit-fuer-die-Ausfuehrung-von-Reports-machen.html), wie das geht.
+Wie die Report-Unterstützung von Peakboard selbst stützt sich auch der Report-Service auf einen kleinen Hilfs-Funktionsbaustein in SAP, der den Report in einem Hintergrundjob ausführt und den Spool abholt. Falls er noch nicht installiert ist, beschreibt [dieser Artikel](/de/sap/reports-ausfuehren/), wie das geht.
 
 Jetzt wird es spannend. Ein Listenreport ist nur Text, also muss XIQ wissen, wo eine Spalte endet und die nächste beginnt. Der Button **Detect Columns** führt den Report einmal aus und leitet die Spalten aus dem Listenkopf ab, samt Namen und Längen. Zusätzlich sagen wir XIQ, dass es die ersten drei Zeilen (die Trennlinie, den Spaltenkopf und die Zeile darunter) und die letzte Zeile (die abschließende Trennlinie) überspringen soll. Übrig bleiben die reinen Datenzeilen.
 ![Ausgabezeilen und Ausgabespalten des Report-Service in Xtract Universal.iQ](/assets/2026-11-30/xiq-missingparts-rows-columns.jpg)

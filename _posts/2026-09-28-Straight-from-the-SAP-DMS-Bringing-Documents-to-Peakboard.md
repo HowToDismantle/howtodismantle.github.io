@@ -8,12 +8,15 @@ image_header: /assets/2026-09-28/title.png
 bg_alternative: true
 read_more_links:
   - name: SAP-related articles
-    url: /category/sap
+    url: /sap/
 downloads:
   - name: Z_PB_DOC_GET_BASE64.abap
     url: /assets/2026-09-28/Z_PB_DOC_GET_BASE64.abap
   - name: SAPTechnicalDrawingWithpdf.pbmx
     url: /assets/2026-09-28/SAPTechnicalDrawingWithpdf.pbmx
+redirect_from:
+  - /Straight-from-the-SAP-DMS-Bringing-Documents-to-Peakboard.html
+permalink: /sap/sap-dms/
 ---
 SAP doesn't just store master data and transactions; it also manages documents through its Document Management System (DMS). These documents are often technical drawings, but they can just as easily be work instructions, assembly guides, inspection sheets, or quality certificates. Each one is linked to the business objects it belongs to, such as a material or an order, so the right paperwork is always attached to the right part.
 

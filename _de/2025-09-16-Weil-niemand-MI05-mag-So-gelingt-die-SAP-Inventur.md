@@ -1,21 +1,24 @@
 ---
 title: Weil niemand MI05 mag - So gelingt die SAP-Inventur
 date: 2025-09-16 03:00:00 +0000
-en_url: /Because-Nobody-Loves-MI05-How-to-handle-SAP-Inventory.html
+en_url: /sap/mi05/
 tags: sap usecase
 image: /assets/2025-09-16/title.png
 image_header: /assets/2025-09-16/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: /category/sap
+  - name: Artikel rund um SAP
+    url: /de/sap/
 downloads:
   - name: SAPInventory.pbmx
     url: /assets/2025-09-16/SAPInventory.pbmx
+redirect_from:
+  - /de/Weil-niemand-MI05-mag-So-gelingt-die-SAP-Inventur.html
+permalink: /de/sap/mi05/
 ---
 
 
-Auf diesem Blog haben wir schon viele verschiedene Wege gezeigt, [SAP mit Peakboard zu integrieren](/category/sap). In diesem Artikel sehen wir uns die [Inventurkomponente](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/1e61bd534f22b44ce10000000a174cb4.html) von SAP an. Mit ihr zählen Lagermitarbeiter die Bestände körperlich und erfassen die Zahlen anschließend in SAP.
+Auf diesem Blog haben wir schon viele verschiedene Wege gezeigt, [SAP mit Peakboard zu integrieren](/de/sap/). In diesem Artikel sehen wir uns die [Inventurkomponente](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/1e61bd534f22b44ce10000000a174cb4.html) von SAP an. Mit ihr zählen Lagermitarbeiter die Bestände körperlich und erfassen die Zahlen anschließend in SAP.
 
 Früher mussten die Werker für die Inventurzählung Papierlisten mit sich herumtragen. Und sobald sie mit dem Zählen fertig waren, mussten sie die Zahlen von Hand in SAP eintippen. Mit Peakboard können wir dagegen eine moderne, tabletbasierte Anwendung bauen, die die Zählergebnisse direkt in SAP erfasst. So läuft der gesamte Ablauf papierlos und deutlich schlanker.
 

@@ -10,7 +10,7 @@ read_more_links:
   - name: Artikel rund um Lua (Englisch)
     url: https://how-to-dismantle-a-peakboard-box.com/category/lua
   - name: Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln
-    url: /de/Erstens-kommt-es-anders-SAP-Exceptions-in-Lua-Skripten-behandeln.html
+    url: /de/sap/fehlerbehandlung-lua/
   - name: Lua-Dokumentation - Fehlerbehandlung und Exceptions (Englisch)
     url: https://www.lua.org/pil/8.4.html
 downloads:
@@ -23,7 +23,7 @@ Oft kommt es anders, als wir erwarten, und Dinge gehen unvorhergesehen kaputt - 
 
 Wenn Code abbricht, sagen wir, dass eine Exception auftritt. Rechnet das Programm damit, kann es die Exception "abfangen" und entsprechend reagieren. Es kann dem Benutzer zum Beispiel eine Fehlermeldung anzeigen oder die Aktion wiederholen, die die Exception ausgelöst hat.
 
-Vor ein paar Monaten haben wir uns die [Exception-Behandlung im SAP-Kontext](/de/Erstens-kommt-es-anders-SAP-Exceptions-in-Lua-Skripten-behandeln.html) angesehen. In diesem Artikel geht es um die Exception-Behandlung in Lua.
+Vor ein paar Monaten haben wir uns die [Exception-Behandlung im SAP-Kontext](/de/sap/fehlerbehandlung-lua/) angesehen. In diesem Artikel geht es um die Exception-Behandlung in Lua.
 
 ## Exceptions in Lua-Code
 

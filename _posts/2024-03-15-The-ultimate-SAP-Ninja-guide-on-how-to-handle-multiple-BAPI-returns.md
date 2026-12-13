@@ -8,17 +8,20 @@ read_more_links:
   - name: Questions? Please post in reddit
     url: https://www.reddit.com/r/Peakboard/comments/1bksdhn/how_to_handle_multiple_returns_values_in_sap/
   - name: More fancy SAP articles
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+    url: https://how-to-dismantle-a-peakboard-box.com/sap/
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
   - name: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
     url: /sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPSuperSophisticatedBAPICalls.pbmx
     url: /assets/2024-03-15/SAPSuperSophisticatedBAPICalls.pbmx
+redirect_from:
+  - /The-ultimate-SAP-Ninja-guide-on-how-to-handle-multiple-BAPI-returns.html
+permalink: /sap/bapi-return/
 ---
 
-In an earlier article, we discussed [how to build an ideal SAP RFC function modules to be connected to Peakboard](/SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html). The basic idea is that the RFC has multiple scalar input parameters, and it returns a single table with the payload. This architecture serves the Peakboard side perfectly, because every data source's output is exactly one table. However, that's often not how it works in the real world.
+In an earlier article, we discussed [how to build an ideal SAP RFC function modules to be connected to Peakboard](/sap/rfc-function-module/). The basic idea is that the RFC has multiple scalar input parameters, and it returns a single table with the payload. This architecture serves the Peakboard side perfectly, because every data source's output is exactly one table. However, that's often not how it works in the real world.
 
 In the real world, we often have to deal with function modules that don't fit into that structure. This is especially true for SAP standard BAPIs. The actual payload is often returned in multiple tables, or in multiple scalar, non-table-like data structures. This article explains how to deal with that situation in Peakboard.
 

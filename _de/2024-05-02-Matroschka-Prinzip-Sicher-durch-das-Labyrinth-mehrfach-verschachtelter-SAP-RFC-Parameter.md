@@ -1,19 +1,22 @@
 ---
 title: Matroschka-Prinzip - Sicher durch das Labyrinth mehrfach verschachtelter SAP-RFC-Parameter
 date: 2024-05-02 01:00:00 +0200
-en_url: /Matryoshka-Dolls-Surviving-SAPs-Multi-Nested-Parameters-Maze.html
+en_url: /sap/nested-rfc-parameters/
 tags: sap
 image: /assets/2024-05-02/title.png
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+  - name: Artikel rund um SAP
+    url: https://how-to-dismantle-a-peakboard-box.com/de/sap/
   - name: Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden
-    url: /de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html
+    url: /de/sap/lua-scripting/
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
     url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPMultinestedTables.pbmx
     url: /assets/2024-05-02/SAPMultinestedTables.pbmx
+redirect_from:
+  - /de/Matroschka-Prinzip-Sicher-durch-das-Labyrinth-mehrfach-verschachtelter-SAP-RFC-Parameter.html
+permalink: /de/sap/verschachtelte-rfc-parameter/
 ---
 In den 90ern war der Aufruf von SAP-RFC-Funktionsbausteinen noch ziemlich überschaubar. Es gab Import-, Export- und Tabellenparameter. Import- und Exportparameter waren entweder skalar oder strukturiert - und damit war die Sache erledigt.
 

@@ -1,21 +1,24 @@
 ---
 title: Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln
 date: 2024-04-16 00:00:00 +0200
-en_url: /Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html
+en_url: /sap/exception-handling-lua/
 tags: sap lua
 image: /assets/2024-04-16/title.png
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+  - name: Artikel rund um SAP
+    url: https://how-to-dismantle-a-peakboard-box.com/de/sap/
   - name: Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden
-    url: /de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html
+    url: /de/sap/lua-scripting/
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
     url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPExeptionHandling.pbmx
     url: /assets/2024-04-16/SAPExeptionHandling.pbmx
+redirect_from:
+  - /de/Erstens-kommt-es-anders-SAP-Exceptions-in-Lua-Skripten-behandeln.html
+permalink: /de/sap/fehlerbehandlung-lua/
 ---
-Wer diesen Blog liest, weiß: Es gibt hier [jede Menge Artikel über SAP](/category/sap). Der letzte war [Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden](/de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html). In diesem Artikel fehlte allerdings noch etwas, das wir jetzt nachholen.
+Wer diesen Blog liest, weiß: Es gibt hier [jede Menge Artikel über SAP](/de/sap/). Der letzte war [Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden](/de/sap/lua-scripting/). In diesem Artikel fehlte allerdings noch etwas, das wir jetzt nachholen.
 
 Hier sehen wir uns an, wie wir ABAP-Exceptions behandeln, wenn wir aus Peakboard heraus RFC-Funktionsbausteine oder BAPIs in SAP aufrufen.
 

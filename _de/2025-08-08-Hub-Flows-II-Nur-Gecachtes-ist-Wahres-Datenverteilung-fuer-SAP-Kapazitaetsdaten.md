@@ -33,7 +33,7 @@ Nachdem die Motivation hinter diesem Beispiel klar ist, sehen wir uns an, wie es
 
 Zuerst müssen wir die benötigten Daten in unserem ERP-System (SAP) zusammenstellen. In diesem Beispiel brauchen wir Kapazitätsdaten der Arbeitsplätze.
 
-Der wichtigste Weg, an Kapazitätsdaten von Arbeitsplätzen zu kommen, ist die bekannte Transaktion `COOIS`. Wer eine Auffrischung braucht: Wir haben einen [Artikel zu `COOIS`](/de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html). Die folgenden Screenshots zeigen das Selektionsbild und die Ausgabe im SAP GUI. Unsere Selektion (Layout und Werk) speichern wir in einer Variante, die wir später verwenden können.
+Der wichtigste Weg, an Kapazitätsdaten von Arbeitsplätzen zu kommen, ist die bekannte Transaktion `COOIS`. Wer eine Auffrischung braucht: Wir haben einen [Artikel zu `COOIS`](/de/sap/coois/). Die folgenden Screenshots zeigen das Selektionsbild und die Ausgabe im SAP GUI. Unsere Selektion (Layout und Werk) speichern wir in einer Variante, die wir später verwenden können.
 
 ![Selektionsbild der Transaktion COOIS im SAP GUI](/assets/2025-08-08/010.png)
 

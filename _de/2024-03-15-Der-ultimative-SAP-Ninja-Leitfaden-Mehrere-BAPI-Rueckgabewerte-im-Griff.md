@@ -1,24 +1,27 @@
 ---
 title: Der ultimative SAP-Ninja-Leitfaden - Mehrere BAPI-Rückgabewerte im Griff
 date: 2024-03-15 12:00:00 +0200
-en_url: /The-ultimate-SAP-Ninja-guide-on-how-to-handle-multiple-BAPI-returns.html
+en_url: /sap/bapi-return/
 tags: sap
 image: /assets/2024-03-15/title.png
 read_more_links:
   - name: Fragen und Diskussion auf Reddit (Englisch)
     url: https://www.reddit.com/r/Peakboard/comments/1bksdhn/how_to_handle_multiple_returns_values_in_sap/
-  - name: Artikel rund um SAP (Englisch)
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+  - name: Artikel rund um SAP
+    url: https://how-to-dismantle-a-peakboard-box.com/de/sap/
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
     url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPSuperSophisticatedBAPICalls.pbmx
     url: /assets/2024-03-15/SAPSuperSophisticatedBAPICalls.pbmx
+redirect_from:
+  - /de/Der-ultimative-SAP-Ninja-Leitfaden-Mehrere-BAPI-Rueckgabewerte-im-Griff.html
+permalink: /de/sap/bapi-return/
 ---
 
-In einem früheren Artikel haben wir besprochen, [wie ein idealer SAP-RFC-Funktionsbaustein für die Anbindung an Peakboard aussieht](/de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html). Die Grundidee: Der RFC hat mehrere skalare Eingabeparameter und gibt eine einzige Tabelle mit den Nutzdaten zurück. Diese Architektur passt perfekt zur Peakboard-Seite, denn jede Datenquelle liefert genau eine Tabelle. In der Praxis sieht es allerdings oft anders aus.
+In einem früheren Artikel haben wir besprochen, [wie ein idealer SAP-RFC-Funktionsbaustein für die Anbindung an Peakboard aussieht](/de/sap/rfc-funktionsbaustein/). Die Grundidee: Der RFC hat mehrere skalare Eingabeparameter und gibt eine einzige Tabelle mit den Nutzdaten zurück. Diese Architektur passt perfekt zur Peakboard-Seite, denn jede Datenquelle liefert genau eine Tabelle. In der Praxis sieht es allerdings oft anders aus.
 
 In der Praxis haben wir es häufig mit Funktionsbausteinen zu tun, die nicht in diese Struktur passen. Das gilt besonders für die Standard-BAPIs von SAP. Die eigentlichen Nutzdaten kommen dort oft in mehreren Tabellen oder in mehreren skalaren, nicht tabellenartigen Datenstrukturen zurück. Dieser Artikel zeigt, wie wir in Peakboard mit dieser Situation umgehen.
 

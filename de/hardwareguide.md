@@ -52,7 +52,7 @@ In diesem Blog gibt es eine ganze Reihe von Artikeln über Hardware, die in Peak
 - [Barcode-Glück - Teil III - ProGlove und SAP zusammenbringen - Anwendungsfall Transportauftrag](/de/Barcode-Glueck-Teil-III-ProGlove-und-SAP-zusammenbringen-Anwendungsfall-Transportauftrag.html)
 ### E-Ink-Displays
 
-- [Tschüss, Papier - Papierlos mit Peakboard, SAP und Woutex E-Ink-Displays](/de/Tschuess-Papier-Papierlos-mit-Peakboard-SAP-und-Woutex-E-Ink-Displays.html)
+- [Tschüss, Papier - Papierlos mit Peakboard, SAP und Woutex E-Ink-Displays](/de/sap/woutex/)
 ### Captron Pick by Light
 
 - [Licht an - Schritt für Schritt zum Pick-by-Light-System mit Captron und Peakboard](/de/Licht-an-Schritt-fuer-Schritt-zum-Pick-by-Light-System-mit-Captron-und-Peakboard.html)

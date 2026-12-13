@@ -1,23 +1,26 @@
 ---
 title: Was die Katze angeschleppt hat - Zeiteinträge aus SAP CATS zurücklesen
 date: 2026-12-07 00:00:00 +0000
-en_url: /What-the-Cat-Dragged-In-Reading-time-entries-back-out-of-SAP-CATS.html
+en_url: /sap/sap-cats-read/
 tags: sap usecase
 image: /assets/2026-12-07/title.png
 image_header: /assets/2026-12-07/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: /category/sap
+  - name: Artikel rund um SAP
+    url: /de/sap/
   - name: Neun Leben, vierzig Stunden - Zeiteinträge in SAP CATS buchen
-    url: /de/Neun-Leben-vierzig-Stunden-Zeiteintraege-in-SAP-CATS-buchen.html
+    url: /de/sap/sap-cats/
   - name: Aus leer mach voll - SAP-Kanban-Ereignisse von einer Peakboard Box auslösen
-    url: /de/Aus-leer-mach-voll-SAP-Kanban-Ereignisse-von-einer-Peakboard-Box-ausloesen.html
+    url: /de/sap/sap-kanban/
 downloads:
   - name: SAPTimeSheetCATS.pbmx
     url: /assets/2026-12-07/SAPTimeSheetCATS.pbmx
+redirect_from:
+  - /de/Was-die-Katze-angeschleppt-hat-Zeiteintraege-aus-SAP-CATS-zuruecklesen.html
+permalink: /de/sap/sap-cats-auslesen/
 ---
-Im [letzten Artikel](/de/Neun-Leben-vierzig-Stunden-Zeiteintraege-in-SAP-CATS-buchen.html) haben wir ein Shopfloor-Terminal gebaut, das Stunden in die SAP Cross-Application Time Sheet (CATS) bucht. Drei Felder, ein Button, und die Zeit steht in CATS, mit der richtigen Kostenstelle und Leistungsart dahinter.
+Im [letzten Artikel](/de/sap/sap-cats/) haben wir ein Shopfloor-Terminal gebaut, das Stunden in die SAP Cross-Application Time Sheet (CATS) bucht. Drei Felder, ein Button, und die Zeit steht in CATS, mit der richtigen Kostenstelle und Leistungsart dahinter.
 
 Das ist die halbe Zeiterfassung. Die andere Hälfte ist die Frage, die jeder Werker stellt, sobald der Button gedrückt ist: *und was steht jetzt auf meinem Zeitblatt?* Ein Buchungsterminal, das Eingaben nur schluckt, ist ein Briefkasten. Die Leute vertrauen ihm viel mehr, wenn es zeigt, was angekommen ist - und sie bemerken ihre eigenen Fehler lange bevor der Vorgesetzte es tut. Das ist der eigentliche Gewinn.
 
@@ -185,4 +188,4 @@ Und die Warnung in der Statuszeile ist immer noch da: `W: Number of hours record
 
 Das Terminal beherrscht jetzt beide Richtungen über dieselbe Verbindung: Es schreibt Stunden über einen BAPI in CATS und liest sie über einen anderen wieder zurück, mit der Tabelle darunter als Ausweichweg, wenn die Ausgabe des BAPI mehr ist, als wir mitschleppen wollen.
 
-Der sinnvolle nächste Schritt ist weniger Code als Kontext. Sobald die Personalnummer von einem Ausweis statt von einer Tastatur kommt - wie am Ende des [Buchungsartikels](/de/Neun-Leben-vierzig-Stunden-Zeiteintraege-in-SAP-CATS-buchen.html) skizziert - ist die Listenkarte keine Bestätigung mehr, sondern eher ein persönliches Dashboard: Ausweis scannen, Woche sehen, Auftrag buchen, sehen, wie er ankommt. Niemand muss mehr einen PC suchen, um herauszufinden, ob die Stunden von gestern angekommen sind.
+Der sinnvolle nächste Schritt ist weniger Code als Kontext. Sobald die Personalnummer von einem Ausweis statt von einer Tastatur kommt - wie am Ende des [Buchungsartikels](/de/sap/sap-cats/) skizziert - ist die Listenkarte keine Bestätigung mehr, sondern eher ein persönliches Dashboard: Ausweis scannen, Woche sehen, Auftrag buchen, sehen, wie er ankommt. Niemand muss mehr einen PC suchen, um herauszufinden, ob die Stunden von gestern angekommen sind.

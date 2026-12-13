@@ -1,28 +1,31 @@
 ---
 title: SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen
 date: 2024-01-03 00:00:00 +0200
-en_url: /Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html
+en_url: /sap/coois/
 tags: sap
 image: /assets/2024-01-03/title.png
 read_more_links:
   - name: SAP-Fertigung zerlegt - Die Kapazität eines Arbeitsplatzes ermitteln
-    url: /de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html
+    url: /de/sap/arbeitsplatzkapazitaet/
   - name: Das SAP-System fit für die Ausführung von Reports machen
-    url: /de/Das-SAP-System-fit-fuer-die-Ausfuehrung-von-Reports-machen.html
+    url: /de/sap/reports-ausfuehren/
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
     url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPWorkplaceOperations.pbmx
     url: /assets/2024-01-03/SAPWorkplaceOperations.pbmx
+redirect_from:
+  - /de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html
+permalink: /de/sap/coois/
 ---
 
-In einem anderen Artikel ging es darum, [wie wir die Kapazität eines Arbeitsplatzes ermitteln](/de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html). Dieser Artikel behandelt einen gängigen Weg, die Aufträge eines Arbeitsplatzes aufzulisten oder zu verarbeiten.
+In einem anderen Artikel ging es darum, [wie wir die Kapazität eines Arbeitsplatzes ermitteln](/de/sap/arbeitsplatzkapazitaet/). Dieser Artikel behandelt einen gängigen Weg, die Aufträge eines Arbeitsplatzes aufzulisten oder zu verarbeiten.
 
 Um die Aufträge zu bekommen, verwenden wir die Daten der Transaktion COOIS. Technisch gesehen führen wir den Report aus, der hinter der Transaktion COOIS steckt. Dieser Report heißt `PPIO_ENTRY`.
 
 Vom Transaktionsnamen zum Namen des Reports kommen wir ganz einfach: Wir rufen die Transaktion auf, öffnen das Menü System -> Status und suchen das Textfeld `program`. Darin steht der Name des Reports. Bei der Transaktion COOIS steht dort `PPIO_ENTRY`.
 
-Damit sich ein Report in Peakboard ausführen lässt, ist eine kleine Installation auf der SAP-Seite nötig. Alle Details dazu stehen in [diesem Artikel](/de/Das-SAP-System-fit-fuer-die-Ausfuehrung-von-Reports-machen.html).
+Damit sich ein Report in Peakboard ausführen lässt, ist eine kleine Installation auf der SAP-Seite nötig. Alle Details dazu stehen in [diesem Artikel](/de/sap/reports-ausfuehren/).
 
 ## COOIS verstehen
 

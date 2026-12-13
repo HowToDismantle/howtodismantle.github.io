@@ -6,14 +6,17 @@ tags: sap
 image: /assets/2024-01-28/title.png
 read_more_links:
   - name: Dismantle SAP Production - How to determine workplace capacity
-    url: /Dismantle-SAP-Production-How-to-determine-workplace-capacity.html
+    url: /sap/work-center-capacity/
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
   - name: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
     url: /sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPProdOrderConfirmation.pbmx
     url: /assets/2024-01-28/SAPProdOrderConfirmation.pbmx
+redirect_from:
+  - /SAP-Production-Build-a-Production-Order-Confirmation-Terminal-with-no-code.html
+permalink: /sap/production-order-confirmation/
 ---
 
 Peakboard is often used with SAP in production environments. One of the most common use cases is building interactive terminals for confirming operations of production orders.

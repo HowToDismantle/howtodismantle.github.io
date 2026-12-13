@@ -8,7 +8,7 @@ image_landscape: /assets/2025-06-05/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Breaking the Ice - How SAP Integration Suite and Peakboard Hub Became Best Friends
-    url: /Breaking-the-Ice-How-SAP-Integration-Suite-and-Peakboard-Hub-Became-Best-Friends.html
+    url: /sap/sap-integration-suite/
   - name: Download CLoud Connector
     url: https://tools.hana.ondemand.com/#cloud
 downloads:
@@ -16,8 +16,11 @@ downloads:
     url: /assets/2025-06-05/Z_PB_DELIVERY_MONITOR.zip
   - name: SAPDeliveries.pbmx
     url: /assets/2025-06-05/SAPDeliveries.pbmx
+redirect_from:
+  - /Mission-RFC-Possible-Executing-Custom-Function-Modules-with-Integration-Flows.html
+permalink: /sap/custom-function-modules/
 ---
-A couple of weeks ago, we took introduced SAP BTP and the SAP Integration Suite. We explained how to [connect an integration flow to Peakboard Hub](/Breaking-the-Ice-How-SAP-Integration-Suite-and-Peakboard-Hub-Became-Best-Friends.html).
+A couple of weeks ago, we took introduced SAP BTP and the SAP Integration Suite. We explained how to [connect an integration flow to Peakboard Hub](/sap/sap-integration-suite/).
 In this article, we will explain how to build an integration flow that exposes a JSON endpoint that Peakboard can call.
 
 This integration flow calls an RFC function module in SAP. The SAP system is connected to BTP with a Cloud Connector. This setup is typical of a customer who has on-prem SAP systems, but would like to use BTP and the Integration Suite to communicate with the non-SAP programs (like a Peakboard application).

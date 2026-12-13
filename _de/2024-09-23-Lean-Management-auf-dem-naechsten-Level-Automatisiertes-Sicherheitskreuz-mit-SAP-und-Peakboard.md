@@ -1,19 +1,22 @@
 ---
 title: Lean Management auf dem nächsten Level - Automatisiertes Sicherheitskreuz mit SAP und Peakboard
 date: 2024-09-23 12:00:00 +0200
-en_url: /Enhancing-Lean-Management-Automated-Safety-Cross-Integration-via-SAP-and-Peakboard.html
+en_url: /sap/safety-cross/
 tags: sap
 image: /assets/2024-09-23/title.png
 read_more_links:
   - name: SAP im Turbomodus - 10 epische Anwendungsfälle und wie wir sie umsetzen
-    url: /de/SAP-im-Turbomodus-10-epische-Anwendungsfaelle-und-wie-wir-sie-umsetzen.html
+    url: /de/sap/anwendungsfaelle/
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
   - name: SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen
-    url: /de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html
+    url: /de/sap/coois/
 downloads:
   - name: SAPSafetyCross.pbmx
     url: /assets/2024-09-23/SAPSafetyCross.pbmx
+redirect_from:
+  - /de/Lean-Management-auf-dem-naechsten-Level-Automatisiertes-Sicherheitskreuz-mit-SAP-und-Peakboard.html
+permalink: /de/sap/safety-cross/
 ---
 Ein [Sicherheitskreuz (Safety Cross)](https://www.google.com/search?q=what+is+a+sfety+cross&rlz=1C1GEWG_deDE994DE994&oq=what+is+a+sfety+cross&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTILCAEQABgNGBMYgAQyCwgCEAAYDRgTGIAEMgsIAxAAGA0YExiABDILCAQQABgNGBMYgAQyCwgFEAAYDRgTGIAEMgsIBhAAGA0YExiABDILCAcQABgNGBMYgAQyCggIEAAYDRgTGB4yCggJEAAYExgWGB7SAQgzNDMwajBqNKgCALACAQ&sourceid=chrome&ie=UTF-8) ist eine der gängigsten Methoden, um Arbeitssicherheit in der Lean-Produktion sichtbar zu machen.
 

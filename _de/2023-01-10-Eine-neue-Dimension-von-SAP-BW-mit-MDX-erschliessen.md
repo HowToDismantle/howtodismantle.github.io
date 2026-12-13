@@ -1,7 +1,7 @@
 ---
 title: Eine neue Dimension von SAP BW mit MDX erschließen
 date: 2023-01-10 12:00:00 +0200
-en_url: /Accessing-a-new-dimension-of-SAP-BW-with-MDX.html
+en_url: /sap/sap-mdx/
 tags: sap
 image: /assets/2023-01-10/title.png
 read_more_links:
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: SAPMDX.pbmx
     url: /assets/2023-01-10/SAPMDX.pbmx
+redirect_from:
+  - /de/Eine-neue-Dimension-von-SAP-BW-mit-MDX-erschliessen.html
+permalink: /de/sap/sap-mdx/
 ---
 SAP Business Warehouse (BW) lässt sich als Modul im SAP-Produktportfolio betrachten, das für Analysen eingesetzt wird. Üblicherweise senden die Module der operativen Umgebung (z. B. FI für Finanzwesen oder MM für Materialwirtschaft) ihre Daten an das BW. Dort werden die Daten zu speziellen Reporting-Objekten wie InfoObjects, Cubes, DSOs usw. verarbeitet. Am Ende dieser Kette stehen Visualisierungswerkzeuge wie BusinessObjects (BO) oder auch einfach Excel, die auf diese BW-Objekte zugreifen.
 

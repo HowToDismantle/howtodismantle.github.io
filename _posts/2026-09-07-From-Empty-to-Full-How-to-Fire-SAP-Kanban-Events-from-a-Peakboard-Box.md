@@ -8,10 +8,13 @@ image_header: /assets/2026-09-07/title.png
 bg_alternative: true
 read_more_links:
   - name: SAP-related articles
-    url: /category/sap
+    url: /sap/
 downloads:
   - name: SAPKanban.pbmx
     url: /assets/2026-09-07/SAPKanban.pbmx
+redirect_from:
+  - /From-Empty-to-Full-How-to-Fire-SAP-Kanban-Events-from-a-Peakboard-Box.html
+permalink: /sap/sap-kanban/
 ---
 
 

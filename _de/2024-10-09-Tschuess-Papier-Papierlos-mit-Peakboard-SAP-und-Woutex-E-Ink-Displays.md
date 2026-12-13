@@ -1,7 +1,7 @@
 ---
 title: Tschüss, Papier - Papierlos mit Peakboard, SAP und Woutex E-Ink-Displays
 date: 2024-10-09 01:00:00 +0200
-en_url: /ByeBye-Paper-Going-paperless-with-Peakboard-and-Woutex-e-Ink-Displays.html
+en_url: /sap/woutex/
 tags: hardware sap
 image: /assets/2024-10-09/title.png
 read_more_links:
@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: WoutexDemoboard.pbmx
     url: /assets/2024-10-09/WoutexDemoboard.pbmx
+redirect_from:
+  - /de/Tschuess-Papier-Papierlos-mit-Peakboard-SAP-und-Woutex-E-Ink-Displays.html
+permalink: /de/sap/woutex/
 ---
 Peakboard-Anwendungen kommen häufig in papierlosen Umgebungen zum Einsatz. Was aber, wenn ein Stück Papier nötig ist, um eine Palette, ein Paket oder einen Lagerplatz zu kennzeichnen? Eine Antwort darauf ist ein papierloses E-Ink-Display.
 
@@ -21,7 +24,7 @@ Die meisten Woutex E-Ink-Displays sind auf geringen Energieverbrauch ausgelegt. 
 
 ## Daten aus SAP holen
 
-Über die [Anbindung an SAP](/category/sap) haben wir in diesem Blog schon oft geschrieben. Für unser Dashboard lassen wir den Benutzer eine Lieferungsnummer eingeben (zum Beispiel durch Scannen eines Barcodes). Per Knopfdruck werden die Lieferdaten dann aus SAP abgefragt.
+Über die [Anbindung an SAP](/de/sap/) haben wir in diesem Blog schon oft geschrieben. Für unser Dashboard lassen wir den Benutzer eine Lieferungsnummer eingeben (zum Beispiel durch Scannen eines Barcodes). Per Knopfdruck werden die Lieferdaten dann aus SAP abgefragt.
 
 ![Bildschirm mit Eingabefeld für die Lieferungsnummer und den Lieferdaten](/assets/2024-10-09/020.png)
 
@@ -29,7 +32,7 @@ Der folgende LUA-Code holt die Daten aus SAP. Er liest zwei Tabellen:
 1. LIKP, die Kopfdaten der Lieferung, mit der eingegebenen Lieferungsnummer.
 2. KNA1 mit den Kundenstammdaten, und zwar mit der Kundennummer aus der ersten Tabellenabfrage.
 
-Die resultierenden Spalten wie Kundennummer, Versandstelle, Gewicht und Kundenname werden in die Textfelder auf dem Bildschirm geschrieben. Mehr Details zu Lua und SAP gibt es in unserem Artikel zur [Integration von LUA-Skripten mit SAP](/de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html).
+Die resultierenden Spalten wie Kundennummer, Versandstelle, Gewicht und Kundenname werden in die Textfelder auf dem Bildschirm geschrieben. Mehr Details zu Lua und SAP gibt es in unserem Artikel zur [Integration von LUA-Skripten mit SAP](/de/sap/lua-scripting/).
 
 {% highlight lua %}
 local vals = {}

@@ -1,17 +1,20 @@
 ---
 title: Aus leer mach voll - SAP-Kanban-Ereignisse von einer Peakboard Box auslösen
 date: 2026-09-07 00:00:00 +0000
-en_url: /From-Empty-to-Full-How-to-Fire-SAP-Kanban-Events-from-a-Peakboard-Box.html
+en_url: /sap/sap-kanban/
 tags: sap usecase
 image: /assets/2026-09-07/title.png
 image_header: /assets/2026-09-07/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: /category/sap
+  - name: Artikel rund um SAP
+    url: /de/sap/
 downloads:
   - name: SAPKanban.pbmx
     url: /assets/2026-09-07/SAPKanban.pbmx
+redirect_from:
+  - /de/Aus-leer-mach-voll-SAP-Kanban-Ereignisse-von-einer-Peakboard-Box-ausloesen.html
+permalink: /de/sap/sap-kanban/
 ---
 
 

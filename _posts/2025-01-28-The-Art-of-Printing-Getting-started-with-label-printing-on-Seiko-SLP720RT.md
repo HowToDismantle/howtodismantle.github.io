@@ -18,7 +18,7 @@ downloads:
   - name: ESCPOSPrinter.pbmx
     url: /assets/2025-01-28/ESCPOSPrinter.pbmx
 ---
-In industrial applications, Peakboard Boxes are often connected to other devices. This is true for large manufacturing machines and conveyor systems, but also for smaller devices like printers. We've discussed how to use Peakboard with [e-ink displays](/ByeBye-Paper-Going-paperless-with-Peakboard-and-Woutex-e-Ink-Displays.html), but we often still find printed tags, papers, and labels in modern logistics processes. In today's article, we'll discuss how to integrate a label printer into Peakboard.
+In industrial applications, Peakboard Boxes are often connected to other devices. This is true for large manufacturing machines and conveyor systems, but also for smaller devices like printers. We've discussed how to use Peakboard with [e-ink displays](/sap/woutex/), but we often still find printed tags, papers, and labels in modern logistics processes. In today's article, we'll discuss how to integrate a label printer into Peakboard.
 
 For our example, we'll use a SLP720RT printer from Seiko. Peakboard is based on Microsoft Windows, so it seems obvious to use a Windows driver to communicate with the printer. But we don't do this, because of performance reasons. Responsiveness is critical in any human-machine interaction. So, our Peakboard application will instead communicate directly with the printer through a TCP/IP connection. This is by far the fastest way to communicate.
 

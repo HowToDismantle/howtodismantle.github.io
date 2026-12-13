@@ -1,14 +1,17 @@
 ---
 title: Einfacher Zugriff auf komplexe SAP-Daten - Spaß mit SAP Queries
 date: 2023-01-19 12:00:00 +0200
-en_url: /Easy-access-to-complex-SAP-data-or-how-to-have-fun-with-SAP-Queries.html
+en_url: /sap/sap-query/
 tags: sap
 image: /assets/2023-01-19/title.png
 read_more_links:
   - name: SAP Query-Reporting bei Amazon
     url: https://www.amazon.de/-/en/Stephan-Kaleske/dp/3836218402/ref=sr_1_1?crid=3EUFYNIDSOIH3&keywords=sap+query+reporting&qid=1690095229&sprefix=sap+query+reportin,aps,88&sr=8-1
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
+redirect_from:
+  - /de/Einfacher-Zugriff-auf-komplexe-SAP-Daten-Spass-mit-SAP-Queries.html
+permalink: /de/sap/sap-query/
 ---
 SAP Queries lassen sich als sehr frühe Form dessen betrachten, was wir heute Self-Service Business Intelligence nennen. In diesem Artikel sehen wir uns einige Grundlagen zu SAP Queries an und wie sie sich in Peakboard nutzen lassen.
 

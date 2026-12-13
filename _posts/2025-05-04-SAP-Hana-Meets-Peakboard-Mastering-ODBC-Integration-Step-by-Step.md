@@ -14,6 +14,9 @@ downloads:
     url: /assets/2025-05-04/SAPHanaTest.pbmx
   - name: warehousetable.txt
     url: /assets/2025-05-04/warehousetable.txt
+redirect_from:
+  - /SAP-Hana-Meets-Peakboard-Mastering-ODBC-Integration-Step-by-Step.html
+permalink: /sap/sap-hana-odbc/
 ---
 In 2011, SAP launched SAP Hana, a completely new type of database. It was designed to replace SQL Server, Oracle, and Informix as the database backend of choice for SAP systems. Now, more than a decade later, running SAP with anything other than Hana is almost unthinkable.
 

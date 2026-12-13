@@ -6,10 +6,13 @@ tags: sap
 image: /assets/2022-12-15/title.png
 read_more_links:
   - name: How to build a perfect RFC function module to be used in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
 downloads:
   - name: Z_XTRACT_IS_REMOTE_REPORT.txt
     url: /assets/2022-12-15/Z_XTRACT_IS_REMOTE_REPORT.txt
+redirect_from:
+  - /How-to-make-the-SAP-system-fit-for-report-execution.html
+permalink: /sap/report-execution/
 ---
 Peakboard supports a lot of different object types that you can access in SAP. Besides RFC function modules, queries, tables, and MDX commands, it is also possible to execute and process ABAP reports. In order to do so, it's necessary to install a small, generic function module in the SAP system. This article explains how to do this.
 

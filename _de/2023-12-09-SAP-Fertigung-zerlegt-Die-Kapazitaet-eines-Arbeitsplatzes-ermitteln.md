@@ -1,14 +1,14 @@
 ---
 title: SAP-Fertigung zerlegt - Die Kapazität eines Arbeitsplatzes ermitteln
 date: 2023-12-09 12:00:00 +0200
-en_url: /Dismantle-SAP-Production-How-to-determine-workplace-capacity.html
+en_url: /sap/work-center-capacity/
 tags: sap
 image: /assets/2023-12-09/title.png
 read_more_links:
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
   - name: SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen
-    url: /de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html
+    url: /de/sap/coois/
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
     url: /de/sap/bapi-prodord-get-detail/
 downloads:
@@ -16,6 +16,9 @@ downloads:
     url: /assets/2023-12-09/z_pb_get_workplace.txt
   - name: SAPWorkplaceCapacity.pbmx 
     url: /assets/2023-12-09/SAPWorkplaceCapacity.pbmx
+redirect_from:
+  - /de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html
+permalink: /de/sap/arbeitsplatzkapazitaet/
 ---
 
 Einer der fünf häufigsten Anwendungsfälle für Peakboard in der Produktion ist die Anzeige der aktuellen Aufträge, Vorgänge und der Auslastung eines oder mehrerer Arbeitsplätze.
@@ -28,7 +31,7 @@ Dieser Artikel zeigt, wie wir diesen Funktionsbaustein von außen zugänglich ma
 
 Ganz unten in diesem Artikel findet sich ein Link zum Download des hier verwendeten ABAP-Quellcodes. Die Namen, die in diesem Artikel verwendet werden, lassen sich natürlich beliebig anpassen. Wenn die Benennung an die Konventionen des eigenen Unternehmens angeglichen werden muss, ist das kein Problem. Der Code ist kurz und leicht verständlich.
 
-Noch ein Hinweis: Der RFC-Funktionsbaustein, den wir in diesem Artikel bauen, folgt den [Empfehlungen für einen idealen RFC-Baustein zur Verwendung in Peakboard](/de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html).
+Noch ein Hinweis: Der RFC-Funktionsbaustein, den wir in diesem Artikel bauen, folgt den [Empfehlungen für einen idealen RFC-Baustein zur Verwendung in Peakboard](/de/sap/rfc-funktionsbaustein/).
 
 
 ## Die Voraussetzungen auf der SAP-Seite schaffen

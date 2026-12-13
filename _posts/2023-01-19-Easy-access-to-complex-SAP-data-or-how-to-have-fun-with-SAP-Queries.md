@@ -8,7 +8,10 @@ read_more_links:
   - name: SAP Query-Reporting at Amazon
     url: https://www.amazon.de/-/en/Stephan-Kaleske/dp/3836218402/ref=sr_1_1?crid=3EUFYNIDSOIH3&keywords=sap+query+reporting&qid=1690095229&sprefix=sap+query+reportin%2Caps%2C88&sr=8-1
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
+redirect_from:
+  - /Easy-access-to-complex-SAP-data-or-how-to-have-fun-with-SAP-Queries.html
+permalink: /sap/sap-query/
 ---
 SAP Queries can be seen as a very early version of what we call self-service business intelligence. In this article, we cover some basic information about SAP Queries and how to use them in Peakboard.
 

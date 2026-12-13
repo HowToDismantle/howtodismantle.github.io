@@ -51,7 +51,7 @@ Unsere Aufgabe sieht so aus:
 1. Eine Hub-Liste (Message Queue) anlegen, an die die Anwendung die Rückmeldungen stattdessen schicken kann.
 1. Einen Hub Flow anlegen, der alle unverarbeiteten Nachrichten in der Hub-Liste durchläuft und an SAP sendet.
 
-Mehr Details dazu, wie eine Auftragsrückmeldung an SAP gesendet wird, stehen in unserem [Artikel über SAP-Auftragsrückmeldungen](/de/SAP-Fertigung-zerlegt-Ein-Rueckmeldeterminal-fuer-Fertigungsauftraege-ganz-ohne-Code.html). Wir verwenden dieselben Techniken, die dort beschrieben sind. Im Mittelpunkt dieses Artikels steht aber der Hub Flow.
+Mehr Details dazu, wie eine Auftragsrückmeldung an SAP gesendet wird, stehen in unserem [Artikel über SAP-Auftragsrückmeldungen](/de/sap/rueckmeldung-fertigungsauftrag/). Wir verwenden dieselben Techniken, die dort beschrieben sind. Im Mittelpunkt dieses Artikels steht aber der Hub Flow.
 
 ## Die Message Queue anlegen
 

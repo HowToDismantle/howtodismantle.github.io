@@ -1,14 +1,14 @@
 ---
 title: Mission RFC Possible - Eigene Funktionsbausteine mit Integration Flows ausführen
 date: 2025-06-07 03:00:00 +0200
-en_url: /Mission-RFC-Possible-Executing-Custom-Function-Modules-with-Integration-Flows.html
+en_url: /sap/custom-function-modules/
 tags: sap
 image: /assets/2025-06-05/title.png
 image_landscape: /assets/2025-06-05/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Das Eis ist gebrochen - Wie SAP Integration Suite und Peakboard Hub beste Freunde wurden
-    url: /de/Das-Eis-ist-gebrochen-Wie-SAP-Integration-Suite-und-Peakboard-Hub-beste-Freunde-wurden.html
+    url: /de/sap/sap-integration-suite/
   - name: Cloud Connector herunterladen (Englisch)
     url: https://tools.hana.ondemand.com/#cloud
 downloads:
@@ -16,8 +16,11 @@ downloads:
     url: /assets/2025-06-05/Z_PB_DELIVERY_MONITOR.zip
   - name: SAPDeliveries.pbmx
     url: /assets/2025-06-05/SAPDeliveries.pbmx
+redirect_from:
+  - /de/Mission-RFC-Possible-Eigene-Funktionsbausteine-mit-Integration-Flows-ausfuehren.html
+permalink: /de/sap/eigene-funktionsbausteine/
 ---
-Vor ein paar Wochen haben wir SAP BTP und die SAP Integration Suite vorgestellt und gezeigt, wie sich ein [Integration Flow mit dem Peakboard Hub verbinden](/de/Das-Eis-ist-gebrochen-Wie-SAP-Integration-Suite-und-Peakboard-Hub-beste-Freunde-wurden.html) lässt.
+Vor ein paar Wochen haben wir SAP BTP und die SAP Integration Suite vorgestellt und gezeigt, wie sich ein [Integration Flow mit dem Peakboard Hub verbinden](/de/sap/sap-integration-suite/) lässt.
 In diesem Artikel bauen wir einen Integration Flow, der einen JSON-Endpunkt bereitstellt, den Peakboard aufrufen kann.
 
 Dieser Integration Flow ruft einen RFC-Funktionsbaustein in SAP auf. Das SAP-System ist über einen Cloud Connector an die BTP angebunden. Dieses Setup ist typisch für Kunden, die SAP-Systeme on-prem betreiben, aber BTP und die Integration Suite nutzen möchten, um mit Nicht-SAP-Programmen (etwa einer Peakboard-Anwendung) zu kommunizieren.

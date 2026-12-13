@@ -25,27 +25,27 @@ Michelle
 
 SAP is the number one data source for most Peakboard projects. Especially in the are of production.
 
-[SAP on Steroids - 10 Epic Use Cases and how to build them](/SAP-on-Steroids-10-Epic-Use-Case-and-how-to-do-it.html)
+[SAP on Steroids - 10 Epic Use Cases and how to build them](/sap/use-cases/)
 
-[SAP on fire - how to perfectly integrate LUA scripting with SAP](/SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html)
+[SAP on fire - how to perfectly integrate LUA scripting with SAP](/sap/lua-scripting/)
 
-[Dismantle SAP Production - How to get the next work orders of a workplace by using COOIS transaction in Peakboard](/Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html)
+[Dismantle SAP Production - How to get the next work orders of a workplace by using COOIS transaction in Peakboard](/sap/coois/)
 
-[Dismantle SAP Production - Build a Production Order Confirmation Terminal with no code](/SAP-Production-Build-a-Production-Order-Confirmation-Terminal-with-no-code.html)
+[Dismantle SAP Production - Build a Production Order Confirmation Terminal with no code](/sap/production-order-confirmation/)
 
 [Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP](/sap/bapi-prodord-get-detail/)
 
 [Dismantle Hubspot API - Create an interactive form to submit contact data directly to Hubspot by using a REST API](/Dismantle-Hubspot-API-Create-an-interactive-form-to-submit-contact-data-directly-to-Hubspot-by-using-REST-API.html)
 
-[Matryoshka Dolls - Surviving SAP's Multi-Nested RFC Parameters Maze](/Matryoshka-Dolls-Surviving-SAPs-Multi-Nested-Parameters-Maze.html)
+[Matryoshka Dolls - Surviving SAP's Multi-Nested RFC Parameters Maze](/sap/nested-rfc-parameters/)
 
-[Expect the unexpected - How to handle SAP exceptions in LUA scripting](/Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html)
+[Expect the unexpected - How to handle SAP exceptions in LUA scripting](/sap/exception-handling-lua/)
 
-[How to use RFC_READ_TEXT to handle SAP production order operation texts with Peakboard](/How-to-use-RFC_READ_TEXT-to-handle-SAP-production-order-operation-texts-with-Peakboard.html)
+[How to use RFC_READ_TEXT to handle SAP production order operation texts with Peakboard](/sap/rfc-read-text/)
 
-[New ways to access SAP - How OData saves the Day in the SAP Soap Opera](/New-ways-to-access-SAP-How-OData-saves-the-Day-in-the-SAP-Soap-Opera.html)
+[New ways to access SAP - How OData saves the Day in the SAP Soap Opera](/sap/sap-odata/)
 
-[Enhancing Lean Management - Automated Safety Cross Integration via SAP and Peakboard](/Enhancing-Lean-Management-Automated-Safety-Cross-Integration-via-SAP-and-Peakboard.html)
+[Enhancing Lean Management - Automated Safety Cross Integration via SAP and Peakboard](/sap/safety-cross/)
 
 ## BI
 
@@ -88,7 +88,7 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 [I/O, Let's Go - Going crazy for Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D](/I-O-Lets-Go-Going-crazy-for-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html)
 
-[ByeBye Paper - Going paperless with Peakboard, SAP, and Woutex e-Ink Displays](/ByeBye-Paper-Going-paperless-with-Peakboard-and-Woutex-e-Ink-Displays.html)
+[ByeBye Paper - Going paperless with Peakboard, SAP, and Woutex e-Ink Displays](/sap/woutex/)
 
 [Pimp my GETT - How to integrate the GETT BlackLine Smart Panel PC with Peakboard](/Pimp-my-GETT-How-to-integrate-the-GETT-Blackline-Smart-Panel-PC-with-Peakboard.html)
 

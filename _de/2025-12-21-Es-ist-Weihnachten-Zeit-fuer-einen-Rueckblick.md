@@ -31,10 +31,10 @@ Ein weiteres großes Thema in diesem Jahr war die Peakboard Hub API. Wir haben g
 ## SAP: von der Inventur bis zur BTP
 
 Natürlich ist kein Jahr komplett ohne ein paar SAP-Artikel! Dieses Jahr war allerdings etwas anders. Statt einzelne SAP-Konnektoren zu betrachten, haben wir uns darauf konzentriert, wie sich SAP ganz allgemein in einer hybriden, Hub-zentrierten Architektur gut benimmt:
-* In [So gelingt die SAP-Inventur](/de/Weil-niemand-MI05-mag-So-gelingt-die-SAP-Inventur.html) haben wir eine papierbasierte Inventur durch einen MI05-Workflow ersetzt, bei dem eine Tablet-App direkt mit BAPIs spricht.
-* In [SAP Integration Suite und Peakboard Hub](/de/Das-Eis-ist-gebrochen-Wie-SAP-Integration-Suite-und-Peakboard-Hub-beste-Freunde-wurden.html) haben wir gezeigt, wie SAP BTP und die Integration Suite in eine Zukunft passen, in der alles in der Cloud läuft und der Peakboard Hub einfach ein weiterer Teilnehmer in der Cloud-Landschaft ist.
-* In [SAP Hana trifft Peakboard](/de/SAP-Hana-trifft-Peakboard-ODBC-Integration-Schritt-fuer-Schritt-meistern.html) haben wir gezeigt, wie man über ODBC direkt mit SAP Hana spricht.
-* In [Mission RFC Possible](/de/Mission-RFC-Possible-Eigene-Funktionsbausteine-mit-Integration-Flows-ausfuehren.html) haben wir erklärt, wie sich klassische RFCs mit der Integration Suite in moderne HTTP-Endpunkte verpacken lassen.
+* In [So gelingt die SAP-Inventur](/de/sap/mi05/) haben wir eine papierbasierte Inventur durch einen MI05-Workflow ersetzt, bei dem eine Tablet-App direkt mit BAPIs spricht.
+* In [SAP Integration Suite und Peakboard Hub](/de/sap/sap-integration-suite/) haben wir gezeigt, wie SAP BTP und die Integration Suite in eine Zukunft passen, in der alles in der Cloud läuft und der Peakboard Hub einfach ein weiterer Teilnehmer in der Cloud-Landschaft ist.
+* In [SAP Hana trifft Peakboard](/de/sap/sap-hana-odbc/) haben wir gezeigt, wie man über ODBC direkt mit SAP Hana spricht.
+* In [Mission RFC Possible](/de/sap/eigene-funktionsbausteine/) haben wir erklärt, wie sich klassische RFCs mit der Integration Suite in moderne HTTP-Endpunkte verpacken lassen.
 
 ## Hardware, Sensoren und eine Armee von Druckern
 

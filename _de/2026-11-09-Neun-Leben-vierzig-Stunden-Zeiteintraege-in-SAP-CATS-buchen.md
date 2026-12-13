@@ -1,21 +1,24 @@
 ---
 title: Neun Leben, vierzig Stunden - Zeiteinträge in SAP CATS buchen
 date: 2026-11-09 00:00:00 +0000
-en_url: /Nine-Lives-Forty-Hours-Submitting-time-entries-to-SAP-CATS.html
+en_url: /sap/sap-cats/
 tags: sap usecase
 image: /assets/2026-11-09/title.png
 image_header: /assets/2026-11-09/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um SAP (Englisch)
-    url: /category/sap
+  - name: Artikel rund um SAP
+    url: /de/sap/
   - name: Aus leer mach voll - SAP-Kanban-Ereignisse von einer Peakboard Box auslösen
-    url: /de/Aus-leer-mach-voll-SAP-Kanban-Ereignisse-von-einer-Peakboard-Box-ausloesen.html
+    url: /de/sap/sap-kanban/
   - name: Schnurstracks ins SAP DMS - Dokumente aus Peakboard hochladen
-    url: /de/Schnurstracks-ins-SAP-DMS-Dokumente-aus-Peakboard-hochladen.html
+    url: /de/sap/sap-dms-upload/
 downloads:
   - name: SAPTimeEntryCATS.pbmx
     url: /assets/2026-11-09/SAPTimeEntryCATS.pbmx
+redirect_from:
+  - /de/Neun-Leben-vierzig-Stunden-Zeiteintraege-in-SAP-CATS-buchen.html
+permalink: /de/sap/sap-cats/
 ---
 Jede Stunde, die jemand auf dem Shopfloor arbeitet, muss irgendwo in SAP landen. Sie muss auf dem Auftrag, dem Projekt oder der Kostenstelle ankommen, die sie verursacht hat, sonst stimmt die Kalkulation nicht, und niemand kann sagen, was die Fertigung eines Teils wirklich kostet. In SAP ist der Ort, an dem all das zusammenläuft, CATS, das Cross-Application Time Sheet.
 
@@ -70,7 +73,7 @@ Die Stunden selbst reisen in der Tabelle `CATSRECORDS_IN`, die die Struktur `BAP
 
 Das Ergebnis kommt in der Tabelle `RETURN` zurück, in der üblichen BAPI-Meldungsstruktur. Eine leere Tabelle bedeutet, dass der Satz ohne einen einzigen Hinweis durchgegangen ist. Stimmt etwas nicht, enthält die Tabelle die Meldung, und der Meldungstyp sagt, wie schlimm es ist: `E` heißt, es wurde nichts gebucht, `W` heißt, der Satz ist drin, aber SAP möchte uns etwas mitteilen.
 
-Ein letzter Punkt, und das ist die klassische BAPI-Falle: Der Baustein macht keinen Commit. Ohne ein anschließendes `BAPI_TRANSACTION_COMMIT` erreicht der Satz nie die Datenbank - genau wie die Statusänderung in unserem [Kanban-Artikel](/de/Aus-leer-mach-voll-SAP-Kanban-Ereignisse-von-einer-Peakboard-Box-ausloesen.html).
+Ein letzter Punkt, und das ist die klassische BAPI-Falle: Der Baustein macht keinen Commit. Ohne ein anschließendes `BAPI_TRANSACTION_COMMIT` erreicht der Satz nie die Datenbank - genau wie die Statusänderung in unserem [Kanban-Artikel](/de/sap/sap-kanban/).
 
 ## Die Peakboard-Anwendung bauen
 

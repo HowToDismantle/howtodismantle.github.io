@@ -1,9 +1,12 @@
 ---
 title: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
 date: 2023-06-23 12:00:00 +0200
-en_url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+en_url: /sap/rfc-function-module/
 tags: sap
 image: /assets/2023-06-23/title.jpg
+redirect_from:
+  - /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+permalink: /de/sap/rfc-funktionsbaustein/
 ---
 Mit den verfügbaren Peakboard-Konnektoren gibt es mehrere Möglichkeiten, auf verschiedene SAP-Objekte zuzugreifen: Reports, MDX, BAPIs/Funktionsbausteine, Tabellen, Queries usw. Welche die richtige ist, hängt oft davon ab, was bereits vorhanden ist und was der Kunde selbst bauen kann. Ein Beispiel: Gibt es bereits einen Report, der die gesuchten Daten liefert, nehmen wir den Report. Lassen sich die Daten einfach aus ein oder zwei Tabellen holen, die nicht zu groß und zu lang sind, nehmen wir die Tabellen.
 

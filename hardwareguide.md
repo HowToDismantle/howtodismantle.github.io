@@ -57,7 +57,7 @@ This blog features a wide variety of articles about different types of hardware 
 
 ### E-Ink Displays
 
-- [ByeBye Paper - Going paperless with Peakboard, SAP, and Woutex e-Ink Displays](/ByeBye-Paper-Going-paperless-with-Peakboard-and-Woutex-e-Ink-Displays.html)
+- [ByeBye Paper - Going paperless with Peakboard, SAP, and Woutex e-Ink Displays](/sap/woutex/)
 
 ### Captron Pick by Light
 

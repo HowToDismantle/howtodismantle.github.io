@@ -25,27 +25,27 @@ Michelle
 
 SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonders im Bereich Produktion.
 
-[SAP im Turbomodus - 10 epische Anwendungsfälle und wie wir sie umsetzen](/de/SAP-im-Turbomodus-10-epische-Anwendungsfaelle-und-wie-wir-sie-umsetzen.html)
+[SAP im Turbomodus - 10 epische Anwendungsfälle und wie wir sie umsetzen](/de/sap/anwendungsfaelle/)
 
-[Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden](/de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html)
+[Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden](/de/sap/lua-scripting/)
 
-[SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen](/de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html)
+[SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen](/de/sap/coois/)
 
-[SAP-Fertigung zerlegt - Ein Rückmeldeterminal für Fertigungsaufträge ganz ohne Code](/de/SAP-Fertigung-zerlegt-Ein-Rueckmeldeterminal-fuer-Fertigungsauftraege-ganz-ohne-Code.html)
+[SAP-Fertigung zerlegt - Ein Rückmeldeterminal für Fertigungsaufträge ganz ohne Code](/de/sap/rueckmeldung-fertigungsauftrag/)
 
 [BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen](/de/sap/bapi-prodord-get-detail/)
 
 [HubSpot API zerlegt - Interaktives Formular zur direkten Übermittlung von Kontaktdaten an HubSpot per REST API](/de/HubSpot-API-zerlegt-Interaktives-Formular-zur-direkten-Uebermittlung-von-Kontaktdaten-an-HubSpot-per-REST-API.html)
 
-[Matroschka-Prinzip - Sicher durch das Labyrinth mehrfach verschachtelter SAP-RFC-Parameter](/de/Matroschka-Prinzip-Sicher-durch-das-Labyrinth-mehrfach-verschachtelter-SAP-RFC-Parameter.html)
+[Matroschka-Prinzip - Sicher durch das Labyrinth mehrfach verschachtelter SAP-RFC-Parameter](/de/sap/verschachtelte-rfc-parameter/)
 
-[Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln](/de/Erstens-kommt-es-anders-SAP-Exceptions-in-Lua-Skripten-behandeln.html)
+[Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln](/de/sap/fehlerbehandlung-lua/)
 
-[Mit RFC_READ_TEXT Vorgangstexte von SAP-Fertigungsaufträgen in Peakboard verarbeiten](/de/Mit-RFC-READ-TEXT-Vorgangstexte-von-SAP-Fertigungsauftraegen-in-Peakboard-verarbeiten.html)
+[Mit RFC_READ_TEXT Vorgangstexte von SAP-Fertigungsaufträgen in Peakboard verarbeiten](/de/sap/rfc-read-text/)
 
-[Neue Wege zu SAP - Wie OData in der SAP-Seifenoper den Tag rettet](/de/Neue-Wege-zu-SAP-Wie-OData-in-der-SAP-Seifenoper-den-Tag-rettet.html)
+[Neue Wege zu SAP - Wie OData in der SAP-Seifenoper den Tag rettet](/de/sap/sap-odata/)
 
-[Lean Management auf dem nächsten Level - Automatisiertes Sicherheitskreuz mit SAP und Peakboard](/de/Lean-Management-auf-dem-naechsten-Level-Automatisiertes-Sicherheitskreuz-mit-SAP-und-Peakboard.html)
+[Lean Management auf dem nächsten Level - Automatisiertes Sicherheitskreuz mit SAP und Peakboard](/de/sap/safety-cross/)
 
 ## BI
 
@@ -88,7 +88,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [I/O, los geht's - Ganz verrückt nach dem Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D](/de/I-O-los-gehts-Ganz-verrueckt-nach-dem-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html)
 
-[Tschüss, Papier - Papierlos mit Peakboard, SAP und Woutex E-Ink-Displays](/de/Tschuess-Papier-Papierlos-mit-Peakboard-SAP-und-Woutex-E-Ink-Displays.html)
+[Tschüss, Papier - Papierlos mit Peakboard, SAP und Woutex E-Ink-Displays](/de/sap/woutex/)
 
 [Pimp my GETT - Den GETT BlackLine Smart Panel PC in Peakboard integrieren](/de/Pimp-my-GETT-Den-GETT-BlackLine-Smart-Panel-PC-in-Peakboard-integrieren.html)
 

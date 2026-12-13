@@ -51,7 +51,7 @@ Our job is to do the following:
 1. Create a Hub list (message queue), where the app can send the confirmations instead.
 1. Create a Hub Flow that loops over all unprocessed messages in the Hub list, and send them to SAP.
 
-For more details about how to send an order confirmation to SAP, take a look at our [SAP order confirmation article](/SAP-Production-Build-a-Production-Order-Confirmation-Terminal-with-no-code.html). We'll use the same techniques that are discussed in that article. But the focus of this article is on the Hub Flow.
+For more details about how to send an order confirmation to SAP, take a look at our [SAP order confirmation article](/sap/production-order-confirmation/). We'll use the same techniques that are discussed in that article. But the focus of this article is on the Hub Flow.
 
 ## Create the message queue
 

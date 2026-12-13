@@ -1,15 +1,18 @@
 ---
 title: Das SAP-System fit für die Ausführung von Reports machen
 date: 2022-12-15 12:00:00 +0200
-en_url: /How-to-make-the-SAP-system-fit-for-report-execution.html
+en_url: /sap/report-execution/
 tags: sap
 image: /assets/2022-12-15/title.png
 read_more_links:
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
 downloads:
   - name: Z_XTRACT_IS_REMOTE_REPORT.txt
     url: /assets/2022-12-15/Z_XTRACT_IS_REMOTE_REPORT.txt
+redirect_from:
+  - /de/Das-SAP-System-fit-fuer-die-Ausfuehrung-von-Reports-machen.html
+permalink: /de/sap/reports-ausfuehren/
 ---
 Peakboard unterstützt viele verschiedene Objekttypen, auf die sich in SAP zugreifen lässt. Neben RFC-Funktionsbausteinen, Queries, Tabellen und MDX-Befehlen ist es auch möglich, ABAP-Reports auszuführen und zu verarbeiten. Dafür muss im SAP-System ein kleiner, generischer Funktionsbaustein installiert werden. Wie das geht, erklärt dieser Artikel.
 

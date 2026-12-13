@@ -1,0 +1,33 @@
+{%- comment -%}
+  FAQ section from front matter (SEO plan): written once, rendered as a
+  visible section and as FAQPage structured data, so both match word for word.
+  Front matter:
+    faq:
+      - q: What is an RFC in SAP?
+        a: Two or three sentences that make sense without the article.
+  Needs lang-alternates.html (for t).
+{%- endcomment -%}
+{%- if page.faq and page.faq.size > 0 -%}
+<section class="dm-faq mt-12">
+  <h2 id="faq">{{ t.faq_heading }}</h2>
+  {%- for item in page.faq %}
+  <h3>{{ item.q }}</h3>
+  {{ item.a | markdownify }}
+  {%- endfor %}
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in page.faq %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | jsonify }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | markdownify | strip_html | strip | jsonify }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif -%}

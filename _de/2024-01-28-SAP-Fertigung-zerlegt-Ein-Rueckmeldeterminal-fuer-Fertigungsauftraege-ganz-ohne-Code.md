@@ -1,19 +1,22 @@
 ---
 title: SAP-Fertigung zerlegt - Ein Rückmeldeterminal für Fertigungsaufträge ganz ohne Code
 date: 2024-01-28 12:00:00 +0200
-en_url: /SAP-Production-Build-a-Production-Order-Confirmation-Terminal-with-no-code.html
+en_url: /sap/production-order-confirmation/
 tags: sap
 image: /assets/2024-01-28/title.png
 read_more_links:
   - name: SAP-Fertigung zerlegt - Die Kapazität eines Arbeitsplatzes ermitteln
-    url: /de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html
+    url: /de/sap/arbeitsplatzkapazitaet/
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
     url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPProdOrderConfirmation.pbmx
     url: /assets/2024-01-28/SAPProdOrderConfirmation.pbmx
+redirect_from:
+  - /de/SAP-Fertigung-zerlegt-Ein-Rueckmeldeterminal-fuer-Fertigungsauftraege-ganz-ohne-Code.html
+permalink: /de/sap/rueckmeldung-fertigungsauftrag/
 ---
 
 Peakboard wird in der Produktion häufig zusammen mit SAP eingesetzt. Einer der häufigsten Anwendungsfälle sind interaktive Terminals, an denen Vorgänge von Fertigungsaufträgen rückgemeldet werden.

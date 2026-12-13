@@ -1,7 +1,7 @@
 ---
 title: SAP Hana trifft Peakboard - ODBC-Integration Schritt für Schritt meistern
 date: 2025-05-04 03:00:00 +0200
-en_url: /SAP-Hana-Meets-Peakboard-Mastering-ODBC-Integration-Step-by-Step.html
+en_url: /sap/sap-hana-odbc/
 tags: sap bi
 image: /assets/2025-05-04/title.png
 image_landscape: /assets/2025-05-04/title_landscape.png
@@ -14,6 +14,9 @@ downloads:
     url: /assets/2025-05-04/SAPHanaTest.pbmx
   - name: warehousetable.txt
     url: /assets/2025-05-04/warehousetable.txt
+redirect_from:
+  - /de/SAP-Hana-trifft-Peakboard-ODBC-Integration-Schritt-fuer-Schritt-meistern.html
+permalink: /de/sap/sap-hana-odbc/
 ---
 2011 brachte SAP mit SAP Hana eine völlig neue Art von Datenbank auf den Markt. Sie sollte SQL Server, Oracle und Informix als bevorzugtes Datenbank-Backend für SAP-Systeme ablösen. Heute, mehr als ein Jahrzehnt später, ist ein SAP-System mit etwas anderem als Hana kaum noch vorstellbar.
 

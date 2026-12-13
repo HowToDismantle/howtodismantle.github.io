@@ -6,16 +6,19 @@ tags: sap lua
 image: /assets/2024-04-16/title.png
 read_more_links:
   - name: More fancy SAP articles
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+    url: https://how-to-dismantle-a-peakboard-box.com/sap/
   - name: SAP on fire - how to perfectly integrate LUA scripting with SAP
-    url: /SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html
+    url: /sap/lua-scripting/
   - name: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
     url: /sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPExeptionHandling.pbmx
     url: /assets/2024-04-16/SAPExeptionHandling.pbmx
+redirect_from:
+  - /Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html
+permalink: /sap/exception-handling-lua/
 ---
-As readers of this blog know, we have [a lot of articles about SAP](https://how-to-dismantle-a-peakboard-box.com/category/sap). The last one was [SAP on fire - how to perfectly integrate LUA scripting with SAP](/SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html). But there was something missing in that article, which we will discuss now.
+As readers of this blog know, we have [a lot of articles about SAP](https://how-to-dismantle-a-peakboard-box.com/sap/). The last one was [SAP on fire - how to perfectly integrate LUA scripting with SAP](/sap/lua-scripting/). But there was something missing in that article, which we will discuss now.
 
 In this article, we will learn how to handle ABAP exceptions when calling RFC function modules or BAPIs, in SAP, from Peakboard.
  

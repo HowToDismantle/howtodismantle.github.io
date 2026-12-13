@@ -6,14 +6,17 @@ tags: sap
 image: /assets/2024-09-23/title.png
 read_more_links:
   - name: SAP on Steroids - 10 Epic Use Cases and how to build them
-    url: /SAP-on-Steroids-10-Epic-Use-Case-and-how-to-do-it.html
+    url: /sap/use-cases/
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
   - name: Dismantle SAP Production - How to get the next work orders of a workplace by using COOIS transaction
-    url: /Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html
+    url: /sap/coois/
 downloads:
   - name: SAPSafetyCross.pbmx
     url: /assets/2024-09-23/SAPSafetyCross.pbmx
+redirect_from:
+  - /Enhancing-Lean-Management-Automated-Safety-Cross-Integration-via-SAP-and-Peakboard.html
+permalink: /sap/safety-cross/
 ---
 A [safety cross](https://www.google.com/search?q=what+is+a+sfety+cross&rlz=1C1GEWG_deDE994DE994&oq=what+is+a+sfety+cross&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTILCAEQABgNGBMYgAQyCwgCEAAYDRgTGIAEMgsIAxAAGA0YExiABDILCAQQABgNGBMYgAQyCwgFEAAYDRgTGIAEMgsIBhAAGA0YExiABDILCAcQABgNGBMYgAQyCggIEAAYDRgTGB4yCggJEAAYExgWGB7SAQgzNDMwajBqNKgCALACAQ&sourceid=chrome&ie=UTF-8) is one of the most common methods for visualizing safety in lean manufacturing.
 

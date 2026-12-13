@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: Iflow TransferOrderToPeakboardHub.zip
     url: /assets/2025-04-26/TransferOrderToPeakboardHub.zip
+redirect_from:
+  - /Breaking-the-Ice-How-SAP-Integration-Suite-and-Peakboard-Hub-Became-Best-Friends.html
+permalink: /sap/sap-integration-suite/
 ---
 The future of SAP is clear: Everything will be cloud based. The age of on-prem SAP systems is over. And when it comes to connecting systems---both SAP and non-SAP---with one another, the best solution is SAP BTP (Business Technology Platform).
 

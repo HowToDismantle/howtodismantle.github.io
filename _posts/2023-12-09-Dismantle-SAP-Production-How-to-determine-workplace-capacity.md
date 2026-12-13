@@ -6,9 +6,9 @@ tags: sap
 image: /assets/2023-12-09/title.png
 read_more_links:
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
   - name: Dismantle SAP Production - How to get the next work orders of a workplace by using COOIS transaction
-    url: /Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html
+    url: /sap/coois/
   - name: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
     url: /sap/bapi-prodord-get-detail/
 downloads:
@@ -16,6 +16,9 @@ downloads:
     url: /assets/2023-12-09/z_pb_get_workplace.txt
   - name: SAPWorkplaceCapacity.pbmx 
     url: /assets/2023-12-09/SAPWorkplaceCapacity.pbmx
+redirect_from:
+  - /Dismantle-SAP-Production-How-to-determine-workplace-capacity.html
+permalink: /sap/work-center-capacity/
 ---
 
 One of the top 5 use cases for Peakboard in production environments is showing the current orders, operations, and load of one or more workplaces.
@@ -28,7 +31,7 @@ This article shows how you can make this function module accessible externally a
 
 Please scroll to the bottom of this article to find a link to download the ABAP source code that is used here. Also, feel free to adjust the naming which is used in this article. If you need to align the naming to your company's conventions, that's no problem. The code is short and easy to understand.
 
-One more note: The RFC function module built in this article is aligned with the [recommendations on how to build an ideal RFC to be used in Peakboard](/SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html).
+One more note: The RFC function module built in this article is aligned with the [recommendations on how to build an ideal RFC to be used in Peakboard](/sap/rfc-function-module/).
 
 
 ## Setting up the requirements on the SAP side

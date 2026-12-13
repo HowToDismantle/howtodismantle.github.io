@@ -6,14 +6,17 @@ tags: sap
 image: /assets/2024-05-02/title.png
 read_more_links:
   - name: More fancy SAP articles
-    url: https://how-to-dismantle-a-peakboard-box.com/category/sap
+    url: https://how-to-dismantle-a-peakboard-box.com/sap/
   - name: SAP on fire - how to perfectly integrate LUA scripting with SAP
-    url: /SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html
+    url: /sap/lua-scripting/
   - name: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
     url: /sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPMultinestedTables.pbmx
     url: /assets/2024-05-02/SAPMultinestedTables.pbmx
+redirect_from:
+  - /Matryoshka-Dolls-Surviving-SAPs-Multi-Nested-Parameters-Maze.html
+permalink: /sap/nested-rfc-parameters/
 ---
 Back in the 90s, calling SAP RFC function modules was pretty straightforward. There were import, export, and table parameters. The imports and exports could either be scalar or structured---and that was the end of the story.
 

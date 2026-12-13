@@ -6,13 +6,16 @@ tags: sap
 image: /assets/2024-07-21/title.png
 read_more_links:
   - name: Dismantle SAP Production - How to determine workplace capacity
-    url: /Dismantle-SAP-Production-How-to-determine-workplace-capacity.html
+    url: /sap/work-center-capacity/
   - name: How to build a perfect RFC function module to use in Peakboard
-    url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
+    url: /sap/rfc-function-module/
   - name: Dismantle SAP Production - How to get the next work orders of a workplace by using COOIS transaction
-    url: /Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html
+    url: /sap/coois/
+redirect_from:
+  - /SAP-on-Steroids-10-Epic-Use-Case-and-how-to-do-it.html
+permalink: /sap/use-cases/
 ---
-Besides the SQL Server, SAP is the most used data source in Peakboard applications. We already have many [SAP articles](/category/sap) on this blog.
+Besides the SQL Server, SAP is the most used data source in Peakboard applications. We already have many [SAP articles](/sap/) on this blog.
 In this article, we'll list the 10 most common use cases for the SAP data source, and give a quick rundown on how to build them. Of course, the examples in this list may not fit your particular need. But in most cases, they are a good starting point or inspiration for building personalized applications.
 
 ## 1. Outbound delivery monitor
@@ -22,16 +25,16 @@ Monitoring outbound deliveries is a very common and an easy use case for Peakboa
 There are a couple different ways to build the technical backend:
 
 1. You can download the **LIKP** and **LIPS** tables directly by using the table select XQL command in Peakboard.
-2. You can create a Z function module and have the SAP side handle the data join, aggregation, and selection. This is a more sophisticated approach. See [How to build a perfect RFC function module to use in Peakboard](https://how-to-dismantle-a-peakboard-box.com/SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html) to learn more.
-3. You can create an SAP Query in the **SQ01** transaction to select the delivery information. See [How to have fun with SAP Queries](https://how-to-dismantle-a-peakboard-box.com/Easy-access-to-complex-SAP-data-or-how-to-have-fun-with-SAP-Queries.html) to learn more.
+2. You can create a Z function module and have the SAP side handle the data join, aggregation, and selection. This is a more sophisticated approach. See [How to build a perfect RFC function module to use in Peakboard](https://how-to-dismantle-a-peakboard-box.com/sap/rfc-function-module/) to learn more.
+3. You can create an SAP Query in the **SQ01** transaction to select the delivery information. See [How to have fun with SAP Queries](https://how-to-dismantle-a-peakboard-box.com/sap/sap-query/) to learn more.
 
 ## 2. Workplace capacity and status monitor 
 
 The most common use case for an SAP production environment is to determine and display the capacity and utilization of one or more workplaces.
-Unfortunately, there isn't a standard BAPI to determine workplace capacity. However, there's a function module for internal usage. So the easiest way to determine workplace capacity is to wrap the internal module in an RFC-enabled function module. See [How to determine workplace capacity](/Dismantle-SAP-Production-How-to-determine-workplace-capacity.html) to learn more.
+Unfortunately, there isn't a standard BAPI to determine workplace capacity. However, there's a function module for internal usage. So the easiest way to determine workplace capacity is to wrap the internal module in an RFC-enabled function module. See [How to determine workplace capacity](/sap/work-center-capacity/) to learn more.
 
 The utilization is very tricky to determine correctly. As an SAP user, you would use **COOIS** transactions to list all the production orders for a certain workplace in a certain time frame.
-See [How to get the next work orders of a workplace](/Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html) to learn more.
+See [How to get the next work orders of a workplace](/sap/coois/) to learn more.
 Once you have all the necessary operations and the overall capacity, it's easy to calculate the utilization.
 
 ## 3. Production order confirmation 
@@ -39,7 +42,7 @@ Once you have all the necessary operations and the overall capacity, it's easy t
 Confirming production orders doesn't necessarily mean finishing them. It's also important to give a regular update on the progress of the order---in terms of employee time and machine time usage, and also the current number of goods produced (normally, the number of goods, scrap, and yield).
 
 SAP has a nice standard function module called **BAPI_PRODORDCONF_GET_TT_PROP** that does all sorts of confirmation activities. 
-The actual confirmation can be done by a real person or automatically by the machine. See [Build a Production Order Confirmation Terminal with no code](/SAP-Production-Build-a-Production-Order-Confirmation-Terminal-with-no-code.html) to learn more.
+The actual confirmation can be done by a real person or automatically by the machine. See [Build a Production Order Confirmation Terminal with no code](/sap/production-order-confirmation/) to learn more.
 
 It might be a good idea to store the confirmation in a database or Peakboard Hub before submitting it to SAP. This makes the system more resilient against SAP outages or other IT problems, so that production doesn't come to halt if a confirmation can't be processed right away.
 

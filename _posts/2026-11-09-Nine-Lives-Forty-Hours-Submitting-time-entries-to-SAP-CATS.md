@@ -8,14 +8,17 @@ image_header: /assets/2026-11-09/title.png
 bg_alternative: true
 read_more_links:
   - name: SAP-related articles
-    url: /category/sap
+    url: /sap/
   - name: From Empty to Full - How to Fire SAP Kanban Events from a Peakboard Box
-    url: /From-Empty-to-Full-How-to-Fire-SAP-Kanban-Events-from-a-Peakboard-Box.html
+    url: /sap/sap-kanban/
   - name: Straight into the SAP DMS - Uploading Documents from Peakboard
-    url: /Straight-into-the-SAP-DMS-Uploading-Documents-from-Peakboard.html
+    url: /sap/sap-dms-upload/
 downloads:
   - name: SAPTimeEntryCATS.pbmx
     url: /assets/2026-11-09/SAPTimeEntryCATS.pbmx
+redirect_from:
+  - /Nine-Lives-Forty-Hours-Submitting-time-entries-to-SAP-CATS.html
+permalink: /sap/sap-cats/
 ---
 Every hour someone works on the shop floor has to end up somewhere in SAP. It has to land on the order, the project or the cost centre that caused it, otherwise the costing is wrong and nobody can tell what a part really costs to make. In SAP, the place where all of that comes together is CATS, the Cross-Application Time Sheet.
 
@@ -70,7 +73,7 @@ The hours themselves travel in the table `CATSRECORDS_IN`, which uses the struct
 
 The result comes back in the `RETURN` table, in the usual BAPI message structure. An empty table means the record went through without a single remark. If something is wrong, the table carries the message, and the message type tells you how bad it is: `E` means nothing was posted, `W` means the record is in but SAP wants you to know something.
 
-One last thing, and it is the classic BAPI trap: the module does not commit. Without a following `BAPI_TRANSACTION_COMMIT`, the record never reaches the database - just like the status change in our [Kanban article](/From-Empty-to-Full-How-to-Fire-SAP-Kanban-Events-from-a-Peakboard-Box.html).
+One last thing, and it is the classic BAPI trap: the module does not commit. Without a following `BAPI_TRANSACTION_COMMIT`, the record never reaches the database - just like the status change in our [Kanban article](/sap/sap-kanban/).
 
 ## Building the Peakboard application
 

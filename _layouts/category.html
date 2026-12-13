@@ -23,6 +23,7 @@ layout: base
         {% if page.hub %}
         <div class="prose prose-dismantle max-w-none text-gray-900 dark:text-light dark:prose-invert mb-12">
             {{ content }}
+            {% include faq.html %}
         </div>
         <h2 class="font-heading text-2xl font-extrabold text-gray-900 dark:text-light mb-6">{{ t.hub_articles }}</h2>
         {% endif %}

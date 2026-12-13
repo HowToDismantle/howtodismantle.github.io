@@ -8,16 +8,19 @@ image_header: /assets/2026-10-26/title.png
 bg_alternative: true
 read_more_links:
   - name: SAP-related articles
-    url: /category/sap
+    url: /sap/
   - name: Straight from the SAP DMS - Bringing Documents to Peakboard
-    url: /Straight-from-the-SAP-DMS-Bringing-Documents-to-Peakboard.html
+    url: /sap/sap-dms/
 downloads:
   - name: Z_PB_DOC_CREATE_BASE64.abap
     url: /assets/2026-10-26/Z_PB_DOC_CREATE_BASE64.abap
   - name: SAPDMSUpload.pbmx
     url: /assets/2026-10-26/SAPDMSUpload.pbmx
+redirect_from:
+  - /Straight-into-the-SAP-DMS-Uploading-Documents-from-Peakboard.html
+permalink: /sap/sap-dms-upload/
 ---
-In our [last SAP DMS article](/Straight-from-the-SAP-DMS-Bringing-Documents-to-Peakboard.html), we pulled technical drawings out of the SAP Document Management System and put them on a shop floor screen. That covers the reading side: the operator sees the current, released drawing for the part in front of them.
+In our [last SAP DMS article](/sap/sap-dms/), we pulled technical drawings out of the SAP Document Management System and put them on a shop floor screen. That covers the reading side: the operator sees the current, released drawing for the part in front of them.
 
 But the shop floor also produces documents. A quality inspector takes a photo of a part that passed or failed a check, a worker scans a signed inspection sheet, or a station generates a small report at the end of a batch. All of these belong in SAP, attached to the material they describe, so that anyone looking at that material later finds them right next to the drawing.
 
@@ -183,7 +186,7 @@ The rest is string handling. The loop cuts the string into pieces of 255 charact
 Start the preview, enter a material number and tap **UPLOAD IMAGE**. After a moment, the application shows the number of the new document, the status message from SAP, the file name and the size. Our 36 KB photo travelled to SAP as 193 chunks and arrived with exactly 36,776 bytes, the size of the original file.
 ![The Peakboard application after a successful upload of the inspection photo to material R-1340](/assets/2026-10-26/peakboard-upload-app-result.png)
 
-To see the result on the SAP side, open the document in `CV03N`, or run the application from our [last article](/Straight-from-the-SAP-DMS-Bringing-Documents-to-Peakboard.html) with the same material number: it downloads the photo you have just uploaded. The document number comes back in SAP's internal format with leading zeros, just as in the download article.
+To see the result on the SAP side, open the document in `CV03N`, or run the application from our [last article](/sap/sap-dms/) with the same material number: it downloads the photo you have just uploaded. The document number comes back in SAP's internal format with leading zeros, just as in the download article.
 
 ## Wrapping up
 

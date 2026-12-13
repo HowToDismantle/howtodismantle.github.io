@@ -1,18 +1,21 @@
 ---
 title: SAP im Turbomodus - 10 epische Anwendungsfälle und wie wir sie umsetzen
 date: 2024-07-21 12:00:00 +0200
-en_url: /SAP-on-Steroids-10-Epic-Use-Case-and-how-to-do-it.html
+en_url: /sap/use-cases/
 tags: sap
 image: /assets/2024-07-21/title.png
 read_more_links:
   - name: SAP-Fertigung zerlegt - Die Kapazität eines Arbeitsplatzes ermitteln
-    url: /de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html
+    url: /de/sap/arbeitsplatzkapazitaet/
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
   - name: SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen
-    url: /de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html
+    url: /de/sap/coois/
+redirect_from:
+  - /de/SAP-im-Turbomodus-10-epische-Anwendungsfaelle-und-wie-wir-sie-umsetzen.html
+permalink: /de/sap/anwendungsfaelle/
 ---
-Neben dem SQL Server ist SAP die meistgenutzte Datenquelle in Peakboard-Anwendungen. Auf diesem Blog gibt es bereits zahlreiche [SAP-Artikel](/category/sap).
+Neben dem SQL Server ist SAP die meistgenutzte Datenquelle in Peakboard-Anwendungen. Auf diesem Blog gibt es bereits zahlreiche [SAP-Artikel](/de/sap/).
 In diesem Artikel stellen wir die 10 häufigsten Anwendungsfälle für die SAP-Datenquelle vor und skizzieren kurz, wie sie sich umsetzen lassen. Natürlich passt nicht jedes Beispiel in dieser Liste genau zum jeweiligen Bedarf. In den meisten Fällen sind sie aber ein guter Ausgangspunkt oder eine Inspiration für eigene, individuelle Anwendungen.
 
 ## 1. Monitor für Auslieferungen
@@ -22,16 +25,16 @@ Die Überwachung von Auslieferungen ist ein sehr verbreiteter und einfacher Anwe
 Für das technische Backend gibt es mehrere Möglichkeiten:
 
 1. Die Tabellen **LIKP** und **LIPS** werden direkt über den XQL-Befehl für Table Select in Peakboard heruntergeladen.
-2. Wir legen einen Z-Funktionsbaustein an und überlassen Join, Aggregation und Selektion der Daten der SAP-Seite. Das ist der anspruchsvollere Ansatz. Mehr dazu in [Den perfekten RFC-Funktionsbaustein für Peakboard bauen](/de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html).
-3. Wir legen in der Transaktion **SQ01** ein SAP Query an, das die Lieferinformationen selektiert. Mehr dazu in [Spaß mit SAP Queries](/de/Einfacher-Zugriff-auf-komplexe-SAP-Daten-Spass-mit-SAP-Queries.html).
+2. Wir legen einen Z-Funktionsbaustein an und überlassen Join, Aggregation und Selektion der Daten der SAP-Seite. Das ist der anspruchsvollere Ansatz. Mehr dazu in [Den perfekten RFC-Funktionsbaustein für Peakboard bauen](/de/sap/rfc-funktionsbaustein/).
+3. Wir legen in der Transaktion **SQ01** ein SAP Query an, das die Lieferinformationen selektiert. Mehr dazu in [Spaß mit SAP Queries](/de/sap/sap-query/).
 
 ## 2. Monitor für Arbeitsplatzkapazität und -status
 
 Der häufigste Anwendungsfall in einer SAP-Produktionsumgebung ist, die Kapazität und Auslastung eines oder mehrerer Arbeitsplätze zu ermitteln und anzuzeigen.
-Leider gibt es keinen Standard-BAPI, der die Kapazität eines Arbeitsplatzes ermittelt. Es gibt allerdings einen Funktionsbaustein für den internen Gebrauch. Am einfachsten ist es daher, diesen internen Baustein in einen RFC-fähigen Funktionsbaustein zu verpacken. Mehr dazu in [Die Kapazität eines Arbeitsplatzes ermitteln](/de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html).
+Leider gibt es keinen Standard-BAPI, der die Kapazität eines Arbeitsplatzes ermittelt. Es gibt allerdings einen Funktionsbaustein für den internen Gebrauch. Am einfachsten ist es daher, diesen internen Baustein in einen RFC-fähigen Funktionsbaustein zu verpacken. Mehr dazu in [Die Kapazität eines Arbeitsplatzes ermitteln](/de/sap/arbeitsplatzkapazitaet/).
 
 Die Auslastung korrekt zu ermitteln, ist sehr knifflig. Als SAP-Anwender würde man mit den **COOIS**-Transaktionen alle Fertigungsaufträge für einen bestimmten Arbeitsplatz in einem bestimmten Zeitraum auflisten.
-Mehr dazu in [Die nächsten Aufträge eines Arbeitsplatzes abrufen](/de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html).
+Mehr dazu in [Die nächsten Aufträge eines Arbeitsplatzes abrufen](/de/sap/coois/).
 Sobald alle nötigen Vorgänge und die Gesamtkapazität vorliegen, ist die Auslastung leicht zu berechnen.
 
 ## 3. Rückmeldung von Fertigungsaufträgen
@@ -39,7 +42,7 @@ Sobald alle nötigen Vorgänge und die Gesamtkapazität vorliegen, ist die Ausla
 Einen Fertigungsauftrag zurückzumelden, heißt nicht unbedingt, ihn abzuschließen. Genauso wichtig ist es, regelmäßig den Fortschritt des Auftrags zu melden - in Bezug auf Personal- und Maschinenzeit, aber auch auf die aktuelle Menge der gefertigten Teile (normalerweise Gutmenge, Ausschuss und Ausbeute).
 
 SAP bietet mit **BAPI_PRODORDCONF_GET_TT_PROP** einen praktischen Standard-Funktionsbaustein, der alle möglichen Rückmeldeaktivitäten abdeckt.
-Die eigentliche Rückmeldung kann von einer Person oder automatisch von der Maschine kommen. Mehr dazu in [Ein Rückmeldeterminal für Fertigungsaufträge ganz ohne Code](/de/SAP-Fertigung-zerlegt-Ein-Rueckmeldeterminal-fuer-Fertigungsauftraege-ganz-ohne-Code.html).
+Die eigentliche Rückmeldung kann von einer Person oder automatisch von der Maschine kommen. Mehr dazu in [Ein Rückmeldeterminal für Fertigungsaufträge ganz ohne Code](/de/sap/rueckmeldung-fertigungsauftrag/).
 
 Es kann sinnvoll sein, die Rückmeldung zuerst in einer Datenbank oder im Peakboard Hub zu speichern, bevor sie an SAP übertragen wird. Das macht das System robuster gegenüber SAP-Ausfällen oder anderen IT-Problemen, sodass die Produktion nicht stillsteht, wenn eine Rückmeldung nicht sofort verarbeitet werden kann.
 

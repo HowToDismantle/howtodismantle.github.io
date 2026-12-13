@@ -3,24 +3,27 @@ title: "RFC_READ_TEXT erklärt am Beispiel von Auftragstexten in Peakboard"
 seo_title: "RFC_READ_TEXT erklärt: SAP-Langtexte in Peakboard lesen"
 description: "RFC_READ_TEXT liest SAP-Langtexte von außen, hier die Vorgangstexte eines Fertigungsauftrags in Peakboard. Mit Parametern, Lua-Skript und Download."
 date: 2024-12-03 12:00:00 +0200
-en_url: /How-to-use-RFC_READ_TEXT-to-handle-SAP-production-order-operation-texts-with-Peakboard.html
+en_url: /sap/rfc-read-text/
 tags: sap
 image: /assets/2024-12-03/title.png
 image_header: /assets/2024-12-03/title_landscape.png
 read_more_links:
   - name: SAP-Fertigung zerlegt - Die Kapazität eines Arbeitsplatzes ermitteln
-    url: /de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html
+    url: /de/sap/arbeitsplatzkapazitaet/
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
-    url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
+    url: /de/sap/rfc-funktionsbaustein/
   - name: SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen
-    url: /de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html
+    url: /de/sap/coois/
 downloads:
   - name: SAPPOOperationText.pbmx
     url: /assets/2024-12-03/SAPPOOperationText.pbmx
+redirect_from:
+  - /de/Mit-RFC-READ-TEXT-Vorgangstexte-von-SAP-Fertigungsauftraegen-in-Peakboard-verarbeiten.html
+permalink: /de/sap/rfc-read-text/
 ---
 `RFC_READ_TEXT` ist ein SAP-Funktionsbaustein, der Langtexte von außerhalb von SAP liest: Wir füllen seine Tabelle `TEXT_LINES` mit Textobjekt (`TDOBJECT`), Text-ID (`TDID`) und Textname (`TDNAME`), und SAP liefert die Textzeilen in derselben Tabelle zurück. In diesem Artikel lesen wir damit in Peakboard den Langtext eines Vorgangs im Fertigungsauftrag (Objekt `AUFK`, Text-ID `AVOT`).
 
-Die SAP-Anbindung ist ein [großes Thema](/category/sap) in diesem Blog - vor allem, wenn es um Produktion und Produktionsplanung geht. In diesem Artikel sehen wir uns Langtexte an.
+Die SAP-Anbindung ist ein [großes Thema](/de/sap/) in diesem Blog - vor allem, wenn es um Produktion und Produktionsplanung geht. In diesem Artikel sehen wir uns Langtexte an.
 
 Der Begriff "Langtext" bezeichnet ein Muster, das in vielen SAP-Kontexten und Business-Objekten vorkommt. Mit einem Langtext lassen sich zusätzliche Informationen zu einem Objekt speichern, ohne jede Längenbeschränkung. Alle SAP-Module behandeln Langtexte auf dieselbe Weise.
 

@@ -10,7 +10,7 @@ read_more_links:
   - name: More fancy Lua articles
     url: https://how-to-dismantle-a-peakboard-box.com/category/lua
   - name: Expect the unexpected - How to handle SAP exceptions in Lua scripting
-    url: /Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html
+    url: /sap/exception-handling-lua/
   - name: Lua Documentation - Error Handling and Exceptions
     url: https://www.lua.org/pil/8.4.html
 downloads:
@@ -23,7 +23,7 @@ Things often don't turn out as we expect them to, and they end up breaking unexp
 
 When code breaks, we say that an exception occurs. And when the program expects this to happen, it can "catch" the exception and react accordingly. For example, it can present the user with an error message, or it can retry the action that caused the exception.
 
-A couple of months ago, we discussed [exception handling in the context of SAP](/Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html). In this article, we'll discuss exception handling in Lua.
+A couple of months ago, we discussed [exception handling in the context of SAP](/sap/exception-handling-lua/). In this article, we'll discuss exception handling in Lua.
 
 ## Exceptions in Lua code
 
