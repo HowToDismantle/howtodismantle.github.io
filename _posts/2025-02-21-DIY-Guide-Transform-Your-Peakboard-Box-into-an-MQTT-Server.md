@@ -1,6 +1,7 @@
 ---
 layout: post
-title: DIY Guide - Transform Your Peakboard Box into an MQTT Server 
+title: "MQTT broker explained and how to run one on a Peakboard Box"
+description: "What an MQTT broker is, why MQTT needs one, and how the MQTT Server extension turns a Peakboard Box into a broker for small setups without an extra server."
 date: 2025-02-21 00:00:00 +0000
 tags: mqtt
 image: /assets/2025-02-21/title.png
@@ -9,11 +10,16 @@ read_more_links:
   - name: MQTT Server Extension
     url: https://templates.peakboard.com/extensions/MQTT-Server/index
   - name: Other MQTT topics
-    url: /category/mqtt
+    url: /mqtt/
 downloads:
   - name: MQTTDIY.pbmx
     url: /assets/2025-02-21/MQTTDIY.pbmx
+redirect_from:
+  - /DIY-Guide-Transform-Your-Peakboard-Box-into-an-MQTT-Server.html
+permalink: /mqtt/mqtt-broker/
 ---
+An MQTT broker is the central server that receives every message from publishing clients and forwards it to all clients that subscribed to its topic, so senders and receivers never need to know each other. With the MQTT Server extension, a Peakboard Box runs such a broker itself, which saves a separate server in small setups with a few sensors. Our [MQTT overview](/mqtt/) explains the protocol around it.
+
 On this blog, we've explored many projects that use MQTT to communicate between Peakboard apps and sensors and other hardware and software entities. MQTT is a nice and easy option to couple all these entities together. Especially because there's no need for the entities to "know" each other. They just submit their messages to an MQTT broker or subscribe to messages from the broker.
 
 The downside of MQTT is that we need an MQTT broker. So even when there's only one sensor and one Peakboard application, we need an additional server to exchange the MQTT messages.
@@ -42,7 +48,7 @@ When Peakboard attempts to open a TCP/IP port to the outside world for the first
 
 ## Configure a button to send MQTT messages
 
-For our example MQTT-enabled sensor, we use a [Shelly button](/Building-an-emergency-button-with-Shelly-Button1-and-MQTT.html). Each time the button is pressed, a JSON string is sent to the dedicated MQTT broker. In our example, the MQTT broker is the Peakboard Box. So, we put the IP address of the Box in the **Server** field of the Shelly button web configuration.
+For our example MQTT-enabled sensor, we use a [Shelly button](/mqtt/mqtt-button/). Each time the button is pressed, a JSON string is sent to the dedicated MQTT broker. In our example, the MQTT broker is the Peakboard Box. So, we put the IP address of the Box in the **Server** field of the Shelly button web configuration.
 
 ![image](/assets/2025-02-21/050.png)
 

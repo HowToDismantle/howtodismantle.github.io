@@ -14,3 +14,6 @@ sap:
 modbus:
   en: /modbus/
   de: /de/modbus/
+mqtt:
+  en: /mqtt/
+  de: /de/mqtt/

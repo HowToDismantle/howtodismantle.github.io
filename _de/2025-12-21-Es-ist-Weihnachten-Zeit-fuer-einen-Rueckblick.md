@@ -43,8 +43,8 @@ Auf der Hardware-Seite war 2025 das Jahr der *Dinge, die blinken, piepen oder Et
 * In [Bondrucker der Bixolon SRP-Q300-Serie meistern](/de/Die-Kunst-des-Druckens-Bondrucker-der-Bixolon-SRP-Q300-Serie-mit-erweiterten-ESCPOS-Befehlen-und-Tabellen-meistern.html) sind wir tief in ESC/POS eingetaucht, eine Befehlssprache für Etikettendrucker.
 * In [Wie ZPL den Bixolon XD5-40 zum Etikettenzauberer macht](/de/Druckreif-verzaubert-Wie-ZPL-den-Bixolon-XD5-40-zum-Etikettenzauberer-macht.html) ging es dann voll und ganz um den Etikettendruck.
 * In [Pick-by-Light-System mit Captron und Peakboard](/de/Licht-an-Schritt-fuer-Schritt-zum-Pick-by-Light-System-mit-Captron-und-Peakboard.html) haben wir Pick-by-Light-Systeme als Teil der Intralogistik erkundet.
-* In [Ein smartes Dashboard für Temperatur und Luftfeuchtigkeit bauen](/de/Peakboard-trifft-Shelly-Ein-smartes-Dashboard-fuer-Temperatur-und-Luftfeuchtigkeit-bauen.html) haben wir uns die Shelly-Geräte noch einmal vorgenommen, mit einem ausgereifteren, produktionsreifen Dashboard.
-* In [Die Peakboard Box als MQTT-Server](/de/Marke-Eigenbau-Die-Peakboard-Box-als-MQTT-Server.html) haben wir erklärt, wie eine Peakboard Box zur Zentrale für Sensoren und Gadgets wird.
+* In [Ein smartes Dashboard für Temperatur und Luftfeuchtigkeit bauen](/de/mqtt/shelly-mqtt/) haben wir uns die Shelly-Geräte noch einmal vorgenommen, mit einem ausgereifteren, produktionsreifen Dashboard.
+* In [Die Peakboard Box als MQTT-Server](/de/mqtt/mqtt-broker/) haben wir erklärt, wie eine Peakboard Box zur Zentrale für Sensoren und Gadgets wird.
 
 ## Office 365, Extensions und ein Sprung in 4.1-Größe
 

@@ -1,8 +1,9 @@
 ---
-title: Peakboard trifft Shelly - Ein smartes Dashboard für Temperatur und Luftfeuchtigkeit bauen
+title: "Shelly per MQTT für Temperatur und Luftfeuchte in Peakboard"
+description: "Shelly per MQTT: Der Shelly H&T Gen3 schickt Temperatur und Luftfeuchte an Peakboard. Wir zeigen die Werte an und speichern sie im Peakboard Hub für Diagramme."
 date: 2025-04-02 01:00:00 +0200
-en_url: /Peakboard-Meets-Shelly-Building-a-Smart-Dashboard-for-Tracking-Temperature-and-Humidity.html
-tags: hardware mqtt
+en_url: /mqtt/shelly-mqtt/
+tags: mqtt hardware
 image: /assets/2025-04-02/title.png
 image_landscape: /assets/2025-04-02/title_landscape.png
 bg_alternative: true
@@ -16,8 +17,13 @@ read_more_links:
 downloads:
   - name: ShellyHT.pbmx
     url: /assets/2025-04-02/ShellyHT.pbmx
+redirect_from:
+  - /de/Peakboard-trifft-Shelly-Ein-smartes-Dashboard-fuer-Temperatur-und-Luftfeuchtigkeit-bauen.html
+permalink: /de/mqtt/shelly-mqtt/
 ---
-Vor über zwei Jahren haben wir zwei Artikel über Shelly-Produkte veröffentlicht: einen darüber, [wie man den Button verwendet](/de/Einen-Notfallknopf-mit-Shelly-Button1-und-MQTT-bauen.html), und einen weiteren darüber, [wie man den Zwischenstecker verwendet](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html). Seitdem ist viel Zeit vergangen, und viele Leser haben sich bei uns gemeldet, die Shelly-Produkte tatsächlich in einem professionellen industriellen Umfeld einsetzen.
+Ein Shelly H&T Gen3 schickt Temperatur und Luftfeuchte per MQTT an einen [Broker](/de/mqtt/mqtt-broker/), eine Peakboard-Anwendung abonniert diese Topics, zeigt die aktuellen Werte an und speichert sie in einer Liste im Peakboard Hub für Verlaufsdiagramme. Mehr über das Protokoll steht in unserem [Überblick zu MQTT](/de/mqtt/).
+
+Vor über zwei Jahren haben wir zwei Artikel über Shelly-Produkte veröffentlicht: einen darüber, [wie man den Button verwendet](/de/mqtt/mqtt-button/), und einen weiteren darüber, [wie man den Zwischenstecker verwendet](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html). Seitdem ist viel Zeit vergangen, und viele Leser haben sich bei uns gemeldet, die Shelly-Produkte tatsächlich in einem professionellen industriellen Umfeld einsetzen.
 
 Heute sehen wir uns ein relativ neues Produkt genauer an: den Shelly-[Sensor für Luftfeuchtigkeit und Temperatur](https://www.shelly.com/products/shelly-h-t-gen3-matte-black). Er hat ein E-Ink-Display und unterstützt eine WLAN-Verbindung. Wie die WLAN-Verbindung bei der Ersteinrichtung konfiguriert wird, beschreibt die [offizielle Dokumentation](https://www.shelly.com/blogs/documentation/shelly-h-t-gen3?srsltid=AfmBOop_uRRkBuYODH76QXhhOjD3FCpFxvW4KtqyH2xq85LxG6U4f19C).
 

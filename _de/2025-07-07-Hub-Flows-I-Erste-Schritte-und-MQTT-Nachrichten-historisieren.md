@@ -50,7 +50,7 @@ Als erstes Beispielprojekt bauen und deployen wir einen Hub Flow, der Temperatur
 
 ### Die Temperatur-Datenquelle
 
-Zuerst legen wir eine MQTT-Datenquelle an, die einen Temperaturwert entgegennimmt. Die Temperaturwerte kommen von einem [Shelly-Sensor](/de/Peakboard-trifft-Shelly-Ein-smartes-Dashboard-fuer-Temperatur-und-Luftfeuchtigkeit-bauen.html). Wie das funktioniert, haben wir in einem früheren Artikel beschrieben, deshalb gehen wir hier nicht ins Detail.
+Zuerst legen wir eine MQTT-Datenquelle an, die einen Temperaturwert entgegennimmt. Die Temperaturwerte kommen von einem [Shelly-Sensor](/de/mqtt/shelly-mqtt/). Wie das funktioniert, haben wir in einem früheren Artikel beschrieben, deshalb gehen wir hier nicht ins Detail.
 
 Wie zu sehen ist, abonniert unsere MQTT-Datenquelle einen einzelnen MQTT-Knoten, der die Temperatur liefert:
 

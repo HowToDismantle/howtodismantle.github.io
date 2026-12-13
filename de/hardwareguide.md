@@ -62,9 +62,9 @@ In diesem Blog gibt es eine ganze Reihe von Artikeln über Hardware, die in Peak
 - [Beckhoff im Sinn - Teil 2 - Werte in TwinCAT-Steuerungen zurückschreiben](/de/Beckhoff-im-Sinn-Teil-2-Werte-in-TwinCAT-Steuerungen-zurueckschreiben.html)
 ### Shelly-Geräte
 
-- [Einen Notfallknopf mit Shelly Button1 und MQTT bauen](/de/Einen-Notfallknopf-mit-Shelly-Button1-und-MQTT-bauen.html)
+- [Einen Notfallknopf mit Shelly Button1 und MQTT bauen](/de/mqtt/mqtt-button/)
 - [Spaß mit dem Shelly Plug S - Strom ein- und ausschalten](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html)
-- [Peakboard trifft Shelly - Ein smartes Dashboard für Temperatur und Luftfeuchtigkeit bauen](/de/Peakboard-trifft-Shelly-Ein-smartes-Dashboard-fuer-Temperatur-und-Luftfeuchtigkeit-bauen.html)
+- [Peakboard trifft Shelly - Ein smartes Dashboard für Temperatur und Luftfeuchtigkeit bauen](/de/mqtt/shelly-mqtt/)
 ### PUSR RS232 RS485 Modbus RTU to Modbus TCP
 
 - [Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/modbus/modbus-rtu/)

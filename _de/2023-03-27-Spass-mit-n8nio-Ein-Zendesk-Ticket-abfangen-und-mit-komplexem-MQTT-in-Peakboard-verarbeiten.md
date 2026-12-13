@@ -1,10 +1,16 @@
 ---
-title: Spaß mit n8n.io - Ein Zendesk-Ticket abfangen und mit komplexem MQTT in Peakboard verarbeiten
+title: "n8n und MQTT mit Peakboard am Beispiel von Zendesk-Tickets"
+description: "n8n und MQTT: Ein n8n-Workflow fängt neue Zendesk-Tickets ab und schickt sie per MQTT weiter. Peakboard liest die Felder per Datenpfad aus dem komplexen JSON."
 date: 2023-03-27 12:00:00 +0200
-en_url: /Fun-with-n8n.io-Catch-a-Zendesk-ticket-and-use-complex-MQTT-to-process-in-Peakboard.html
-tags: tutorial mqtt
+en_url: /mqtt/n8n-mqtt/
+tags: mqtt tutorial
 image: /assets/2023-03-27/title.png
+redirect_from:
+  - /de/Spass-mit-n8nio-Ein-Zendesk-Ticket-abfangen-und-mit-komplexem-MQTT-in-Peakboard-verarbeiten.html
+permalink: /de/mqtt/n8n-mqtt/
 ---
+n8n übergibt jedes Ergebnis eines Workflows an [MQTT](/de/mqtt/): In diesem Beispiel fängt ein n8n-Workflow jedes neue Zendesk-Ticket ab, holt die Details und veröffentlicht das komplette Ticket als JSON auf einem [Broker](/de/mqtt/mqtt-broker/), wo eine Peakboard-Anwendung das Topic abonniert und Absender, Betreff und Beschreibung über Datenpfade ausliest.
+
 Dieser Artikel kombiniert mehrere Technologien und erklärt, wie wir sie einsetzen. Das Ziel: Jedes Mal, wenn in Zendesk ein Ticket angelegt wird, soll es an ein Peakboard-Ankündigungsboard geschickt werden, das die Betrachter über das neue Ticket informiert. Mit Hilfe von [n8n.io](http://8n8.io) sind dafür folgende Schritte nötig:
 
 1. Der n8n-Workflow überwacht den Zendesk-Posteingang und wird jedes Mal ausgelöst, wenn ein neues Ticket eingeht.

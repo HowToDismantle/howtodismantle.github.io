@@ -1,19 +1,25 @@
 ---
-title: Marke Eigenbau - Die Peakboard Box als MQTT-Server
+title: "MQTT-Broker erklärt und auf der Peakboard Box betrieben"
+description: "Was ein MQTT-Broker ist, warum MQTT einen braucht und wie die Erweiterung MQTT Server die Peakboard Box zum Broker macht, ganz ohne zusätzlichen Server."
 date: 2025-02-21 00:00:00 +0000
-en_url: /DIY-Guide-Transform-Your-Peakboard-Box-into-an-MQTT-Server.html
+en_url: /mqtt/mqtt-broker/
 tags: mqtt
 image: /assets/2025-02-21/title.png
 image_header: /assets/2025-02-21/title_landscape.png
 read_more_links:
   - name: MQTT-Server-Extension (Englisch)
     url: https://templates.peakboard.com/extensions/MQTT-Server/index
-  - name: Artikel rund um MQTT (Englisch)
-    url: /category/mqtt
+  - name: Artikel rund um MQTT
+    url: /de/mqtt/
 downloads:
   - name: MQTTDIY.pbmx
     url: /assets/2025-02-21/MQTTDIY.pbmx
+redirect_from:
+  - /de/Marke-Eigenbau-Die-Peakboard-Box-als-MQTT-Server.html
+permalink: /de/mqtt/mqtt-broker/
 ---
+Ein MQTT-Broker ist der zentrale Server, der alle Nachrichten der sendenden Clients annimmt und an alle Clients weiterleitet, die das passende Topic abonniert haben, sodass sich Sender und Empfänger nicht kennen müssen. Mit der Erweiterung MQTT Server betreibt eine Peakboard Box einen solchen Broker selbst und spart in kleinen Szenarien mit wenigen Sensoren einen eigenen Server. Das Protokoll selbst erklärt unser [Überblick zu MQTT](/de/mqtt/).
+
 In diesem Blog haben wir schon viele Projekte vorgestellt, die MQTT für die Kommunikation zwischen Peakboard-Anwendungen, Sensoren und anderen Hardware- und Software-Komponenten nutzen. MQTT ist eine angenehm einfache Möglichkeit, all diese Komponenten miteinander zu verbinden. Vor allem deshalb, weil sie sich gegenseitig gar nicht "kennen" müssen. Sie schicken ihre Nachrichten einfach an einen MQTT-Broker oder abonnieren Nachrichten vom Broker.
 
 Der Nachteil von MQTT: Wir brauchen einen MQTT-Broker. Selbst wenn es nur einen einzigen Sensor und eine einzige Peakboard-Anwendung gibt, benötigen wir also einen zusätzlichen Server, über den die MQTT-Nachrichten ausgetauscht werden.
@@ -42,7 +48,7 @@ Wenn Peakboard zum ersten Mal versucht, einen TCP/IP-Port nach außen zu öffnen
 
 ## Einen Button zum Senden von MQTT-Nachrichten konfigurieren
 
-Als MQTT-fähigen Beispielsensor verwenden wir einen [Shelly Button](/de/Einen-Notfallknopf-mit-Shelly-Button1-und-MQTT-bauen.html). Bei jedem Druck auf den Button wird ein JSON-String an den zugeordneten MQTT-Broker gesendet. In unserem Beispiel ist der MQTT-Broker die Peakboard Box. Deshalb tragen wir die IP-Adresse der Box im Feld **Server** der Weboberfläche des Shelly Buttons ein.
+Als MQTT-fähigen Beispielsensor verwenden wir einen [Shelly Button](/de/mqtt/mqtt-button/). Bei jedem Druck auf den Button wird ein JSON-String an den zugeordneten MQTT-Broker gesendet. In unserem Beispiel ist der MQTT-Broker die Peakboard Box. Deshalb tragen wir die IP-Adresse der Box im Feld **Server** der Weboberfläche des Shelly Buttons ein.
 
 ![Weboberfläche des Shelly Buttons mit der IP-Adresse der Box im Feld Server](/assets/2025-02-21/050.png)
 

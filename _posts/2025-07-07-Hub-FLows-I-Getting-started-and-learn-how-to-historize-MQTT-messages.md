@@ -50,7 +50,7 @@ For our first example project, we will build and deploy a Hub Flow that historiz
 
 ### Temperature data source
 
-First, we create an MQTT data source to accept a temperature value. The temperature values come from a [Shelly sensor](/Peakboard-Meets-Shelly-Building-a-Smart-Dashboard-for-Tracking-Temperature-and-Humidity.html). We discussed how this works in previous article, so we won't go into the details here.
+First, we create an MQTT data source to accept a temperature value. The temperature values come from a [Shelly sensor](/mqtt/shelly-mqtt/). We discussed how this works in previous article, so we won't go into the details here.
 
 As you can see, our MQTT data source is subscribed to a single MQTT node, which is what provides the temperature:
 

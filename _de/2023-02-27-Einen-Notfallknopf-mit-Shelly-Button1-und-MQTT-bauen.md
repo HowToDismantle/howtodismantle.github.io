@@ -1,8 +1,9 @@
 ---
-title: Einen Notfallknopf mit Shelly Button1 und MQTT bauen
+title: "MQTT-Button mit dem Shelly Button1 und Peakboard"
+description: "Ein MQTT-Button mit dem Shelly Button1: Einfacher, doppelter und langer Druck gehen als JSON an einen MQTT-Broker, Peakboard macht daraus drei Alarmstufen."
 date: 2023-02-27 12:00:00 +0200
-en_url: /Building-an-emergency-button-with-Shelly-Button1-and-MQTT.html
-tags: hardware
+en_url: /mqtt/mqtt-button/
+tags: mqtt hardware
 image: /assets/2023-02-27/title.jpg
 read_more_links:
   - name: Shelly Button1 bei Amazon
@@ -12,7 +13,12 @@ read_more_links:
 downloads:
   - name: ShellyButtonMQTT.pbmx
     url: /assets/2023-02-27/ShellyButtonMQTT.pbmx
+redirect_from:
+  - /de/Einen-Notfallknopf-mit-Shelly-Button1-und-MQTT-bauen.html
+permalink: /de/mqtt/mqtt-button/
 ---
+Ein MQTT-Button ist ein Taster, der bei jedem Druck eine Nachricht per [MQTT](/de/mqtt/) verschickt: Der Shelly Button1 meldet einfachen, doppelten und langen Druck als JSON an einen [Broker](/de/mqtt/mqtt-broker/), und eine Peakboard-Anwendung abonniert das Topic und schaltet ohne eine Zeile Code zwischen drei Alarmstufen um.
+
 In [einem anderen Artikel](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html) haben wir uns einige Grundlagen rund um die Produkte von [Shelly](https://www.shelly.cloud/) angesehen.
 
 In diesem Artikel bauen wir mit einem Shelly Button1 ein Alarmsystem. Per Knopfdruck lassen sich zwei Notfallstufen an eine Peakboard-Anwendung senden und anschließend wieder auf den Normalzustand zurücksetzen. In einer professionellen Umgebung ließe sich mit diesem Muster zum Beispiel eine Möglichkeit schaffen, Hilfe zu rufen, fehlendes Material an einer Montagelinie anzufordern usw.

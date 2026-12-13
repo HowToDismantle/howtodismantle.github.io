@@ -70,9 +70,9 @@ This blog features a wide variety of articles about different types of hardware 
 
 ### Shelly Devices
 
-- [Building an emergency button with Shelly Button1 and MQTT ](/Building-an-emergency-button-with-Shelly-Button1-and-MQTT.html)
+- [Building an emergency button with Shelly Button1 and MQTT ](/mqtt/mqtt-button/)
 - [Fun with Shelly Plug S - Switching Power on and off ](/Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html)
-- [Peakboard Meets Shelly - Building a Smart Dashboard for Tracking Temperature and Humidity](/Peakboard-Meets-Shelly-Building-a-Smart-Dashboard-for-Tracking-Temperature-and-Humidity.html)
+- [Peakboard Meets Shelly - Building a Smart Dashboard for Tracking Temperature and Humidity](/mqtt/shelly-mqtt/)
 
 ### PUSR RS232 RS485 Modbus RTU to Modbus TCP
 

@@ -21,7 +21,7 @@ learning:
       - key: hardware
         url: "/category/hardware"
       - key: mqtt
-        url: "/category/mqtt"
+        url: "/mqtt/"
       - key: twincat
         url: "/category/twincat"
 

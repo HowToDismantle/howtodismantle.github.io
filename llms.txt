@@ -72,7 +72,7 @@ Thematic groupings of related posts:
 - Hub Flows: https://how-to-dismantle-a-peakboard-box.com/category/hubflows.html
 - Image: https://how-to-dismantle-a-peakboard-box.com/category/image.html
 - Lua: https://how-to-dismantle-a-peakboard-box.com/category/lua.html
-- MQTT: https://how-to-dismantle-a-peakboard-box.com/category/mqtt.html
+- MQTT: https://how-to-dismantle-a-peakboard-box.com/mqtt/
 - MS Graph: https://how-to-dismantle-a-peakboard-box.com/category/msgraph.html
 - Office 365: https://how-to-dismantle-a-peakboard-box.com/category/office365.html
 - OPC UA: https://how-to-dismantle-a-peakboard-box.com/category/opcua.html
