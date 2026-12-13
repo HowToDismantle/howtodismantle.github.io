@@ -2,14 +2,14 @@
 title: I/O, los geht's - Synergy Logic SLM-MX
 date: 2026-10-05 02:00:00 +0200
 en_url: /I-O-Lets-Go-Synergy-Logic-SLM-MX.html
-tags: hardware
+tags: hardware modbus
 image: /assets/2026-10-05/title.png
 bg_alternative: true
 read_more_links:
   - name: I/O, los geht's - Per Anhalter durch die I/O-Geräte
     url: /de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html
   - name: Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen
-    url: /de/Modbus-Wahnsinn-Einen-Modbus-RTU-Sensor-von-Grund-auf-ansprechen.html
+    url: /de/modbus/modbus-rtu/
   - name: Synergy Logic
     url: https://www.synergy-logic.com/
   - name: SLM-MX Gerätedokumentation (Englisch)
@@ -103,7 +103,7 @@ Die Holding Registers sind von **"bediene ich nicht"** zu **"diese Adresse gibt 
 
 ## Die Adresstabelle und unser Fehler darin
 
-**Die erste Falle gilt für Modbus ganz allgemein.** Die Dokumentation von Synergy gibt Adressen in der Modicon-Anzeigenotation an: `000001`, `100001`, `300001`, `400001`. Die `Start address` in Peakboard ist der **nullbasierte Protokoll-Offset**. Das erste Relais hat die Startadresse `0` mit Funktionscode 1. Nicht `1` und schon gar nicht `000001`. Dieselbe Falle haben wir von der seriellen Seite her in [Modbus-Wahnsinn](/de/Modbus-Wahnsinn-Einen-Modbus-RTU-Sensor-von-Grund-auf-ansprechen.html) behandelt.
+**Die erste Falle gilt für Modbus ganz allgemein.** Die Dokumentation von Synergy gibt Adressen in der Modicon-Anzeigenotation an: `000001`, `100001`, `300001`, `400001`. Die `Start address` in Peakboard ist der **nullbasierte Protokoll-Offset**. Das erste Relais hat die Startadresse `0` mit Funktionscode 1. Nicht `1` und schon gar nicht `000001`. Dieselbe Falle haben wir von der seriellen Seite her in [Modbus-Wahnsinn](/de/modbus/modbus-rtu/) behandelt.
 
 **Die zweite Falle betrifft speziell modulare I/O.** Wir haben die Bereiche abgefragt, die der Koppler bedient:
 

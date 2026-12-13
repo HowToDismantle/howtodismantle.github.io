@@ -222,7 +222,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2024-05-18 — New ways to access SAP - How OData saves the Day in the SAP Soap Opera: https://how-to-dismantle-a-peakboard-box.com/New-ways-to-access-SAP-How-OData-saves-the-Day-in-the-SAP-Soap-Opera.html
 - 2024-05-09 — Data Deep Dive - Techniques for Mastering Complex JSON and understand that Global Warming is real: https://how-to-dismantle-a-peakboard-box.com/Data-Deep-Dive-Techniques-for-Mastering-Complex-JSON-and-understand-that-Global-Warming-is-real.html
 - 2024-05-01 — Matryoshka Dolls - Surviving SAP's Multi-Nested RFC Parameters Maze: https://how-to-dismantle-a-peakboard-box.com/Matryoshka-Dolls-Surviving-SAPs-Multi-Nested-Parameters-Maze.html
-- 2024-04-24 — Modbus Madness - How to address a Modbus RTU sensor from scratch: https://how-to-dismantle-a-peakboard-box.com/Modbus-Madness-How-to-address-a-modbus-RTU-sensor-from-scratch.html
+- 2024-04-24 — Modbus Madness - How to address a Modbus RTU sensor from scratch: https://how-to-dismantle-a-peakboard-box.com/modbus/modbus-rtu/
 - 2024-04-15 — Expect the unexpected - How to handle SAP exceptions in LUA scripting: https://how-to-dismantle-a-peakboard-box.com/Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html
 - 2024-04-07 — Integrating Node-RED and Peakboard - Part II - Sending Alerts to a Peakboard application: https://how-to-dismantle-a-peakboard-box.com/Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html
 - 2024-03-31 — SAP on fire - how to perfectly integrate LUA scripting with SAP: https://how-to-dismantle-a-peakboard-box.com/SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html

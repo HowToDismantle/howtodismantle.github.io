@@ -1,8 +1,9 @@
 ---
 layout: post
-title: Modbus Madness - How to address a Modbus RTU sensor from scratch  
+title: "Modbus RTU explained by reading a sensor from scratch"
+description: "Modbus RTU explained with a real RS485 sensor: input registers, unit ID and a gateway to Modbus TCP, so Peakboard reads temperature and humidity without code."
 date: 2024-04-24 12:00:00 +0200
-tags: hardware
+tags: modbus hardware
 image: /assets/2024-04-24/title.png
 read_more_links:
   - name: Modbus on Wikipedia
@@ -14,7 +15,13 @@ read_more_links:
 downloads:
   - name: ModbusHumidityAndTemperature.pbmx
     url: /assets/2024-04-24/ModbusHumidityAndTemperature.pbmx
+redirect_from:
+  - /Modbus-Madness-How-to-address-a-modbus-RTU-sensor-from-scratch.html
+permalink: /modbus/modbus-rtu/
 ---
+
+Modbus RTU is the serial variant of the Modbus protocol: devices on an RS485 bus exchange compact binary frames, and each request addresses one device by its unit ID. In this article, we connect a Modbus RTU temperature and humidity sensor to Peakboard through a gateway from Modbus RTU to Modbus TCP and read its input registers with the Modbus data source, without any script. All Modbus basics are collected on our [Modbus hub page](/modbus/).
+
 Modbus is a standardized protocol for addressing sensors. It was invented by Schneider Electric back in the late 70s, but is still widely used. In this article, you will learn how to use the Peakboard Modbus data source to address a sensor, get the values, and do something useful with it.
 
 ## The basic idea behind Modbus

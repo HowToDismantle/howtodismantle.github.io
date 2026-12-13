@@ -76,11 +76,11 @@ This blog features a wide variety of articles about different types of hardware 
 
 ### PUSR RS232 RS485 Modbus RTU to Modbus TCP
 
-- [Modbus Madness - How to address a Modbus RTU sensor from scratch](/Modbus-Madness-How-to-address-a-modbus-RTU-sensor-from-scratch.html)
+- [Modbus Madness - How to address a Modbus RTU sensor from scratch](/modbus/modbus-rtu/)
 
 ### Jiaminye Temperature and Humidity Transmitter
 
-- [Modbus Madness - How to address a Modbus RTU sensor from scratch](/Modbus-Madness-How-to-address-a-modbus-RTU-sensor-from-scratch.html)
+- [Modbus Madness - How to address a Modbus RTU sensor from scratch](/modbus/modbus-rtu/)
 
 ### Dragino LoRaWAN Sensors
 

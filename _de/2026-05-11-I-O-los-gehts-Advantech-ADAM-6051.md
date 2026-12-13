@@ -2,7 +2,7 @@
 title: I/O, los geht's - Advantech ADAM-6051
 date: 2026-05-11 02:00:00 +0200
 en_url: /I-O-Lets-Go-Advantech-ADAM-6051.html
-tags: hardware mqtt api opcua
+tags: hardware mqtt api opcua modbus
 image: /assets/2026-05-11/title.png
 bg_alternative: true
 read_more_links:

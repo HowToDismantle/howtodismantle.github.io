@@ -66,7 +66,7 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 [Integrating Node-RED and Peakboard - Part II - Sending Alerts to a Peakboard application](/Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html)
 
-[Modbus Madness - How to address a Modbus RTU sensor from scratch](/Modbus-Madness-How-to-address-a-modbus-RTU-sensor-from-scratch.html)
+[Modbus Madness - How to address a Modbus RTU sensor from scratch](/modbus/modbus-rtu/)
 
 [I/O, Let's go - The hitchhiker's guide to I/O devices](/I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html)
 

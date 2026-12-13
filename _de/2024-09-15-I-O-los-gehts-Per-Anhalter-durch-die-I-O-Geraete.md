@@ -2,7 +2,7 @@
 title: I/O, los geht's - Per Anhalter durch die I/O-Geräte
 date: 2024-09-15 12:00:00 +0200
 en_url: /I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html
-tags: hardware mqtt api opcua
+tags: hardware mqtt api opcua modbus
 image: /assets/2024-09-15/title.png
 read_more_links:
   - name: I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln

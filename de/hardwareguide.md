@@ -67,10 +67,10 @@ In diesem Blog gibt es eine ganze Reihe von Artikeln über Hardware, die in Peak
 - [Peakboard trifft Shelly - Ein smartes Dashboard für Temperatur und Luftfeuchtigkeit bauen](/de/Peakboard-trifft-Shelly-Ein-smartes-Dashboard-fuer-Temperatur-und-Luftfeuchtigkeit-bauen.html)
 ### PUSR RS232 RS485 Modbus RTU to Modbus TCP
 
-- [Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/Modbus-Wahnsinn-Einen-Modbus-RTU-Sensor-von-Grund-auf-ansprechen.html)
+- [Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/modbus/modbus-rtu/)
 ### Jiaminye Temperatur- und Feuchtigkeitstransmitter
 
-- [Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/Modbus-Wahnsinn-Einen-Modbus-RTU-Sensor-von-Grund-auf-ansprechen.html)
+- [Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/modbus/modbus-rtu/)
 ### Dragino LoRaWAN-Sensoren
 
 - [Vom Sensor auf den Bildschirm - LoRaWAN über The Things Network an Peakboard anbinden](/de/Vom-Sensor-auf-den-Bildschirm-LoRaWAN-ueber-The-Things-Network-an-Peakboard-anbinden.html)

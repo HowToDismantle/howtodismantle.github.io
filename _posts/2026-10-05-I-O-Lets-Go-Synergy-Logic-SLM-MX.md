@@ -2,14 +2,14 @@
 layout: post
 title: I/O, Let's Go - Synergy Logic SLM-MX
 date: 2026-10-05 02:00:00 +0200
-tags: hardware
+tags: hardware modbus
 image: /assets/2026-10-05/title.png
 bg_alternative: true
 read_more_links:
   - name: I/O, Let's go - The hitchhiker's guide to I/O devices
     url: /I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html
   - name: Modbus Madness - How to address a Modbus RTU sensor from scratch
-    url: /Modbus-Madness-How-to-address-a-modbus-RTU-sensor-from-scratch.html
+    url: /modbus/modbus-rtu/
   - name: Synergy Logic
     url: https://www.synergy-logic.com/
   - name: SLM-MX device documentation
@@ -103,7 +103,7 @@ Holding registers went from **"won't serve"** to **"no such address."** To a cal
 
 ## The address map, and the mistake we made in it
 
-**The first trap is universal to Modbus.** Synergy's docs print addresses in Modicon display notation: `000001`, `100001`, `300001`, `400001`. Peakboard's `Start address` is the **zero-based protocol offset**. The first relay is start address `0` with function code 1. Not `1`, and certainly not `000001`. We covered the same trap from the serial side in [Modbus Madness](/Modbus-Madness-How-to-address-a-modbus-RTU-sensor-from-scratch.html).
+**The first trap is universal to Modbus.** Synergy's docs print addresses in Modicon display notation: `000001`, `100001`, `300001`, `400001`. Peakboard's `Start address` is the **zero-based protocol offset**. The first relay is start address `0` with function code 1. Not `1`, and certainly not `000001`. We covered the same trap from the serial side in [Modbus Madness](/modbus/modbus-rtu/).
 
 **The second trap is specific to modular I/O.** We probed the ranges the coupler would serve:
 

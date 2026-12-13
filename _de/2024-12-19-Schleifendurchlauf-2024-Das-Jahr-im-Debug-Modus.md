@@ -66,7 +66,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [Node-RED und Peakboard integrieren - Teil II - Alarme an eine Peakboard-Anwendung senden](/de/Node-RED-und-Peakboard-integrieren-Teil-II-Alarme-an-eine-Peakboard-Anwendung-senden.html)
 
-[Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/Modbus-Wahnsinn-Einen-Modbus-RTU-Sensor-von-Grund-auf-ansprechen.html)
+[Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/modbus/modbus-rtu/)
 
 [I/O, los geht's - Per Anhalter durch die I/O-Geräte](/de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html)
 
