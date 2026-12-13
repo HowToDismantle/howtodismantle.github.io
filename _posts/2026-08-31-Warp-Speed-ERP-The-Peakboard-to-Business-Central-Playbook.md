@@ -8,13 +8,16 @@ image_header: /assets/2026-08-31/title.png
 bg_alternative: true
 read_more_links:
   - name: Unlocking Microsoft's Dataverse with Peakboard
-    url: /Unlocking-Microsofts-Dataverse-with-Peakboard.html
+    url: /microsoft-365/dataverse/dynamics-extension/
   - name: Master of the Dataverse - How to connect your Peakboard App to the Microsoft Power Platform
-    url: /Master-of-the-Dataverse-How-to-connect-your-Peakboard-App-to-the-Microsoft-Power-Platform.html
+    url: /microsoft-365/dataverse/dataverse-extension/
   - name: Getting started with the new Office 365 Data Sources
-    url: /Getting-started-with-the-new-Office-365-Data-Sources.html
+    url: /microsoft-365/office-365-data-sources/
   - name: More articles around Office 365 topics
-    url: /category/office365
+    url: /microsoft-365/
+redirect_from:
+  - /Warp-Speed-ERP-The-Peakboard-to-Business-Central-Playbook.html
+permalink: /microsoft-365/business-central/
 ---
 Microsoft Dynamics 365 Business Central is where a lot of mid-market manufacturers land when SAP feels like too much ceremony. It stores what any ERP does - items, purchase orders, sales orders, production orders, stock movements - and exposes almost all of it through a REST/OData API secured by the same Azure AD identity we already use for the rest of our Microsoft stack. That combination makes it a natural backend for Peakboard the moment we step out of the office and onto the shop floor. Logistics is the obvious first fit: a goods-in screen reading open purchase orders straight from Business Central, a picker's terminal walking through outstanding sales orders line by line, an andon board driven by item stock levels. Production is the next: a tile next to the line showing the active production order, the target quantity and how much has been reported back - so the operator sees ERP truth without ever alt-tabbing into it. Business Central plus Peakboard earns its keep the moment the real-time decision the operator has to make already has its source of truth in the ERP. The rest of the playbook walks through exactly how.
 

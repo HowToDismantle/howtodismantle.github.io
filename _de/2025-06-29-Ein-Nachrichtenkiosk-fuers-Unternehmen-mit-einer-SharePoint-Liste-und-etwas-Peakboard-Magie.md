@@ -1,26 +1,29 @@
 ---
 title: Ein Nachrichtenkiosk fürs Unternehmen mit einer SharePoint-Liste (und etwas Peakboard-Magie)
 date: 2025-06-29 00:00:00 +0000
-en_url: /How-to-Build-a-Company-Newsstand-with-Just-a-SharePoint-List-(and-Peakboard-Magic).html
+en_url: /microsoft-365/sharepoint/company-newsstand/
 tags: office365
 image: /assets/2025-06-29/title.png
 image_header: /assets/2025-06-29/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+  - name: Artikel rund um Office 365
+    url: /de/microsoft-365/
   - name: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
-    url: /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
+    url: /de/microsoft-365/microsoft-to-do/
 downloads:
   - name: CompanyNewsFromSharepoint.pbmx
     url: /assets/2025-06-29/CompanyNewsFromSharepoint.pbmx
+redirect_from:
+  - /de/Ein-Nachrichtenkiosk-fuers-Unternehmen-mit-einer-SharePoint-Liste-und-etwas-Peakboard-Magie.html
+permalink: /de/microsoft-365/sharepoint/unternehmensnews/
 ---
 Office 365 dient in vielen Unternehmen als Daten-Backend für unterschiedliche Anwendungen.
-In früheren Artikeln haben wir gezeigt, wie sich [Peakboard und Office-365-Apps](/category/office365) kombinieren lassen. In diesem Artikel erklären wir, wie wir mit SharePoint-Listen eine Kiosk-Anwendung bauen, die die neuesten Unternehmensnachrichten anzeigt.
+In früheren Artikeln haben wir gezeigt, wie sich [Peakboard und Office-365-Apps](/de/microsoft-365/) kombinieren lassen. In diesem Artikel erklären wir, wie wir mit SharePoint-Listen eine Kiosk-Anwendung bauen, die die neuesten Unternehmensnachrichten anzeigt.
 
-Vorab empfiehlt sich ein Blick in unseren [Leitfaden zu den Office-365-Datenquellen](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html). Der Authentifizierungsprozess hat seine Tücken, deshalb ist es wichtig, ihn zu verstehen.
+Vorab empfiehlt sich ein Blick in unseren [Leitfaden zu den Office-365-Datenquellen](/de/microsoft-365/office-365-datenquellen/). Der Authentifizierungsprozess hat seine Tücken, deshalb ist es wichtig, ihn zu verstehen.
 
-Außerdem gibt es einen weiteren [Leitfaden zu SharePoint-Listen](/de/SharePoint-Listen-im-Turbomodus-angetrieben-von-Peakboard.html), der erklärt, wie SharePoint-Listen in Peakboard genutzt werden. Jener Artikel ist allgemeiner gehalten, während dieser Artikel die folgenden speziellen Themen behandelt:
+Außerdem gibt es einen weiteren [Leitfaden zu SharePoint-Listen](/de/microsoft-365/sharepoint/listen-office-365-datenquelle/), der erklärt, wie SharePoint-Listen in Peakboard genutzt werden. Jener Artikel ist allgemeiner gehalten, während dieser Artikel die folgenden speziellen Themen behandelt:
 * Wie wir mit formatiertem Rich Text umgehen.
 * Wie wir strukturierte Daten aus einer SharePoint-Liste mit unstrukturierten Daten (etwa Bildern) aus einer SharePoint-Dokumentbibliothek kombinieren.
 

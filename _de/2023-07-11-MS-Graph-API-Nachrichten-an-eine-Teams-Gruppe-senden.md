@@ -2,23 +2,26 @@
 title: "Teams-Nachrichten mit der Graph API aus Peakboard senden"
 description: "Teams-Nachrichten mit der Graph API aus Peakboard senden: Gruppen- und Kanal-ID ermitteln, dann im Kanal posten. Mit Schritten, Screenshots und Download."
 date: 2023-07-11 12:00:00 +0200
-en_url: /MS-Graph-Send-messages-to-Teams-group.html
+en_url: /microsoft-365/graph-api/send-teams-message/
 tags: msgraph office365
 image: /assets/2023-07-11/title.png
 read_more_links:
   - name: Dokumentation der MS Graph API zu Send chatMessage in channel (Englisch)
     url: https://learn.microsoft.com/en-us/graph/api/channel-post-messages?view=graph-rest-1.0&tabs=http
   - name: MS Graph API - Grundlagen und erste Schritte
-    url: /de/MS-Graph-API-Grundlagen-und-erste-Schritte.html
+    url: /de/microsoft-365/graph-api/grundlagen/
 downloads:
   - name: GraphSendMessageToTeamsGroup.pbmx
     url: /assets/2023-07-11/GraphSendMessageToTeamsGroup.pbmx
+redirect_from:
+  - /de/MS-Graph-API-Nachrichten-an-eine-Teams-Gruppe-senden.html
+permalink: /de/microsoft-365/graph-api/teams-nachricht-senden/
 ---
 Um mit der Microsoft Graph API eine Teams-Nachricht zu senden, schicken wir einen JSON-Body an den Endpunkt `/teams/{group-id}/channels/{channel-id}/messages`, mit einem delegierten Benutzer und der Berechtigung `ChannelMessage.Send`. In diesem Artikel ermitteln wir Gruppen- und Kanal-ID im Graph Explorer und senden die Nachricht aus einer Peakboard-Anwendung mit der MS Graph Extension.
 
 Teams ist eines der besten Kommunikationswerkzeuge für Unternehmen. Dieser Artikel zeigt, wie sich mit der MS Graph API eine Teams-Nachricht aus einer Peakboard-Anwendung heraus senden lässt.
 
-Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt dieser Artikel: [MS Graph API - Grundlagen und erste Schritte](/de/MS-Graph-API-Grundlagen-und-erste-Schritte.html)
+Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt dieser Artikel: [MS Graph API - Grundlagen und erste Schritte](/de/microsoft-365/graph-api/grundlagen/)
 
 ## Gruppen-ID und Kanal-ID ermitteln
 

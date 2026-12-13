@@ -9,10 +9,13 @@ read_more_links:
   - name: MS Graph API Documentation - Send chatMessage in channel
     url: https://learn.microsoft.com/en-us/graph/api/channel-post-messages?view=graph-rest-1.0&tabs=http
   - name: MS Graph API - Understand the basis and get started
-    url: /MS-Graph-API-Understand-the-basis-and-get-started.html
+    url: /microsoft-365/graph-api/basics/
 downloads:
   - name: GraphSendMessageToTeamsGroup.pbmx
     url: /assets/2023-07-11/GraphSendMessageToTeamsGroup.pbmx
+redirect_from:
+  - /MS-Graph-Send-messages-to-Teams-group.html
+permalink: /microsoft-365/graph-api/send-teams-message/
 ---
 To send a Teams message with the Microsoft Graph API, we post a JSON body to the endpoint `/teams/{group-id}/channels/{channel-id}/messages`, using a delegated user with the `ChannelMessage.Send` permission. In this article, we look up the group and channel IDs in Graph Explorer and send the message from a Peakboard application with the MS Graph extension.
 

@@ -8,20 +8,23 @@ image_header: /assets/2026-08-24/title.png
 bg_alternative: true
 read_more_links:
   - name: Bring Your Schedule to the Shop Floor - Integrating Office 365 Calendar with Peakboard
-    url: /Bring-Your-Schedule-to-the-Shop-Floor-Integrating-Office-365-Calendar-with-Peakboard.html
+    url: /microsoft-365/calendars/office-365-calendar/
   - name: Getting started with the new Office 365 Data Sources
-    url: /Getting-started-with-the-new-Office-365-Data-Sources.html
+    url: /microsoft-365/office-365-data-sources/
   - name: Stop Repeating Yourself - How Custom Components Save Hours of Design
     url: /Stop-Repeating-Yourself-How-Custom-Components-Save-Hours-of-Design.html
   - name: More articles around UI topics
     url: /category/ui
   - name: More articles around Office 365 topics
-    url: /category/office365
+    url: /microsoft-365/
 downloads:
   - name: FactoryEvents.pbmx
     url: /assets/2026-08-24/FactoryEvents.pbmx
+redirect_from:
+  - /The-Matrix-of-Time-Rendering-Office-365-Calendars-with-the-Peakboard-Calendar-Control.html
+permalink: /microsoft-365/calendars/calendar-control/
 ---
-Last week we [pulled an Office 365 group calendar into Peakboard](/Bring-Your-Schedule-to-the-Shop-Floor-Integrating-Office-365-Calendar-with-Peakboard.html) and watched its entries land in the Designer's preview pane as five neat columns: Subject, Start, End, Body and Location. Five neat columns are perfect for a styled list or a KPI tile, but a calendar is fundamentally a matrix - days running one way, hours the other, events laid out as blocks at the intersection. Peakboard ships a dedicated Calendar control that draws exactly that grid, and in this article we point it at the data source we built last week and turn those rows back into something that actually looks like a calendar.
+Last week we [pulled an Office 365 group calendar into Peakboard](/microsoft-365/calendars/office-365-calendar/) and watched its entries land in the Designer's preview pane as five neat columns: Subject, Start, End, Body and Location. Five neat columns are perfect for a styled list or a KPI tile, but a calendar is fundamentally a matrix - days running one way, hours the other, events laid out as blocks at the intersection. Peakboard ships a dedicated Calendar control that draws exactly that grid, and in this article we point it at the data source we built last week and turn those rows back into something that actually looks like a calendar.
 
 ## Pointing the control at the data
 

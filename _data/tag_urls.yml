@@ -45,3 +45,22 @@ shelly:
 robots:
   en: /hardware/robots/
   de: /de/hardware/roboter/
+office365:
+  en: /microsoft-365/
+  de: /de/microsoft-365/
+msgraph:
+  en: /microsoft-365/graph-api/
+  de: /de/microsoft-365/graph-api/
+# microsoft-365 subfolders without a tag of their own
+sharepoint:
+  en: /microsoft-365/sharepoint/
+  de: /de/microsoft-365/sharepoint/
+power-bi:
+  en: /microsoft-365/power-bi/
+  de: /de/microsoft-365/power-bi/
+calendars:
+  en: /microsoft-365/calendars/
+  de: /de/microsoft-365/kalender/
+dataverse:
+  en: /microsoft-365/dataverse/
+  de: /de/microsoft-365/dataverse/

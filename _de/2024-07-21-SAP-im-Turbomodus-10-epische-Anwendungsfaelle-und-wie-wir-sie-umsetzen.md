@@ -86,7 +86,7 @@ Zwei Situationen sind besonders häufig:
 
 Die Dokumente werden in SAP über die Transaktionen **CV0XX** (Dokumentinfosatz) verwaltet. Der Dokumentinfosatz verweist in der Regel auf die Originalquelle des Dokuments, das hängt aber vom zugrunde liegenden Dokumentenmanagementsystem (DMS) ab.
 
-Meist ist das einfach ein HTTP-Endpunkt, der sich direkt in Peakboard nutzen lässt, ähnlich wie beim Herunterladen eines Dokuments aus SharePoint. Dieses Muster beschreiben wir in [Technische Zeichnungen in einer SharePoint-Dokumentbibliothek ablegen](/de/SharePoint-zerlegt-Technische-Zeichnungen-in-einer-Dokumentbibliothek-ablegen-und-dynamisch-in-Peakboard-laden.html).
+Meist ist das einfach ein HTTP-Endpunkt, der sich direkt in Peakboard nutzen lässt, ähnlich wie beim Herunterladen eines Dokuments aus SharePoint. Dieses Muster beschreiben wir in [Technische Zeichnungen in einer SharePoint-Dokumentbibliothek ablegen](/de/microsoft-365/sharepoint/dokumentbibliothek/).
 
 ## 8. Monitor für Verladetore
 Beim Versand von Auslieferungspaketen werden Paletten je nach Spediteur oft über verschiedene Verladetore auf Lkw verladen. Läuft das falsch, kann das sehr ärgerliche Probleme verursachen.

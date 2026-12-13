@@ -6,7 +6,7 @@ tags: msgraph office365
 image: /assets/2023-10-11/title.png
 read_more_links:
   - name: MS Graph API - Understand the basis and get started
-    url: /MS-Graph-API-Understand-the-basis-and-get-started.html
+    url: /microsoft-365/graph-api/basics/
   - name: MS Graph API findRooms documentation
     url: https://learn.microsoft.com/en-us/graph/api/user-findrooms
   - name: MS Graph API list events documentation
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: GraphRooms.pbmx
     url: /assets/2023-10-11/GraphRooms.pbmx
+redirect_from:
+  - /MS-Graph-Access-the-companys-room-calendars.html
+permalink: /microsoft-365/calendars/room-calendars/
 ---
 In this article, we will learn how to use Microsoft's Graph API to integrate room calendars into Peakboard.
 

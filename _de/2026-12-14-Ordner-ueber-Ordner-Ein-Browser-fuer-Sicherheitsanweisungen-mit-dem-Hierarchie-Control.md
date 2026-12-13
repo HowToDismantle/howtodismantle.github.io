@@ -12,7 +12,7 @@ read_more_links:
   - name: Versionskontrolle ohne Git - Ablage der Projektdateien im Hub
     url: /de/Versionskontrolle-ohne-Git-Ablage-der-Projektdateien-im-Hub.html
   - name: SharePoint zerlegt - Technische Zeichnungen in einer Dokumentbibliothek ablegen und dynamisch in Peakboard laden
-    url: /de/SharePoint-zerlegt-Technische-Zeichnungen-in-einer-Dokumentbibliothek-ablegen-und-dynamisch-in-Peakboard-laden.html
+    url: /de/microsoft-365/sharepoint/dokumentbibliothek/
   - name: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists
     url: /de/Unendliche-Praezision-Hochwertige-UIs-mit-parametrisierten-Dataflows-und-verschachtelten-Styled-Lists.html
 downloads:

@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: StockInfoPowerBI.pbix
     url: /assets/2025-04-18/StockInfoPowerBI.pbix
+redirect_from:
+  - /Peak-a-Boo-Revealing-Peakboard-Hub-List-Data-in-your-Power-BI-Dashboards.html
+permalink: /microsoft-365/power-bi/hub-lists/
 ---
 Peakboard Hub is not only for Box-related administration tasks. It's often used to store data. Whenever data is stored, data analysis is around the corner. That's our topic for today. We will discuss how to use Power BI to consume data that's stored inside Peakboard Hub.
 

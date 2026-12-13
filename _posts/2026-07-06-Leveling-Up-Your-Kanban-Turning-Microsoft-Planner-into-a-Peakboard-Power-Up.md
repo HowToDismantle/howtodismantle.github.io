@@ -8,14 +8,17 @@ image_header: /assets/2026-07-06/title.png
 bg_alternative: true
 read_more_links:
   - name: Getting started with the new Office 365 Data Sources
-    url: /Getting-started-with-the-new-Office-365-Data-Sources.html
+    url: /microsoft-365/office-365-data-sources/
   - name: Elevate Your Workflow - Building a Next-Gen Continuous Improvement Board with Office-365 ToDo
-    url: /Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
+    url: /microsoft-365/microsoft-to-do/
   - name: More articles around Microsoft Graph topics
-    url: /category/msgraph
+    url: /microsoft-365/graph-api/
 downloads:
   - name: MSPlannerDemo.pbmx
     url: /assets/2026-07-06/MSPlannerDemo.pbmx
+redirect_from:
+  - /Leveling-Up-Your-Kanban-Turning-Microsoft-Planner-into-a-Peakboard-Power-Up.html
+permalink: /microsoft-365/graph-api/microsoft-planner/
 ---
 The Microsoft Graph API is the unified gateway to almost everything in the Microsoft 365 ecosystem. Whether it is users, groups, calendars, Teams messages, SharePoint lists, or - as in this article - Microsoft Planner, the Graph API exposes all of it through a single, consistent REST interface. Peakboard already ships with a whole set of built-in data sources for the most common Microsoft 365 scenarios, like calendars, Outlook, Teams, ToDo, and SharePoint lists. These cover a lot of ground out of the box, and for many projects they are all we need. The idea behind the Graph extension is to go beyond these built-in connectors and solve problems that they simply do not cover - and Microsoft Planner is a perfect example of exactly such a case. In this article, we will look at how to access Microsoft Planner from a Peakboard application using the Graph API, so we can turn our Planner boards into live, shop-floor-ready Kanban dashboards. One important note up front: there is an older Graph extension available [here](https://github.com/Peakboard/PeakboardExtensions/tree/master/GraphExtension), but it is no longer usable and only works with Peakboard versions below 4.1. From version 4.1 onwards, there is a new Graph extension that we will be using throughout this article, available [here](https://github.com/Peakboard/PeakboardExtensions/tree/master/MicrosoftGraph).
 

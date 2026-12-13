@@ -10,14 +10,14 @@ read_more_links:
   - name: Tableau Token Generator Extension
     url: https://templates.peakboard.com/extensions/Tableau-Token-Generator/en
   - name: Best Practice - Use Power BI for integrating maps
-    url: /best-practice-powerbi-for-map-integration.html
+    url: /microsoft-365/power-bi/maps/
 downloads:
   - name: TableauInPeakboard.pbmx
     url: /assets/2024-02-05/TableauInPeakboard.pbmx
 ---
 
 
-Peakboard applications are often used with BI tools. We discussed this topic in [this article](/best-practice-powerbi-for-map-integration.html) where we embedded a Power BI map. In today's article, we will do something similar, but with [Tableau](https://www.tableau.com/).
+Peakboard applications are often used with BI tools. We discussed this topic in [this article](/microsoft-365/power-bi/maps/) where we embedded a Power BI map. In today's article, we will do something similar, but with [Tableau](https://www.tableau.com/).
 
 Unlike with Power BI, there isn't a dedicated control for Tableau dashboards. Instead, we use the HTML control and put some dynamic HTML code in. The control processes this code and displays the HTML-based dashboard.
 

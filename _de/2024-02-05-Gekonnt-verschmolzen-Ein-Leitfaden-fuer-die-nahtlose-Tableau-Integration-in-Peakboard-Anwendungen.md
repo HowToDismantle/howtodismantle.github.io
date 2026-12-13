@@ -10,14 +10,14 @@ read_more_links:
   - name: Tableau-Token-Generator-Extension (Englisch)
     url: https://templates.peakboard.com/extensions/Tableau-Token-Generator/en
   - name: Best Practice - Power BI für die Integration von Karten nutzen
-    url: /de/Best-Practice-Power-BI-fuer-die-Integration-von-Karten-nutzen.html
+    url: /de/microsoft-365/power-bi/karten/
 downloads:
   - name: TableauInPeakboard.pbmx
     url: /assets/2024-02-05/TableauInPeakboard.pbmx
 ---
 
 
-Peakboard-Anwendungen werden häufig zusammen mit BI-Tools eingesetzt. In [diesem Artikel](/de/Best-Practice-Power-BI-fuer-die-Integration-von-Karten-nutzen.html) haben wir das Thema bereits behandelt und eine Power-BI-Karte eingebettet. Heute machen wir etwas Ähnliches, diesmal aber mit [Tableau](https://www.tableau.com/).
+Peakboard-Anwendungen werden häufig zusammen mit BI-Tools eingesetzt. In [diesem Artikel](/de/microsoft-365/power-bi/karten/) haben wir das Thema bereits behandelt und eine Power-BI-Karte eingebettet. Heute machen wir etwas Ähnliches, diesmal aber mit [Tableau](https://www.tableau.com/).
 
 Anders als für Power BI gibt es für Tableau-Dashboards kein eigenes Control. Stattdessen verwenden wir das HTML-Control und füllen es mit dynamischem HTML-Code. Das Control verarbeitet diesen Code und zeigt das HTML-basierte Dashboard an.
 

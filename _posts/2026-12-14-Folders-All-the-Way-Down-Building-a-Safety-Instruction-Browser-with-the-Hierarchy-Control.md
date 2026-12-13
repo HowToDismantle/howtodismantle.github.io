@@ -12,7 +12,7 @@ read_more_links:
   - name: Version Control Without Git - Store our project files in the Hub
     url: /Version-Control-Without-Git-Store-your-project-files-in-the-Hub.html
   - name: Dismantle SharePoint - How to use a document library to store technical drawings and download them in Peakboard dynamically
-    url: /Dismantle-Sharepoint-How-to-use-a-document-library-to-store-techical-drawings-and-download-them-to-Peakboard-dynamically.html
+    url: /microsoft-365/sharepoint/document-library/
   - name: Infinite Precision - Engineering High-End UI with Parameterized Data Flows and Nested Styled Lists
     url: /Infinite-Precision-Engineering-High-End-UI-with-Parameterized-Data-Flows-and-Nested-Styled-Lists.html
 downloads:

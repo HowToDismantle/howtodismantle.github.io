@@ -1,21 +1,24 @@
 ---
 title: Von der Werkshalle ins Chatfenster - Peakboard trifft Microsoft Teams
 date: 2025-07-15 00:00:00 +0000
-en_url: /From-Factory-Floor-to-Chat-Window-Peakboard-Meets-Microsoft-Teams.html
+en_url: /microsoft-365/microsoft-teams/
 tags: office365
 image: /assets/2025-07-15/title.png
 image_header: /assets/2025-07-15/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+  - name: Artikel rund um Office 365
+    url: /de/microsoft-365/
   - name: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
-    url: /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
+    url: /de/microsoft-365/microsoft-to-do/
 downloads:
   - name: TeamsDemo.pbmx
     url: /assets/2025-07-15/TeamsDemo.pbmx
+redirect_from:
+  - /de/Von-der-Werkshalle-ins-Chatfenster-Peakboard-trifft-Microsoft-Teams.html
+permalink: /de/microsoft-365/microsoft-teams/
 ---
-Wir haben schon viele Artikel darüber veröffentlicht, wie sich [Office 365 mit Peakboard](/category/office365) integrieren lässt. In diesem Artikel widmen wir uns erneut Office 365 - diesmal aber mit der Frage, wie wir Microsoft Teams in Peakboard integrieren.
+Wir haben schon viele Artikel darüber veröffentlicht, wie sich [Office 365 mit Peakboard](/de/microsoft-365/) integrieren lässt. In diesem Artikel widmen wir uns erneut Office 365 - diesmal aber mit der Frage, wie wir Microsoft Teams in Peakboard integrieren.
 
 ## Anwendungsbeispiele
 
@@ -30,7 +33,7 @@ In diesem Artikel zeigen wir, wie wir einen einfachen Chat-Client bauen, der sic
 
 ## Die Datenquelle einrichten
 
-Zuerst legen wir eine neue Teams-Datenquelle an. Dann richten wir die Authentifizierung für die Datenquelle ein. Wie das geht, erklärt unser [Einstiegsleitfaden zu Office 365](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html). Der Authentifizierungsprozess ist für jede Office-365-Datenquelle derselbe.
+Zuerst legen wir eine neue Teams-Datenquelle an. Dann richten wir die Authentifizierung für die Datenquelle ein. Wie das geht, erklärt unser [Einstiegsleitfaden zu Office 365](/de/microsoft-365/office-365-datenquellen/). Der Authentifizierungsprozess ist für jede Office-365-Datenquelle derselbe.
 
 Als Nächstes wählen wir das Team und den Kanal aus, die die Werker nutzen sollen. Wir wählen das Team *Dismantle Team* und den Kanal *Frontline Operations*.
 

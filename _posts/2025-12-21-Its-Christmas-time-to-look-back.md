@@ -26,7 +26,7 @@ Another big topic that we covered this year is the Peakboard Hub API. We showed 
 * Then, we went full Python in [Sssslithering Through APIs](https://how-to-dismantle-a-peakboard-box.com/Sssslithering-Through-APIs-Python-Unleashed-for-Peakboard-Hub.html), where we turned the Hub into a playground for scripts, tables, and ad-hoc SQL over lists.
 * In [Building an Azure Logic App to Access Peakboard Boxes](https://how-to-dismantle-a-peakboard-box.com/From-Cloud-to-Factory-Building-an-Azure-Logic-App-to-Access-Peakboard-Boxes-via-the-Peakboard-Hub.html), we bridged Microsoft's cloud-based workflows with shop-floor Peakboard Boxes.
 * And in [Cracking the code - Part III](https://how-to-dismantle-a-peakboard-box.com/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html), we explained how to treat Hub lists like a lightweight database.
-* Finally, in [Revealing Peakboard Hub List Data in your Power BI Dashboards](https://how-to-dismantle-a-peakboard-box.com/Peak-a-Boo-Revealing-Peakboard-Hub-List-Data-in-your-Power-BI-Dashboards.html), we piped Hub list data into BI dashboards---turning the Hub API into the central backbone between cloud services, factory apps, and analytics.
+* Finally, in [Revealing Peakboard Hub List Data in your Power BI Dashboards](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/power-bi/hub-lists/), we piped Hub list data into BI dashboards---turning the Hub API into the central backbone between cloud services, factory apps, and analytics.
 
 ## SAP: from inventory to BTP
 
@@ -51,10 +51,10 @@ On the hardware side, 2025 was the year of *things that blink, beep, or spit out
 The last major topic we covered this year was *everything around the Box.* That is, the things that make Peakboard feel like a complete factory digitization platform, and not just a single tool.
 
 We released a bunch of articles about Office 365:
-* In [Getting started with the new Office 365 Data Sources](https://how-to-dismantle-a-peakboard-box.com/Getting-started-with-the-new-Office-365-Data-Sources.html), we moved collaboration data closer to the shop floor.
-* In [Reading and writing SharePoint lists with Graph extension](https://how-to-dismantle-a-peakboard-box.com/Reading-and-writing-Sharepoint-lists-with-Graph-extension.html), we extended the Graph approach.
-* In [SharePoint Lists in Beast Mode](https://how-to-dismantle-a-peakboard-box.com/SharePoint-Lists-in-Beast-Mode-Powered-by-Peakboard.html), we pushed list automation further.
-* In [Building a Next-Gen Continuous Improvement Board](https://how-to-dismantle-a-peakboard-box.com/Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html), we took a more process-driven perspective.
+* In [Getting started with the new Office 365 Data Sources](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/office-365-data-sources/), we moved collaboration data closer to the shop floor.
+* In [Reading and writing SharePoint lists with Graph extension](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/sharepoint/lists-graph-extension/), we extended the Graph approach.
+* In [SharePoint Lists in Beast Mode](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/sharepoint/lists-office-365-data-source/), we pushed list automation further.
+* In [Building a Next-Gen Continuous Improvement Board](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/microsoft-to-do/), we took a more process-driven perspective.
 
 We also released two articles aimed at developers:
 * In [Plug-in, Baby - The Basics](https://how-to-dismantle-a-peakboard-box.com/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html), we gave an introduction on how to create custom extensions for Peakboard.

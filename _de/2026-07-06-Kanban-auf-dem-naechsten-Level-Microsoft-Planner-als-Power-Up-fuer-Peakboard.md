@@ -1,21 +1,24 @@
 ---
 title: Kanban auf dem nächsten Level - Microsoft Planner als Power-Up für Peakboard
 date: 2026-07-06 00:00:00 +0200
-en_url: /Leveling-Up-Your-Kanban-Turning-Microsoft-Planner-into-a-Peakboard-Power-Up.html
+en_url: /microsoft-365/graph-api/microsoft-planner/
 tags: msgraph office365
 image: /assets/2026-07-06/title.png
 image_header: /assets/2026-07-06/title.png
 bg_alternative: true
 read_more_links:
   - name: Erste Schritte mit den neuen Office-365-Datenquellen
-    url: /de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html
+    url: /de/microsoft-365/office-365-datenquellen/
   - name: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
-    url: /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
-  - name: Artikel rund um Microsoft Graph (Englisch)
-    url: /category/msgraph
+    url: /de/microsoft-365/microsoft-to-do/
+  - name: Artikel rund um Microsoft Graph
+    url: /de/microsoft-365/graph-api/
 downloads:
   - name: MSPlannerDemo.pbmx
     url: /assets/2026-07-06/MSPlannerDemo.pbmx
+redirect_from:
+  - /de/Kanban-auf-dem-naechsten-Level-Microsoft-Planner-als-Power-Up-fuer-Peakboard.html
+permalink: /de/microsoft-365/graph-api/microsoft-planner/
 ---
 Die Microsoft Graph API ist das zentrale Tor zu fast allem im Microsoft-365-Ökosystem. Ob Benutzer, Gruppen, Kalender, Teams-Nachrichten, SharePoint-Listen oder - wie in diesem Artikel - Microsoft Planner: Die Graph API stellt all das über eine einzige, einheitliche REST-Schnittstelle bereit. Peakboard bringt bereits eine ganze Reihe eingebauter Datenquellen für die gängigsten Microsoft-365-Szenarien mit, etwa für Kalender, Outlook, Teams, ToDo und SharePoint-Listen. Damit ist von Haus aus schon viel abgedeckt, und für viele Projekte ist das alles, was wir brauchen. Die Idee hinter der Graph-Extension ist, über diese eingebauten Konnektoren hinauszugehen und Aufgaben zu lösen, die sie schlicht nicht abdecken - und Microsoft Planner ist ein perfektes Beispiel für genau so einen Fall. In diesem Artikel sehen wir uns an, wie wir aus einer Peakboard-Anwendung über die Graph API auf Microsoft Planner zugreifen, um unsere Planner-Boards in live aktualisierte, Shopfloor-taugliche Kanban-Dashboards zu verwandeln. Ein wichtiger Hinweis vorab: Es gibt eine ältere Graph-Extension, die [hier](https://github.com/Peakboard/PeakboardExtensions/tree/master/GraphExtension) verfügbar ist, die aber nicht mehr nutzbar ist und nur mit Peakboard-Versionen unter 4.1 funktioniert. Ab Version 4.1 gibt es eine neue Graph-Extension, die wir in diesem Artikel durchgehend verwenden und die [hier](https://github.com/Peakboard/PeakboardExtensions/tree/master/MicrosoftGraph) verfügbar ist.
 

@@ -4,6 +4,9 @@ title: MS Graph API - Use reports to show company email usage statistics
 date: 2023-07-02 12:00:00 +0200
 tags: msgraph
 image: /assets/2023-07-02/title.png
+redirect_from:
+  - /MS-Graph-API-Use-Report-to-show-companys-email-usage-statistics.html
+permalink: /microsoft-365/graph-api/email-usage-reports/
 ---
 Graph API offers a ton of monitoring reports that give system admins insights into their Office 365 tenant. Please find the official documentation [here](https://learn.microsoft.com/en-us/graph/api/resources/report?view=graph-rest-1.0). In today's article, we will take a look at a report that lists the aggregated Outlook activity per day, for an entire organisation. [Here](https://learn.microsoft.com/en-us/graph/api/reportroot-getemailactivityusercounts?view=graph-rest-1.0)'s the relevant documentation.
 

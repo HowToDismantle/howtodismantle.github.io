@@ -7,11 +7,14 @@ image: /assets/2025-01-12/title.jpg
 image_header: /assets/2025-01-12/title_landscape.jpg
 read_more_links:
   - name: All Office 365 articles
-    url: /category/office365
+    url: /microsoft-365/
   - name: Elevate Your Workflow - Building a Next-Gen Continuous Improvement Board with Office 365 ToDo
-    url: /Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
+    url: /microsoft-365/microsoft-to-do/
+redirect_from:
+  - /Getting-started-with-the-new-Office-365-Data-Sources.html
+permalink: /microsoft-365/office-365-data-sources/
 ---
-Over a year ago, we published a series of articles about the [Microsoft Graph API](https://how-to-dismantle-a-peakboard-box.com/category/msgraph). We used the Graph API to access different objects from Office 365: calendars, SharePoint lists, Teams chats, and more.
+Over a year ago, we published a series of articles about the [Microsoft Graph API](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/graph-api/). We used the Graph API to access different objects from Office 365: calendars, SharePoint lists, Teams chats, and more.
 
 In early 2025, Peakboard introduced new data sources that allow you access Office 365 objects without having to use the Graph API. The Graph API is still being used under the hood, but it's encapsulated in the data sources, making it much easier for Peakboard users.
 

@@ -1,20 +1,23 @@
 ---
 title: ERP mit Warpgeschwindigkeit - Das Peakboard-Playbook für Business Central
 date: 2026-08-31 00:00:00 +0200
-en_url: /Warp-Speed-ERP-The-Peakboard-to-Business-Central-Playbook.html
+en_url: /microsoft-365/business-central/
 tags: bestpractice office365
 image: /assets/2026-08-31/title.png
 image_header: /assets/2026-08-31/title.png
 bg_alternative: true
 read_more_links:
   - name: Microsoft Dataverse mit Peakboard erschließen
-    url: /de/Microsoft-Dataverse-mit-Peakboard-erschliessen.html
+    url: /de/microsoft-365/dataverse/dynamics-extension/
   - name: Herr über das Dataverse - Eine Peakboard-Anwendung mit der Microsoft Power Platform verbinden
-    url: /de/Herr-ueber-das-Dataverse-Eine-Peakboard-Anwendung-mit-der-Microsoft-Power-Platform-verbinden.html
+    url: /de/microsoft-365/dataverse/dataverse-extension/
   - name: Erste Schritte mit den neuen Office-365-Datenquellen
-    url: /de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html
-  - name: Weitere Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+    url: /de/microsoft-365/office-365-datenquellen/
+  - name: Weitere Artikel rund um Office 365
+    url: /de/microsoft-365/
+redirect_from:
+  - /de/ERP-mit-Warpgeschwindigkeit-Das-Peakboard-Playbook-fuer-Business-Central.html
+permalink: /de/microsoft-365/business-central/
 ---
 Microsoft Dynamics 365 Business Central ist das System, bei dem viele mittelständische Fertiger landen, wenn ihnen SAP zu viel Zeremonie ist. Es speichert, was jedes ERP speichert - Artikel, Bestellungen, Verkaufsaufträge, Fertigungsaufträge, Lagerbewegungen - und stellt fast alles davon über eine REST/OData-API bereit, abgesichert über dieselbe Azure-AD-Identität, die wir ohnehin für den Rest unseres Microsoft-Stacks nutzen. Diese Kombination macht es zu einem natürlichen Backend für Peakboard, sobald wir das Büro verlassen und in die Fertigung gehen. Die Logistik ist der naheliegende erste Kandidat: ein Wareneingangsbildschirm, der offene Bestellungen direkt aus Business Central liest, ein Kommissionierterminal, das offene Verkaufsaufträge Zeile für Zeile abarbeitet, ein Andon-Board, das von Lagerbeständen gesteuert wird. Die Produktion ist der nächste: eine Kachel neben der Linie, die den aktiven Fertigungsauftrag, die Sollmenge und die bereits rückgemeldete Menge zeigt - so sieht der Werker die Wahrheit aus dem ERP, ohne je per Alt-Tab hineinwechseln zu müssen. Business Central plus Peakboard zahlt sich genau dann aus, wenn die Echtzeitentscheidung, die der Werker treffen muss, ihre maßgebliche Datenquelle bereits im ERP hat. Der Rest dieses Playbooks zeigt Schritt für Schritt, wie das geht.
 

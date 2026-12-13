@@ -8,14 +8,17 @@ image_header: /assets/2025-07-15/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All Office 365 articles
-    url: /category/office365
+    url: /microsoft-365/
   - name: Elevate Your Workflow - Building a Next-Gen Continuous Improvement Board with Office 365 ToDo
-    url: /Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
+    url: /microsoft-365/microsoft-to-do/
 downloads:
   - name: TeamsDemo.pbmx
     url: /assets/2025-07-15/TeamsDemo.pbmx
+redirect_from:
+  - /From-Factory-Floor-to-Chat-Window-Peakboard-Meets-Microsoft-Teams.html
+permalink: /microsoft-365/microsoft-teams/
 ---
-We've published many articles on how to integrate [Office 365 with Peakboard](/category/office365). In this article, we'll take a look at Office 365 again---but this time, we'll explain how to integrate Microsoft Teams into Peakboard.
+We've published many articles on how to integrate [Office 365 with Peakboard](/microsoft-365/). In this article, we'll take a look at Office 365 again---but this time, we'll explain how to integrate Microsoft Teams into Peakboard.
 
 ## Example use cases
 
@@ -30,7 +33,7 @@ In this article, we'll explain how to build a simple chat client that integrates
 
 ## Set up the data source
 
-First, we create a new Teams data source. Then, we set up authentication for the data source. If you're not sure how to do this, check out our [Office 365 getting started guide](/Getting-started-with-the-new-Office-365-Data-Sources.html). The authentication process is the same for every Office 365 data source.
+First, we create a new Teams data source. Then, we set up authentication for the data source. If you're not sure how to do this, check out our [Office 365 getting started guide](/microsoft-365/office-365-data-sources/). The authentication process is the same for every Office 365 data source.
 
 Next we select the team and the channel that we want the factory workers to use. We select the *Dismantle Team* team and the *Frontline Operations* channel.
 

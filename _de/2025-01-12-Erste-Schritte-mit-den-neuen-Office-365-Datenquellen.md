@@ -1,17 +1,20 @@
 ---
 title: Erste Schritte mit den neuen Office-365-Datenquellen
 date: 2025-01-12 00:00:00 +0000
-en_url: /Getting-started-with-the-new-Office-365-Data-Sources.html
+en_url: /microsoft-365/office-365-data-sources/
 tags: office365
 image: /assets/2025-01-12/title.jpg
 image_header: /assets/2025-01-12/title_landscape.jpg
 read_more_links:
-  - name: Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+  - name: Artikel rund um Office 365
+    url: /de/microsoft-365/
   - name: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
-    url: /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
+    url: /de/microsoft-365/microsoft-to-do/
+redirect_from:
+  - /de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html
+permalink: /de/microsoft-365/office-365-datenquellen/
 ---
-Vor über einem Jahr haben wir eine Artikelserie über die [Microsoft Graph API](/category/msgraph) veröffentlicht. Darin haben wir die Graph API genutzt, um auf verschiedene Objekte aus Office 365 zuzugreifen: Kalender, SharePoint-Listen, Teams-Chats und mehr.
+Vor über einem Jahr haben wir eine Artikelserie über die [Microsoft Graph API](/de/microsoft-365/graph-api/) veröffentlicht. Darin haben wir die Graph API genutzt, um auf verschiedene Objekte aus Office 365 zuzugreifen: Kalender, SharePoint-Listen, Teams-Chats und mehr.
 
 Anfang 2025 hat Peakboard neue Datenquellen eingeführt, mit denen sich Office-365-Objekte ohne direkte Nutzung der Graph API ansprechen lassen. Unter der Haube kommt zwar weiterhin die Graph API zum Einsatz, sie ist aber in den Datenquellen gekapselt. Für Peakboard-Anwender wird das Ganze dadurch deutlich einfacher.
 

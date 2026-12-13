@@ -1,20 +1,23 @@
 ---
 title: Herr über das Dataverse - Eine Peakboard-Anwendung mit der Microsoft Power Platform verbinden
 date: 2026-04-12 00:00:00 +0000
-en_url: /Master-of-the-Dataverse-How-to-connect-your-Peakboard-App-to-the-Microsoft-Power-Platform.html
+en_url: /microsoft-365/dataverse/dataverse-extension/
 tags: office365
 image: /assets/2026-04-12/title.png
 image_header: /assets/2026-04-12/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+  - name: Artikel rund um Office 365
+    url: /de/microsoft-365/
   - name: Dataverse-Extension (Englisch)
     url: https://templates.peakboard.com/extensions/Microsoft-Dataverse/en
   - name: FetchXML-Tutorial (Englisch)
     url: https://www.youtube.com/watch?v=d1-WWXND0x0&t=22s
+redirect_from:
+  - /de/Herr-ueber-das-Dataverse-Eine-Peakboard-Anwendung-mit-der-Microsoft-Power-Platform-verbinden.html
+permalink: /de/microsoft-365/dataverse/dataverse-extension/
 ---
-Anfang 2024 haben wir gezeigt, wie man [auf Daten aus Microsoft Dynamics CRM zugreift](/de/Microsoft-Dataverse-mit-Peakboard-erschliessen.html). Seitdem hat Microsoft das Backend umgebaut, und auch die Architektur, mit der Peakboard Extensions verwaltet, hat sich deutlich verändert. Deshalb ist die Dynamics-Extension ab Peakboard-Version 4.1 nicht mehr verfügbar. Sie wurde offiziell durch die [Dataverse-Extension](https://templates.peakboard.com/extensions/Microsoft-Dataverse/en) ersetzt. In diesem Artikel sehen wir uns an, wie die neue Dataverse-Extension verwendet wird.
+Anfang 2024 haben wir gezeigt, wie man [auf Daten aus Microsoft Dynamics CRM zugreift](/de/microsoft-365/dataverse/dynamics-extension/). Seitdem hat Microsoft das Backend umgebaut, und auch die Architektur, mit der Peakboard Extensions verwaltet, hat sich deutlich verändert. Deshalb ist die Dynamics-Extension ab Peakboard-Version 4.1 nicht mehr verfügbar. Sie wurde offiziell durch die [Dataverse-Extension](https://templates.peakboard.com/extensions/Microsoft-Dataverse/en) ersetzt. In diesem Artikel sehen wir uns an, wie die neue Dataverse-Extension verwendet wird.
 
 Einer der wichtigsten Unterschiede: Die neue Extension unterstützt zur Authentifizierung nur noch Client-Secret und App-Registrierung - Benutzername und Passwort gibt es nicht mehr. Beim Zugriff auf Dataverse-Daten können wir entweder eine Entität direkt abfragen oder FetchXML verwenden, eine verbreitete und mächtige Art, Dataverse-Abfragen zu definieren.
 

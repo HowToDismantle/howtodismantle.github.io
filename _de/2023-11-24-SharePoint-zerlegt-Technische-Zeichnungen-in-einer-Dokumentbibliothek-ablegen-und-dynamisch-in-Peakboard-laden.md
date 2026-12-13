@@ -1,12 +1,15 @@
 ---
 title: SharePoint zerlegt - Technische Zeichnungen in einer Dokumentbibliothek ablegen und dynamisch in Peakboard laden
 date: 2023-11-24 12:00:00 +0200
-en_url: /Dismantle-Sharepoint-How-to-use-a-document-library-to-store-techical-drawings-and-download-them-to-Peakboard-dynamically.html
+en_url: /microsoft-365/sharepoint/document-library/
 tags: bestpractice office365
 image: /assets/2023-11-24/title.png
 read_more_links:
   - name: Was ist eine Dokumentbibliothek? (Englisch)
     url: https://support.microsoft.com/en-us/office/what-is-a-document-library-3b5976dd-65cf-4c9e-bf5a-713c10ca2872
+redirect_from:
+  - /de/SharePoint-zerlegt-Technische-Zeichnungen-in-einer-Dokumentbibliothek-ablegen-und-dynamisch-in-Peakboard-laden.html
+permalink: /de/microsoft-365/sharepoint/dokumentbibliothek/
 ---
 
 In Fabriken sehen wir oft Bildschirme, auf denen technische Zeichnungen der eigenen Produkte angezeigt werden. Am häufigsten ist das in der manuellen oder teilautomatisierten Fertigung und im Qualitätsmanagement der Fall.

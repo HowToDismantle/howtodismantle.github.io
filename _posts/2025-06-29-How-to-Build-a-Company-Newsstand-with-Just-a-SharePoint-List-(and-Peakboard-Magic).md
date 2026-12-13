@@ -8,19 +8,22 @@ image_header: /assets/2025-06-29/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All Office 365 articles
-    url: /category/office365
+    url: /microsoft-365/
   - name: Elevate Your Workflow - Building a Next-Gen Continuous Improvement Board with Office 365 ToDo
-    url: /Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
+    url: /microsoft-365/microsoft-to-do/
 downloads:
   - name: CompanyNewsFromSharepoint.pbmx
     url: /assets/2025-06-29/CompanyNewsFromSharepoint.pbmx
+redirect_from:
+  - /How-to-Build-a-Company-Newsstand-with-Just-a-SharePoint-List-(and-Peakboard-Magic).html
+permalink: /microsoft-365/sharepoint/company-newsstand/
 ---
 Office 365 is often used as a data backend for different applications within a company.
-In previous articles, we explained how to combine [Peakboard and Office 365 apps](/category/office365). In this article, we explain how to use SharePoint lists to build a newsstand app that shows the latest company news.
+In previous articles, we explained how to combine [Peakboard and Office 365 apps](/microsoft-365/). In this article, we explain how to use SharePoint lists to build a newsstand app that shows the latest company news.
 
-Before continuing, make sure that you have read our [Office 365 data sources guide](/Getting-started-with-the-new-Office-365-Data-Sources.html). The authentication process is tricky, so it's important that you understand it.
+Before continuing, make sure that you have read our [Office 365 data sources guide](/microsoft-365/office-365-data-sources/). The authentication process is tricky, so it's important that you understand it.
 
-We also have another [SharePoint lists guide](/SharePoint-Lists-in-Beast-Mode-Powered-by-Peakboard.html) that explains how to use SharePoint lists in Peakboard. That article is more general, while this article covers the following specialized topics:
+We also have another [SharePoint lists guide](/microsoft-365/sharepoint/lists-office-365-data-source/) that explains how to use SharePoint lists in Peakboard. That article is more general, while this article covers the following specialized topics:
 * How to handle text with rich formatting.
 * How to combine structured data from a SharePoint list with unstructured data (like images) from a SharePoint document library. 
 

@@ -1,25 +1,28 @@
 ---
 title: SharePoint-Listen im Turbomodus - angetrieben von Peakboard
 date: 2025-03-25 00:00:00 +0000
-en_url: /SharePoint-Lists-in-Beast-Mode-Powered-by-Peakboard.html
+en_url: /microsoft-365/sharepoint/lists-office-365-data-source/
 tags: office365
 image: /assets/2025-03-25/title.png
 image_header: /assets/2025-03-25/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+  - name: Artikel rund um Office 365
+    url: /de/microsoft-365/
   - name: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
-    url: /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
+    url: /de/microsoft-365/microsoft-to-do/
 downloads:
   - name: Office365Sharepointlist.pbmx
     url: /assets/2025-03-25/Office365Sharepointlist.pbmx
+redirect_from:
+  - /de/SharePoint-Listen-im-Turbomodus-angetrieben-von-Peakboard.html
+permalink: /de/microsoft-365/sharepoint/listen-office-365-datenquelle/
 ---
-Mit dem ersten großen Update des Jahres 2025 hat das Peakboard-Entwicklerteam eine ganze Reihe neuer Office-365-Datenquellen hinzugefügt. Office 365 ist für viele Unternehmen als Backend immer wichtiger geworden, mit vielen unterschiedlichen Anwendungsfällen. Im heutigen Artikel sehen wir uns an, wie SharePoint-Listen aus Peakboard-Anwendungen gelesen und beschrieben werden. Weitere Beiträge finden sich unter unseren [Office-365-Artikeln](/category/office365).
+Mit dem ersten großen Update des Jahres 2025 hat das Peakboard-Entwicklerteam eine ganze Reihe neuer Office-365-Datenquellen hinzugefügt. Office 365 ist für viele Unternehmen als Backend immer wichtiger geworden, mit vielen unterschiedlichen Anwendungsfällen. Im heutigen Artikel sehen wir uns an, wie SharePoint-Listen aus Peakboard-Anwendungen gelesen und beschrieben werden. Weitere Beiträge finden sich unter unseren [Office-365-Artikeln](/de/microsoft-365/).
 
 SharePoint-Listen können eine gute Wahl für die Datenhaltung sein, vor allem wenn die Daten innerhalb des Office-365-Ökosystems verwendet oder weiterverarbeitet werden (z. B. in Power Automate).
 
-Alle Office-365-Datenquellen handhaben die Authentifizierung auf die gleiche Weise. Wie die Authentifizierung gegenüber dem Office-365-Backend funktioniert, beschreibt unser [Leitfaden für den Einstieg](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html).
+Alle Office-365-Datenquellen handhaben die Authentifizierung auf die gleiche Weise. Wie die Authentifizierung gegenüber dem Office-365-Backend funktioniert, beschreibt unser [Leitfaden für den Einstieg](/de/microsoft-365/office-365-datenquellen/).
 
 Als Beispiel verwenden wir in diesem Artikel eine Issue-Tracker-Liste in SharePoint. In dieser Liste kann jeder Probleme in der Fabrik erfassen und verfolgen. Sie hat einen Titel und eine Beschreibung sowie einige interessantere Spalten:
 * `Assigned To` - ein Verweis auf einen SharePoint-Benutzer.

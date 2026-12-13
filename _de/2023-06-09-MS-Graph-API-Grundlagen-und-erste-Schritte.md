@@ -1,9 +1,12 @@
 ---
 title: MS Graph API - Grundlagen und erste Schritte
 date: 2023-06-09 12:00:00 +0200
-en_url: /MS-Graph-API-Understand-the-basis-and-get-started.html
+en_url: /microsoft-365/graph-api/basics/
 tags: msgraph office365
 image: /assets/2023-06-09/title.png
+redirect_from:
+  - /de/MS-Graph-API-Grundlagen-und-erste-Schritte.html
+permalink: /de/microsoft-365/graph-api/grundlagen/
 ---
 Dieser Artikel behandelt die Grundlagen der Verwendung der MS Graph API mit Peakboard. Das ist etwas trocken, aber es muss sein. Sorry dafür.
 

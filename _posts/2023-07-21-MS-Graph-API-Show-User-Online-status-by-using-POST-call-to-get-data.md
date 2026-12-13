@@ -8,10 +8,13 @@ read_more_links:
   - name: MS Graph API Documentation - Get the presence information for multiple users.
     url: https://learn.microsoft.com/en-us/graph/api/cloudcommunications-getpresencesbyuserid?view=graph-rest-1.0&tabs=http
   - name: MS Graph API - Understand the basis and get started
-    url: /MS-Graph-API-Understand-the-basis-and-get-started.html
+    url: /microsoft-365/graph-api/basics/
 downloads:
   - name: GraphUsers.pbmx
     url: /assets/2023-07-21/GraphUsers.pbmx
+redirect_from:
+  - /MS-Graph-API-Show-User-Online-status-by-using-POST-call-to-get-data.html
+permalink: /microsoft-365/graph-api/user-presence/
 ---
 This article covers a nice use case for MS Graph: list all the users of a tenant who are currently active or online. At the same time, it's also a nice example on how to combine two different API calls that are dependant on each other.
 

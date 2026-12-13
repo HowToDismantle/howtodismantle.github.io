@@ -6,7 +6,7 @@ tags: msgraph office365
 image: /assets/2024-01-20/title.png
 read_more_links:
   - name: MS Graph API - Understand the basis and get started
-    url: /MS-Graph-API-Understand-the-basis-and-get-started.html
+    url: /microsoft-365/graph-api/basics/
   - name: MS Graph API findRooms documentation
     url: https://learn.microsoft.com/en-us/graph/api/user-findrooms
   - name: MS Graph API list events documentation
@@ -16,8 +16,11 @@ read_more_links:
 downloads:
   - name: SharePointListWithGraphAPI.pbmx
     url: /assets/2024-01-20/SharePointListWithGraphAPI.pbmx
+redirect_from:
+  - /Reading-and-writing-Sharepoint-lists-with-Graph-extension.html
+permalink: /microsoft-365/sharepoint/lists-graph-extension/
 ---
-In this article, we will learn how to read and write a Sharepoint list in an Office 365 environment. Before we start, make sure you understand the [basics of the MS Graph API extension](/MS-Graph-API-Understand-the-basis-and-get-started.html).
+In this article, we will learn how to read and write a Sharepoint list in an Office 365 environment. Before we start, make sure you understand the [basics of the MS Graph API extension](/microsoft-365/graph-api/basics/).
 
 Peakboard offers native access to Sharepoint lists.
 However, the built-in data source does not support multifactor authentication.

@@ -8,13 +8,16 @@ image_header: /assets/2026-04-12/title.png
 bg_alternative: true
 read_more_links:
   - name: More Office 365
-    url: /category/office365
+    url: /microsoft-365/
   - name: Dataverse Extension
     url: https://templates.peakboard.com/extensions/Microsoft-Dataverse/en
   - name: Fetch XML Tutorial
     url: https://www.youtube.com/watch?v=d1-WWXND0x0&t=22s
+redirect_from:
+  - /Master-of-the-Dataverse-How-to-connect-your-Peakboard-App-to-the-Microsoft-Power-Platform.html
+permalink: /microsoft-365/dataverse/dataverse-extension/
 ---
-In early 2024, we discussed how to [access Microsoft Dynamics CRM data](/Unlocking-Microsofts-Dataverse-with-Peakboard.html). Since then, Microsoft has changed the backend, and the architecture for handling extensions on the Peakboard side has shifted significantly. As a result, starting with Peakboard version 4.1, the Dynamics Extension is no longer available. It has been officially replaced by the [Dataverse extension](https://templates.peakboard.com/extensions/Microsoft-Dataverse/en). In this article, we will explore how to use the new Dataverse extension.
+In early 2024, we discussed how to [access Microsoft Dynamics CRM data](/microsoft-365/dataverse/dynamics-extension/). Since then, Microsoft has changed the backend, and the architecture for handling extensions on the Peakboard side has shifted significantly. As a result, starting with Peakboard version 4.1, the Dynamics Extension is no longer available. It has been officially replaced by the [Dataverse extension](https://templates.peakboard.com/extensions/Microsoft-Dataverse/en). In this article, we will explore how to use the new Dataverse extension.
 
 One of the main differences is that the new extension supports only client secret and app registration for authentication — no more username/password. When accessing Dataverse data, you can either query an entity directly or use FetchXML, which is a common and powerful way to define Dataverse queries.
 

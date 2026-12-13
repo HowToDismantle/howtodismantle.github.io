@@ -7,17 +7,20 @@ image: /assets/2025-02-13/title.png
 image_header: /assets/2025-02-13/title_landscape.png
 read_more_links:
   - name: All Office 365 articles
-    url: /category/office365
+    url: /microsoft-365/
 downloads:
   - name: FactoryCITaskTracking.pbmx
     url: /assets/2025-02-13/FactoryCITaskTracking.pbmx
+redirect_from:
+  - /Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
+permalink: /microsoft-365/microsoft-to-do/
 ---
 
 With the new Office 365 data sources, introduced by the Peakboard dev team in early 2025, you can access Microsoft To Do with just a few clicks. In this article, you will learn how to set up the Office 365 To Do data source. We will build a standard board where factory workers can track their daily tasks around improving the production processes --- a "Continuous Improvement (CI) Board."
 
 In our example application, the end user can create new tasks or set existing tasks to "done." The data backend will be a To Do list that is located in our Office 365 space.
 
-To learn how to authenticate with the Office 365 backend, see [Getting started with the new Office 365 Data Sources](/Getting-started-with-the-new-Office-365-Data-Sources.html).
+To learn how to authenticate with the Office 365 backend, see [Getting started with the new Office 365 Data Sources](/microsoft-365/office-365-data-sources/).
 
 ## Set up the backend
 
@@ -27,7 +30,7 @@ To access the Office 365 To Do application, we use [this link](https://to-do.off
 
 ## Set up the data source
 
-After having created a new To Do list instance, we [authorize against the Office 365 account](/Getting-started-with-the-new-Office-365-Data-Sources.html). All accessible To Do lists show up in the combo box.
+After having created a new To Do list instance, we [authorize against the Office 365 account](/microsoft-365/office-365-data-sources/). All accessible To Do lists show up in the combo box.
 
 The To Do list itself is a simple table with all the common attributes like title, description, due date, priority, status, etc.
 

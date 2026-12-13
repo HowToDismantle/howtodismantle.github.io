@@ -1,12 +1,12 @@
 ---
 title: Der große Daten-Tango - Power BI und Peakboard mit Filtern meisterhaft integrieren
 date: 2024-09-07 12:00:00 +0200
-en_url: /The-Great-Data-Tango-Mastering-PowerBI-and-Peakboard-Integration-with-Filter.html
+en_url: /microsoft-365/power-bi/filters/
 tags: office365 
 image: /assets/2024-09-07/title.png
 read_more_links:
   - name: Best Practice - Power BI für die Integration von Karten nutzen
-    url: /de/Best-Practice-Power-BI-fuer-die-Integration-von-Karten-nutzen.html
+    url: /de/microsoft-365/power-bi/karten/
   - name: Power BI Filter-API
     url: https://learn.microsoft.com/de-de/power-bi/developer/visuals/filter-api
   - name: Gute Filterbeispiele auf GitHub (in der readme.md) (Englisch)
@@ -16,8 +16,11 @@ downloads:
     url: /assets/2024-09-07/PowerBISalesReport.pbmx
   - name: SalesReport.pbix
     url: /assets/2024-09-07/SalesReport.pbix
+redirect_from:
+  - /de/Der-grosse-Daten-Tango-Power-BI-und-Peakboard-mit-Filtern-meisterhaft-integrieren.html
+permalink: /de/microsoft-365/power-bi/filter/
 ---
-Vor langer Zeit haben wir gezeigt, wie sich [Power-BI-Karten in Peakboard-Anwendungen](/de/Best-Practice-Power-BI-fuer-die-Integration-von-Karten-nutzen.html) nutzen lassen. In diesem Artikel geht es um einen weiteren Aspekt der Power-BI-Integration: Filter.
+Vor langer Zeit haben wir gezeigt, wie sich [Power-BI-Karten in Peakboard-Anwendungen](/de/microsoft-365/power-bi/karten/) nutzen lassen. In diesem Artikel geht es um einen weiteren Aspekt der Power-BI-Integration: Filter.
 
 Seit Q3 2024 können Peakboard-Benutzer dynamische Filter setzen.
 

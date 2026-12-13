@@ -6,14 +6,17 @@ tags: bestpractice office365
 image: /assets/2024-05-26/title.png
 read_more_links:
   - name: Dismantle SharePoint - How to use a document library to store technical drawings and download them in Peakboard dynamically
-    url: /Dismantle-Sharepoint-How-to-use-a-document-library-to-store-techical-drawings-and-download-them-to-Peakboard-dynamically.html
+    url: /microsoft-365/sharepoint/document-library/
   - name: MS Graph API - Understand the basics and get started
-    url: /MS-Graph-API-Understand-the-basis-and-get-started.html
+    url: /microsoft-365/graph-api/basics/
   - name: Peakboard Dynamics Extension on GitHub
     url: https://github.com/Peakboard/PeakboardExtensions/tree/master/MicrosoftDynamics365
 downloads:
   - name: D365GetOrders.pbmx
     url: /assets/2024-05-26/D365GetOrders.pbmx
+redirect_from:
+  - /Unlocking-Microsofts-Dataverse-with-Peakboard.html
+permalink: /microsoft-365/dataverse/dynamics-extension/
 ---
 The backbone of any Dynamics 365 application is Microsoft Dataverse. This is true for standard D365 apps like CRM or Business Central, but also for any kind of Power App. So, Dataverse can be seen as a kind of cloud-based database. 
 

@@ -8,18 +8,21 @@ image_header: /assets/2025-03-25/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All Office 365 articles
-    url: /category/office365
+    url: /microsoft-365/
   - name: Elevate Your Workflow - Building a Next-Gen Continuous Improvement Board with Office 365 ToDo
-    url: /Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
+    url: /microsoft-365/microsoft-to-do/
 downloads:
   - name: Office365Sharepointlist.pbmx
     url: /assets/2025-03-25/Office365Sharepointlist.pbmx
+redirect_from:
+  - /SharePoint-Lists-in-Beast-Mode-Powered-by-Peakboard.html
+permalink: /microsoft-365/sharepoint/lists-office-365-data-source/
 ---
-In the first major update of 2025, the Peakboard dev team added a new series of Office 365 data sources. Office 365 has become increasingly important as a backend for many companies, with many different use cases. In today's article, we'll discuss how to read and write SharePoint lists from Peakboard applications. You can also check out our other [Office 365 articles](/category/office365).
+In the first major update of 2025, the Peakboard dev team added a new series of Office 365 data sources. Office 365 has become increasingly important as a backend for many companies, with many different use cases. In today's article, we'll discuss how to read and write SharePoint lists from Peakboard applications. You can also check out our other [Office 365 articles](/microsoft-365/).
 
 SharePoint lists may be a wise choice for data storage, especially when the data is used or processed within the Office 365 ecosystem (e.g., in Power Automate).
 
-Every Office 365 data source handles authentication in the same way. To learn more about how to authenticate against the Office 365 backend, see our [getting started guide](/Getting-started-with-the-new-Office-365-Data-Sources.html).
+Every Office 365 data source handles authentication in the same way. To learn more about how to authenticate against the Office 365 backend, see our [getting started guide](/microsoft-365/office-365-data-sources/).
 
 For this article, we'll use an issue tracker list in SharePoint as an example. This issue tracker list lets anyone add and track problems in the factory. It has a title and description, along with some more interesting columns:
 * `Assigned To` - a link to a SharePoint user.

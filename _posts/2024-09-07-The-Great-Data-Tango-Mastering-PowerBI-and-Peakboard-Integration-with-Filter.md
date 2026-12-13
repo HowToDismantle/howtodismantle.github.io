@@ -6,7 +6,7 @@ tags: office365
 image: /assets/2024-09-07/title.png
 read_more_links:
   - name: Best Practice - Use Power BI for integrating maps
-    url: /best-practice-powerbi-for-map-integration.html
+    url: /microsoft-365/power-bi/maps/
   - name: Power BI Filter API
     url: https://learn.microsoft.com/de-de/power-bi/developer/visuals/filter-api
   - name: Good filter examples on github (in the readme.md)
@@ -16,8 +16,11 @@ downloads:
     url: /assets/2024-09-07/PowerBISalesReport.pbmx
   - name: SalesReport.pbix
     url: /assets/2024-09-07/SalesReport.pbix
+redirect_from:
+  - /The-Great-Data-Tango-Mastering-PowerBI-and-Peakboard-Integration-with-Filter.html
+permalink: /microsoft-365/power-bi/filters/
 ---
-A long time ago, we discussed how to use [Power BI maps in Peakboard applications](/best-practice-powerbi-for-map-integration.html). In this article, we will discuss another aspect of Power BI integration: Filters. 
+A long time ago, we discussed how to use [Power BI maps in Peakboard applications](/microsoft-365/power-bi/maps/). In this article, we will discuss another aspect of Power BI integration: Filters. 
 
 Peakboard users have been able to set dynamic filters since Q3 2024.
 

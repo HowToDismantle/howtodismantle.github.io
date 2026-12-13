@@ -1,12 +1,12 @@
 ---
 title: SharePoint-Listen mit der Graph-Extension lesen und schreiben
 date: 2024-01-20 12:00:00 +0200
-en_url: /Reading-and-writing-Sharepoint-lists-with-Graph-extension.html
+en_url: /microsoft-365/sharepoint/lists-graph-extension/
 tags: msgraph office365
 image: /assets/2024-01-20/title.png
 read_more_links:
   - name: MS Graph API - Grundlagen und erste Schritte
-    url: /de/MS-Graph-API-Grundlagen-und-erste-Schritte.html
+    url: /de/microsoft-365/graph-api/grundlagen/
   - name: Dokumentation der MS Graph API zu findRooms (Englisch)
     url: https://learn.microsoft.com/en-us/graph/api/user-findrooms
   - name: Dokumentation der MS Graph API zu list events (Englisch)
@@ -16,8 +16,11 @@ read_more_links:
 downloads:
   - name: SharePointListWithGraphAPI.pbmx
     url: /assets/2024-01-20/SharePointListWithGraphAPI.pbmx
+redirect_from:
+  - /de/SharePoint-Listen-mit-der-Graph-Extension-lesen-und-schreiben.html
+permalink: /de/microsoft-365/sharepoint/listen-graph-extension/
 ---
-In diesem Artikel sehen wir uns an, wie sich eine SharePoint-Liste in einer Office-365-Umgebung lesen und schreiben lässt. Voraussetzung ist ein Grundverständnis der [MS-Graph-API-Extension](/de/MS-Graph-API-Grundlagen-und-erste-Schritte.html).
+In diesem Artikel sehen wir uns an, wie sich eine SharePoint-Liste in einer Office-365-Umgebung lesen und schreiben lässt. Voraussetzung ist ein Grundverständnis der [MS-Graph-API-Extension](/de/microsoft-365/graph-api/grundlagen/).
 
 Peakboard bietet einen nativen Zugriff auf SharePoint-Listen.
 Die eingebaute Datenquelle unterstützt allerdings keine Multi-Faktor-Authentifizierung.

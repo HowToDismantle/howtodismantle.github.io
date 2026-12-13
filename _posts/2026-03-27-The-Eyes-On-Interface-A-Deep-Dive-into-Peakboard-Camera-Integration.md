@@ -40,7 +40,7 @@ The simplest option is to send an email. There is out-of-the-box support for sen
 
 ![Peakboard camera send image via email Building Block](/assets/2026-03-27/peakboard-camera-send-image-email-building-block.png)
 
-The image can also be uploaded directly to either a SharePoint document library or a OneDrive folder. The SharePoint option is likely the more common choice in enterprise environments, as it integrates naturally with existing document management workflows. Before using the corresponding Building Block shown in the screenshot below, a valid Office 365 SharePoint connection must be configured, as explained [in this article](https://how-to-dismantle-a-peakboard-box.com/Getting-started-with-the-new-Office-365-Data-Sources.html).
+The image can also be uploaded directly to either a SharePoint document library or a OneDrive folder. The SharePoint option is likely the more common choice in enterprise environments, as it integrates naturally with existing document management workflows. Before using the corresponding Building Block shown in the screenshot below, a valid Office 365 SharePoint connection must be configured, as explained [in this article](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/office-365-data-sources/).
 
 ![Peakboard camera upload image to SharePoint Building Block](/assets/2026-03-27/peakboard-camera-upload-image-sharepoint-building-block.png)
 

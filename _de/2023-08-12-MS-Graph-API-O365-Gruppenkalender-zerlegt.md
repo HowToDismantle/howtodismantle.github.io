@@ -1,7 +1,7 @@
 ---
 title: MS Graph API - O365-Gruppenkalender zerlegt
 date: 2023-08-12 03:00:00 +0200
-en_url: /Dismantle-O365-group-calendars-with-MS-Graph.html
+en_url: /microsoft-365/calendars/group-calendars/
 tags: msgraph api office365
 image: /assets/2023-08-12/title.png
 read_more_links:
@@ -10,15 +10,18 @@ read_more_links:
   - name: Dokumentation der MS Graph API zu Abfrageparametern für angepasste Antworten (Englisch)
     url: https://learn.microsoft.com/en-us/graph/query-parameters?tabs=http
   - name: MS Graph API - Grundlagen und erste Schritte
-    url: /de/MS-Graph-API-Grundlagen-und-erste-Schritte.html
+    url: /de/microsoft-365/graph-api/grundlagen/
+redirect_from:
+  - /de/MS-Graph-API-O365-Gruppenkalender-zerlegt.html
+permalink: /de/microsoft-365/kalender/gruppenkalender/
 ---
 Dieser Artikel behandelt einen häufigen Anwendungsfall bei der Verwendung der MS Graph API mit Peakboard: den Zugriff auf Kalendertermine und deren Verarbeitung. Außerdem sehen wir, wie sich der Parameter `$filter` in der Graph API verwenden lässt.
 
-Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt dieser Artikel: [MS Graph API - Grundlagen und erste Schritte](/de/MS-Graph-API-Grundlagen-und-erste-Schritte.html)
+Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt dieser Artikel: [MS Graph API - Grundlagen und erste Schritte](/de/microsoft-365/graph-api/grundlagen/)
 
 Office 365 bringt viele Kalender mit (also verschiedene Arten persönlicher und gegebenenfalls geteilter Kalender). Dieser Artikel behandelt Gruppenkalender, die typischerweise vom ganzen Unternehmen oder zumindest von einem Team gemeinsam genutzt werden.
 
-Ein Gruppenkalender wird typischerweise *nicht* verwendet, um die Termine von Ressourcen wie einem Besprechungsraum abzubilden. Dieses Artefakt heißt "Raum" und wird anders abgefragt. Wie sich Raumkalender mit Peakboard abrufen lassen, zeigt [dieser Artikel](/de/MS-Graph-API-Zugriff-auf-die-Raumkalender-des-Unternehmens.html).
+Ein Gruppenkalender wird typischerweise *nicht* verwendet, um die Termine von Ressourcen wie einem Besprechungsraum abzubilden. Dieses Artefakt heißt "Raum" und wird anders abgefragt. Wie sich Raumkalender mit Peakboard abrufen lassen, zeigt [dieser Artikel](/de/microsoft-365/kalender/raumkalender/).
 
 ## Die API-Aufrufe
 

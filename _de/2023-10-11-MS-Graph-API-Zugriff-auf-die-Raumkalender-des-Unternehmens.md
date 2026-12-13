@@ -1,12 +1,12 @@
 ---
 title: MS Graph API - Zugriff auf die Raumkalender des Unternehmens
 date: 2023-10-11 12:00:00 +0200
-en_url: /MS-Graph-Access-the-companys-room-calendars.html
+en_url: /microsoft-365/calendars/room-calendars/
 tags: msgraph office365
 image: /assets/2023-10-11/title.png
 read_more_links:
   - name: MS Graph API - Grundlagen und erste Schritte
-    url: /de/MS-Graph-API-Grundlagen-und-erste-Schritte.html
+    url: /de/microsoft-365/graph-api/grundlagen/
   - name: Dokumentation der MS Graph API zu findRooms (Englisch)
     url: https://learn.microsoft.com/en-us/graph/api/user-findrooms
   - name: Dokumentation der MS Graph API zu list events (Englisch)
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: GraphRooms.pbmx
     url: /assets/2023-10-11/GraphRooms.pbmx
+redirect_from:
+  - /de/MS-Graph-API-Zugriff-auf-die-Raumkalender-des-Unternehmens.html
+permalink: /de/microsoft-365/kalender/raumkalender/
 ---
 In diesem Artikel sehen wir uns an, wie sich Raumkalender mit der Graph API von Microsoft in Peakboard integrieren lassen.
 
@@ -32,9 +35,9 @@ Hier ein Überblick über die Schritte, mit denen wir dieses Dashboard bauen:
 1. **Ein Tabellen-Control anlegen, das die Termine des ausgewählten Raums anzeigt.**
 1. **Ein Text-Control anlegen, das den ausgewählten Raum anzeigt.**
 
-Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt [dieser Artikel](/de/MS-Graph-API-Grundlagen-und-erste-Schritte.html).
+Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt [dieser Artikel](/de/microsoft-365/graph-api/grundlagen/).
 
-Dieser Artikel behandelt Raumkalender, nicht Gruppenkalender. Wie sich Gruppenkalender in Peakboard integrieren lassen, zeigt [dieser Artikel](/de/MS-Graph-API-O365-Gruppenkalender-zerlegt.html).
+Dieser Artikel behandelt Raumkalender, nicht Gruppenkalender. Wie sich Gruppenkalender in Peakboard integrieren lassen, zeigt [dieser Artikel](/de/microsoft-365/kalender/gruppenkalender/).
 
 
 ## Eine Variable für den ausgewählten Raum anlegen

@@ -39,7 +39,7 @@ Die einfachste Möglichkeit ist eine E-Mail. Von Haus aus wird das Versenden ein
 
 ![Building Block in Peakboard zum Versenden des Kamerabilds per E-Mail](/assets/2026-03-27/peakboard-camera-send-image-email-building-block.png)
 
-Das Bild lässt sich auch direkt in eine SharePoint-Dokumentbibliothek oder einen OneDrive-Ordner hochladen. In Unternehmensumgebungen dürfte SharePoint die häufigere Wahl sein, weil es sich nahtlos in bestehende Abläufe der Dokumentenverwaltung einfügt. Bevor der passende Building Block aus dem Screenshot unten verwendet werden kann, muss eine gültige Office-365-SharePoint-Verbindung eingerichtet sein, wie [in diesem Artikel](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html) beschrieben.
+Das Bild lässt sich auch direkt in eine SharePoint-Dokumentbibliothek oder einen OneDrive-Ordner hochladen. In Unternehmensumgebungen dürfte SharePoint die häufigere Wahl sein, weil es sich nahtlos in bestehende Abläufe der Dokumentenverwaltung einfügt. Bevor der passende Building Block aus dem Screenshot unten verwendet werden kann, muss eine gültige Office-365-SharePoint-Verbindung eingerichtet sein, wie [in diesem Artikel](/de/microsoft-365/office-365-datenquellen/) beschrieben.
 
 ![Building Block in Peakboard zum Hochladen des Kamerabilds nach SharePoint](/assets/2026-03-27/peakboard-camera-upload-image-sharepoint-building-block.png)
 

@@ -1,23 +1,26 @@
 ---
 title: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
 date: 2025-02-13 03:00:00 +0200
-en_url: /Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
+en_url: /microsoft-365/microsoft-to-do/
 tags: office365
 image: /assets/2025-02-13/title.png
 image_header: /assets/2025-02-13/title_landscape.png
 read_more_links:
-  - name: Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+  - name: Artikel rund um Office 365
+    url: /de/microsoft-365/
 downloads:
   - name: FactoryCITaskTracking.pbmx
     url: /assets/2025-02-13/FactoryCITaskTracking.pbmx
+redirect_from:
+  - /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
+permalink: /de/microsoft-365/microsoft-to-do/
 ---
 
 Mit den neuen Office-365-Datenquellen, die das Peakboard-Entwicklerteam Anfang 2025 eingeführt hat, lässt sich Microsoft To Do mit wenigen Klicks anbinden. In diesem Artikel richten wir die Office-365-To-Do-Datenquelle ein. Wir bauen ein typisches Board, auf dem Werker ihre täglichen Aufgaben rund um die Verbesserung der Produktionsprozesse verfolgen können - ein "Continuous Improvement (CI) Board".
 
 In unserer Beispielanwendung kann der Anwender neue Aufgaben anlegen oder bestehende Aufgaben auf "erledigt" setzen. Als Daten-Backend dient eine To-Do-Liste in unserer Office-365-Umgebung.
 
-Wie die Authentifizierung gegenüber dem Office-365-Backend funktioniert, ist im Artikel [Erste Schritte mit den neuen Office-365-Datenquellen](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html) beschrieben.
+Wie die Authentifizierung gegenüber dem Office-365-Backend funktioniert, ist im Artikel [Erste Schritte mit den neuen Office-365-Datenquellen](/de/microsoft-365/office-365-datenquellen/) beschrieben.
 
 ## Das Backend einrichten
 
@@ -27,7 +30,7 @@ Die Office-365-To-Do-Anwendung erreichen wir über [diesen Link](https://to-do.o
 
 ## Die Datenquelle einrichten
 
-Nachdem wir eine neue Instanz der To-Do-Datenquelle angelegt haben, [authentifizieren wir uns gegenüber dem Office-365-Konto](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html). Alle zugänglichen To-Do-Listen erscheinen dann in der Combobox.
+Nachdem wir eine neue Instanz der To-Do-Datenquelle angelegt haben, [authentifizieren wir uns gegenüber dem Office-365-Konto](/de/microsoft-365/office-365-datenquellen/). Alle zugänglichen To-Do-Listen erscheinen dann in der Combobox.
 
 Die To-Do-Liste selbst ist eine einfache Tabelle mit allen üblichen Attributen wie Titel, Beschreibung, Fälligkeitsdatum, Priorität, Status usw.
 

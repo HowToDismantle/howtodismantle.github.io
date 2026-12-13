@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: PowerBIMapIntegration.pbmx
     url: /assets/2023-04-24/PowerBIMapIntegration.pbmx
+redirect_from:
+  - /best-practice-powerbi-for-map-integration.html
+permalink: /microsoft-365/power-bi/maps/
 ---
 A lot of people use Peakboard as a medium to integrate Power BI dashboards with other data, and create a dashboard that mashes up both non-Power-BI with Power-BI visuals and data. In today's article, we will see how to do just that. We will build a Power BI report with certain elements, including a map which we will put onto a Peakboard canvas.
 

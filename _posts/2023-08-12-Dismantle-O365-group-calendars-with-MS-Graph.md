@@ -10,7 +10,10 @@ read_more_links:
   - name: MS Graph API Documentation - Use query parameters to customize responses
     url: https://learn.microsoft.com/en-us/graph/query-parameters?tabs=http
   - name: MS Graph API - Understand the basics and get started
-    url: /MS-Graph-API-Understand-the-basis-and-get-started.html
+    url: /microsoft-365/graph-api/basics/
+redirect_from:
+  - /Dismantle-O365-group-calendars-with-MS-Graph.html
+permalink: /microsoft-365/calendars/group-calendars/
 ---
 This article covers a common use case when using MS Graph API with Peakboard: accessing and processing calendar event data. We will also learn how to use the `$filter` parameter in the Graph API.
 

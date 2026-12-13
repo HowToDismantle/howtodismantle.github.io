@@ -55,7 +55,7 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 [Brick by Brick - Writing data back to Databricks from a Peakboard application](/Brick-by-Brick-Writing-data-back-to-Databricks-from-a-Peakboard-application.html)
 
-[The Great Data Tango - Mastering PowerBI and Peakboard Integration with Filter](/The-Great-Data-Tango-Mastering-PowerBI-and-Peakboard-Integration-with-Filter.html)
+[The Great Data Tango - Mastering PowerBI and Peakboard Integration with Filter](/microsoft-365/power-bi/filters/)
 
 
 ## Hardware and IOT
@@ -100,11 +100,11 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 ## Office 365
 
-[Reading and writing Sharepoint lists with Graph extension](/Reading-and-writing-Sharepoint-lists-with-Graph-extension.html)
+[Reading and writing Sharepoint lists with Graph extension](/microsoft-365/sharepoint/lists-graph-extension/)
 
 [Mastering dynamic file loading - How to load CSV files without knowing their names](/Mastering-dynamic-file-loading-How-to-load-CSV-files-without-knowing-their-name.html)
 
-[Unlocking Microsoft's Dataverse with Peakboard](/Unlocking-Microsofts-Dataverse-with-Peakboard.html)
+[Unlocking Microsoft's Dataverse with Peakboard](/microsoft-365/dataverse/dynamics-extension/)
 
 ## API and Nerd stuff
 

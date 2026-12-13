@@ -1,26 +1,29 @@
 ---
 title: Der Kalender kommt in die Halle - Office-365-Kalender in Peakboard integrieren
 date: 2026-08-17 00:00:00 +0200
-en_url: /Bring-Your-Schedule-to-the-Shop-Floor-Integrating-Office-365-Calendar-with-Peakboard.html
+en_url: /microsoft-365/calendars/office-365-calendar/
 tags: msgraph office365
 image: /assets/2026-08-17/title.png
 image_header: /assets/2026-08-17/title.png
 bg_alternative: true
 read_more_links:
   - name: Die Matrix der Zeit - Office-365-Kalender mit dem Kalender-Control von Peakboard darstellen
-    url: /de/Die-Matrix-der-Zeit-Office-365-Kalender-mit-dem-Kalender-Control-von-Peakboard-darstellen.html
+    url: /de/microsoft-365/kalender/kalender-control/
   - name: MS Graph API - O365-Gruppenkalender zerlegt
-    url: /de/MS-Graph-API-O365-Gruppenkalender-zerlegt.html
+    url: /de/microsoft-365/kalender/gruppenkalender/
   - name: MS Graph API - Zugriff auf die Raumkalender des Unternehmens
-    url: /de/MS-Graph-API-Zugriff-auf-die-Raumkalender-des-Unternehmens.html
+    url: /de/microsoft-365/kalender/raumkalender/
   - name: MS Graph API - Grundlagen und erste Schritte
-    url: /de/MS-Graph-API-Grundlagen-und-erste-Schritte.html
+    url: /de/microsoft-365/graph-api/grundlagen/
   - name: Kanban auf dem nächsten Level - Microsoft Planner als Power-Up für Peakboard
-    url: /de/Kanban-auf-dem-naechsten-Level-Microsoft-Planner-als-Power-Up-fuer-Peakboard.html
-  - name: Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+    url: /de/microsoft-365/graph-api/microsoft-planner/
+  - name: Artikel rund um Office 365
+    url: /de/microsoft-365/
+redirect_from:
+  - /de/Der-Kalender-kommt-in-die-Halle-Office-365-Kalender-in-Peakboard-integrieren.html
+permalink: /de/microsoft-365/kalender/office-365-kalender/
 ---
-Ein Kalender wirkt wie das bürotypischste aller Bürowerkzeuge - etwas für Besprechungsräume und HR-Onboarding-Termine, nicht für die Linie. In der Praxis läuft aber auch der Shopfloor nach Terminplänen: Schichtübergabe um sechs, geplante Wartungsfenster am Dienstagmorgen, Lieferantenaudits, die Wochen im Voraus gebucht sind, ein Schulungsraum, um den sich drei Gruppen reißen, ein rollierender Reinigungsplan über alle Maschinen. Nichts davon steht im MES; das meiste steht im Outlook-Kalender von irgendjemandem. Holen wir diese Einträge auf einen Peakboard-Bildschirm neben der Linie, sieht der Werker, was demnächst passiert und wann, ohne per Alt-Tab in Outlook zu wechseln. Ein Hinweis, bevor wir einsteigen: Wir haben [eine Version dieser Geschichte schon vor Jahren geschrieben](/de/MS-Graph-API-Zugriff-auf-die-Raumkalender-des-Unternehmens.html), als der einzige Weg zum Kalender ein selbstgebauter MS-Graph-Aufruf war, und diesen Artikel würden wir heute nicht mehr als Weg empfehlen. Peakboard bringt inzwischen eine richtige, native Office-365-Kalender-Datenquelle mit, und genau die verwenden wir hier. Falls Peakboard noch nicht mit Office 365 verbunden ist, ist [Erste Schritte mit den neuen Office-365-Datenquellen](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html) die Voraussetzung - der Artikel führt durch die einmalige App-Registrierung und das Consent-Prozedere, danach taucht die Datenquelle, die wir in diesem Artikel verwenden, einfach in der Liste auf.
+Ein Kalender wirkt wie das bürotypischste aller Bürowerkzeuge - etwas für Besprechungsräume und HR-Onboarding-Termine, nicht für die Linie. In der Praxis läuft aber auch der Shopfloor nach Terminplänen: Schichtübergabe um sechs, geplante Wartungsfenster am Dienstagmorgen, Lieferantenaudits, die Wochen im Voraus gebucht sind, ein Schulungsraum, um den sich drei Gruppen reißen, ein rollierender Reinigungsplan über alle Maschinen. Nichts davon steht im MES; das meiste steht im Outlook-Kalender von irgendjemandem. Holen wir diese Einträge auf einen Peakboard-Bildschirm neben der Linie, sieht der Werker, was demnächst passiert und wann, ohne per Alt-Tab in Outlook zu wechseln. Ein Hinweis, bevor wir einsteigen: Wir haben [eine Version dieser Geschichte schon vor Jahren geschrieben](/de/microsoft-365/kalender/raumkalender/), als der einzige Weg zum Kalender ein selbstgebauter MS-Graph-Aufruf war, und diesen Artikel würden wir heute nicht mehr als Weg empfehlen. Peakboard bringt inzwischen eine richtige, native Office-365-Kalender-Datenquelle mit, und genau die verwenden wir hier. Falls Peakboard noch nicht mit Office 365 verbunden ist, ist [Erste Schritte mit den neuen Office-365-Datenquellen](/de/microsoft-365/office-365-datenquellen/) die Voraussetzung - der Artikel führt durch die einmalige App-Registrierung und das Consent-Prozedere, danach taucht die Datenquelle, die wir in diesem Artikel verwenden, einfach in der Liste auf.
 
 ## Persönliche Kalender und Gruppenkalender
 
@@ -57,4 +60,4 @@ Die Spalten entsprechen dem, was wir von jeder Kalender-App kennen:
 - **Body** ist die ausführliche Beschreibung des Eintrags. Hier steht `Not available in preview`, weil Peakboard den Text erst zur Laufzeit abruft - eine vernünftige Voreinstellung, da Bodys mehrere Megabyte HTML umfassen können, aber gut zu wissen, wenn wir uns wundern, warum die Spalte im Designer leer aussieht.
 - **Location** ist der Raum, die Halle oder der Bereich, für den der Termin gebucht ist. Auf einem großen Gelände mit vielen Arbeitsbereichen ist das die Spalte, die die Liste erst wirklich nützlich macht: Neben dem Subject gebunden, sieht der Werker auf einen Blick, ob der nächste Eintrag in Production Hall A oder draußen am Umspannwerk stattfindet.
 
-Ab hier ist es die übliche Peakboard-Gestaltungsübung - die Spalten an eine gestaltete Liste binden, nach Tag gruppieren, eine Ampel über den jeweils nächsten Eintrag steuern oder die Liste mit einer Uhr kombinieren, sodass der Bildschirm immer zeigt, was gerade passiert und was als Nächstes kommt. Oder, da ein Kalender meist dann am besten aussieht, wenn er auch wie ein Kalender aussieht, übergeben wir dieselbe Datenquelle an das eigens dafür gebaute Kalender-Control von Peakboard - genau darum geht es im Folgeartikel [Die Matrix der Zeit - Office-365-Kalender mit dem Kalender-Control von Peakboard darstellen](/de/Die-Matrix-der-Zeit-Office-365-Kalender-mit-dem-Kalender-Control-von-Peakboard-darstellen.html). Der Terminplan, der früher in Outlook lebte, ist jetzt Teil der Linie.
+Ab hier ist es die übliche Peakboard-Gestaltungsübung - die Spalten an eine gestaltete Liste binden, nach Tag gruppieren, eine Ampel über den jeweils nächsten Eintrag steuern oder die Liste mit einer Uhr kombinieren, sodass der Bildschirm immer zeigt, was gerade passiert und was als Nächstes kommt. Oder, da ein Kalender meist dann am besten aussieht, wenn er auch wie ein Kalender aussieht, übergeben wir dieselbe Datenquelle an das eigens dafür gebaute Kalender-Control von Peakboard - genau darum geht es im Folgeartikel [Die Matrix der Zeit - Office-365-Kalender mit dem Kalender-Control von Peakboard darstellen](/de/microsoft-365/kalender/kalender-control/). Der Terminplan, der früher in Outlook lebte, ist jetzt Teil der Linie.

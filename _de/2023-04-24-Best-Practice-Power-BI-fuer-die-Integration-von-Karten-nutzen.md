@@ -1,7 +1,7 @@
 ---
 title: Best Practice - Power BI für die Integration von Karten nutzen
 date: 2023-04-24 12:00:00 +0200
-en_url: /best-practice-powerbi-for-map-integration.html
+en_url: /microsoft-365/power-bi/maps/
 tags: tutorial bestpractice office365
 image: /assets/2023-04-24/title.png
 read_more_links:
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: PowerBIMapIntegration.pbmx
     url: /assets/2023-04-24/PowerBIMapIntegration.pbmx
+redirect_from:
+  - /de/Best-Practice-Power-BI-fuer-die-Integration-von-Karten-nutzen.html
+permalink: /de/microsoft-365/power-bi/karten/
 ---
 Viele nutzen Peakboard als Medium, um Power-BI-Dashboards mit anderen Daten zusammenzubringen und ein Dashboard zu bauen, das Visuals und Daten aus Power BI mit solchen aus anderen Quellen kombiniert. Im heutigen Artikel sehen wir uns an, wie genau das funktioniert. Wir bauen einen Power-BI-Bericht mit bestimmten Elementen, darunter eine Karte, die wir auf ein Peakboard-Canvas setzen.
 

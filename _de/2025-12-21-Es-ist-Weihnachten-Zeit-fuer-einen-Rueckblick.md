@@ -26,7 +26,7 @@ Ein weiteres großes Thema in diesem Jahr war die Peakboard Hub API. Wir haben g
 * Dann wurde es in [Sssschlängelnd durch APIs](/de/Sssschlaengelnd-durch-APIs-Python-entfesselt-fuer-den-Peakboard-Hub.html) richtig pythonisch: Dort haben wir den Hub in einen Spielplatz für Skripte, Tabellen und Ad-hoc-SQL über Listen verwandelt.
 * In [Mit einer Azure Logic App über den Peakboard Hub auf Peakboard Boxen zugreifen](/de/Von-der-Cloud-in-die-Werkshalle-Mit-einer-Azure-Logic-App-ueber-den-Peakboard-Hub-auf-Peakboard-Boxen-zugreifen.html) haben wir die cloudbasierten Workflows von Microsoft mit Peakboard Boxen auf dem Shopfloor verbunden.
 * In [Cracking the code - Teil III](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html) haben wir erklärt, wie sich Hub-Listen wie eine schlanke Datenbank nutzen lassen.
-* Und in [Peakboard-Hub-Listen in Power-BI-Dashboards sichtbar machen](/de/Kuckuck-Peakboard-Hub-Listen-in-Power-BI-Dashboards-sichtbar-machen.html) haben wir Daten aus Hub-Listen in BI-Dashboards geleitet - womit die Hub API zum zentralen Rückgrat zwischen Cloud-Diensten, Fabrik-Apps und Analytics wird.
+* Und in [Peakboard-Hub-Listen in Power-BI-Dashboards sichtbar machen](/de/microsoft-365/power-bi/hub-listen/) haben wir Daten aus Hub-Listen in BI-Dashboards geleitet - womit die Hub API zum zentralen Rückgrat zwischen Cloud-Diensten, Fabrik-Apps und Analytics wird.
 
 ## SAP: von der Inventur bis zur BTP
 
@@ -51,10 +51,10 @@ Auf der Hardware-Seite war 2025 das Jahr der *Dinge, die blinken, piepen oder Et
 Das letzte große Thema dieses Jahres war *alles rund um die Box*. Also all das, was Peakboard zu einer vollständigen Plattform für die Digitalisierung der Fabrik macht und nicht nur zu einem einzelnen Werkzeug.
 
 Wir haben eine ganze Reihe von Artikeln zu Office 365 veröffentlicht:
-* In [Erste Schritte mit den neuen Office-365-Datenquellen](/de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html) haben wir Daten aus der Zusammenarbeit näher an den Shopfloor gebracht.
-* In [SharePoint-Listen mit der Graph-Extension lesen und schreiben](/de/SharePoint-Listen-mit-der-Graph-Extension-lesen-und-schreiben.html) haben wir den Graph-Ansatz erweitert.
-* In [SharePoint-Listen im Turbomodus](/de/SharePoint-Listen-im-Turbomodus-angetrieben-von-Peakboard.html) haben wir die Automatisierung von Listen noch weiter getrieben.
-* In [Ein Continuous-Improvement-Board der nächsten Generation](/de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html) haben wir eine stärker prozessgetriebene Perspektive eingenommen.
+* In [Erste Schritte mit den neuen Office-365-Datenquellen](/de/microsoft-365/office-365-datenquellen/) haben wir Daten aus der Zusammenarbeit näher an den Shopfloor gebracht.
+* In [SharePoint-Listen mit der Graph-Extension lesen und schreiben](/de/microsoft-365/sharepoint/listen-graph-extension/) haben wir den Graph-Ansatz erweitert.
+* In [SharePoint-Listen im Turbomodus](/de/microsoft-365/sharepoint/listen-office-365-datenquelle/) haben wir die Automatisierung von Listen noch weiter getrieben.
+* In [Ein Continuous-Improvement-Board der nächsten Generation](/de/microsoft-365/microsoft-to-do/) haben wir eine stärker prozessgetriebene Perspektive eingenommen.
 
 Außerdem gab es zwei Artikel speziell für Entwickler:
 * In [Plug-in, Baby - Die Grundlagen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html) haben wir eine Einführung gegeben, wie sich eigene Extensions für Peakboard erstellen lassen.

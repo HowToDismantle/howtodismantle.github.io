@@ -1,27 +1,30 @@
 ---
 title: Die Matrix der Zeit - Office-365-Kalender mit dem Kalender-Control von Peakboard darstellen
 date: 2026-08-24 00:00:00 +0200
-en_url: /The-Matrix-of-Time-Rendering-Office-365-Calendars-with-the-Peakboard-Calendar-Control.html
+en_url: /microsoft-365/calendars/calendar-control/
 tags: ui office365
 image: /assets/2026-08-24/title.png
 image_header: /assets/2026-08-24/title.png
 bg_alternative: true
 read_more_links:
   - name: Der Kalender kommt in die Halle - Office-365-Kalender in Peakboard integrieren
-    url: /de/Der-Kalender-kommt-in-die-Halle-Office-365-Kalender-in-Peakboard-integrieren.html
+    url: /de/microsoft-365/kalender/office-365-kalender/
   - name: Erste Schritte mit den neuen Office-365-Datenquellen
-    url: /de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html
+    url: /de/microsoft-365/office-365-datenquellen/
   - name: Einmal gebaut, überall genutzt - Wie Custom Components Stunden an Designarbeit sparen
     url: /de/Einmal-gebaut-ueberall-genutzt-Wie-Custom-Components-Stunden-an-Designarbeit-sparen.html
   - name: Artikel rund um UI (Englisch)
     url: /category/ui
-  - name: Artikel rund um Office 365 (Englisch)
-    url: /category/office365
+  - name: Artikel rund um Office 365
+    url: /de/microsoft-365/
 downloads:
   - name: FactoryEvents.pbmx
     url: /assets/2026-08-24/FactoryEvents.pbmx
+redirect_from:
+  - /de/Die-Matrix-der-Zeit-Office-365-Kalender-mit-dem-Kalender-Control-von-Peakboard-darstellen.html
+permalink: /de/microsoft-365/kalender/kalender-control/
 ---
-Letzte Woche haben wir [einen Office-365-Gruppenkalender in Peakboard geholt](/de/Der-Kalender-kommt-in-die-Halle-Office-365-Kalender-in-Peakboard-integrieren.html) und zugesehen, wie seine Einträge im Vorschaubereich des Designers als fünf ordentliche Spalten ankommen: Subject, Start, End, Body und Location. Fünf ordentliche Spalten sind perfekt für eine gestaltete Liste oder eine KPI-Kachel, aber ein Kalender ist im Grunde eine Matrix - die Tage laufen in die eine Richtung, die Stunden in die andere, und die Termine liegen als Blöcke an den Schnittpunkten. Peakboard bringt ein eigenes Kalender-Control mit, das genau dieses Raster zeichnet, und in diesem Artikel richten wir es auf die Datenquelle von letzter Woche und machen aus den Zeilen wieder etwas, das tatsächlich wie ein Kalender aussieht.
+Letzte Woche haben wir [einen Office-365-Gruppenkalender in Peakboard geholt](/de/microsoft-365/kalender/office-365-kalender/) und zugesehen, wie seine Einträge im Vorschaubereich des Designers als fünf ordentliche Spalten ankommen: Subject, Start, End, Body und Location. Fünf ordentliche Spalten sind perfekt für eine gestaltete Liste oder eine KPI-Kachel, aber ein Kalender ist im Grunde eine Matrix - die Tage laufen in die eine Richtung, die Stunden in die andere, und die Termine liegen als Blöcke an den Schnittpunkten. Peakboard bringt ein eigenes Kalender-Control mit, das genau dieses Raster zeichnet, und in diesem Artikel richten wir es auf die Datenquelle von letzter Woche und machen aus den Zeilen wieder etwas, das tatsächlich wie ein Kalender aussieht.
 
 ## Das Control mit den Daten verbinden
 

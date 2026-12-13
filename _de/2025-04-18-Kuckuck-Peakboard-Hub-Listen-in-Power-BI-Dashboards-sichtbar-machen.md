@@ -1,7 +1,7 @@
 ---
 title: Kuckuck! Peakboard-Hub-Listen in Power-BI-Dashboards sichtbar machen
 date: 2025-04-18 03:00:00 +0200
-en_url: /Peak-a-Boo-Revealing-Peakboard-Hub-List-Data-in-your-Power-BI-Dashboards.html
+en_url: /microsoft-365/power-bi/hub-lists/
 tags: api peakboardhub peakboardhubapi office365
 image: /assets/2025-04-18/title.png
 image_landscape: /assets/2025-04-18/title_landscape.png
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: StockInfoPowerBI.pbix
     url: /assets/2025-04-18/StockInfoPowerBI.pbix
+redirect_from:
+  - /de/Kuckuck-Peakboard-Hub-Listen-in-Power-BI-Dashboards-sichtbar-machen.html
+permalink: /de/microsoft-365/power-bi/hub-listen/
 ---
 Der Peakboard Hub ist nicht nur für die Verwaltung von Boxen da. Oft dient er auch als Datenspeicher. Und wo Daten gespeichert werden, ist die Datenanalyse nicht weit. Genau darum geht es heute: Wir zeigen, wie Power BI Daten verarbeiten kann, die im Peakboard Hub gespeichert sind.
 

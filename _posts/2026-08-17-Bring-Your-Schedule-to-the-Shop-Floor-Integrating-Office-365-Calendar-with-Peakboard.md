@@ -8,19 +8,22 @@ image_header: /assets/2026-08-17/title.png
 bg_alternative: true
 read_more_links:
   - name: The Matrix of Time - Rendering Office 365 Calendars with the Peakboard Calendar Control
-    url: /The-Matrix-of-Time-Rendering-Office-365-Calendars-with-the-Peakboard-Calendar-Control.html
+    url: /microsoft-365/calendars/calendar-control/
   - name: Dismantle O365 group calendars with MS Graph
-    url: /Dismantle-O365-group-calendars-with-MS-Graph.html
+    url: /microsoft-365/calendars/group-calendars/
   - name: MS Graph - Access the company's room calendars
-    url: /MS-Graph-Access-the-companys-room-calendars.html
+    url: /microsoft-365/calendars/room-calendars/
   - name: MS Graph API - Understand the basis and get started
-    url: /MS-Graph-API-Understand-the-basis-and-get-started.html
+    url: /microsoft-365/graph-api/basics/
   - name: Leveling Up Your Kanban - Turning Microsoft Planner into a Peakboard Power-Up
-    url: /Leveling-Up-Your-Kanban-Turning-Microsoft-Planner-into-a-Peakboard-Power-Up.html
+    url: /microsoft-365/graph-api/microsoft-planner/
   - name: More articles around Office 365 topics
-    url: /category/office365
+    url: /microsoft-365/
+redirect_from:
+  - /Bring-Your-Schedule-to-the-Shop-Floor-Integrating-Office-365-Calendar-with-Peakboard.html
+permalink: /microsoft-365/calendars/office-365-calendar/
 ---
-A calendar feels like the most office-y of office tools - a thing for meeting rooms and HR onboarding sessions, not for the line. In practice the shop floor runs on schedules too: shift handover at six, planned maintenance windows on Tuesday morning, supplier audits booked weeks ahead, a training room with three groups queueing for it, a rolling cleaning rota across the machines. None of that lives in the MES; most of it lives in someone's Outlook calendar. Bringing those entries onto a Peakboard screen next to the line means the operator can see what is about to happen and when, without alt-tabbing into Outlook. One heads-up before we dive in: we wrote a [version of this story years ago](/MS-Graph-Access-the-companys-room-calendars.html) when the only way to reach the calendar was a hand-rolled MS Graph call, and that article is no longer the path we would recommend. Peakboard now ships a proper native Office 365 calendar data source, which is the one we are going to use here. If we have not connected Peakboard to Office 365 yet, [Getting started with the new Office 365 Data Sources](/Getting-started-with-the-new-Office-365-Data-Sources.html) is the prerequisite - it walks through the one-time app registration and consent dance, after which the data source we use in this article just shows up in the list.
+A calendar feels like the most office-y of office tools - a thing for meeting rooms and HR onboarding sessions, not for the line. In practice the shop floor runs on schedules too: shift handover at six, planned maintenance windows on Tuesday morning, supplier audits booked weeks ahead, a training room with three groups queueing for it, a rolling cleaning rota across the machines. None of that lives in the MES; most of it lives in someone's Outlook calendar. Bringing those entries onto a Peakboard screen next to the line means the operator can see what is about to happen and when, without alt-tabbing into Outlook. One heads-up before we dive in: we wrote a [version of this story years ago](/microsoft-365/calendars/room-calendars/) when the only way to reach the calendar was a hand-rolled MS Graph call, and that article is no longer the path we would recommend. Peakboard now ships a proper native Office 365 calendar data source, which is the one we are going to use here. If we have not connected Peakboard to Office 365 yet, [Getting started with the new Office 365 Data Sources](/microsoft-365/office-365-data-sources/) is the prerequisite - it walks through the one-time app registration and consent dance, after which the data source we use in this article just shows up in the list.
 
 ## Personal calendars and group calendars
 
@@ -57,4 +60,4 @@ The columns map onto what we already know from any calendar app:
 - **Body** is the long-form description of the entry. It shows as `Not available in preview` here because Peakboard does not fetch body text until runtime - a sensible default given that bodies can run to megabytes of HTML, but worth knowing if we are wondering why the column looks empty in the Designer.
 - **Location** is the room, hall or zone the event is booked for. On a busy site with many work zones this is the column that makes the list actually useful: bind it next to the subject and the operator can see at a glance whether the next entry happens in Production Hall A or out at the substation.
 
-From here it is the usual Peakboard composition exercise - bind the columns into a styled list, group by day, drive a traffic light from whatever the next entry is, or pair the list with a clock so the screen always shows what is happening now and what is coming up next. Or, since a calendar usually looks best when it actually looks like a calendar, we can hand the same data source to Peakboard's dedicated Calendar control - which is exactly what we cover in the follow-up article, [The Matrix of Time - Rendering Office 365 Calendars with the Peakboard Calendar Control](/The-Matrix-of-Time-Rendering-Office-365-Calendars-with-the-Peakboard-Calendar-Control.html). The schedule that used to live in Outlook is now part of the line.
+From here it is the usual Peakboard composition exercise - bind the columns into a styled list, group by day, drive a traffic light from whatever the next entry is, or pair the list with a clock so the screen always shows what is happening now and what is coming up next. Or, since a calendar usually looks best when it actually looks like a calendar, we can hand the same data source to Peakboard's dedicated Calendar control - which is exactly what we cover in the follow-up article, [The Matrix of Time - Rendering Office 365 Calendars with the Peakboard Calendar Control](/microsoft-365/calendars/calendar-control/). The schedule that used to live in Outlook is now part of the line.

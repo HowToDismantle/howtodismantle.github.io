@@ -1,19 +1,22 @@
 ---
 title: Microsoft Dataverse mit Peakboard erschließen
 date: 2024-05-28 02:00:00 +0200
-en_url: /Unlocking-Microsofts-Dataverse-with-Peakboard.html
+en_url: /microsoft-365/dataverse/dynamics-extension/
 tags: bestpractice office365
 image: /assets/2024-05-26/title.png
 read_more_links:
   - name: SharePoint zerlegt - Technische Zeichnungen in einer Dokumentbibliothek ablegen und dynamisch in Peakboard laden
-    url: /de/SharePoint-zerlegt-Technische-Zeichnungen-in-einer-Dokumentbibliothek-ablegen-und-dynamisch-in-Peakboard-laden.html
+    url: /de/microsoft-365/sharepoint/dokumentbibliothek/
   - name: MS Graph API - Grundlagen und erste Schritte
-    url: /de/MS-Graph-API-Grundlagen-und-erste-Schritte.html
+    url: /de/microsoft-365/graph-api/grundlagen/
   - name: Peakboard-Dynamics-Extension auf GitHub (Englisch)
     url: https://github.com/Peakboard/PeakboardExtensions/tree/master/MicrosoftDynamics365
 downloads:
   - name: D365GetOrders.pbmx
     url: /assets/2024-05-26/D365GetOrders.pbmx
+redirect_from:
+  - /de/Microsoft-Dataverse-mit-Peakboard-erschliessen.html
+permalink: /de/microsoft-365/dataverse/dynamics-extension/
 ---
 Das Rückgrat jeder Dynamics-365-Anwendung ist Microsoft Dataverse. Das gilt für Standard-D365-Apps wie CRM oder Business Central, aber auch für jede Art von Power App. Dataverse lässt sich also als eine Art cloudbasierte Datenbank betrachten.
 
