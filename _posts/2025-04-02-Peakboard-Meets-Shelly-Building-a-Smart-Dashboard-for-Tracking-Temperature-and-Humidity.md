@@ -24,7 +24,7 @@ permalink: /mqtt/shelly-mqtt/
 ---
 The Shelly H&T Gen3 sends temperature and humidity as MQTT messages to a [broker](/mqtt/mqtt-broker/), and a Peakboard app subscribes to these topics, shows the current values on tiles and stores them in a Peakboard Hub list for history charts. More about the protocol itself is in our [MQTT overview](/mqtt/).
 
-Over two years ago, we published two articles about Shelly products: One about [how to use the button](/mqtt/mqtt-button/) and another about [how to use the power plug](/Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html). A lot of time has passed since then, and many readers have come back and have actually used Shelly products in a professional industrial environment.
+Over two years ago, we published two articles about Shelly products: One about [how to use the button](/mqtt/mqtt-button/) and another about [how to use the power plug](/hardware/shelly/plug-s/). A lot of time has passed since then, and many readers have come back and have actually used Shelly products in a professional industrial environment.
 
 Today, we'll take a closer look at a relatively new product: The Shelly [Humidity and Temperature sensor](https://www.shelly.com/products/shelly-h-t-gen3-matte-black). It comes with an e-ink display and supports a Wi-Fi connection. To learn how to configure the Wi-Fi connection during the initial setup, see the [official documentation](https://www.shelly.com/blogs/documentation/shelly-h-t-gen3?srsltid=AfmBOop_uRRkBuYODH76QXhhOjD3FCpFxvW4KtqyH2xq85LxG6U4f19C).
 

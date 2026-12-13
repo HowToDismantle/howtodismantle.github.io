@@ -38,7 +38,7 @@ Many dedicated Peakboard users have asked for a better option to build UIs that 
 
 ## Camera Integration
 
-Peakboard is more commonly used on regular tablets rather than fixed touch screens. Along with this type of usage, we can now access the camera from within the Peakboard application. There are many use cases available, such as documenting quality problems. Even more sophisticated use cases, like using image recognition along with AI, are possible. For the first steps on how to access, handle, and process camera images, we will discuss this in [The Eyes-On Interface - A Deep Dive into Peakboard Camera Integration](/The-Eyes-On-Interface-A-Deep-Dive-into-Peakboard-Camera-Integration.html).
+Peakboard is more commonly used on regular tablets rather than fixed touch screens. Along with this type of usage, we can now access the camera from within the Peakboard application. There are many use cases available, such as documenting quality problems. Even more sophisticated use cases, like using image recognition along with AI, are possible. For the first steps on how to access, handle, and process camera images, we will discuss this in [The Eyes-On Interface - A Deep Dive into Peakboard Camera Integration](/hardware/cameras/camera-integration/).
 
 ## Performance Improvements
 

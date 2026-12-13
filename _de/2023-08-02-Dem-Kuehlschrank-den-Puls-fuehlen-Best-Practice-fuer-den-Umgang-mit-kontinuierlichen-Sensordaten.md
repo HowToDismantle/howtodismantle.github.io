@@ -1,12 +1,12 @@
 ---
 title: Dem Kühlschrank den Puls fühlen - Best Practice für den Umgang mit kontinuierlichen Sensordaten
 date: 2023-08-02 12:00:00 +0200
-en_url: /How-to-measure-the-heartbeat-of-a-fridge-Best-Practice-for-handling-continious-sensors-data.html
+en_url: /hardware/shelly/power-consumption/
 tags: hardware
 image: /assets/2023-08-02/title.png
 read_more_links:
   - name: Spaß mit dem Shelly Plug S - Strom ein- und ausschalten
-    url: /de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html
+    url: /de/hardware/shelly/plug-s/
   - name: Shelly Plug S bei Amazon
     url: https://www.amazon.de/dp/B093PW6JK6?psc=1&ref=ppx_yo2ov_dt_b_product_details
   - name: API-Dokumentation des Shelly Plug S (Englisch)
@@ -14,10 +14,13 @@ read_more_links:
 downloads:
   - name: FridgePowerConsumptionMonitor.pbmx
     url: /assets/2023-08-02/FridgePowerConsumptionMonitor.pbmx
+redirect_from:
+  - /de/Dem-Kuehlschrank-den-Puls-fuehlen-Best-Practice-fuer-den-Umgang-mit-kontinuierlichen-Sensordaten.html
+permalink: /de/hardware/shelly/stromverbrauch/
 ---
 Schon an einem gewöhnlichen Kühlschrank lässt sich gut nachvollziehen, wie viel Strom alltägliche Haushaltsgeräte verbrauchen. Heute sehen wir uns an, wie wir den Stromverbrauch eines Kühlschranks mit Peakboard messen und visualisieren.
 
-Für die Messung verwenden wir denselben Shelly-Zwischenstecker, den wir vor ein paar Monaten vorgestellt haben. Es lohnt sich, [diesen Artikel](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html) vorher gelesen und verstanden zu haben, denn für das, was wir heute machen, sind einige Grundkenntnisse über Shelly und seine API nötig.
+Für die Messung verwenden wir denselben Shelly-Zwischenstecker, den wir vor ein paar Monaten vorgestellt haben. Es lohnt sich, [diesen Artikel](/de/hardware/shelly/plug-s/) vorher gelesen und verstanden zu haben, denn für das, was wir heute machen, sind einige Grundkenntnisse über Shelly und seine API nötig.
 
 ## Die Datenstruktur vorbereiten und befüllen
 

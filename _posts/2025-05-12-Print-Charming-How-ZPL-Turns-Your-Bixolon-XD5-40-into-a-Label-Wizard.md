@@ -8,7 +8,7 @@ image_header: /assets/2025-05-12/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Printing with Peakboard
-    url: /category/printing
+    url: /hardware/printing/
   - name: Peakboard POS Printer extension
     url: https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter
   - name: Bixolon XD5-40 Series
@@ -20,8 +20,11 @@ read_more_links:
 downloads:
   - name: ZPLPrinterDemo.pbmx
     url: /assets/2025-05-12/ZPLPrinterDemo.pbmx
+redirect_from:
+  - /Print-Charming-How-ZPL-Turns-Your-Bixolon-XD5-40-into-a-Label-Wizard.html
+permalink: /hardware/printing/bixolon-xd5-40-zpl/
 ---
-A couple of weeks ago, we gave an introduction on [how to print with Peakboard](/The-Art-of-Printing-Getting-started-with-label-printing-on-Seiko-SLP720RT.html), where we explained how to use the printer extension with high-level commands. In another article, we explained how to mix high-level commands with low-level [ESC/POS commands](/The-Art-of-Printing-Mastering-Bixolon-SRP-Q300-Series-label-printer-with-with-enhanced-ESCPOS-commands-and-tables.html).
+A couple of weeks ago, we gave an introduction on [how to print with Peakboard](/hardware/printing/seiko-slp720rt/), where we explained how to use the printer extension with high-level commands. In another article, we explained how to mix high-level commands with low-level [ESC/POS commands](/hardware/printing/bixolon-srp-q300-esc-pos/).
 
 In today's article, we'll explain how to use the Zebra programming language, or ZPL, for short. It's a printer control language developed by Zebra Technologies---a company that specializes in barcode printing and labeling solutions. We'll use ZPL to build and print a standard shipping label.
 

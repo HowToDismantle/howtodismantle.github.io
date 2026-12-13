@@ -20,3 +20,28 @@ mqtt:
 opcua:
   en: /opc-ua/
   de: /de/opc-ua/
+hardware:
+  en: /hardware/
+  de: /de/hardware/
+printing:
+  en: /hardware/printing/
+  de: /de/hardware/drucker/
+twincat:
+  en: /hardware/twincat/
+  de: /de/hardware/twincat/
+# hardware subfolders without a tag of their own (their hub pages are listed with the categories)
+io-modules:
+  en: /hardware/io-modules/
+  de: /de/hardware/io-module/
+cameras:
+  en: /hardware/cameras/
+  de: /de/hardware/kameras/
+proglove:
+  en: /hardware/proglove/
+  de: /de/hardware/proglove/
+shelly:
+  en: /hardware/shelly/
+  de: /de/hardware/shelly/
+robots:
+  en: /hardware/robots/
+  de: /de/hardware/roboter/

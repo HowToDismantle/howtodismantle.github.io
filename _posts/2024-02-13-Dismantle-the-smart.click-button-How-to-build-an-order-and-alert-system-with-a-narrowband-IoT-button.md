@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: IOXButton.pbmx
     url: /assets/2024-02-13/IOXButton.pbmx
+redirect_from:
+  - /Dismantle-the-smart.click-button-How-to-build-an-order-and-alert-system-with-a-narrowband-IoT-button.html
+permalink: /hardware/smart-click-button/
 ---
 
 In today's article, we will discuss narrowband IoT devices. Narrowband IoT devices are usually not connected to any kind of Wi-Fi or local company network. Instead, they use the cellular network to connect to a server. For technical details, see this Wikpedia article on [Narrowband IoT](https://en.wikipedia.org/wiki/Narrowband_IoT).

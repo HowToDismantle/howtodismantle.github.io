@@ -8,11 +8,11 @@ image_header: /assets/2026-07-13/title.png
 bg_alternative: true
 read_more_links:
   - name: I/O Let's Go - Advantech ADAM-6051
-    url: /I-O-Lets-Go-Advantech-ADAM-6051.html
+    url: /hardware/io-modules/adam-6051/
   - name: Peakboard Meets BACnet - Your First Steps into Building Automation
-    url: /Peakboard-Meets-BACnet-Your-First-Steps-into-Building-Automation.html
+    url: /hardware/bacnet/
   - name: More articles around hardware topics
-    url: /category/hardware
+    url: /hardware/
   - name: Easy setup of an account, application and end device on The Things Network
     url: https://medium.com/@androidcrypto/easy-setup-of-an-account-application-and-end-device-on-the-things-network-ttn-219816a6caf3
   - name: The Things Network
@@ -22,6 +22,9 @@ read_more_links:
 downloads:
   - name: LoranTemperatureSensor.pbmx
     url: /assets/2026-07-13/LoranTemperatureSensor.pbmx
+redirect_from:
+  - /From-Sensor-to-Screen-Hooking-up-LoRaWAN-to-Peakboard-via-The-Things-Network.html
+permalink: /hardware/lorawan-the-things-network/
 ---
 Before we touch a single piece of Peakboard, let's quickly clarify what we are actually dealing with. **LoRaWAN** (Long Range Wide Area Network) is a low-power wireless protocol designed for small amounts of data over very long distances, sometimes several kilometers in open terrain. The radios are cheap, the batteries last for years, and the data rates are tiny by modern standards. That combination is exactly what we want for sensors out in a warehouse, on a remote machine, in a parking lot, or anywhere else where pulling a cable or relying on Wi-Fi is impractical.
 

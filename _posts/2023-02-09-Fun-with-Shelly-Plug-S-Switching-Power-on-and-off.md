@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: ShellyPlug.pbmx
     url: /assets/2023-02-09/ShellyPlug.pbmx
+redirect_from:
+  - /Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html
+permalink: /hardware/shelly/plug-s/
 ---
 [Shelly](https://www.shelly.cloud/) is a Germany and US based company that provides gadgets for home automation. Their products are popular among home automation enthusiasts, because unlike competing products, you can easily access Shelly's products with standard technologies like REST and MQTT.
 

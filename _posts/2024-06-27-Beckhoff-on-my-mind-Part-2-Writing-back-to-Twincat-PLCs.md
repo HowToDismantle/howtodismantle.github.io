@@ -6,14 +6,17 @@ tags: hardware twincat
 image: /assets/2024-06-27/title.png
 read_more_links:
   - name: Part 1 - Connecting TwinCAT PLCs
-    url: /Beckhoff-on-my-mind-Part-1-Connecting-Twincat-PLCs.html
+    url: /hardware/twincat/connection/
   - name: Beckhoff Information System (the help site)
     url: https://infosys.beckhoff.com/
 downloads:
   - name: BeckhoffTwincatCalculcator.pbmx
     url: /assets/2024-06-27/BeckhoffTwincatCalculcator.pbmx
+redirect_from:
+  - /Beckhoff-on-my-mind-Part-2-Writing-back-to-Twincat-PLCs.html
+permalink: /hardware/twincat/write-back/
 ---
-Welcome to the second part of our Beckhoff TwinCAT series. In [Part 1 - Connecting TwinCAT PLCs](/Beckhoff-on-my-mind-Part-1-Connecting-Twincat-PLCs.html), we discussed the basics of connecting TwinCAT and Peakboard. In today's article, we will talk about writing back to TwinCAT. Compared to the relatively tricky router / connection task from the first part, writing back is fairly easy.
+Welcome to the second part of our Beckhoff TwinCAT series. In [Part 1 - Connecting TwinCAT PLCs](/hardware/twincat/connection/), we discussed the basics of connecting TwinCAT and Peakboard. In today's article, we will talk about writing back to TwinCAT. Compared to the relatively tricky router / connection task from the first part, writing back is fairly easy.
 
 ## The TwinCAT program
 

@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: AxisCamIntegrationDemo.pbmx
     url: /assets/2026-05-18/AxisCamIntegrationDemo.pbmx
+redirect_from:
+  - /Eye-in-the-Sky-Meets-Data-on-the-Fly-Axis-Q3556-and-Peakboard.html
+permalink: /hardware/cameras/axis-q3556/
 ---
 The Swedish company Axis Communications is one of the world's leading manufacturers of network cameras and surveillance solutions. Their AXIS Q3556-LVE is a compact, outdoor-ready dome camera that comes with a 4K sensor, built-in IR illumination, and advanced analytics powered by ARTPEL, Axis's deep learning processing unit. Beyond just capturing video, the Q3556 can run edge-based AI to detect and classify objects, people, and vehicles directly on the device without needing a separate server.
 

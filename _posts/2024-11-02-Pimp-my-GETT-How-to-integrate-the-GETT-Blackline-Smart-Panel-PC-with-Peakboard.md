@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: GettBlackLineShowcase.pbmx
     url: /assets/2024-11-02/GettBlackLineShowcase.pbmx
+redirect_from:
+  - /Pimp-my-GETT-How-to-integrate-the-GETT-Blackline-Smart-Panel-PC-with-Peakboard.html
+permalink: /hardware/gett-blackline-panel-pc/
 ---
 
 Since the official release of Peakboard BYOD in 2023, more and more Peakboard users have installed the BYOD runtime on their own devices. This is especially popular in environments with special requirements for screens---for example, in food production or in extreme heat or dirt.

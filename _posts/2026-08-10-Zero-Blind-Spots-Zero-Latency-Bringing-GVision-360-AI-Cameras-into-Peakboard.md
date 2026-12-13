@@ -12,18 +12,21 @@ read_more_links:
   - name: GVision 360° AI Surveillance Camera
     url: https://gvision-usa.com/product/360-degree-ai-surveillance-camera/
   - name: Eye in the Sky Meets Data on the Fly - Axis Q3556 and Peakboard
-    url: /Eye-in-the-Sky-Meets-Data-on-the-Fly-Axis-Q3556-and-Peakboard.html
+    url: /hardware/cameras/axis-q3556/
   - name: Cam like a Bosch Part I - Integrate Bosch security cam AI features with Peakboard
-    url: /Cam-like-a-Bosch-Part-I-Integrate-Bosch-security-cam-AI-features-with-Peakboard.html
+    url: /hardware/cameras/bosch-camera-ai/
   - name: Cam like a Bosch Part II - Integrate Cam Images and Streams into Peakboard Applications
-    url: /Cam-like-a-Bosch-Part-II-Integrate-Cam-Images-and-Streams-into-Peakboard-Applications.html
+    url: /hardware/cameras/camera-image-rtsp-stream/
   - name: More articles around hardware topics
-    url: /category/hardware
+    url: /hardware/
   - name: "Video - GVision Camera Day- and Night Mode in only 3 minutes with Peakboard"
     url: https://www.youtube.com/watch?v=ZW8SvywVuqk
 downloads:
   - name: GVision360DegCam.pbmx
     url: /assets/2026-08-10/GVision360DegCam.pbmx
+redirect_from:
+  - /Zero-Blind-Spots-Zero-Latency-Bringing-GVision-360-AI-Cameras-into-Peakboard.html
+permalink: /hardware/cameras/gvision-360-camera/
 ---
 Most factory and retail cameras are essentially flat slices of the world: point them somewhere, hope nothing interesting happens behind them. The GVision [360°](https://gvision-usa.com/product/360-degree-ai-surveillance-camera/) and [720°](https://gvision-usa.com/product/720-degree-ai-surveillance-camera/) AI surveillance cameras take the opposite approach - four CMOS sensors edge-stitched in real time, a built-in NPU for on-device inference, and a single device that covers an entire room (or, in the 720° model, an entire sphere) without a blind spot. They stream over RTSP and ONVIF Profile S, with a documented API for everything beyond the video - exactly the combination we like to see when we are about to build an industrial dashboard. In this article we wire both halves into Peakboard: the live video stream rendered as a control on a screen, and the API hooked up as a control channel we can drive from the same Designer project.
 

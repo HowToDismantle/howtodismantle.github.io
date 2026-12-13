@@ -7,7 +7,7 @@ image: /assets/2025-01-28/title.png
 image_header: /assets/2025-01-28/title_landscape.png
 read_more_links:
   - name: Printing with Peakboard
-    url: /category/printing
+    url: /hardware/printing/
   - name: Peakboard POS Printer extension
     url: https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter
   - name: ZPL Online Designer
@@ -17,6 +17,9 @@ read_more_links:
 downloads:
   - name: ESCPOSPrinter.pbmx
     url: /assets/2025-01-28/ESCPOSPrinter.pbmx
+redirect_from:
+  - /The-Art-of-Printing-Getting-started-with-label-printing-on-Seiko-SLP720RT.html
+permalink: /hardware/printing/seiko-slp720rt/
 ---
 In industrial applications, Peakboard Boxes are often connected to other devices. This is true for large manufacturing machines and conveyor systems, but also for smaller devices like printers. We've discussed how to use Peakboard with [e-ink displays](/sap/woutex/), but we often still find printed tags, papers, and labels in modern logistics processes. In today's article, we'll discuss how to integrate a label printer into Peakboard.
 

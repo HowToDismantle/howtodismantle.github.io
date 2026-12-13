@@ -6,16 +6,19 @@ tags: hardware mqtt
 image: /assets/2024-10-25/title.png
 read_more_links:
   - name: Barcode Bliss - Part I - Integrating ProGlove Scanners with Peakboard
-    url: /Barcode-Bliss-Part-I-Integrating-ProGlove-Scanners-with-Peakboard.html
+    url: /hardware/proglove/scanner-integration/
   - name: Barcode Bliss - Part II - Sending Feedback to ProGlove Scanners
-    url: /Barcode-Bliss-Part-II-Sending-Feedback-to-ProGlove-Scanners.html
+    url: /hardware/proglove/scanner-feedback/
   - name: ProGlove Documentation
     url: https://docs.proglove.com/en/connect-gateway-to-your-network-using-mqtt-integration.html
 downloads:
   - name: SAPProGloveTransferOrder.pbmx
     url: /assets/2024-10-25/SAPProGloveTransferOrder.pbmx
+redirect_from:
+  - /Barcode-Bliss-Part-III-Bringing-ProGlove-and-SAP-together-Transfer-Order-Use-Case.html
+permalink: /hardware/proglove/sap-transfer-order/
 ---
-In [part one](/Barcode-Bliss-Part-I-Integrating-ProGlove-Scanners-with-Peakboard.html) and [part two](/Barcode-Bliss-Part-II-Sending-Feedback-to-ProGlove-Scanners.html) of our ProGlove mini-series, we discussed the basics of integrating ProGlove scanners into Peakboard applications. We used both the USB and MQTT modes to get the scan event and related metadata. We also discussed options to send feedback to the scanner operator, such as a light with various colors and a small display that's mounted to the scanner.
+In [part one](/hardware/proglove/scanner-integration/) and [part two](/hardware/proglove/scanner-feedback/) of our ProGlove mini-series, we discussed the basics of integrating ProGlove scanners into Peakboard applications. We used both the USB and MQTT modes to get the scan event and related metadata. We also discussed options to send feedback to the scanner operator, such as a light with various colors and a small display that's mounted to the scanner.
 
 In this article, we'll put together what we've already learned, in order to build a complete use case. We will handle a typical transfer order from SAP using only Peakboard and ProGlove.
 
@@ -79,7 +82,7 @@ It doesn't make sense to go through any single command in detail, but the follow
 
 ### Auxiliary functions
 
-We use three different functions to send the MQTT message to the display and the lights of the scanner. The purpose is to encapsulate the JSON and make the main function easier to understand. How the JSON works is explained in [part two](/Barcode-Bliss-Part-II-Sending-Feedback-to-ProGlove-Scanners.html) of this article series.
+We use three different functions to send the MQTT message to the display and the lights of the scanner. The purpose is to encapsulate the JSON and make the main function easier to understand. How the JSON works is explained in [part two](/hardware/proglove/scanner-feedback/) of this article series.
 
 ![image](/assets/2024-10-25/055.png)
 

@@ -1,14 +1,14 @@
 ---
 title: Die Kunst des Druckens - Bondrucker der Bixolon SRP-Q300-Serie mit erweiterten ESC/POS-Befehlen und Tabellen meistern
 date: 2025-03-17 02:00:00 +0200
-en_url: /The-Art-of-Printing-Mastering-Bixolon-SRP-Q300-Series-label-printer-with-with-enhanced-ESCPOS-commands-and-tables.html
+en_url: /hardware/printing/bixolon-srp-q300-esc-pos/
 tags: hardware printing
 image: /assets/2025-03-17/title.png
 image_header: /assets/2025-03-17/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Drucken (Englisch)
-    url: /category/printing
+  - name: Artikel rund um Drucken
+    url: /de/hardware/drucker/
   - name: POS-Printer-Extension von Peakboard (Englisch)
     url: https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter
   - name: Bixolon SRP-Q300 Serie (Englisch)
@@ -18,8 +18,11 @@ read_more_links:
 downloads:
   - name: ESCPOSPrinter.pbmx
     url: /assets/2025-03-17/ESCPOSPrinter.pbmx
+redirect_from:
+  - /de/Die-Kunst-des-Druckens-Bondrucker-der-Bixolon-SRP-Q300-Serie-mit-erweiterten-ESCPOS-Befehlen-und-Tabellen-meistern.html
+permalink: /de/hardware/drucker/bixolon-srp-q300-esc-pos/
 ---
-Vor ein paar Wochen ging es darum, [wie man mit Peakboard druckt](/de/Die-Kunst-des-Druckens-Einstieg-in-den-Etikettendruck-mit-dem-Seiko-SLP720RT.html). Wir haben gesehen, wie die POS-Printer-Extension funktioniert und wie sich mit den vereinfachten internen Befehlen ESC/POS-Befehle an den Drucker schicken lassen. In diesem Artikel vertiefen wir das Wissen mit folgenden Themen:
+Vor ein paar Wochen ging es darum, [wie man mit Peakboard druckt](/de/hardware/drucker/seiko-slp720rt/). Wir haben gesehen, wie die POS-Printer-Extension funktioniert und wie sich mit den vereinfachten internen Befehlen ESC/POS-Befehle an den Drucker schicken lassen. In diesem Artikel vertiefen wir das Wissen mit folgenden Themen:
 
 1. Wie der Bixolon-Drucker SRP-Q300 verwendet wird
 2. Wie Tabellen gedruckt werden
@@ -35,7 +38,7 @@ Der Bixolon-Drucker hat keine Weboberfläche, lässt sich aber bequem über die 
 
 ## Eine Tabelle drucken
 
-In unserem [ersten Artikel zum Drucken](/de/Die-Kunst-des-Druckens-Einstieg-in-den-Etikettendruck-mit-dem-Seiko-SLP720RT.html) haben wir erklärt, dass es mehrere Wege gibt, Befehle an POS-Drucker zu schicken. Am einfachsten ist Peakboards eigene vereinfachte Markup-Sprache, die automatisch in ESC/POS-Befehle übersetzt wird, bevor sie an den Drucker geht (siehe die [vollständige Befehlsliste](https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter)). Peakboards POS-Markup-Sprache ist deutlich einfacher zu verwenden als die Standard-ESC/POS-Befehle.
+In unserem [ersten Artikel zum Drucken](/de/hardware/drucker/seiko-slp720rt/) haben wir erklärt, dass es mehrere Wege gibt, Befehle an POS-Drucker zu schicken. Am einfachsten ist Peakboards eigene vereinfachte Markup-Sprache, die automatisch in ESC/POS-Befehle übersetzt wird, bevor sie an den Drucker geht (siehe die [vollständige Befehlsliste](https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter)). Peakboards POS-Markup-Sprache ist deutlich einfacher zu verwenden als die Standard-ESC/POS-Befehle.
 
 Was wir bisher noch nicht gesehen haben, ist das Drucken von Tabellen. Um eine Tabelle zu drucken, betten wir eine HTML-ähnliche Definition in die POS-Befehle ein:
 

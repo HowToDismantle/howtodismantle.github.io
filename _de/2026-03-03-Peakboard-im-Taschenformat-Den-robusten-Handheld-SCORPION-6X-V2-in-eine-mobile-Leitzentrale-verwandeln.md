@@ -1,7 +1,7 @@
 ---
 title: Peakboard im Taschenformat - Den robusten Handheld SCORPION 6X V2 in eine mobile Leitzentrale verwandeln
 date: 2026-03-03 00:00:00 +0000
-en_url: /Peakboard-Pocket-Edition-Turning-a-Rugged-Handheld-SCORPION-6X-V2-into-a-Mobile-Mission-Control.html
+en_url: /hardware/scorpion-6x-handheld/
 tags: hardware
 image: /assets/2026-03-03/title.png
 image_header: /assets/2026-03-03/title.png
@@ -15,11 +15,14 @@ read_more_links:
     url: https://templates.peakboard.com/extensions/barcode-scanner/en
   - name: Treiber für den Barcode-Scanner (Englisch)
     url: https://sps-support.honeywell.com/s/article/Where-to-download-the-latest-HSM-USB-Serial-Driver?tabset-3dec3=2
-  - name: Artikel rund um Hardware (Englisch)
-    url: /category/hardware
+  - name: Artikel rund um Hardware
+    url: /de/hardware/
 downloads:
   - name: PeakboardWorksMaintenance.pbmx
     url: /assets/2026-03-03/PeakboardWorksMaintenance.pbmx
+redirect_from:
+  - /de/Peakboard-im-Taschenformat-Den-robusten-Handheld-SCORPION-6X-V2-in-eine-mobile-Leitzentrale-verwandeln.html
+permalink: /de/hardware/scorpion-6x-handheld/
 ---
 Der [SCORPION 6X V2](https://www.scorpion-rugged.de/6-modelle/scorpion-6x-v2-windows/) ist ein robuster Handheld für industrielle Umgebungen. Das kompakte und doch leistungsstarke Gerät hat ein 6-Zoll-Display, eine widerstandsfähige Bauweise, die Stürze und raue Bedingungen wegsteckt, und eine beeindruckende Akkulaufzeit. Besonders interessant für Peakboard ist, dass er unter Windows läuft und sich damit hervorragend für Peakboard-Anwendungen eignet. Peakboard ist allerdings nicht vorinstalliert. Damit der SCORPION 6X V2 mit Peakboard läuft, installieren wir [Peakboard BYOD](/de/Peakboard-BYOD-Der-Einsteigerleitfaden-fuer-die-BYOD-Einrichtung.html) (Bring Your Own Device). So wird der Handheld zu einer leistungsfähigen mobilen Leitzentrale.
 

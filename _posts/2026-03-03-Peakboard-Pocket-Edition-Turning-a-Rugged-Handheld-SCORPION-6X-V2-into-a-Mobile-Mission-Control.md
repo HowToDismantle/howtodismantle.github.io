@@ -16,10 +16,13 @@ read_more_links:
   - name: Barcode Scanner Driver
     url: https://sps-support.honeywell.com/s/article/Where-to-download-the-latest-HSM-USB-Serial-Driver?tabset-3dec3=2
   - name: More hardware
-    url: /category/hardware
+    url: /hardware/
 downloads:
   - name: PeakboardWorksMaintenance.pbmx
     url: /assets/2026-03-03/PeakboardWorksMaintenance.pbmx
+redirect_from:
+  - /Peakboard-Pocket-Edition-Turning-a-Rugged-Handheld-SCORPION-6X-V2-into-a-Mobile-Mission-Control.html
+permalink: /hardware/scorpion-6x-handheld/
 ---
 The [SCORPION 6X V2](https://www.scorpion-rugged.de/6-modelle/scorpion-6x-v2-windows/) is a rugged handheld device built for industrial environments. This compact yet powerful device features a 6-inch display, robust construction that withstands drops and harsh conditions, and impressive battery life. What makes it particularly interesting for Peakboard is that it runs Windows, making it an ideal candidate for running Peakboard apps. However, the device doesn't come with Peakboard pre-installed. To get your SCORPION 6X V2 up and running with Peakboard, you'll need to install [Peakboard BYOD](/Peakboard-BYOD-The-beginners-guide-to-BYOD-setup.html) (Bring Your Own Device). This turns your handheld into a powerful mobile mission control center.
 

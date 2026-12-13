@@ -1,13 +1,13 @@
 ---
 title: I/O, los geht's - Advantech ADAM-6051
 date: 2026-05-11 02:00:00 +0200
-en_url: /I-O-Lets-Go-Advantech-ADAM-6051.html
+en_url: /hardware/io-modules/adam-6051/
 tags: hardware mqtt api opcua modbus
 image: /assets/2026-05-11/title.png
 bg_alternative: true
 read_more_links:
   - name: I/O, los geht's - Per Anhalter durch die I/O-Geräte
-    url: /de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html
+    url: /de/hardware/io-module/io-module-ueberblick/
   - name: Advantech ADAM-6051 (Englisch)
     url: https://www.advantech.com/en-us/products/a67f7853-013a-4b50-9b20-01798c56b090/adam-6051/mod_553e7ce9-ca10-4990-a130-0033d1b28566
   - name: Handbuch der Advantech-ADAM-Serie (Englisch)
@@ -17,8 +17,11 @@ read_more_links:
 downloads:
   - name: Adam6051TestBoard.pbmx
     url: /assets/2026-05-11/Adam6051TestBoard.pbmx
+redirect_from:
+  - /de/I-O-los-gehts-Advantech-ADAM-6051.html
+permalink: /de/hardware/io-module/adam-6051/
 ---
-In diesem Blog haben wir bereits einige verschiedene Wege besprochen, Sensoren in eine Peakboard-Anwendung einzubinden. Einen Überblick über diese Artikel gibt [Per Anhalter durch die I/O-Geräte](/de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html).
+In diesem Blog haben wir bereits einige verschiedene Wege besprochen, Sensoren in eine Peakboard-Anwendung einzubinden. Einen Überblick über diese Artikel gibt [Per Anhalter durch die I/O-Geräte](/de/hardware/io-module/io-module-ueberblick/).
 
 Im heutigen Artikel sehen wir uns den ADAM-6051 von Advantech an. Der ADAM-6051 ist ein kompaktes, Ethernet-basiertes I/O-Modul mit 12 digitalen Eingangskanälen und 2 digitalen Ausgangskanälen sowie 2 eingebauten Zählern. Er unterstützt die Protokolle Modbus/TCP, MQTT und SNMP. In diesem Artikel gehen wir die grundlegenden Konfigurationsschritte durch und nutzen dann hauptsächlich die MQTT-Schnittstelle, um ein Demo-Dashboard zu bauen, das die Zustände der Eingänge liest und die Ausgangskanäle steuert.
 

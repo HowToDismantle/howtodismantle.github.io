@@ -1,18 +1,18 @@
 ---
 title: Vom Sensor auf den Bildschirm - LoRaWAN über The Things Network an Peakboard anbinden
 date: 2026-07-13 00:00:00 +0200
-en_url: /From-Sensor-to-Screen-Hooking-up-LoRaWAN-to-Peakboard-via-The-Things-Network.html
+en_url: /hardware/lorawan-the-things-network/
 tags: hardware mqtt
 image: /assets/2026-07-13/title.png
 image_header: /assets/2026-07-13/title.png
 bg_alternative: true
 read_more_links:
   - name: I/O, los geht's - Advantech ADAM-6051
-    url: /de/I-O-los-gehts-Advantech-ADAM-6051.html
+    url: /de/hardware/io-module/adam-6051/
   - name: Peakboard trifft BACnet - Erste Schritte in der Gebäudeautomation
-    url: /de/Peakboard-trifft-BACnet-Erste-Schritte-in-der-Gebaeudeautomation.html
-  - name: Artikel rund um Hardware (Englisch)
-    url: /category/hardware
+    url: /de/hardware/bacnet/
+  - name: Artikel rund um Hardware
+    url: /de/hardware/
   - name: Einfache Einrichtung von Konto, Application und End Device bei The Things Network (Englisch)
     url: https://medium.com/@androidcrypto/easy-setup-of-an-account-application-and-end-device-on-the-things-network-ttn-219816a6caf3
   - name: The Things Network (Englisch)
@@ -22,6 +22,9 @@ read_more_links:
 downloads:
   - name: LoranTemperatureSensor.pbmx
     url: /assets/2026-07-13/LoranTemperatureSensor.pbmx
+redirect_from:
+  - /de/Vom-Sensor-auf-den-Bildschirm-LoRaWAN-ueber-The-Things-Network-an-Peakboard-anbinden.html
+permalink: /de/hardware/lorawan-the-things-network/
 ---
 Bevor wir auch nur ein Stück Peakboard anfassen, klären wir kurz, womit wir es eigentlich zu tun haben. **LoRaWAN** (Long Range Wide Area Network) ist ein stromsparendes Funkprotokoll für kleine Datenmengen über sehr große Entfernungen, im offenen Gelände manchmal mehrere Kilometer. Die Funkmodule sind günstig, die Batterien halten jahrelang, und die Datenraten sind für heutige Verhältnisse winzig. Genau diese Kombination wollen wir für Sensoren im Lager, an einer abgelegenen Maschine, auf einem Parkplatz oder überall dort, wo ein Kabel zu ziehen oder sich auf WLAN zu verlassen unpraktisch ist.
 

@@ -10,10 +10,13 @@ read_more_links:
   - name: Beckhoff Information System (the help site)
     url: https://infosys.beckhoff.com/
   - name: Part 2 - Writing back to TwinCAT PLCs
-    url: /Beckhoff-on-my-mind-Part-2-Writing-back-to-Twincat-PLCs.html
+    url: /hardware/twincat/write-back/
 downloads:
   - name: TwincatFirstSteps.pbmx
     url: /assets/2024-06-03/TwincatFirstSteps.pbmx
+redirect_from:
+  - /Beckhoff-on-my-mind-Part-1-Connecting-Twincat-PLCs.html
+permalink: /hardware/twincat/connection/
 ---
 TwinCAT is one of the world's most popular PLCs, made by the German company Beckhoff. This article serves as a basic introduction for connecting Beckhoff TwinCAT 3 to Peakboard applications. We will also cover some basic knowledge about how TwinCAT works in the backend. 
 

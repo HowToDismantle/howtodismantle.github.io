@@ -1,12 +1,15 @@
 ---
 title: I/O, los geht's - Per Anhalter durch die I/O-Geräte
 date: 2024-09-15 12:00:00 +0200
-en_url: /I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html
+en_url: /hardware/io-modules/io-devices-guide/
 tags: hardware mqtt api opcua modbus
 image: /assets/2024-09-15/title.png
 read_more_links:
   - name: I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln
-    url: /de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html
+    url: /de/hardware/io-module/icp-das-et-2254/
+redirect_from:
+  - /de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html
+permalink: /de/hardware/io-module/io-module-ueberblick/
 ---
 In diesem Blog haben wir schon oft erklärt, wie sich verschiedenste Geräte an Peakboard anbinden und damit ansprechende Anwendungen bauen lassen. Eine Gerätefamilie sind die I/O-Geräte. Über sie werden alle möglichen Sensoren angeschlossen, etwa Lichtschranken, Taster und Temperatursensoren. Auf der Ausgangsseite finden sich häufig Aktoren wie Signalampeln und akustische Alarme.
 
@@ -35,7 +38,7 @@ Es unterstützt den Zugriff per MQTT, REST API und Modbus. Es ist ausschließlic
 
 Geschätzte Kosten: 160 EUR
 
-Ein passender Artikel in diesem Blog: [I/O, los geht's - Das Advantech-WISE-4012-Modul verstehen und mit Peakboard ein bisschen zaubern](/de/I-O-los-gehts-Das-Advantech-WISE-4012-Modul-verstehen-und-mit-Peakboard-ein-bisschen-zaubern.html)
+Ein passender Artikel in diesem Blog: [I/O, los geht's - Das Advantech-WISE-4012-Modul verstehen und mit Peakboard ein bisschen zaubern](/de/hardware/io-module/advantech-wise-4012/)
 
 [Direkt zum Hersteller](https://buy.advantech.eu/SRP-IoT-Gateways/IoT-Gateways-Devices-IoT-Wireless-I-O/model-WISE-4012-AE.htm?gad_source=1&gclid=Cj0KCQjw6uWyBhD1ARIsAIMcADqrDuho0MeX74GCqbDntv0ghvNkM322MBmhCc3lf9Dh2iv-wFQGe7AaAl6ZEALw_wcB)
 
@@ -47,7 +50,7 @@ Das ET-2254 ist ideal für kabelgebundene Netzwerke. Es bietet 16 I/O-Ports, die
 
 Geschätzte Kosten: 173 EUR
 
-Ein passender Artikel in diesem Blog: [I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln](/de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html)
+Ein passender Artikel in diesem Blog: [I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln](/de/hardware/io-module/icp-das-et-2254/)
 
 [Direkt zum Hersteller](https://www.icpdas.com/en/product/ET-2254)
 
@@ -59,7 +62,7 @@ Die U-7500-Serie bringt eine OPC-UA-Schnittstelle für eine besonders einfache A
 
 Geschätzte Kosten: 176 EUR
 
-Ein passender Artikel in diesem Blog: [I/O, los geht's - Die ICP-DAS-U-7500-Serie mit OPC UA entfesseln](/de/I-O-los-gehts-Die-ICP-DAS-U-7500-Serie-mit-OPC-UA-entfesseln.html)
+Ein passender Artikel in diesem Blog: [I/O, los geht's - Die ICP-DAS-U-7500-Serie mit OPC UA entfesseln](/de/hardware/io-module/icp-das-u-7500/)
 
 [Direkt zum Hersteller](https://icpdas-europe.com/Remote-I-O-Module/MQTT/U-7560M-CR)
 
@@ -73,7 +76,7 @@ Für die Anbindung stehen OPC, MQTT und Modbus zur Wahl. Das Schöne an OPC UA i
 
 Geschätzte Kosten: 700-900 EUR
 
-Ein passender Artikel in diesem Blog: [I/O, los geht's - Ganz verrückt nach dem Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D](/de/I-O-los-gehts-Ganz-verrueckt-nach-dem-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html)
+Ein passender Artikel in diesem Blog: [I/O, los geht's - Ganz verrückt nach dem Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D](/de/hardware/io-module/pepperl-fuchs-io-link-master/)
 
 [Direkt zum Hersteller](https://www.pepperl-fuchs.com/germany/de/classid_4996.htm?view=productdetails&prodid=96749
 )
@@ -92,7 +95,7 @@ Es unterstützt die Protokolle MQTT, Modbus/TCP und SNMP. Die Konfiguration erfo
 
 Geschätzte Kosten: 150 EUR
 
-Ein passender Artikel in diesem Blog: [I/O, los geht's - Advantech ADAM-6051](/de/I-O-los-gehts-Advantech-ADAM-6051.html)
+Ein passender Artikel in diesem Blog: [I/O, los geht's - Advantech ADAM-6051](/de/hardware/io-module/adam-6051/)
 
 [Direkt zum Hersteller](https://www.advantech.com/en-us/products/a67f7853-013a-4b50-9b20-01798c56b090/adam-6051/mod_553e7ce9-ca10-4990-a130-0033d1b28566)
 
@@ -110,7 +113,7 @@ Modbus TCP ist die einzige Option - es gibt kein MQTT, kein OPC UA und keine Web
 
 Geschätzte Kosten: 99 USD für den Koppler, rund 191 USD für einen einsatzfähigen Knoten mit 16 Eingängen
 
-Ein passender Artikel in diesem Blog: [I/O, los geht's - Synergy Logic SLM-MX](/de/I-O-los-gehts-Synergy-Logic-SLM-MX.html)
+Ein passender Artikel in diesem Blog: [I/O, los geht's - Synergy Logic SLM-MX](/de/hardware/io-module/synergy-logic-slm-mx/)
 
 [Direkt zum Hersteller](https://www.synergy-logic.com/)
 

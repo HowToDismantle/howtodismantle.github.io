@@ -1,13 +1,13 @@
 ---
 title: I/O, los geht's - Synergy Logic SLM-MX
 date: 2026-10-05 02:00:00 +0200
-en_url: /I-O-Lets-Go-Synergy-Logic-SLM-MX.html
+en_url: /hardware/io-modules/synergy-logic-slm-mx/
 tags: hardware modbus
 image: /assets/2026-10-05/title.png
 bg_alternative: true
 read_more_links:
   - name: I/O, los geht's - Per Anhalter durch die I/O-Geräte
-    url: /de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html
+    url: /de/hardware/io-module/io-module-ueberblick/
   - name: Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen
     url: /de/modbus/modbus-rtu/
   - name: Synergy Logic
@@ -23,8 +23,11 @@ read_more_links:
 downloads:
   - name: SynergyLogicSlmMxTestBoard.pbmx
     url: /assets/2026-10-05/SynergyLogicSlmMxTestBoard.pbmx
+redirect_from:
+  - /de/I-O-los-gehts-Synergy-Logic-SLM-MX.html
+permalink: /de/hardware/io-module/synergy-logic-slm-mx/
 ---
-In [Per Anhalter durch die I/O-Geräte](/de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html) haben wir fünf I/O-Blöcke nebeneinandergestellt und nach Konnektivität und Preis verglichen. Alle fünf hatten etwas gemeinsam, das wir nie erwähnt haben, weil es nichts zu erwähnen gab: Die Anzahl der I/Os stand auf der Verpackung. Ein WISE-4012 hat vier Eingänge und zwei Ausgänge. Ein [ADAM-6051](/de/I-O-los-gehts-Advantech-ADAM-6051.html) hat zwölf und zwei. Wir kaufen die Form, die wir brauchen, und das Datenblatt sagt uns, welches Register was enthält.
+In [Per Anhalter durch die I/O-Geräte](/de/hardware/io-module/io-module-ueberblick/) haben wir fünf I/O-Blöcke nebeneinandergestellt und nach Konnektivität und Preis verglichen. Alle fünf hatten etwas gemeinsam, das wir nie erwähnt haben, weil es nichts zu erwähnen gab: Die Anzahl der I/Os stand auf der Verpackung. Ein WISE-4012 hat vier Eingänge und zwei Ausgänge. Ein [ADAM-6051](/de/hardware/io-module/adam-6051/) hat zwölf und zwei. Wir kaufen die Form, die wir brauchen, und das Datenblatt sagt uns, welches Register was enthält.
 
 Die SLM-Familie von Synergy Logic funktioniert so nicht. In diesem Artikel geht es darum, was sich ändert, wenn die Adresstabelle davon abhängt, was wir eingesteckt haben.
 

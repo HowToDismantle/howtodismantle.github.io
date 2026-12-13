@@ -1,21 +1,24 @@
 ---
 title: Barcode-Glück - Teil III - ProGlove und SAP zusammenbringen - Anwendungsfall Transportauftrag
 date: 2024-10-25 12:00:00 +0200
-en_url: /Barcode-Bliss-Part-III-Bringing-ProGlove-and-SAP-together-Transfer-Order-Use-Case.html
+en_url: /hardware/proglove/sap-transfer-order/
 tags: hardware mqtt
 image: /assets/2024-10-25/title.png
 read_more_links:
   - name: Barcode-Glück - Teil I - ProGlove-Scanner in Peakboard integrieren
-    url: /de/Barcode-Glueck-Teil-I-ProGlove-Scanner-in-Peakboard-integrieren.html
+    url: /de/hardware/proglove/scanner-einbinden/
   - name: Barcode-Glück - Teil II - Rückmeldung an ProGlove-Scanner senden
-    url: /de/Barcode-Glueck-Teil-II-Rueckmeldung-an-ProGlove-Scanner-senden.html
+    url: /de/hardware/proglove/scanner-feedback/
   - name: ProGlove-Dokumentation (Englisch)
     url: https://docs.proglove.com/en/connect-gateway-to-your-network-using-mqtt-integration.html
 downloads:
   - name: SAPProGloveTransferOrder.pbmx
     url: /assets/2024-10-25/SAPProGloveTransferOrder.pbmx
+redirect_from:
+  - /de/Barcode-Glueck-Teil-III-ProGlove-und-SAP-zusammenbringen-Anwendungsfall-Transportauftrag.html
+permalink: /de/hardware/proglove/sap-transportauftrag/
 ---
-In [Teil eins](/de/Barcode-Glueck-Teil-I-ProGlove-Scanner-in-Peakboard-integrieren.html) und [Teil zwei](/de/Barcode-Glueck-Teil-II-Rueckmeldung-an-ProGlove-Scanner-senden.html) unserer kleinen ProGlove-Serie haben wir die Grundlagen besprochen, wie sich ProGlove-Scanner in Peakboard-Anwendungen einbinden lassen. Wir haben sowohl den USB- als auch den MQTT-Modus genutzt, um das Scan-Ereignis und die zugehörigen Metadaten zu erhalten. Außerdem haben wir uns angesehen, wie wir dem Werker am Scanner Rückmeldung geben können, etwa über ein Licht in verschiedenen Farben und über ein kleines Display, das am Scanner montiert ist.
+In [Teil eins](/de/hardware/proglove/scanner-einbinden/) und [Teil zwei](/de/hardware/proglove/scanner-feedback/) unserer kleinen ProGlove-Serie haben wir die Grundlagen besprochen, wie sich ProGlove-Scanner in Peakboard-Anwendungen einbinden lassen. Wir haben sowohl den USB- als auch den MQTT-Modus genutzt, um das Scan-Ereignis und die zugehörigen Metadaten zu erhalten. Außerdem haben wir uns angesehen, wie wir dem Werker am Scanner Rückmeldung geben können, etwa über ein Licht in verschiedenen Farben und über ein kleines Display, das am Scanner montiert ist.
 
 In diesem Artikel setzen wir das bisher Gelernte zusammen und bauen einen vollständigen Anwendungsfall. Wir bearbeiten einen typischen Transportauftrag aus SAP, und zwar nur mit Peakboard und ProGlove.
 
@@ -79,7 +82,7 @@ Es ergibt keinen Sinn, jeden einzelnen Befehl im Detail durchzugehen, aber im Fo
 
 ### Hilfsfunktionen
 
-Wir verwenden drei verschiedene Funktionen, um die MQTT-Nachricht an das Display und die Lichter des Scanners zu senden. Sie kapseln das JSON und machen die Hauptfunktion leichter verständlich. Wie das JSON funktioniert, wird in [Teil zwei](/de/Barcode-Glueck-Teil-II-Rueckmeldung-an-ProGlove-Scanner-senden.html) dieser Artikelserie erklärt.
+Wir verwenden drei verschiedene Funktionen, um die MQTT-Nachricht an das Display und die Lichter des Scanners zu senden. Sie kapseln das JSON und machen die Hauptfunktion leichter verständlich. Wie das JSON funktioniert, wird in [Teil zwei](/de/hardware/proglove/scanner-feedback/) dieser Artikelserie erklärt.
 
 ![Bild](/assets/2024-10-25/055.png)
 

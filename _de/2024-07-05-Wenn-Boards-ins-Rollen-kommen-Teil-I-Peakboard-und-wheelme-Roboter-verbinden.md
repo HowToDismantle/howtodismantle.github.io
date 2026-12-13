@@ -1,12 +1,12 @@
 ---
 title: Wenn Boards ins Rollen kommen - Teil I - Peakboard und wheel.me-Roboter verbinden
 date: 2024-07-05 12:00:00 +0200
-en_url: /When-Boards-Meet-Wheels-Part-I-How-to-connect-Peakboard-and-wheel.me-robots.html
+en_url: /hardware/robots/wheel-me/
 tags: hardware
 image: /assets/2024-07-05/title.png
 read_more_links:
   - name: Wenn Boards ins Rollen kommen - Teil II - wheel.me-Roboter mit Peakboard navigieren
-    url: /de/Wenn-Boards-ins-Rollen-kommen-Teil-II-wheelme-Roboter-mit-Peakboard-navigieren.html
+    url: /de/hardware/roboter/wheel-me-navigation/
   - name: Website von wheel.me (Englisch)
     url: https://www.wheel.me/
   - name: Peakboard-Extension für wheel.me (Englisch)
@@ -14,10 +14,13 @@ read_more_links:
 downloads:
   - name: WheelMePlayground.pbmx
     url: /assets/2024-07-29/WheelMePlayground.pbmx
+redirect_from:
+  - /de/Wenn-Boards-ins-Rollen-kommen-Teil-I-Peakboard-und-wheelme-Roboter-verbinden.html
+permalink: /de/hardware/roboter/wheel-me/
 ---
 [Wheel.me](https://www.wheel.me/) ist ein norwegisches Unternehmen mit einem revolutionären Konzept für den Bau autonomer Fahrzeuge. Verkauft wird eigentlich gar kein komplettes Fahrzeug, sondern vier intelligente Räder, die sich an alle möglichen Paletten oder andere Ladungsträger montieren lassen, um diese innerhalb einer Fabrik zu transportieren. Die Räder sind mit dem lokalen WLAN verbunden und kommunizieren mit einem Software-Backbone, der entweder auf AWS oder On-Premises gehostet wird.
 
-Dieser Artikel zeigt, wie wir mit Peakboard eine Schnittstelle zum wheel.me-Backbone bauen. Wir sehen uns an, wie wir Informationen über die Umgebung abrufen, etwa die Stockwerke, Positionen und Roboter. Im [zweiten Teil zu diesem Thema](/de/Wenn-Boards-ins-Rollen-kommen-Teil-II-wheelme-Roboter-mit-Peakboard-navigieren.html) geht es dann darum, den Robotern Fahrbefehle zu bestimmten Positionen zu geben und eine interaktive Logik für die wheel.me-Umgebung zu bauen.
+Dieser Artikel zeigt, wie wir mit Peakboard eine Schnittstelle zum wheel.me-Backbone bauen. Wir sehen uns an, wie wir Informationen über die Umgebung abrufen, etwa die Stockwerke, Positionen und Roboter. Im [zweiten Teil zu diesem Thema](/de/hardware/roboter/wheel-me-navigation/) geht es dann darum, den Robotern Fahrbefehle zu bestimmten Positionen zu geben und eine interaktive Logik für die wheel.me-Umgebung zu bauen.
 
 ## Die Extension einrichten
 
@@ -63,4 +66,4 @@ Neben den physischen Koordinaten sehen wir auch den Zustand (etwa `Navigating` o
 
 Die nötigen Metadaten und die Positionsdaten der Roboter abzurufen, ist nicht besonders kompliziert. Mit diesen Datenquellen lassen sich ganz einfach Peakboard-Anwendungen bauen, die Standort und Status von wheel.me-Robotern anzeigen.
 
-Im [zweiten Teil dieses Artikels](/de/Wenn-Boards-ins-Rollen-kommen-Teil-II-wheelme-Roboter-mit-Peakboard-navigieren.html) lernen wir, wie wir dem Roboter Fahrbefehle zu bestimmten Positionen geben und eine Logik rund um Missionen aufbauen.
+Im [zweiten Teil dieses Artikels](/de/hardware/roboter/wheel-me-navigation/) lernen wir, wie wir dem Roboter Fahrbefehle zu bestimmten Positionen geben und eine Logik rund um Missionen aufbauen.

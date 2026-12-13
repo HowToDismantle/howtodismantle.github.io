@@ -1,7 +1,7 @@
 ---
 title: Pimp my GETT - Den GETT BlackLine Smart Panel PC in Peakboard integrieren
 date: 2024-11-02 12:00:00 +0200
-en_url: /Pimp-my-GETT-How-to-integrate-the-GETT-Blackline-Smart-Panel-PC-with-Peakboard.html
+en_url: /hardware/gett-blackline-panel-pc/
 tags: hardware
 image: /assets/2024-11-02/title.jpg
 read_more_links:
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: GettBlackLineShowcase.pbmx
     url: /assets/2024-11-02/GettBlackLineShowcase.pbmx
+redirect_from:
+  - /de/Pimp-my-GETT-Den-GETT-BlackLine-Smart-Panel-PC-in-Peakboard-integrieren.html
+permalink: /de/hardware/gett-blackline-panel-pc/
 ---
 
 Seit der offiziellen Veröffentlichung von Peakboard BYOD im Jahr 2023 installieren immer mehr Peakboard-Anwender die BYOD-Runtime auf ihren eigenen Geräten. Besonders beliebt ist das in Umgebungen mit besonderen Anforderungen an die Bildschirme, zum Beispiel in der Lebensmittelproduktion oder bei extremer Hitze oder starkem Schmutz.

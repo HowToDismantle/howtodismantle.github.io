@@ -39,10 +39,10 @@ Natürlich ist kein Jahr komplett ohne ein paar SAP-Artikel! Dieses Jahr war all
 ## Hardware, Sensoren und eine Armee von Druckern
 
 Auf der Hardware-Seite war 2025 das Jahr der *Dinge, die blinken, piepen oder Etiketten ausspucken*:
-* In [Einstieg in den Etikettendruck](/de/Die-Kunst-des-Druckens-Einstieg-in-den-Etikettendruck-mit-dem-Seiko-SLP720RT.html) haben wir die Grundlagen des Etikettendrucks mit Peakboard erklärt.
-* In [Bondrucker der Bixolon SRP-Q300-Serie meistern](/de/Die-Kunst-des-Druckens-Bondrucker-der-Bixolon-SRP-Q300-Serie-mit-erweiterten-ESCPOS-Befehlen-und-Tabellen-meistern.html) sind wir tief in ESC/POS eingetaucht, eine Befehlssprache für Etikettendrucker.
-* In [Wie ZPL den Bixolon XD5-40 zum Etikettenzauberer macht](/de/Druckreif-verzaubert-Wie-ZPL-den-Bixolon-XD5-40-zum-Etikettenzauberer-macht.html) ging es dann voll und ganz um den Etikettendruck.
-* In [Pick-by-Light-System mit Captron und Peakboard](/de/Licht-an-Schritt-fuer-Schritt-zum-Pick-by-Light-System-mit-Captron-und-Peakboard.html) haben wir Pick-by-Light-Systeme als Teil der Intralogistik erkundet.
+* In [Einstieg in den Etikettendruck](/de/hardware/drucker/seiko-slp720rt/) haben wir die Grundlagen des Etikettendrucks mit Peakboard erklärt.
+* In [Bondrucker der Bixolon SRP-Q300-Serie meistern](/de/hardware/drucker/bixolon-srp-q300-esc-pos/) sind wir tief in ESC/POS eingetaucht, eine Befehlssprache für Etikettendrucker.
+* In [Wie ZPL den Bixolon XD5-40 zum Etikettenzauberer macht](/de/hardware/drucker/bixolon-xd5-40-zpl/) ging es dann voll und ganz um den Etikettendruck.
+* In [Pick-by-Light-System mit Captron und Peakboard](/de/hardware/pick-by-light/) haben wir Pick-by-Light-Systeme als Teil der Intralogistik erkundet.
 * In [Ein smartes Dashboard für Temperatur und Luftfeuchtigkeit bauen](/de/mqtt/shelly-mqtt/) haben wir uns die Shelly-Geräte noch einmal vorgenommen, mit einem ausgereifteren, produktionsreifen Dashboard.
 * In [Die Peakboard Box als MQTT-Server](/de/mqtt/mqtt-broker/) haben wir erklärt, wie eine Peakboard Box zur Zentrale für Sensoren und Gadgets wird.
 

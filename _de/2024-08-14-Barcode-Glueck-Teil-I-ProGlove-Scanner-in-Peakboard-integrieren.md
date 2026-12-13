@@ -1,19 +1,22 @@
 ---
 title: Barcode-Glück - Teil I - ProGlove-Scanner in Peakboard integrieren
 date: 2024-08-14 12:00:00 +0200
-en_url: /Barcode-Bliss-Part-I-Integrating-ProGlove-Scanners-with-Peakboard.html
+en_url: /hardware/proglove/scanner-integration/
 tags: hardware mqtt
 image: /assets/2024-08-14/title.png
 read_more_links:
   - name: Barcode-Glück - Teil II - Rückmeldung an ProGlove-Scanner senden
-    url: /de/Barcode-Glueck-Teil-II-Rueckmeldung-an-ProGlove-Scanner-senden.html
+    url: /de/hardware/proglove/scanner-feedback/
   - name: Barcode-Glück - Teil III - ProGlove und SAP zusammenbringen - Anwendungsfall Transportauftrag
-    url: /de/Barcode-Glueck-Teil-III-ProGlove-und-SAP-zusammenbringen-Anwendungsfall-Transportauftrag.html
+    url: /de/hardware/proglove/sap-transportauftrag/
   - name: ProGlove-Dokumentation (Englisch)
     url: https://docs.proglove.com/en/connect-gateway-to-your-network-using-mqtt-integration.html
 downloads:
   - name: ProGloveTestCenter.pbmx
     url: /assets/2024-08-14/ProGloveTestCenter.pbmx
+redirect_from:
+  - /de/Barcode-Glueck-Teil-I-ProGlove-Scanner-in-Peakboard-integrieren.html
+permalink: /de/hardware/proglove/scanner-einbinden/
 ---
 ProGlove baut Barcode-Scanner der nächsten Generation, die in einen Handschuh integriert sind. Der Werker kann damit Barcodes scannen, ohne einen herkömmlichen Scanner jedes Mal in die Hand nehmen und wieder ablegen zu müssen. Der Scanner ist immer "zur Hand". Für alle, die noch nie einen ProGlove-Scanner gesehen haben, so sieht er aus:
 
@@ -21,9 +24,9 @@ ProGlove baut Barcode-Scanner der nächsten Generation, die in einen Handschuh i
 
 In diesem Artikel sehen wir uns an, wie sich ein ProGlove-Scanner konfigurieren und das Scan-Ereignis in eine Peakboard-Anwendung einbinden lässt.
 
-Im [zweiten Teil dieser kleinen Serie](/de/Barcode-Glueck-Teil-II-Rueckmeldung-an-ProGlove-Scanner-senden.html) gehen wir einen Schritt weiter und geben dem Werker am Scanner eine Rückmeldung zum Scan, etwa ob der gescannte Code erfolgreich verarbeitet wurde. Die Rückmeldung kann über ein einfaches grünes oder rotes Licht erfolgen oder sogar über ein kleines Display am Scanner.
+Im [zweiten Teil dieser kleinen Serie](/de/hardware/proglove/scanner-feedback/) gehen wir einen Schritt weiter und geben dem Werker am Scanner eine Rückmeldung zum Scan, etwa ob der gescannte Code erfolgreich verarbeitet wurde. Die Rückmeldung kann über ein einfaches grünes oder rotes Licht erfolgen oder sogar über ein kleines Display am Scanner.
 
-Im [dritten Teil der Serie](/de/Barcode-Glueck-Teil-III-ProGlove-und-SAP-zusammenbringen-Anwendungsfall-Transportauftrag.html) bauen wir einen vollständigen Anwendungsfall, indem wir einen Transportauftrag aus SAP mit ProGlove bearbeiten.
+Im [dritten Teil der Serie](/de/hardware/proglove/sap-transportauftrag/) bauen wir einen vollständigen Anwendungsfall, indem wir einen Transportauftrag aus SAP mit ProGlove bearbeiten.
 
 ## Konfiguration
 

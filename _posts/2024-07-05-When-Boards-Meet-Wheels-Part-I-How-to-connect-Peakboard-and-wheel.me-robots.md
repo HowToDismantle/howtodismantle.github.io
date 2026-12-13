@@ -6,7 +6,7 @@ tags: hardware
 image: /assets/2024-07-05/title.png
 read_more_links:
   - name: When Boards Meet Wheels - Part II - Navigate wheel.me robots with Peaboard 
-    url: /When-Boards-Meet-Wheels-Part-II-Navigate-wheel.me-robots-with-Peaboard.html
+    url: /hardware/robots/wheel-me-navigation/
   - name: wheel.me website
     url: https://www.wheel.me/
   - name: Peakboard wheel.me Extension
@@ -14,10 +14,13 @@ read_more_links:
 downloads:
   - name: WheelMePlayground.pbmx
     url: /assets/2024-07-29/WheelMePlayground.pbmx
+redirect_from:
+  - /When-Boards-Meet-Wheels-Part-I-How-to-connect-Peakboard-and-wheel.me-robots.html
+permalink: /hardware/robots/wheel-me/
 ---
 [Wheel.me](https://www.wheel.me/) is a Norwegian company with a revolutionary concept for building autonomous vehicles. They don't actually sell an entire vehicle. Instead, they sell four intelligent wheels that can be mounted to all kinds of pallets or other trays, to transport them within a factory. The wheels have access to the local Wi-Fi, and they connect to a software backbone that's either hosted on AWS or on prem.
 
-This article explains how to use Peakboard to build an interface with the wheel.me backbone. In this article, we will see how to get information about the environment, like the floors, position, and robots. In [the second part of this topic](/When-Boards-Meet-Wheels-Part-II-Navigate-wheel.me-robots-with-Peaboard.html), we will focus on commanding the robots to move to certain positions and build an interactive logic for the wheel.me environment.
+This article explains how to use Peakboard to build an interface with the wheel.me backbone. In this article, we will see how to get information about the environment, like the floors, position, and robots. In [the second part of this topic](/hardware/robots/wheel-me-navigation/), we will focus on commanding the robots to move to certain positions and build an interactive logic for the wheel.me environment.
 
 ## Set up the extension
 
@@ -63,4 +66,4 @@ Besides the physical coordinates, we can also see the state (like `Navigating` o
 
 Getting the necessary metadata, along with the robot position data, is not too complicated. With these data sources, it's easy to build Peakboard applications that show the location and status of wheel.me robots.
 
-In the [second part of this article](/When-Boards-Meet-Wheels-Part-II-Navigate-wheel.me-robots-with-Peaboard.html), we will learn how to command the robot to move to certain positions, as well as build a logic around missions.
+In the [second part of this article](/hardware/robots/wheel-me-navigation/), we will learn how to command the robot to move to certain positions, as well as build a logic around missions.

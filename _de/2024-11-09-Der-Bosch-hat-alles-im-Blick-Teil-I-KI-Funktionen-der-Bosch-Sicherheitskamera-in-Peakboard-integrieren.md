@@ -1,7 +1,7 @@
 ---
 title: Der Bosch hat alles im Blick - Teil I - KI-Funktionen der Bosch-Sicherheitskamera in Peakboard integrieren
 date: 2024-11-09 12:00:00 +0200
-en_url: /Cam-like-a-Bosch-Part-I-Integrate-Bosch-security-cam-AI-features-with-Peakboard.html
+en_url: /hardware/cameras/bosch-camera-ai/
 tags: hardware image
 image: /assets/2024-11-09/title.png
 image_header: /assets/2024-11-09/title_landscape.png
@@ -13,16 +13,19 @@ read_more_links:
   - name: YouTube - Ein Bosch-IP-Kamerasystem ins Dashboard integrieren (Englisch)
     url: https://www.youtube.com/watch?v=ztthsCF4USw&ab_channel=PeakboardEN
   - name: Der Bosch hat alles im Blick - Teil II - Kamerabilder und Streams in Peakboard-Anwendungen einbinden
-    url: /de/Der-Bosch-hat-alles-im-Blick-Teil-II-Kamerabilder-und-Streams-in-Peakboard-Anwendungen-einbinden.html
+    url: /de/hardware/kameras/kamerabild-rtsp-stream/
 downloads:
   - name: BoschCamParkingLot.pbmx
     url: /assets/2024-11-09/BoschCamParkingLot.pbmx
+redirect_from:
+  - /de/Der-Bosch-hat-alles-im-Blick-Teil-I-KI-Funktionen-der-Bosch-Sicherheitskamera-in-Peakboard-integrieren.html
+permalink: /de/hardware/kameras/bosch-kamera-ki/
 ---
 Das deutsche Unternehmen Bosch bietet mit der FLEXIDOME indoor 5100i IR - 8MP eine innovative Kamera an. Sie ist nicht nur eine gewöhnliche Sicherheitskamera, sondern bringt auch einige interessante KI-Funktionen für die Überwachung öffentlicher Bereiche mit.
 
 Die Kamera kann Objekte in ihrem Sichtfeld erkennen. Zum Beispiel erkennt sie Personen oder Fahrzeuge und kann mit diesen Informationen allerhand magische Dinge anstellen.
 
-In diesem Artikel geben wir einen kurzen Überblick darüber, wie die Bosch-Kamera konfiguriert und mit einer Peakboard-Anwendung verbunden wird. Im [zweiten Teil dieser Serie zur Bosch-Kamera](/de/Der-Bosch-hat-alles-im-Blick-Teil-II-Kamerabilder-und-Streams-in-Peakboard-Anwendungen-einbinden.html) sehen wir uns an, welche Möglichkeiten es gibt, das Kamerabild in ein Peakboard-Dashboard einzubinden.
+In diesem Artikel geben wir einen kurzen Überblick darüber, wie die Bosch-Kamera konfiguriert und mit einer Peakboard-Anwendung verbunden wird. Im [zweiten Teil dieser Serie zur Bosch-Kamera](/de/hardware/kameras/kamerabild-rtsp-stream/) sehen wir uns an, welche Möglichkeiten es gibt, das Kamerabild in ein Peakboard-Dashboard einzubinden.
 
 Zu diesem Thema gibt es außerdem ein schönes [YouTube-Video](https://www.youtube.com/watch?v=ztthsCF4USw&ab_channel=PeakboardEN).
 

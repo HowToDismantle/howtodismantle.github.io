@@ -6,7 +6,10 @@ tags: hardware mqtt api opcua modbus
 image: /assets/2024-09-15/title.png
 read_more_links:
   - name: Unleashing the ICP DAS ET-2254 with MQTT and Peakboard
-    url: /I-O-Lets-Go-Unleashing-the-ICP-DAS-ET-2254-with-MQTT-and-Peakboard.html
+    url: /hardware/io-modules/icp-das-et-2254/
+redirect_from:
+  - /I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html
+permalink: /hardware/io-modules/io-devices-guide/
 ---
 In this blog, we've explained how to connect various devices to Peakboard, and build beautiful applications. One family of devices is I/O devices. These are used to connect any kind of sensor, like light barriers, buttons, and temperature sensors. On the output side, we often see actors like traffic lights and sound alarms.
 
@@ -36,7 +39,7 @@ It supports MQTT, REST API, and Modbus access. It's meant to only be used with W
 Estimated cost: 160 EUR
 
 Here's a relevant article on this blog: [Understanding the Advantech WISE-4012 module and use Peakboard to do some magic with it
-](/I-O-Lets-go-Understanding-the-Advantech-WISE-4012-module-and-use-Peakboard-to-do-some-magic-with-it.html)
+](/hardware/io-modules/advantech-wise-4012/)
 
 [Click here to jump directly to the vendor](https://buy.advantech.eu/SRP-IoT-Gateways/IoT-Gateways-Devices-IoT-Wireless-I-O/model-WISE-4012-AE.htm?gad_source=1&gclid=Cj0KCQjw6uWyBhD1ARIsAIMcADqrDuho0MeX74GCqbDntv0ghvNkM322MBmhCc3lf9Dh2iv-wFQGe7AaAl6ZEALw_wcB)
 
@@ -48,7 +51,7 @@ The ET-2254 is perfect for wired networks. It offers 16 I/O ports that can be fr
 
 Estimated cost: 173 EUR
 
-Here's a relevant article on this blog: [Unleashing the ICP DAS ET-2254 with MQTT and Peakboard](/I-O-Lets-Go-Unleashing-the-ICP-DAS-ET-2254-with-MQTT-and-Peakboard.html)
+Here's a relevant article on this blog: [Unleashing the ICP DAS ET-2254 with MQTT and Peakboard](/hardware/io-modules/icp-das-et-2254/)
 
 [Click here to jump directly to the vendor](https://www.icpdas.com/en/product/ET-2254)
 
@@ -60,7 +63,7 @@ The U-7500 series comes with an OPC UA interface for super easy connectivity. It
 
 Estimated cost: 176 EUR
 
-Here's a relevant article on this blog: [I/O, Let's Go - Unleashing the ICP DAS U-7500 series for cool I/O action with OPC UA ](/I-O-Lets-Go-Unleashing-the-ICP-DAS-U-7500-series-for-cool-I-O-action-with-OPC-UA.html)
+Here's a relevant article on this blog: [I/O, Let's Go - Unleashing the ICP DAS U-7500 series for cool I/O action with OPC UA ](/hardware/io-modules/icp-das-u-7500/)
 
 [Click here to jump directly to the vendor](https://icpdas-europe.com/Remote-I-O-Module/MQTT/U-7560M-CR)
 
@@ -74,7 +77,7 @@ For the connectivity, you can choose between OPC, MQTT and Modbus. The nice thin
 
 Estimated cost: 700-900 EUR
 
-Here's a relevant article on this blog: [I/O, Let's Go - Going crazy for Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D](/I-O-Lets-Go-Going-crazy-for-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D)
+Here's a relevant article on this blog: [I/O, Let's Go - Going crazy for Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D](/hardware/io-modules/pepperl-fuchs-io-link-master/)
 
 [Click here to jump directly to the vendor](https://www.pepperl-fuchs.com/germany/de/classid_4996.htm?view=productdetails&prodid=96749
 )
@@ -93,7 +96,7 @@ It supports MQTT, Modbus/TCP, and SNMP protocols. Configuration is done via a de
 
 Estimated cost: 150 EUR
 
-Here's a relevant article on this blog: [I/O, Let's Go - Advantech ADAM-6051](/I-O-Lets-Go-Advantech-ADAM-6051.html)
+Here's a relevant article on this blog: [I/O, Let's Go - Advantech ADAM-6051](/hardware/io-modules/adam-6051/)
 
 [Click here to jump directly to the vendor](https://www.advantech.com/en-us/products/a67f7853-013a-4b50-9b20-01798c56b090/adam-6051/mod_553e7ce9-ca10-4990-a130-0033d1b28566)
 
@@ -111,7 +114,7 @@ Modbus TCP is the only option - there's no MQTT, no OPC UA and no web interface,
 
 Estimated cost: 99 USD for the coupler, around 191 USD for a usable 16-input node
 
-Here's a relevant article on this blog: [I/O, Let's Go - Synergy Logic SLM-MX](/I-O-Lets-Go-Synergy-Logic-SLM-MX.html)
+Here's a relevant article on this blog: [I/O, Let's Go - Synergy Logic SLM-MX](/hardware/io-modules/synergy-logic-slm-mx/)
 
 [Click here to jump directly to the vendor](https://www.synergy-logic.com/)
 

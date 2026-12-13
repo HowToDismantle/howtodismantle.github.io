@@ -1,19 +1,22 @@
 ---
 title: Beckhoff im Sinn - Teil 2 - Werte in TwinCAT-Steuerungen zurückschreiben
 date: 2024-06-27 00:00:00 +0200
-en_url: /Beckhoff-on-my-mind-Part-2-Writing-back-to-Twincat-PLCs.html
+en_url: /hardware/twincat/write-back/
 tags: hardware twincat
 image: /assets/2024-06-27/title.png
 read_more_links:
   - name: Beckhoff im Sinn - Teil 1 - TwinCAT-Steuerungen anbinden
-    url: /de/Beckhoff-im-Sinn-Teil-1-TwinCAT-Steuerungen-anbinden.html
+    url: /de/hardware/twincat/anbindung/
   - name: Beckhoff Information System (die Hilfeseite)
     url: https://infosys.beckhoff.com/
 downloads:
   - name: BeckhoffTwincatCalculcator.pbmx
     url: /assets/2024-06-27/BeckhoffTwincatCalculcator.pbmx
+redirect_from:
+  - /de/Beckhoff-im-Sinn-Teil-2-Werte-in-TwinCAT-Steuerungen-zurueckschreiben.html
+permalink: /de/hardware/twincat/zurueckschreiben/
 ---
-Willkommen zum zweiten Teil unserer Serie über Beckhoff TwinCAT. In [Teil 1 - TwinCAT-Steuerungen anbinden](/de/Beckhoff-im-Sinn-Teil-1-TwinCAT-Steuerungen-anbinden.html) ging es um die Grundlagen, wie TwinCAT und Peakboard verbunden werden. Im heutigen Artikel geht es darum, Werte nach TwinCAT zurückzuschreiben. Verglichen mit der recht kniffligen Router- und Verbindungsaufgabe aus dem ersten Teil ist das Zurückschreiben ziemlich einfach.
+Willkommen zum zweiten Teil unserer Serie über Beckhoff TwinCAT. In [Teil 1 - TwinCAT-Steuerungen anbinden](/de/hardware/twincat/anbindung/) ging es um die Grundlagen, wie TwinCAT und Peakboard verbunden werden. Im heutigen Artikel geht es darum, Werte nach TwinCAT zurückzuschreiben. Verglichen mit der recht kniffligen Router- und Verbindungsaufgabe aus dem ersten Teil ist das Zurückschreiben ziemlich einfach.
 
 ## Das TwinCAT-Programm
 

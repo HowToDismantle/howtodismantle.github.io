@@ -55,7 +55,7 @@ Values can be simple numbers, strings and booleans or complex structures with ar
 
 ## What does an OPC UA server do?
 
-An OPC UA server provides the address space, manages client sessions and checks who may read, write or call what. Many PLCs, such as the Siemens S7-1500 series, have a server built in that only needs to be switched on and filled with the released variables. Older controllers get an OPC UA server through a gateway or a software server on a PC that translates their native protocol. I/O modules such as the [ICP DAS U-7500 series](/I-O-Lets-Go-Unleashing-the-ICP-DAS-U-7500-series-for-cool-I-O-action-with-OPC-UA.html) and the [Pepperl+Fuchs IO-Link master](/I-O-Lets-Go-Going-crazy-for-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html) also bring their own server.
+An OPC UA server provides the address space, manages client sessions and checks who may read, write or call what. Many PLCs, such as the Siemens S7-1500 series, have a server built in that only needs to be switched on and filled with the released variables. Older controllers get an OPC UA server through a gateway or a software server on a PC that translates their native protocol. I/O modules such as the [ICP DAS U-7500 series](/hardware/io-modules/icp-das-u-7500/) and the [Pepperl+Fuchs IO-Link master](/hardware/io-modules/pepperl-fuchs-io-link-master/) also bring their own server.
 
 For first experiments, a [public OPC UA server](/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html) is enough: it simulates air conditioners with temperature, setpoint and power consumption and needs no hardware at all.
 
@@ -77,6 +77,6 @@ Building blocks write values back to nodes and, since Peakboard 4.2, call [OPC U
 
 - **Getting started:** a [public OPC UA server](/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html) with simulated air conditioners, and a coffee machine controlled by [OPC UA methods](/opc-ua/opc-ua-methods/).
 - **Data types:** dynamic arrays and the nested server status in [OPC UA complex data types](/opc-ua/opc-ua-complex-data-types/).
-- **I/O modules:** the [ICP DAS U-7500 series](/I-O-Lets-Go-Unleashing-the-ICP-DAS-U-7500-series-for-cool-I-O-action-with-OPC-UA.html), the [Pepperl+Fuchs IO-Link master](/I-O-Lets-Go-Going-crazy-for-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html), the [Advantech ADAM-6051](/I-O-Lets-Go-Advantech-ADAM-6051.html) and the [overview of I/O devices](/I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html).
+- **I/O modules:** the [ICP DAS U-7500 series](/hardware/io-modules/icp-das-u-7500/), the [Pepperl+Fuchs IO-Link master](/hardware/io-modules/pepperl-fuchs-io-link-master/), the [Advantech ADAM-6051](/hardware/io-modules/adam-6051/) and the [overview of I/O devices](/hardware/io-modules/io-devices-guide/).
 
 More about the OPC UA connection in Peakboard is on the [Peakboard OPC UA page](https://www.peakboard.com/en/data-connection/opc-ua).

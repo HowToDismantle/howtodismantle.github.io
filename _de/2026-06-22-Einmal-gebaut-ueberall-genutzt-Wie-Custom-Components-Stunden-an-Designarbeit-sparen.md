@@ -23,7 +23,7 @@ downloads:
 ---
 Jeder Peakboard-Entwickler kennt diese Szene. Wir bauen eine saubere KPI-Kachel, feilen an der Typografie, treffen den Eckenradius genau richtig und kopieren das Ganze dann auf vier weitere Bildschirme. Eine Woche später wünscht sich jemand einen um 2px knapperen Schatten, und wir sitzen um Mitternacht wieder im Designer und suchen alle Kopien einzeln zusammen. Softwareentwickler haben für dieses Antipattern seit dreißig Jahren einen Namen - DRY, "Don't Repeat Yourself" - und die Antwort von Peakboard darauf sind [Custom Components](https://help.peakboard.com/controls/Basics/en-components.html): ein Master, viele Instanzen, eine Stelle zum Bearbeiten. Bauen wir eine.
 
-Für das Beispiel verwenden wir das Daten-Backend aus unserem [LoRaWAN-Artikel](/de/Vom-Sensor-auf-den-Bildschirm-LoRaWAN-ueber-The-Things-Network-an-Peakboard-anbinden.html) wieder - einen Sensor Dragino LHT65SE3, der Temperatur- und Feuchtigkeitswerte über The Things Network und MQTT an Peakboard liefert. Das fertige Peakboard-Projekt steht als Download bereit (`MyReuseableComponents.pbmx`), sodass wir es im Designer öffnen und mitbauen oder vorspringen und es auseinandernehmen können.
+Für das Beispiel verwenden wir das Daten-Backend aus unserem [LoRaWAN-Artikel](/de/hardware/lorawan-the-things-network/) wieder - einen Sensor Dragino LHT65SE3, der Temperatur- und Feuchtigkeitswerte über The Things Network und MQTT an Peakboard liefert. Das fertige Peakboard-Projekt steht als Download bereit (`MyReuseableComponents.pbmx`), sodass wir es im Designer öffnen und mitbauen oder vorspringen und es auseinandernehmen können.
 
 ## Eine eigene Komponente bauen
 

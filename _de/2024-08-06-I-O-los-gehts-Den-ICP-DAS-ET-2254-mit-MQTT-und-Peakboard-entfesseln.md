@@ -1,7 +1,7 @@
 ---
 title: I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln
 date: 2024-08-06 12:00:00 +0200
-en_url: /I-O-Lets-Go-Unleashing-the-ICP-DAS-ET-2254-with-MQTT-and-Peakboard.html
+en_url: /hardware/io-modules/icp-das-et-2254/
 tags: hardware mqtt
 image: /assets/2024-08-06/title.png
 read_more_links:
@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: ET2254TestBoard.pbmx
     url: /assets/2024-08-06/ET2254TestBoard.pbmx
+redirect_from:
+  - /de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html
+permalink: /de/hardware/io-module/icp-das-et-2254/
 ---
 [ICP DAS](https://www.icpdas.com/) ist ein taiwanesisches Unternehmen, das industrielle Komponenten für die Automatisierung vertreibt. Im heutigen Artikel sehen wir uns den [ET-2254](https://www.icpdas.com/en/product/ET-2254) genauer an: ein I/O-Modul mit 16 Kanälen, das digitale Ein- und Ausgangspins bereitstellt und eine praktische MQTT-Schnittstelle mitbringt, über die sich ganz einfach eine stabile Verbindung zu einer Peakboard-App herstellen lässt.
 

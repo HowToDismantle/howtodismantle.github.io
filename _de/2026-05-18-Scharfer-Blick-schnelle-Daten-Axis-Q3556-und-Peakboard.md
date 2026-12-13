@@ -1,7 +1,7 @@
 ---
 title: Scharfer Blick, schnelle Daten - Axis Q3556 und Peakboard
 date: 2026-05-18 00:00:00 +0200
-en_url: /Eye-in-the-Sky-Meets-Data-on-the-Fly-Axis-Q3556-and-Peakboard.html
+en_url: /hardware/cameras/axis-q3556/
 tags: hardware image
 image: /assets/2026-05-18/title.png
 image_header: /assets/2026-05-18/title.png
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: AxisCamIntegrationDemo.pbmx
     url: /assets/2026-05-18/AxisCamIntegrationDemo.pbmx
+redirect_from:
+  - /de/Scharfer-Blick-schnelle-Daten-Axis-Q3556-und-Peakboard.html
+permalink: /de/hardware/kameras/axis-q3556/
 ---
 Das schwedische Unternehmen Axis Communications ist einer der weltweit führenden Hersteller von Netzwerkkameras und Überwachungslösungen. Die AXIS Q3556-LVE ist eine kompakte, außentaugliche Dome-Kamera mit 4K-Sensor, integrierter IR-Beleuchtung und fortschrittlicher Bildanalyse auf Basis von ARTPEL, der Deep-Learning-Prozessoreinheit von Axis. Die Q3556 nimmt aber nicht nur Video auf, sondern kann auch KI direkt auf dem Gerät (Edge) ausführen, um Objekte, Personen und Fahrzeuge zu erkennen und zu klassifizieren, ganz ohne separaten Server.
 

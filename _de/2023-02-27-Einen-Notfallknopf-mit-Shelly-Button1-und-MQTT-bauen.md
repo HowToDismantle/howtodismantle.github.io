@@ -19,7 +19,7 @@ permalink: /de/mqtt/mqtt-button/
 ---
 Ein MQTT-Button ist ein Taster, der bei jedem Druck eine Nachricht per [MQTT](/de/mqtt/) verschickt: Der Shelly Button1 meldet einfachen, doppelten und langen Druck als JSON an einen [Broker](/de/mqtt/mqtt-broker/), und eine Peakboard-Anwendung abonniert das Topic und schaltet ohne eine Zeile Code zwischen drei Alarmstufen um.
 
-In [einem anderen Artikel](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html) haben wir uns einige Grundlagen rund um die Produkte von [Shelly](https://www.shelly.cloud/) angesehen.
+In [einem anderen Artikel](/de/hardware/shelly/plug-s/) haben wir uns einige Grundlagen rund um die Produkte von [Shelly](https://www.shelly.cloud/) angesehen.
 
 In diesem Artikel bauen wir mit einem Shelly Button1 ein Alarmsystem. Per Knopfdruck lassen sich zwei Notfallstufen an eine Peakboard-Anwendung senden und anschließend wieder auf den Normalzustand zurücksetzen. In einer professionellen Umgebung ließe sich mit diesem Muster zum Beispiel eine Möglichkeit schaffen, Hilfe zu rufen, fehlendes Material an einer Montagelinie anzufordern usw.
 

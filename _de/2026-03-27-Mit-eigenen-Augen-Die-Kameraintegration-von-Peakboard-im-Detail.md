@@ -1,7 +1,7 @@
 ---
 title: Mit eigenen Augen - Die Kameraintegration von Peakboard im Detail
 date: 2026-03-27 00:00:00 +0000
-en_url: /The-Eyes-On-Interface-A-Deep-Dive-into-Peakboard-Camera-Integration.html
+en_url: /hardware/cameras/camera-integration/
 tags: peakboardhub image
 image: /assets/2026-03-27/title.png
 image_header: /assets/2026-03-27/title.png
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: Camera.pbmx
     url: /assets/2026-03-27/Camera.pbmx
+redirect_from:
+  - /de/Mit-eigenen-Augen-Die-Kameraintegration-von-Peakboard-im-Detail.html
+permalink: /de/hardware/kameras/kamera-einbinden/
 ---
 Mit Version 4.2 ist ein lang erwartetes Feature endlich Wirklichkeit geworden: Jede Kamera, die Windows erkennt, kann jetzt als Quelle für das Video-Control dienen, egal ob es eine per USB angeschlossene externe Kamera ist oder eine, die fest im Gerät verbaut ist. Das reine Anzeigen des Kamerabilds hat für sich genommen nur begrenzten Nutzen, aber es ist auch ganz einfach, das aufgenommene Bild weiterzuverarbeiten und viele spannende Dinge damit anzustellen: es per E-Mail verschicken, in SharePoint oder den Peakboard Hub hochladen oder sogar an eine externe API weiterreichen. In diesem Artikel sehen wir uns genauer an, wie das Video-Control im Zusammenspiel mit einer angeschlossenen Kamera funktioniert.
 

@@ -8,7 +8,7 @@ image_header: /assets/2025-03-17/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Printing with Peakboard
-    url: /category/printing
+    url: /hardware/printing/
   - name: Peakboard POS Printer extension
     url: https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter
   - name: Bixolon SRP-Q300 Series
@@ -18,8 +18,11 @@ read_more_links:
 downloads:
   - name: ESCPOSPrinter.pbmx
     url: /assets/2025-03-17/ESCPOSPrinter.pbmx
+redirect_from:
+  - /The-Art-of-Printing-Mastering-Bixolon-SRP-Q300-Series-label-printer-with-with-enhanced-ESCPOS-commands-and-tables.html
+permalink: /hardware/printing/bixolon-srp-q300-esc-pos/
 ---
-A few weeks ago, we discussed [how to print with Peakboard](/The-Art-of-Printing-Getting-started-with-label-printing-on-Seiko-SLP720RT.html). We learned how to use the POS printer extension and how to use the simplified internal commands to send ESC/POS commands to the printer. In this article, we will deepen our understanding with the following:
+A few weeks ago, we discussed [how to print with Peakboard](/hardware/printing/seiko-slp720rt/). We learned how to use the POS printer extension and how to use the simplified internal commands to send ESC/POS commands to the printer. In this article, we will deepen our understanding with the following:
 
 1. How to use the Bixolon SRP-Q300 printer
 2. How to print tables
@@ -35,7 +38,7 @@ The Bixolon printer doesn't come with a web interface, but it can be easily conf
 
 ## Print a table
 
-In our [first article about printing](https://how-to-dismantle-a-peakboard-box.com/The-Art-of-Printing-Getting-started-with-label-printing-on-Seiko-SLP720RT.html), we explained that there are several ways to send commands to POS printers. The easiest way is to use Peakboard's own simplified markup language, which is automatically translated to ESC/POS commands before being sent to the printer (see the [full list of commands](https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter)). Peakboard's POS markup language is much easier to use than standard ESC/POS commands.
+In our [first article about printing](https://how-to-dismantle-a-peakboard-box.com/hardware/printing/seiko-slp720rt/), we explained that there are several ways to send commands to POS printers. The easiest way is to use Peakboard's own simplified markup language, which is automatically translated to ESC/POS commands before being sent to the printer (see the [full list of commands](https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter)). Peakboard's POS markup language is much easier to use than standard ESC/POS commands.
 
 What we haven't seen so far is how to print tables. To print a table, we need to embed an HTML-like definition into the POS commands:
 

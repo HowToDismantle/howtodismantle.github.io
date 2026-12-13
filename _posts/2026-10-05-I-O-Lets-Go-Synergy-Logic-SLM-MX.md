@@ -7,7 +7,7 @@ image: /assets/2026-10-05/title.png
 bg_alternative: true
 read_more_links:
   - name: I/O, Let's go - The hitchhiker's guide to I/O devices
-    url: /I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html
+    url: /hardware/io-modules/io-devices-guide/
   - name: Modbus Madness - How to address a Modbus RTU sensor from scratch
     url: /modbus/modbus-rtu/
   - name: Synergy Logic
@@ -23,8 +23,11 @@ read_more_links:
 downloads:
   - name: SynergyLogicSlmMxTestBoard.pbmx
     url: /assets/2026-10-05/SynergyLogicSlmMxTestBoard.pbmx
+redirect_from:
+  - /I-O-Lets-Go-Synergy-Logic-SLM-MX.html
+permalink: /hardware/io-modules/synergy-logic-slm-mx/
 ---
-In [The hitchhiker's guide to I/O devices](/I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html) we lined up five I/O blocks and compared them on connectivity and price. All five shared something we never bothered to mention, because there was nothing to mention: the I/O count was printed on the box. A WISE-4012 has four inputs and two outputs. An [ADAM-6051](/I-O-Lets-Go-Advantech-ADAM-6051.html) has twelve and two. We buy the shape we need, and the datasheet tells us which register holds what.
+In [The hitchhiker's guide to I/O devices](/hardware/io-modules/io-devices-guide/) we lined up five I/O blocks and compared them on connectivity and price. All five shared something we never bothered to mention, because there was nothing to mention: the I/O count was printed on the box. A WISE-4012 has four inputs and two outputs. An [ADAM-6051](/hardware/io-modules/adam-6051/) has twelve and two. We buy the shape we need, and the datasheet tells us which register holds what.
 
 The Synergy Logic SLM family doesn't work like that. Today's article is about what changes when the address map depends on what we plugged in.
 

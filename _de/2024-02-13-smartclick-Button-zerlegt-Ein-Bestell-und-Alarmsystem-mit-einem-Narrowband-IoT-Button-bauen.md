@@ -1,7 +1,7 @@
 ---
 title: smart.click Button zerlegt - Ein Bestell- und Alarmsystem mit einem Narrowband-IoT-Button bauen
 date: 2024-02-13 12:00:00 +0200
-en_url: /Dismantle-the-smart.click-button-How-to-build-an-order-and-alert-system-with-a-narrowband-IoT-button.html
+en_url: /hardware/smart-click-button/
 tags: api hardware mqtt
 image: /assets/2024-02-13/title.png
 read_more_links:
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: IOXButton.pbmx
     url: /assets/2024-02-13/IOXButton.pbmx
+redirect_from:
+  - /de/smartclick-Button-zerlegt-Ein-Bestell-und-Alarmsystem-mit-einem-Narrowband-IoT-Button-bauen.html
+permalink: /de/hardware/smart-click-button/
 ---
 
 Im heutigen Artikel geht es um Narrowband-IoT-Geräte. Solche Geräte sind in der Regel weder mit einem WLAN noch mit einem lokalen Firmennetzwerk verbunden. Stattdessen nutzen sie das Mobilfunknetz, um sich mit einem Server zu verbinden. Technische Details stehen im Wikipedia-Artikel zu [Narrowband IoT](https://en.wikipedia.org/wiki/Narrowband_IoT).

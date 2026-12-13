@@ -84,7 +84,7 @@ iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAADwyuo0...
 ------Peakboard0815--
 {% endhighlight %}
 
-Der nächste Screenshot zeigt die Building Blocks, die diese Multipart-Nachricht dynamisch erzeugen. Das Base64-kodierte Bild stammt aus einem Bild-Control auf der Peakboard-Oberfläche. Dieses Bild-Control wiederum wird von einer Live-Kamera gespeist, genau wie wir es in [einem anderen Artikel](/de/Mit-eigenen-Augen-Die-Kameraintegration-von-Peakboard-im-Detail.html) erklärt haben. So enthält der Alarm immer einen Echtzeit-Schnappschuss der Situation.
+Der nächste Screenshot zeigt die Building Blocks, die diese Multipart-Nachricht dynamisch erzeugen. Das Base64-kodierte Bild stammt aus einem Bild-Control auf der Peakboard-Oberfläche. Dieses Bild-Control wiederum wird von einer Live-Kamera gespeist, genau wie wir es in [einem anderen Artikel](/de/hardware/kameras/kamera-einbinden/) erklärt haben. So enthält der Alarm immer einen Echtzeit-Schnappschuss der Situation.
 
 ![Peakboard Building Blocks, die einen Multipart-HTTP-POST mit Base64-kodiertem Kamerabild für SIGNL4 zusammensetzen](/assets/2026-04-27/peakboard-building-blocks-multipart-image-attachment.png)
 

@@ -56,7 +56,7 @@ Diese Funktionen lassen sich auch in jede Systemlandschaft und jedes Administrat
 
 ## Methode 3 - Eine Netzwerksteckdose
 
-Manche erinnern sich vielleicht an den [Artikel über den Einsatz eines Shelly Plugs](/de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html). Darin geht es darum, wie sich der Stromverbrauch überwachen und der Strom mit einem Shelly Plug ein- und ausschalten lässt.
+Manche erinnern sich vielleicht an den [Artikel über den Einsatz eines Shelly Plugs](/de/hardware/shelly/plug-s/). Darin geht es darum, wie sich der Stromverbrauch überwachen und der Strom mit einem Shelly Plug ein- und ausschalten lässt.
 
 Es liegt nahe, mit einem Shelly Plug nicht nur eine Peakboard Box, sondern auch den Bildschirm aus- oder einzuschalten. Ist der Plug eingesteckt, genügt ein Webbrowser, um ihn über diese URL auszuschalten:
 

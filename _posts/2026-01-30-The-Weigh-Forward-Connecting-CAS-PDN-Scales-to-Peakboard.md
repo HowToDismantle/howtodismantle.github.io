@@ -22,6 +22,9 @@ downloads:
     url: /assets/2026-01-30/CASPDNScales.pbmx
   - name: scale_baking.pbmx
     url: /assets/2026-01-30/scale_baking.pbmx
+redirect_from:
+  - /The-Weigh-Forward-Connecting-CAS-PDN-Scales-to-Peakboard.html
+permalink: /hardware/cas-pdn/
 ---
 [CAS](http://www.globalcas.com/) is a Korean company that makes industrial and commercial scales. In this article, we'll explain how to connect to those scales with Peakboard. (Spoiler alert: It's easy!)
 

@@ -6,7 +6,7 @@ tags: hardware
 image: /assets/2023-08-02/title.png
 read_more_links:
   - name: Fun with Shelly Plug S - Switching Power on and off
-    url: /Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html
+    url: /hardware/shelly/plug-s/
   - name: Shelly Plug S at Amazon
     url: https://www.amazon.de/dp/B093PW6JK6?psc=1&ref=ppx_yo2ov_dt_b_product_details
   - name: Shelly Plug S API documentation
@@ -14,10 +14,13 @@ read_more_links:
 downloads:
   - name: FridgePowerConsumptionMonitor.pbmx
     url: /assets/2023-08-02/FridgePowerConsumptionMonitor.pbmx
+redirect_from:
+  - /How-to-measure-the-heartbeat-of-a-fridge-Best-Practice-for-handling-continious-sensors-data.html
+permalink: /hardware/shelly/power-consumption/
 ---
 With a regular fridge, you can gain insights into the power consumption of everyday household appliances. Today, we will look at how to measure and visualize the power consumption of a fridge, using Peakboard.
 
-To take the measurements, we use the same Shelly plug we that we discussed a couple of months ago. Please make sure to have read and understood [that article](Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html), because some basic knowledge about Shelly and its API is required to understand what we are doing today.
+To take the measurements, we use the same Shelly plug we that we discussed a couple of months ago. Please make sure to have read and understood [that article](/hardware/shelly/plug-s/), because some basic knowledge about Shelly and its API is required to understand what we are doing today.
 
 ## Preparing and filling the data structure
 

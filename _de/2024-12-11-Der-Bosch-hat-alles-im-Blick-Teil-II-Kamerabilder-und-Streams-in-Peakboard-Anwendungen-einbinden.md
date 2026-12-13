@@ -1,13 +1,13 @@
 ---
 title: Der Bosch hat alles im Blick - Teil II - Kamerabilder und Streams in Peakboard-Anwendungen einbinden
 date: 2024-12-11 12:00:00 +0200
-en_url: /Cam-like-a-Bosch-Part-II-Integrate-Cam-Images-and-Streams-into-Peakboard-Applications.html
+en_url: /hardware/cameras/camera-image-rtsp-stream/
 tags: hardware
 image: /assets/2024-12-11/title.png
 image_header: /assets/2024-12-11/title_landscape.jpg
 read_more_links:
   - name: Der Bosch hat alles im Blick - Teil I - KI-Funktionen der Bosch-Sicherheitskamera in Peakboard integrieren
-    url: /de/Der-Bosch-hat-alles-im-Blick-Teil-I-KI-Funktionen-der-Bosch-Sicherheitskamera-in-Peakboard-integrieren.html
+    url: /de/hardware/kameras/bosch-kamera-ki/
   - name: Peakboard Hardware Guide
     url: /de/hardwareguide.html
   - name: Produktseite der Bosch-Kamera (Englisch)
@@ -21,8 +21,11 @@ read_more_links:
 downloads:
   - name: BoschCamParkingLot.pbmx
     url: /assets/2024-11-09/BoschCamParkingLot.pbmx
+redirect_from:
+  - /de/Der-Bosch-hat-alles-im-Blick-Teil-II-Kamerabilder-und-Streams-in-Peakboard-Anwendungen-einbinden.html
+permalink: /de/hardware/kameras/kamerabild-rtsp-stream/
 ---
-Vor ein paar Wochen haben wir gezeigt, wie sich mit der Bosch-Sicherheitskamera [die Belegung eines Parkplatzes überwachen](/de/Der-Bosch-hat-alles-im-Blick-Teil-I-KI-Funktionen-der-Bosch-Sicherheitskamera-in-Peakboard-integrieren.html) lässt. Im heutigen Artikel geht es darum, das Kamerabild in eine Peakboard-Anwendung einzubinden.
+Vor ein paar Wochen haben wir gezeigt, wie sich mit der Bosch-Sicherheitskamera [die Belegung eines Parkplatzes überwachen](/de/hardware/kameras/bosch-kamera-ki/) lässt. Im heutigen Artikel geht es darum, das Kamerabild in eine Peakboard-Anwendung einzubinden.
 
 Dafür gibt es zwei Methoden:
 * Ein Webbild regelmäßig herunterladen und aktualisieren.

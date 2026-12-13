@@ -71,15 +71,15 @@ An MQTT setup needs three things: a broker, clients and a network connection bet
 
 The **MQTT data source** in Peakboard connects to a broker with its address, port and, if needed, user name, password and TLS. It subscribes to one or more topics, and a data path picks the needed value out of a JSON message, so no script is necessary to unpack it. With **Enable listener** the dialog of the data source opens the MQTT Tester, which shows incoming messages per topic live before a single control is placed.
 
-Sending works the other way round: a building block or a script publishes a message to a topic on the same connection. Our [ProGlove scanner feedback](/Barcode-Bliss-Part-II-Sending-Feedback-to-ProGlove-Scanners.html) article sends a JSON string to a scanner this way.
+Sending works the other way round: a building block or a script publishes a message to a topic on the same connection. Our [ProGlove scanner feedback](/hardware/proglove/scanner-feedback/) article sends a JSON string to a scanner this way.
 
 For small setups, a Peakboard Box can also be the broker itself, using the MQTT Server extension described in [MQTT broker explained](/mqtt/mqtt-broker/). Incoming messages can be stored for later analysis, as shown in [Hub Flows I](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html).
 
 ## Examples from this blog
 
-- **Buttons and alarms:** an [MQTT button with the Shelly Button1](/mqtt/mqtt-button/) switches between three alarm states, and the [smart.click button](/Dismantle-the-smart.click-button-How-to-build-an-order-and-alert-system-with-a-narrowband-IoT-button.html) builds an order and alert system.
-- **Sensors:** the [Shelly H&T Gen3](/mqtt/shelly-mqtt/) sends temperature and humidity, and [LoRaWAN sensors](/From-Sensor-to-Screen-Hooking-up-LoRaWAN-to-Peakboard-via-The-Things-Network.html) arrive via The Things Network.
-- **I/O modules:** the [ICP DAS ET-2254](/I-O-Lets-Go-Unleashing-the-ICP-DAS-ET-2254-with-MQTT-and-Peakboard.html) and the [Advantech WISE-4012](/I-O-Lets-go-Understanding-the-Advantech-WISE-4012-module-and-use-Peakboard-to-do-some-magic-with-it.html) publish their inputs via MQTT.
+- **Buttons and alarms:** an [MQTT button with the Shelly Button1](/mqtt/mqtt-button/) switches between three alarm states, and the [smart.click button](/hardware/smart-click-button/) builds an order and alert system.
+- **Sensors:** the [Shelly H&T Gen3](/mqtt/shelly-mqtt/) sends temperature and humidity, and [LoRaWAN sensors](/hardware/lorawan-the-things-network/) arrive via The Things Network.
+- **I/O modules:** the [ICP DAS ET-2254](/hardware/io-modules/icp-das-et-2254/) and the [Advantech WISE-4012](/hardware/io-modules/advantech-wise-4012/) publish their inputs via MQTT.
 - **Workflows:** [n8n](/mqtt/n8n-mqtt/) and [Node-RED](/Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html) pass data to Peakboard through a broker.
 
 ## MQTT compared with Modbus and OPC UA

@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: EdgePlantMonitoring.pbmx
     url: /assets/2023-08-21/EdgePlantMonitoring.pbmx
+redirect_from:
+  - /Farm-like-a-boss-monitoring-soil-humidity-with-the-new-Peakboard-Edge-2-box.html
+permalink: /hardware/peakboard-edge-soil-humidity/
 ---
 
 In fall 2023, a new version of the Peakboard Edge box was released. Version 1 was released in 2019 and only allows for very simple sensors with an on/off state (e.g. light sensors). Edge 2 allows for and fully supports analogue sensors that operate in a certain range.

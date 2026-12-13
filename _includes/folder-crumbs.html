@@ -1,0 +1,25 @@
+{%- comment -%}
+  Breadcrumb levels from the topic folders (SEO plan): the hub pages whose URL
+  is a prefix of include.url, in this page's language. Sets crumb_folder (the
+  deepest such hub) and crumb_parent (the one above it); both may be empty.
+  A page is never its own crumb.
+{%- endcomment -%}
+{%- assign crumb_folder = nil -%}
+{%- assign crumb_parent = nil -%}
+{%- assign fc_pages = site.pages | where: "layout", "category" | where: "lang", i18n_lang -%}
+{%- assign fc_best = 0 -%}
+{%- for fc in fc_pages -%}
+  {%- assign fc_pre = include.url | slice: 0, fc.url.size -%}
+  {%- if fc_pre == fc.url and fc.url != include.url and fc.url.size > fc_best -%}
+    {%- assign crumb_folder = fc -%}{%- assign fc_best = fc.url.size -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if crumb_folder -%}
+  {%- assign fc_best = 0 -%}
+  {%- for fc in fc_pages -%}
+    {%- assign fc_pre = include.url | slice: 0, fc.url.size -%}
+    {%- if fc_pre == fc.url and fc.url.size < crumb_folder.url.size and fc.url.size > fc_best -%}
+      {%- assign crumb_parent = fc -%}{%- assign fc_best = fc.url.size -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

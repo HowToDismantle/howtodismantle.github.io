@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: Camera.pbmx
     url: /assets/2026-03-27/Camera.pbmx
+redirect_from:
+  - /The-Eyes-On-Interface-A-Deep-Dive-into-Peakboard-Camera-Integration.html
+permalink: /hardware/cameras/camera-integration/
 ---
 With version 4.2, a long-awaited feature finally came to life: any camera recognized by Windows can now serve as the source for the Video control, whether it is a USB-connected external camera or an integrated one built into the device. Beyond simply displaying the camera feed, which on its own has limited value, it is also straightforward to process the captured image and do a lot of exciting things with it, such as sending it by email, uploading it to SharePoint, the Peakboard Hub, or even forwarding it to an external API. In this article, we will take a closer look at how the Video control works in the context of a connected camera.
 

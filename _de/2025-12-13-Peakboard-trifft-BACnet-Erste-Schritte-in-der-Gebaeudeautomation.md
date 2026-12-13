@@ -1,7 +1,7 @@
 ---
 title: Peakboard trifft BACnet - Erste Schritte in der Gebäudeautomation
 date: 2025-12-13 00:00:00 +0000
-en_url: /Peakboard-Meets-BACnet-Your-First-Steps-into-Building-Automation.html
+en_url: /hardware/bacnet/
 tags: hardware
 image: /assets/2025-12-13/title.png
 image_header: /assets/2025-12-13/title.png
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: BACnetTestApp.pbmx
     url: /assets/2025-12-13/BACnetTestApp.pbmx
+redirect_from:
+  - /de/Peakboard-trifft-BACnet-Erste-Schritte-in-der-Gebaeudeautomation.html
+permalink: /de/hardware/bacnet/
 ---
 Mit Peakboard 4.1 ist die neue BACnet-Datenquelle hinzugekommen! BACnet (Building Automation and Control Network) ist ein offenes Kommunikationsprotokoll für Systeme der Gebäudeautomation. Es ist in großen Gebäuden, Fabriken und intelligenter Infrastruktur weit verbreitet und dient dort der zentralen Überwachung und Steuerung von Energiesystemen. In diesem Artikel sehen wir uns an, wie wir eine Peakboard-Anwendung mit einem BACnet-Gerät verbinden.
 

@@ -13,16 +13,19 @@ read_more_links:
   - name: YouTube - Integrate a Bosch IP camera system on your dashboard
     url: https://www.youtube.com/watch?v=ztthsCF4USw&ab_channel=PeakboardEN
   - name: Cam like a Bosch - Part II - Integrate Cam Images and Streams into Peakboard Applications
-    url: /Cam-like-a-Bosch-Part-II-Integrate-Cam-Images-and-Streams-into-Peakboard-Applications.html
+    url: /hardware/cameras/camera-image-rtsp-stream/
 downloads:
   - name: BoschCamParkingLot.pbmx
     url: /assets/2024-11-09/BoschCamParkingLot.pbmx
+redirect_from:
+  - /Cam-like-a-Bosch-Part-I-Integrate-Bosch-security-cam-AI-features-with-Peakboard.html
+permalink: /hardware/cameras/bosch-camera-ai/
 ---
 The German company Bosch offers an innovative camera called FLEXIDOME indoor 5100i IR - 8MP. Not only is it a normal security camera, but it also comes with a couple of interesting AI features for monitoring public spaces. 
 
 The camera can detect objects that are in its view. For example, it can detect people or vehicles and do a lot of magical stuff with this information. 
 
-In this article, we'll give a brief overview of how to configure the Bosch camera and connect it to a Peakboard application. In the [second part of this Bosch camera series](/Cam-like-a-Bosch-Part-II-Integrate-Cam-Images-and-Streams-into-Peakboard-Applications.html), we'll discuss options for integrating the camera image into a Peakboard dashboard.
+In this article, we'll give a brief overview of how to configure the Bosch camera and connect it to a Peakboard application. In the [second part of this Bosch camera series](/hardware/cameras/camera-image-rtsp-stream/), we'll discuss options for integrating the camera image into a Peakboard dashboard.
 
 There's also a nice [Youtube video](https://www.youtube.com/watch?v=ztthsCF4USw&ab_channel=PeakboardEN) that covers this topic.
 

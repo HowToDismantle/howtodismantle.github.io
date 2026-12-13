@@ -36,7 +36,7 @@ Ein Modbus-Austausch beginnt immer beim Client. Der Client, etwa eine SPS, ein B
 
 Auf einem seriellen Bus teilen sich mehrere Geräte dieselben zwei Adern. Jede Anfrage trägt deshalb die **Unit ID** (auch Slave-ID) des Zielgeräts, eine Zahl zwischen 1 und 247. Bei Modbus TCP findet die IP-Adresse das Gerät, und die Unit ID zählt nur, wenn ein Gateway die Anfrage an einen seriellen Bus dahinter weitergibt.
 
-Kann ein Gerät eine Anfrage nicht beantworten, liefert es statt Daten einen **Exception Code**. Code `0x02` (unzulässige Datenadresse) heißt zum Beispiel, dass es das Register auf diesem Gerät nicht gibt. Unser Artikel zum [Synergy Logic SLM-MX](/de/I-O-los-gehts-Synergy-Logic-SLM-MX.html) zeigt, wie hilfreich diese Codes sind, wenn ein Gerät tot zu sein scheint.
+Kann ein Gerät eine Anfrage nicht beantworten, liefert es statt Daten einen **Exception Code**. Code `0x02` (unzulässige Datenadresse) heißt zum Beispiel, dass es das Register auf diesem Gerät nicht gibt. Unser Artikel zum [Synergy Logic SLM-MX](/de/hardware/io-module/synergy-logic-slm-mx/) zeigt, wie hilfreich diese Codes sind, wenn ein Gerät tot zu sein scheint.
 
 ## Modbus-Register und Adressen
 
@@ -78,9 +78,9 @@ Peakboard spricht Modbus TCP. Um Modbus-RTU-Geräte zu erreichen, setzen wir ein
 
 Zum Lesen braucht die **Modbus-Datenquelle** im Peakboard Designer die IP-Adresse des Geräts, die Unit ID, die Datentabelle (Coils, Discrete Inputs, Input Register oder Holding Register), die Startadresse und die Anzahl der Werte. Die Vorschau im Dialog der Datenquelle lädt die Werte sofort, damit lässt sich ein Gerät schnell testen. Formatierungsoptionen wie Multiplikator und Einheit machen aus Rohwerten wie `235` ohne Skript `23,5 °C`.
 
-Zum Schreiben nutzen wir Lua auf der Modbus-Verbindung: `writesinglecoil` schaltet eine Coil, und `writesingleregister` setzt ein Holding Register. Der [Artikel zum SLM-MX](/de/I-O-los-gehts-Synergy-Logic-SLM-MX.html) nutzt beides, um Relais zu schalten und einen Analogausgang über Schaltflächen auf dem Bildschirm zu setzen.
+Zum Schreiben nutzen wir Lua auf der Modbus-Verbindung: `writesinglecoil` schaltet eine Coil, und `writesingleregister` setzt ein Holding Register. Der [Artikel zum SLM-MX](/de/hardware/io-module/synergy-logic-slm-mx/) nutzt beides, um Relais zu schalten und einen Analogausgang über Schaltflächen auf dem Bildschirm zu setzen.
 
-Viele I/O-Module bieten Modbus TCP neben MQTT oder OPC UA an. Unsere [Übersicht über I/O-Geräte](/de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html) vergleicht diese Möglichkeiten, und der Artikel zum [Advantech ADAM-6051](/de/I-O-los-gehts-Advantech-ADAM-6051.html) zeigt Modbus TCP als Alternative zu MQTT am selben Modul.
+Viele I/O-Module bieten Modbus TCP neben MQTT oder OPC UA an. Unsere [Übersicht über I/O-Geräte](/de/hardware/io-module/io-module-ueberblick/) vergleicht diese Möglichkeiten, und der Artikel zum [Advantech ADAM-6051](/de/hardware/io-module/adam-6051/) zeigt Modbus TCP als Alternative zu MQTT am selben Modul.
 
 ## Modbus im Vergleich mit OPC UA und MQTT
 

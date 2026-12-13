@@ -23,7 +23,7 @@ downloads:
 ---
 Every Peakboard developer has lived through this scene. We build a clean KPI tile, polish the typography, get the border radius just right, then copy and paste it onto four more screens. A week later somebody asks for a 2px tighter shadow, and we are back in the Designer at midnight, hunting down all the copies one by one. Software engineers have had a name for this anti-pattern for thirty years - DRY, "Don't Repeat Yourself" - and the Peakboard answer is [Custom Components](https://help.peakboard.com/controls/Basics/en-components.html): one master, many instances, one place to edit. Let's build one.
 
-For the example we reuse the data backend from our [LoRaWAN article](/From-Sensor-to-Screen-Hooking-up-LoRaWAN-to-Peakboard-via-The-Things-Network.html) - a Dragino LHT65SE3 sensor pushing temperature and humidity readings into Peakboard via The Things Network and MQTT. The finished Peakboard project is attached as a download (`MyReuseableComponents.pbmx`), so we can open it in the Designer and follow along, or jump ahead and reverse-engineer it.
+For the example we reuse the data backend from our [LoRaWAN article](/hardware/lorawan-the-things-network/) - a Dragino LHT65SE3 sensor pushing temperature and humidity readings into Peakboard via The Things Network and MQTT. The finished Peakboard project is attached as a download (`MyReuseableComponents.pbmx`), so we can open it in the Designer and follow along, or jump ahead and reverse-engineer it.
 
 ## Building our own component
 

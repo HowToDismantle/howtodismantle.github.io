@@ -75,15 +75,15 @@ Ein MQTT-Aufbau braucht drei Dinge: einen Broker, Clients und eine Netzwerkverbi
 
 Die **MQTT-Datenquelle** in Peakboard verbindet sich mit Adresse, Port und bei Bedarf Benutzername, Passwort und TLS zu einem Broker. Sie abonniert ein oder mehrere Topics, und ein Datenpfad holt den benötigten Wert aus einer JSON-Nachricht, ganz ohne Skript zum Auspacken. Mit **Enable listener** öffnet der Dialog der Datenquelle den MQTT Tester, der eingehende Nachrichten je Topic live anzeigt, noch bevor ein einziges Control platziert ist.
 
-Senden funktioniert umgekehrt: Ein Baustein oder ein Skript veröffentlicht über dieselbe Verbindung eine Nachricht auf einem Topic. Unser Artikel zur [Rückmeldung an ProGlove-Scanner](/de/Barcode-Glueck-Teil-II-Rueckmeldung-an-ProGlove-Scanner-senden.html) schickt auf diese Weise einen JSON-String an einen Scanner.
+Senden funktioniert umgekehrt: Ein Baustein oder ein Skript veröffentlicht über dieselbe Verbindung eine Nachricht auf einem Topic. Unser Artikel zur [Rückmeldung an ProGlove-Scanner](/de/hardware/proglove/scanner-feedback/) schickt auf diese Weise einen JSON-String an einen Scanner.
 
 In kleinen Szenarien kann eine Peakboard Box mit der Erweiterung MQTT Server auch selbst der Broker sein, wie in [MQTT-Broker erklärt](/de/mqtt/mqtt-broker/) beschrieben. Eingehende Nachrichten lassen sich für spätere Auswertungen speichern, wie [Hub Flows I](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html) zeigt.
 
 ## Beispiele aus diesem Blog
 
-- **Taster und Alarme:** ein [MQTT-Button mit dem Shelly Button1](/de/mqtt/mqtt-button/) schaltet zwischen drei Alarmstufen um, und der [smart.click Button](/de/smartclick-Button-zerlegt-Ein-Bestell-und-Alarmsystem-mit-einem-Narrowband-IoT-Button-bauen.html) wird zum Bestell- und Alarmsystem.
-- **Sensoren:** der [Shelly H&T Gen3](/de/mqtt/shelly-mqtt/) liefert Temperatur und Luftfeuchte, und [LoRaWAN-Sensoren](/de/Vom-Sensor-auf-den-Bildschirm-LoRaWAN-ueber-The-Things-Network-an-Peakboard-anbinden.html) kommen über The Things Network.
-- **I/O-Module:** das [ICP DAS ET-2254](/de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html) und das [Advantech WISE-4012](/de/I-O-los-gehts-Das-Advantech-WISE-4012-Modul-verstehen-und-mit-Peakboard-ein-bisschen-zaubern.html) veröffentlichen ihre Eingänge per MQTT.
+- **Taster und Alarme:** ein [MQTT-Button mit dem Shelly Button1](/de/mqtt/mqtt-button/) schaltet zwischen drei Alarmstufen um, und der [smart.click Button](/de/hardware/smart-click-button/) wird zum Bestell- und Alarmsystem.
+- **Sensoren:** der [Shelly H&T Gen3](/de/mqtt/shelly-mqtt/) liefert Temperatur und Luftfeuchte, und [LoRaWAN-Sensoren](/de/hardware/lorawan-the-things-network/) kommen über The Things Network.
+- **I/O-Module:** das [ICP DAS ET-2254](/de/hardware/io-module/icp-das-et-2254/) und das [Advantech WISE-4012](/de/hardware/io-module/advantech-wise-4012/) veröffentlichen ihre Eingänge per MQTT.
 - **Workflows:** [n8n](/de/mqtt/n8n-mqtt/) und [Node-RED](/de/Node-RED-und-Peakboard-integrieren-Teil-II-Alarme-an-eine-Peakboard-Anwendung-senden.html) reichen Daten über einen Broker an Peakboard weiter.
 
 ## MQTT im Vergleich mit Modbus und OPC UA

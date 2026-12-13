@@ -38,7 +38,7 @@ Viele treue Peakboard-Anwender haben sich eine bessere Möglichkeit gewünscht, 
 
 ## Kameraintegration
 
-Peakboard läuft immer häufiger auf gewöhnlichen Tablets statt auf fest montierten Touchscreens. Passend zu dieser Art der Nutzung können wir jetzt aus der Peakboard-Anwendung heraus auf die Kamera zugreifen. Die Einsatzmöglichkeiten sind vielfältig, etwa das Dokumentieren von Qualitätsproblemen. Selbst anspruchsvollere Szenarien wie Bilderkennung in Verbindung mit KI sind möglich. Die ersten Schritte, wie wir Kamerabilder abrufen, handhaben und verarbeiten, besprechen wir in [Mit eigenen Augen - Die Kameraintegration von Peakboard im Detail](/de/Mit-eigenen-Augen-Die-Kameraintegration-von-Peakboard-im-Detail.html).
+Peakboard läuft immer häufiger auf gewöhnlichen Tablets statt auf fest montierten Touchscreens. Passend zu dieser Art der Nutzung können wir jetzt aus der Peakboard-Anwendung heraus auf die Kamera zugreifen. Die Einsatzmöglichkeiten sind vielfältig, etwa das Dokumentieren von Qualitätsproblemen. Selbst anspruchsvollere Szenarien wie Bilderkennung in Verbindung mit KI sind möglich. Die ersten Schritte, wie wir Kamerabilder abrufen, handhaben und verarbeiten, besprechen wir in [Mit eigenen Augen - Die Kameraintegration von Peakboard im Detail](/de/hardware/kameras/kamera-einbinden/).
 
 ## Performance-Verbesserungen
 

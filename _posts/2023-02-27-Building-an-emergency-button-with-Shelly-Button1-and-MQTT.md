@@ -19,7 +19,7 @@ permalink: /mqtt/mqtt-button/
 ---
 An MQTT button is a push button that publishes an [MQTT](/mqtt/) message for every press: the Shelly Button1 sends single, double and long presses as JSON to a [broker](/mqtt/mqtt-broker/), and a Peakboard app subscribes to the topic and switches between three alarm states without a single line of code.
 
-In [another article](/Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html), we talked about some basics around [Shelly](https://www.shelly.cloud/) products.
+In [another article](/hardware/shelly/plug-s/), we talked about some basics around [Shelly](https://www.shelly.cloud/) products.
 
 In this article, we will use a Shelly Button1 to build an alarming system. The button press can send two levels of emergency to a Peakboard application, and then reset to a normal state. In a professional environment, it would be possible to use this pattern to give an end user the option to call for help, call for missing material at an assembly line, etc....
 

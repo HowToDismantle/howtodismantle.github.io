@@ -84,7 +84,7 @@ iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAADwyuo0...
 ------Peakboard0815--
 {% endhighlight %}
 
-The next screenshot shows the Building Blocks that create this multipart message dynamically. The Base64-encoded image is taken from a picture control on the Peakboard canvas. This picture control, in turn, is fed from a live camera, just as we explained in [another article](/The-Eyes-On-Interface-A-Deep-Dive-into-Peakboard-Camera-Integration.html). This way, the alert always includes a real-time snapshot of the situation.
+The next screenshot shows the Building Blocks that create this multipart message dynamically. The Base64-encoded image is taken from a picture control on the Peakboard canvas. This picture control, in turn, is fed from a live camera, just as we explained in [another article](/hardware/cameras/camera-integration/). This way, the alert always includes a real-time snapshot of the situation.
 
 ![Peakboard Building Blocks constructing a multipart HTTP POST with Base64-encoded camera image for SIGNL4](/assets/2026-04-27/peakboard-building-blocks-multipart-image-attachment.png)
 

@@ -1,7 +1,7 @@
 ---
 title: Spaß mit dem Shelly Plug S - Strom ein- und ausschalten
 date: 2023-02-09 12:00:00 +0200
-en_url: /Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html
+en_url: /hardware/shelly/plug-s/
 tags: hardware
 image: /assets/2023-02-09/title.jpg
 read_more_links:
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: ShellyPlug.pbmx
     url: /assets/2023-02-09/ShellyPlug.pbmx
+redirect_from:
+  - /de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html
+permalink: /de/hardware/shelly/plug-s/
 ---
 [Shelly](https://www.shelly.cloud/) ist ein Unternehmen mit Sitz in Deutschland und den USA, das Geräte für die Hausautomatisierung anbietet. Die Produkte sind unter Hausautomatisierungs-Enthusiasten beliebt, weil sie sich im Gegensatz zu Konkurrenzprodukten ganz einfach über Standardtechnologien wie REST und MQTT ansprechen lassen.
 

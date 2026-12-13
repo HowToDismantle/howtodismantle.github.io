@@ -1,12 +1,12 @@
 ---
 title: I/O, los geht's - Die ICP-DAS-U-7500-Serie mit OPC UA entfesseln
 date: 2024-08-22 12:00:00 +0200
-en_url: /I-O-Lets-Go-Unleashing-the-ICP-DAS-U-7500-series-for-cool-I-O-action-with-OPC-UA.html
+en_url: /hardware/io-modules/icp-das-u-7500/
 tags: hardware mqtt opcua
 image: /assets/2024-08-22/title.png
 read_more_links:
   - name: I/O, los geht's - Per Anhalter durch die I/O-Geräte
-    url: /de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html
+    url: /de/hardware/io-module/io-module-ueberblick/
   - name: Website des ICP DAS U-7560 (Englisch)
     url: https://www.icpdas.com/en/product/U-7560M
   - name: Dokumentation der ICP-DAS-U-7000-Serie (Englisch)
@@ -14,8 +14,11 @@ read_more_links:
 downloads:
   - name: ICP-DAS-U-7560-OPC-UA.pbmx
     url: /assets/2024-08-22/ICP-DAS-U-7560-OPC-UA.pbmx
+redirect_from:
+  - /de/I-O-los-gehts-Die-ICP-DAS-U-7500-Serie-mit-OPC-UA-entfesseln.html
+permalink: /de/hardware/io-module/icp-das-u-7500/
 ---
-In einem [früheren Artikel](/de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html) haben wir uns ein I/O-Modul des taiwanesischen Herstellers ICP DAS angesehen. Im heutigen Artikel geht es um ein weiteres I/O-Modul, diesmal aus der U-7500-Serie: den [U-7560](https://www.icpdas.com/en/product/U-7560M). Er hat 6 digitale Eingänge und 6 Relaisausgänge. Der wesentliche Unterschied: Er unterstützt OPC UA als Standardweg für die Verbindung.
+In einem [früheren Artikel](/de/hardware/io-module/icp-das-et-2254/) haben wir uns ein I/O-Modul des taiwanesischen Herstellers ICP DAS angesehen. Im heutigen Artikel geht es um ein weiteres I/O-Modul, diesmal aus der U-7500-Serie: den [U-7560](https://www.icpdas.com/en/product/U-7560M). Er hat 6 digitale Eingänge und 6 Relaisausgänge. Der wesentliche Unterschied: Er unterstützt OPC UA als Standardweg für die Verbindung.
 
 Wenn wir per MQTT auf I/O-Module zugreifen, brauchen wir immer eine Art MQTT-Broker dazwischen. Bei OPC UA ist das nicht der Fall. Mit OPC UA können wir Peakboard direkt mit dem I/O-Gerät verbinden. Außerdem muss bei OPC UA kein JSON-Stream verarbeitet werden, oder was auch immer das I/O-Modul sonst per MQTT verschickt. Bei OPC UA wird immer der passende skalare Wert übertragen, und der lässt sich ohne weitere Verarbeitung verwenden.
 

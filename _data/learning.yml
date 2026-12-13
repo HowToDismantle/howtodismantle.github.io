@@ -19,11 +19,11 @@ learning:
       url: "/learning/hardware-sensors"
     secondary_links:
       - key: hardware
-        url: "/category/hardware"
+        url: "/hardware/"
       - key: mqtt
         url: "/mqtt/"
       - key: twincat
-        url: "/category/twincat"
+        url: "/hardware/twincat/"
 
   - id: sap
     icon: "fa-database"

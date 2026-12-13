@@ -1,7 +1,7 @@
 ---
 title: Beckhoff im Sinn - Teil 1 - TwinCAT-Steuerungen anbinden
 date: 2024-06-03 12:00:00 +0200
-en_url: /Beckhoff-on-my-mind-Part-1-Connecting-Twincat-PLCs.html
+en_url: /hardware/twincat/connection/
 tags: hardware twincat
 image: /assets/2024-06-03/title.png
 read_more_links:
@@ -10,10 +10,13 @@ read_more_links:
   - name: Beckhoff Information System (die Hilfeseite)
     url: https://infosys.beckhoff.com/
   - name: Beckhoff im Sinn - Teil 2 - Werte in TwinCAT-Steuerungen zurückschreiben
-    url: /de/Beckhoff-im-Sinn-Teil-2-Werte-in-TwinCAT-Steuerungen-zurueckschreiben.html
+    url: /de/hardware/twincat/zurueckschreiben/
 downloads:
   - name: TwincatFirstSteps.pbmx
     url: /assets/2024-06-03/TwincatFirstSteps.pbmx
+redirect_from:
+  - /de/Beckhoff-im-Sinn-Teil-1-TwinCAT-Steuerungen-anbinden.html
+permalink: /de/hardware/twincat/anbindung/
 ---
 TwinCAT von der deutschen Firma Beckhoff gehört zu den weltweit beliebtesten SPS-Plattformen. Dieser Artikel ist eine grundlegende Einführung, wie Beckhoff TwinCAT 3 mit Peakboard-Anwendungen verbunden wird. Außerdem sehen wir uns ein paar Grundlagen dazu an, wie TwinCAT im Hintergrund arbeitet.
 

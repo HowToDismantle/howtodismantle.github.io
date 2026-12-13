@@ -1,12 +1,12 @@
 ---
 title: Wenn Boards ins Rollen kommen - Teil II - wheel.me-Roboter mit Peakboard navigieren
 date: 2024-07-29 00:00:00 +0200
-en_url: /When-Boards-Meet-Wheels-Part-II-Navigate-wheel.me-robots-with-Peaboard.html
+en_url: /hardware/robots/wheel-me-navigation/
 tags: hardware
 image: /assets/2024-07-29/title.png
 read_more_links:
   - name: Wenn Boards ins Rollen kommen - Teil I - Peakboard und wheel.me-Roboter verbinden
-    url: /de/Wenn-Boards-ins-Rollen-kommen-Teil-I-Peakboard-und-wheelme-Roboter-verbinden.html
+    url: /de/hardware/roboter/wheel-me/
   - name: Website von wheel.me (Englisch)
     url: https://www.wheel.me/
   - name: Peakboard-Extension für wheel.me (Englisch)
@@ -14,8 +14,11 @@ read_more_links:
 downloads:
   - name: WheelMePlayground.pbmx
     url: /assets/2024-07-29/WheelMePlayground.pbmx
+redirect_from:
+  - /de/Wenn-Boards-ins-Rollen-kommen-Teil-II-wheelme-Roboter-mit-Peakboard-navigieren.html
+permalink: /de/hardware/roboter/wheel-me-navigation/
 ---
-Im [ersten Teil](/de/Wenn-Boards-ins-Rollen-kommen-Teil-I-Peakboard-und-wheelme-Roboter-verbinden.html) unserer Serie über Peakboard-Anwendungen mit wheel.me haben wir gelernt, wie wir uns mit der wheel.me-API verbinden und Informationen über Stockwerke, Positionen und Roboter abrufen.
+Im [ersten Teil](/de/hardware/roboter/wheel-me/) unserer Serie über Peakboard-Anwendungen mit wheel.me haben wir gelernt, wie wir uns mit der wheel.me-API verbinden und Informationen über Stockwerke, Positionen und Roboter abrufen.
 
 In diesem Artikel lernen wir, wie wir die Roboter bewegen und einen Leitstand für die wheel.me-Flotte in einer Produktionsumgebung bauen.
 Zur Erinnerung: Wir bleiben beim Stockwerk und den Positionen der Simulationsumgebung, wie sie diese Karte aus dem wheel.me-Portal zeigt:

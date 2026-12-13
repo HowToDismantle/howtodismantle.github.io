@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: CaptronPBL.pbmx
     url: /assets/2025-03-01/CaptronPBL.pbmx
+redirect_from:
+  - /Lights-On-A-Step-by-Step-Guide-to-Designing-a-Pick-by-Light-System-with-Captron-and-Peakboard.html
+permalink: /hardware/pick-by-light/
 ---
 On this blog, we often discuss how Peakboard application can communicate with hardware components that are used in manufacturing and logistics. In today's article, we'll take a detailed look at a pick-by-light system from Captron. Captron is a German manufacturer based in the beautiful state of Bavaria, Southern Germany.
 
@@ -42,7 +45,7 @@ The first table we need contains the order lines, as shown in the following scre
 
 ![image](/assets/2025-03-01/030.png)
 
-There are the typical columns, like material number, quantity, and the warehouse location or bin where the items are stored. Let's assume this data structure has been filled by an ERP system. We won't go through that process here, because we've covered it in previous articles (e.g. [getting a transfer order from SAP](/Barcode-Bliss-Part-III-Bringing-ProGlove-and-SAP-together-Transfer-Order-Use-Case.html)).
+There are the typical columns, like material number, quantity, and the warehouse location or bin where the items are stored. Let's assume this data structure has been filled by an ERP system. We won't go through that process here, because we've covered it in previous articles (e.g. [getting a transfer order from SAP](/hardware/proglove/sap-transfer-order/)).
 
 For our example, we fill this table with random placeholder data as soon as the user clicks on the **Launch New Order** button, to keep things as simple as possible. To see the details, check out the [PBMX](/assets/2025-03-01/CaptronPBL.pbmx).
 

@@ -56,7 +56,7 @@ These functions can also be used in whatever system landscape / administration o
 
 ## Shutdown Method 3 - Use a network plug
 
-Some of you might remember the [article about how to use a Shelly plug](/Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html). That article covers how to monitor power consumption and switch power on / off with a Shelly plug.
+Some of you might remember the [article about how to use a Shelly plug](/hardware/shelly/plug-s/). That article covers how to monitor power consumption and switch power on / off with a Shelly plug.
 
 It's pretty intuitive to use a Shelly plug to shut down or wake up not only a Peakboard Box, but also the screen. After plugging it in, just use a web browser to shut down the plug, by calling this URL:
 

@@ -12,7 +12,7 @@ read_more_links:
   - name: Peakboard LINK-related articles
     url: /category/link
   - name: Hardware-related articles
-    url: /category/hardware
+    url: /hardware/
   - name: Official Peakboard LINK documentation
     url: https://help.peakboard.com/hub/en-hub_peakboard-link.html
 downloads:

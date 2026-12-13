@@ -32,7 +32,7 @@ A Modbus exchange always starts on the client side. The client, for example a PL
 
 On a serial bus, several devices share the same two wires, so each request carries the **unit ID** (also called slave ID) of the device it is meant for, a number between 1 and 247. On Modbus TCP, the IP address finds the device, and the unit ID only matters when a gateway forwards the request to a serial bus behind it.
 
-If a device cannot answer a request, it returns an **exception code** instead of data. Code `0x02` (illegal data address), for example, means the register does not exist on this device. Our article on the [Synergy Logic SLM-MX](/I-O-Lets-Go-Synergy-Logic-SLM-MX.html) shows how helpful these codes are when a device seems to be dead.
+If a device cannot answer a request, it returns an **exception code** instead of data. Code `0x02` (illegal data address), for example, means the register does not exist on this device. Our article on the [Synergy Logic SLM-MX](/hardware/io-modules/synergy-logic-slm-mx/) shows how helpful these codes are when a device seems to be dead.
 
 ## Modbus registers and addresses
 
@@ -74,9 +74,9 @@ Peakboard speaks Modbus TCP. To reach Modbus RTU devices, we put a small **Modbu
 
 For reading, the **Modbus data source** in Peakboard Designer needs the IP address of the device, the unit ID, the data table (coils, discrete inputs, input registers or holding registers), the start address and the number of values. The preview in the data source dialog loads the values right away, which makes it a quick way to test a device. Formatting options such as a multiplier and a unit turn raw values like `235` into `23.5 °C` without any script.
 
-For writing, we use Lua on the Modbus connection: `writesinglecoil` switches a coil, and `writesingleregister` sets a holding register. The [SLM-MX article](/I-O-Lets-Go-Synergy-Logic-SLM-MX.html) uses both to switch relays and set an analog output from buttons on the screen.
+For writing, we use Lua on the Modbus connection: `writesinglecoil` switches a coil, and `writesingleregister` sets a holding register. The [SLM-MX article](/hardware/io-modules/synergy-logic-slm-mx/) uses both to switch relays and set an analog output from buttons on the screen.
 
-Many I/O modules offer Modbus TCP next to MQTT or OPC UA. Our [overview of I/O devices](/I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html) compares these options, and the [Advantech ADAM-6051](/I-O-Lets-Go-Advantech-ADAM-6051.html) article shows Modbus TCP as an alternative to MQTT on the same module.
+Many I/O modules offer Modbus TCP next to MQTT or OPC UA. Our [overview of I/O devices](/hardware/io-modules/io-devices-guide/) compares these options, and the [Advantech ADAM-6051](/hardware/io-modules/adam-6051/) article shows Modbus TCP as an alternative to MQTT on the same module.
 
 ## Modbus compared with OPC UA and MQTT
 

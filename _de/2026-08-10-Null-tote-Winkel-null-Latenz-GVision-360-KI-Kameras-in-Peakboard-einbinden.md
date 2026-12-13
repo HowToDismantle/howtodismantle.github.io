@@ -1,7 +1,7 @@
 ---
 title: Null tote Winkel, null Latenz - GVision 360°-KI-Kameras in Peakboard einbinden
 date: 2026-08-10 00:00:00 +0200
-en_url: /Zero-Blind-Spots-Zero-Latency-Bringing-GVision-360-AI-Cameras-into-Peakboard.html
+en_url: /hardware/cameras/gvision-360-camera/
 tags: hardware ai image
 image: /assets/2026-08-10/title.png
 image_header: /assets/2026-08-10/title.png
@@ -12,18 +12,21 @@ read_more_links:
   - name: GVision 360°-KI-Überwachungskamera (Englisch)
     url: https://gvision-usa.com/product/360-degree-ai-surveillance-camera/
   - name: Scharfer Blick, schnelle Daten - Axis Q3556 und Peakboard
-    url: /de/Scharfer-Blick-schnelle-Daten-Axis-Q3556-und-Peakboard.html
+    url: /de/hardware/kameras/axis-q3556/
   - name: Der Bosch hat alles im Blick - Teil I - KI-Funktionen der Bosch-Sicherheitskamera in Peakboard integrieren
-    url: /de/Der-Bosch-hat-alles-im-Blick-Teil-I-KI-Funktionen-der-Bosch-Sicherheitskamera-in-Peakboard-integrieren.html
+    url: /de/hardware/kameras/bosch-kamera-ki/
   - name: Der Bosch hat alles im Blick - Teil II - Kamerabilder und Streams in Peakboard-Anwendungen einbinden
-    url: /de/Der-Bosch-hat-alles-im-Blick-Teil-II-Kamerabilder-und-Streams-in-Peakboard-Anwendungen-einbinden.html
-  - name: Artikel rund um Hardware (Englisch)
-    url: /category/hardware
+    url: /de/hardware/kameras/kamerabild-rtsp-stream/
+  - name: Artikel rund um Hardware
+    url: /de/hardware/
   - name: "Video - Tag- und Nachtmodus der GVision-Kamera in nur 3 Minuten mit Peakboard (Englisch)"
     url: https://www.youtube.com/watch?v=ZW8SvywVuqk
 downloads:
   - name: GVision360DegCam.pbmx
     url: /assets/2026-08-10/GVision360DegCam.pbmx
+redirect_from:
+  - /de/Null-tote-Winkel-null-Latenz-GVision-360-KI-Kameras-in-Peakboard-einbinden.html
+permalink: /de/hardware/kameras/gvision-360-kamera/
 ---
 Die meisten Kameras in Fabriken und im Handel liefern im Grunde nur einen flachen Ausschnitt der Welt: Man richtet sie irgendwohin aus und hofft, dass hinter ihnen nichts Interessantes passiert. Die KI-Überwachungskameras von GVision mit [360°](https://gvision-usa.com/product/360-degree-ai-surveillance-camera/) und [720°](https://gvision-usa.com/product/720-degree-ai-surveillance-camera/) verfolgen den umgekehrten Ansatz: vier CMOS-Sensoren, deren Bilder in Echtzeit an den Kanten zusammengesetzt werden, eine eingebaute NPU für Inferenz direkt auf dem Gerät und ein einziges Gerät, das einen ganzen Raum (beim 720°-Modell sogar eine ganze Kugel) ohne toten Winkel abdeckt. Die Kameras streamen über RTSP und ONVIF Profile S und bieten für alles jenseits des Videos eine dokumentierte API - genau die Kombination, die wir sehen wollen, wenn wir ein industrielles Dashboard bauen. In diesem Artikel binden wir beide Hälften in Peakboard ein: den Live-Videostream als Control auf einem Bildschirm und die API als Steuerkanal, den wir aus demselben Designer-Projekt heraus bedienen.
 

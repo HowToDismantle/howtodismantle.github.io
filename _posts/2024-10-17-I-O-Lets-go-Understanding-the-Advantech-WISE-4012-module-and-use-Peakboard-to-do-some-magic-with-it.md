@@ -8,12 +8,15 @@ read_more_links:
   - name: Wise 4012 operating manual
     url: https://www.digimax.it/media_import/INDUSTRIAL%20PC/ADVANTECH/IoT%20-%20INTERNET%20OF%20THINGS/WISE-4012/WISE-4012_MAN_001.pdf
   - name: Unleashing the ICP DAS ET-2254 with MQTT and Peakboard
-    url: /I-O-Lets-Go-Unleashing-the-ICP-DAS-ET-2254-with-MQTT-and-Peakboard.html
+    url: /hardware/io-modules/icp-das-et-2254/
 downloads:
   - name: Wise4012TestBoard.pbmx
     url: /assets/2024-10-17/Wise4012TestBoard.pbmx
+redirect_from:
+  - /I-O-Lets-go-Understanding-the-Advantech-WISE-4012-module-and-use-Peakboard-to-do-some-magic-with-it.html
+permalink: /hardware/io-modules/advantech-wise-4012/
 ---
-In the past few weeks, we've discussed two I/O modules provided by ICP DAS: the [ET-2254](/I-O-Lets-Go-Unleashing-the-ICP-DAS-ET-2254-with-MQTT-and-Peakboard.html) and the [U-7560M](/I-O-Lets-Go-Unleashing-the-ICP-DAS-U-7500-series-for-cool-I-O-action-with-OPC-UA.html). In this article, we'll take a look at the Advantech WISE-4012. This module provides a network connection via Wi-Fi. It offers two digital-only outputs and four analog/digital inputs.
+In the past few weeks, we've discussed two I/O modules provided by ICP DAS: the [ET-2254](/hardware/io-modules/icp-das-et-2254/) and the [U-7560M](/hardware/io-modules/icp-das-u-7500/). In this article, we'll take a look at the Advantech WISE-4012. This module provides a network connection via Wi-Fi. It offers two digital-only outputs and four analog/digital inputs.
 
 We will look at the traditional way of communicating with MQTT, as well as an alternative method: The REST webservice. Depending on your use case, REST may be better than MQTT, because no MQTT broker is needed.
 

@@ -6,14 +6,17 @@ tags: hardware mqtt
 image: /assets/2024-08-14/title.png
 read_more_links:
   - name: Barcode Bliss - Part II - Sending Feedback to ProGlove Scanners
-    url: /Barcode-Bliss-Part-II-Sending-Feedback-to-ProGlove-Scanners.html
+    url: /hardware/proglove/scanner-feedback/
   - name: Barcode Bliss - Part III - Bringing ProGlove and SAP together - Transfer Order Use Case
-    url: /Barcode-Bliss-Part-III-Bringing-ProGlove-and-SAP-together-Transfer-Order-Use-Case.html
+    url: /hardware/proglove/sap-transfer-order/
   - name: ProGlove Documentation
     url: https://docs.proglove.com/en/connect-gateway-to-your-network-using-mqtt-integration.html
 downloads:
   - name: ProGloveTestCenter.pbmx
     url: /assets/2024-08-14/ProGloveTestCenter.pbmx
+redirect_from:
+  - /Barcode-Bliss-Part-I-Integrating-ProGlove-Scanners-with-Peakboard.html
+permalink: /hardware/proglove/scanner-integration/
 ---
 ProGlove creates next-generation barcode scanners that are integrated into a glove, so the user can scan barcodes without having to pick up and put down a conventional barcode scanner. The scanner is always "at hand." For readers who've never seen a ProGlove scanner before, here's what it looks like:
 
@@ -21,9 +24,9 @@ ProGlove creates next-generation barcode scanners that are integrated into a glo
 
 In this article, we'll discuss how to configure a ProGlove scanner and integrate the scan event into a Peakboard application.
 
-In the [second part of this mini-series](/Barcode-Bliss-Part-II-Sending-Feedback-to-ProGlove-Scanners.html), we will go one step further and give the barcode scanner user feedback about the scan, like if the scanned code was processed successfully. The feedback can be given by a simple green or red light or even a small display on the scanner.
+In the [second part of this mini-series](/hardware/proglove/scanner-feedback/), we will go one step further and give the barcode scanner user feedback about the scan, like if the scanned code was processed successfully. The feedback can be given by a simple green or red light or even a small display on the scanner.
 
-In [the third part of the series](/Barcode-Bliss-Part-III-Bringing-ProGlove-and-SAP-together-Transfer-Order-Use-Case.html) we will build a full blown use case by handling a transfer order from SAP with ProGlove.
+In [the third part of the series](/hardware/proglove/sap-transfer-order/) we will build a full blown use case by handling a transfer order from SAP with ProGlove.
 
 ## Configuration
 

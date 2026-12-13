@@ -68,7 +68,7 @@ Thematic groupings of related posts:
 - BI: https://how-to-dismantle-a-peakboard-box.com/category/bi.html
 - Dataflows: https://how-to-dismantle-a-peakboard-box.com/category/dataflows.html
 - Dev: https://how-to-dismantle-a-peakboard-box.com/category/dev.html
-- Hardware: https://how-to-dismantle-a-peakboard-box.com/category/hardware.html
+- Hardware: https://how-to-dismantle-a-peakboard-box.com/hardware/
 - Hub Flows: https://how-to-dismantle-a-peakboard-box.com/category/hubflows.html
 - Image: https://how-to-dismantle-a-peakboard-box.com/category/image.html
 - Lua: https://how-to-dismantle-a-peakboard-box.com/category/lua.html
@@ -78,11 +78,11 @@ Thematic groupings of related posts:
 - OPC UA: https://how-to-dismantle-a-peakboard-box.com/opc-ua/
 - Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/category/peakboardhub.html
 - Peakboard Hub API: https://how-to-dismantle-a-peakboard-box.com/category/peakboardhubapi.html
-- Printing: https://how-to-dismantle-a-peakboard-box.com/category/printing.html
+- Printing: https://how-to-dismantle-a-peakboard-box.com/hardware/printing/
 - SAP: https://how-to-dismantle-a-peakboard-box.com/sap/
 - SQL Server: https://how-to-dismantle-a-peakboard-box.com/category/sqlserver.html
 - Tutorial: https://how-to-dismantle-a-peakboard-box.com/category/tutorial.html
-- Twincat: https://how-to-dismantle-a-peakboard-box.com/category/twincat.html
+- Twincat: https://how-to-dismantle-a-peakboard-box.com/hardware/twincat/
 - UI: https://how-to-dismantle-a-peakboard-box.com/category/ui.html
 - Use Case: https://how-to-dismantle-a-peakboard-box.com/category/usecase.html
 

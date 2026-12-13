@@ -1,7 +1,7 @@
 ---
 title: Bauer sucht Feuchte - Bodenfeuchte mit der neuen Peakboard Edge 2 Box überwachen
 date: 2023-08-21 02:00:00 +0200
-en_url: /Farm-like-a-boss-monitoring-soil-humidity-with-the-new-Peakboard-Edge-2-box.html
+en_url: /hardware/peakboard-edge-soil-humidity/
 tags: hardware
 image: /assets/2023-08-21/title.png
 read_more_links:
@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: EdgePlantMonitoring.pbmx
     url: /assets/2023-08-21/EdgePlantMonitoring.pbmx
+redirect_from:
+  - /de/Bauer-sucht-Feuchte-Bodenfeuchte-mit-der-neuen-Peakboard-Edge-2-Box-ueberwachen.html
+permalink: /de/hardware/peakboard-edge-bodenfeuchte/
 ---
 
 Im Herbst 2023 ist eine neue Version der Peakboard Edge Box erschienen. Version 1 kam 2019 auf den Markt und unterstützt nur sehr einfache Sensoren mit einem Ein/Aus-Zustand (z. B. Lichtsensoren). Edge 2 unterstützt dagegen vollständig analoge Sensoren, die in einem bestimmten Wertebereich arbeiten.

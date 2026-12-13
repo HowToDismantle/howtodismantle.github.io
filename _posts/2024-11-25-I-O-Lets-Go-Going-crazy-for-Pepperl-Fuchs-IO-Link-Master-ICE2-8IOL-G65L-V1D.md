@@ -7,14 +7,17 @@ image: /assets/2024-11-25/title.png
 image_header: /assets/2024-11-25/title_landscape.png
 read_more_links:
   - name: I/O, Let's go - The hitchhiker's guide to I/O devices
-    url: /I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html
+    url: /hardware/io-modules/io-devices-guide/
   - name: Pepperl+Fuchs Website
     url: https://www.pepperl-fuchs.com/germany/de/classid_4996.htm?view=productdetails&prodid=96749
 downloads:
   - name: PFIOLinkMaster.pbmx
     url: /assets/2024-11-25/PFIOLinkMaster.pbmx
+redirect_from:
+  - /I-O-Lets-Go-Going-crazy-for-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html
+permalink: /hardware/io-modules/pepperl-fuchs-io-link-master/
 ---
-In this blog, we've discussed a few different ways to integrate sensors into a Peakboard application. You can see an overview of these articles in [The hitchhiker's guide to I/O devices](/I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html).
+In this blog, we've discussed a few different ways to integrate sensors into a Peakboard application. You can see an overview of these articles in [The hitchhiker's guide to I/O devices](/hardware/io-modules/io-devices-guide/).
 
 In today's article, we'll take a look at a sophisticated and slightly more expensive type of I/O module---an IO-Link master.
 

@@ -1,14 +1,14 @@
 ---
 title: Druckreif verzaubert - Wie ZPL den Bixolon XD5-40 zum Etikettenzauberer macht
 date: 2025-05-12 02:00:00 +0200
-en_url: /Print-Charming-How-ZPL-Turns-Your-Bixolon-XD5-40-into-a-Label-Wizard.html
+en_url: /hardware/printing/bixolon-xd5-40-zpl/
 tags: hardware printing
 image: /assets/2025-05-12/title.png
 image_header: /assets/2025-05-12/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Drucken (Englisch)
-    url: /category/printing
+  - name: Artikel rund um Drucken
+    url: /de/hardware/drucker/
   - name: POS-Printer-Extension von Peakboard (Englisch)
     url: https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter
   - name: Bixolon XD5-40 Serie (Englisch)
@@ -20,8 +20,11 @@ read_more_links:
 downloads:
   - name: ZPLPrinterDemo.pbmx
     url: /assets/2025-05-12/ZPLPrinterDemo.pbmx
+redirect_from:
+  - /de/Druckreif-verzaubert-Wie-ZPL-den-Bixolon-XD5-40-zum-Etikettenzauberer-macht.html
+permalink: /de/hardware/drucker/bixolon-xd5-40-zpl/
 ---
-Vor ein paar Wochen haben wir eine Einführung gegeben, [wie man mit Peakboard druckt](/de/Die-Kunst-des-Druckens-Einstieg-in-den-Etikettendruck-mit-dem-Seiko-SLP720RT.html), und dort erklärt, wie die Printer-Extension mit High-Level-Befehlen funktioniert. In einem weiteren Artikel haben wir gezeigt, wie sich High-Level-Befehle mit Low-Level-[ESC/POS-Befehlen](/de/Die-Kunst-des-Druckens-Bondrucker-der-Bixolon-SRP-Q300-Serie-mit-erweiterten-ESCPOS-Befehlen-und-Tabellen-meistern.html) kombinieren lassen.
+Vor ein paar Wochen haben wir eine Einführung gegeben, [wie man mit Peakboard druckt](/de/hardware/drucker/seiko-slp720rt/), und dort erklärt, wie die Printer-Extension mit High-Level-Befehlen funktioniert. In einem weiteren Artikel haben wir gezeigt, wie sich High-Level-Befehle mit Low-Level-[ESC/POS-Befehlen](/de/hardware/drucker/bixolon-srp-q300-esc-pos/) kombinieren lassen.
 
 Im heutigen Artikel geht es um die Zebra Programming Language, kurz ZPL. Das ist eine Druckersteuersprache, die von Zebra Technologies entwickelt wurde - einem Unternehmen, das sich auf Barcodedruck und Etikettierlösungen spezialisiert hat. Mit ZPL bauen und drucken wir ein Standard-Versandetikett.
 

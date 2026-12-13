@@ -60,7 +60,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 ## Hardware und IoT
 
-[smart.click Button zerlegt - Ein Bestell- und Alarmsystem mit einem Narrowband-IoT-Button bauen](/de/smartclick-Button-zerlegt-Ein-Bestell-und-Alarmsystem-mit-einem-Narrowband-IoT-Button-bauen.html)
+[smart.click Button zerlegt - Ein Bestell- und Alarmsystem mit einem Narrowband-IoT-Button bauen](/de/hardware/smart-click-button/)
 
 [Node-RED und Peakboard integrieren - Teil I - Echtzeit-Rechner](/de/Node-RED-und-Peakboard-integrieren-Teil-I-Echtzeit-Rechner.html)
 
@@ -68,35 +68,35 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/modbus/modbus-rtu/)
 
-[I/O, los geht's - Per Anhalter durch die I/O-Geräte](/de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html)
+[I/O, los geht's - Per Anhalter durch die I/O-Geräte](/de/hardware/io-module/io-module-ueberblick/)
 
-[I/O, los geht's - Die ICP-DAS-U-7500-Serie mit OPC UA entfesseln](/de/I-O-los-gehts-Die-ICP-DAS-U-7500-Serie-mit-OPC-UA-entfesseln.html)
+[I/O, los geht's - Die ICP-DAS-U-7500-Serie mit OPC UA entfesseln](/de/hardware/io-module/icp-das-u-7500/)
 
-[Beckhoff im Sinn - Teil 1 - TwinCAT-Steuerungen anbinden](/de/Beckhoff-im-Sinn-Teil-1-TwinCAT-Steuerungen-anbinden.html)
+[Beckhoff im Sinn - Teil 1 - TwinCAT-Steuerungen anbinden](/de/hardware/twincat/anbindung/)
 
-[Beckhoff im Sinn - Teil 2 - Werte in TwinCAT-Steuerungen zurückschreiben](/de/Beckhoff-im-Sinn-Teil-2-Werte-in-TwinCAT-Steuerungen-zurueckschreiben.html)
+[Beckhoff im Sinn - Teil 2 - Werte in TwinCAT-Steuerungen zurückschreiben](/de/hardware/twincat/zurueckschreiben/)
 
-[Barcode-Glück - Teil II - Rückmeldung an ProGlove-Scanner senden](/de/Barcode-Glueck-Teil-II-Rueckmeldung-an-ProGlove-Scanner-senden.html)
+[Barcode-Glück - Teil II - Rückmeldung an ProGlove-Scanner senden](/de/hardware/proglove/scanner-feedback/)
 
-[Barcode-Glück - Teil I - ProGlove-Scanner in Peakboard integrieren](/de/Barcode-Glueck-Teil-I-ProGlove-Scanner-in-Peakboard-integrieren.html)
+[Barcode-Glück - Teil I - ProGlove-Scanner in Peakboard integrieren](/de/hardware/proglove/scanner-einbinden/)
 
-[Barcode-Glück - Teil III - ProGlove und SAP zusammenbringen - Anwendungsfall Transportauftrag](/de/Barcode-Glueck-Teil-III-ProGlove-und-SAP-zusammenbringen-Anwendungsfall-Transportauftrag.html)
+[Barcode-Glück - Teil III - ProGlove und SAP zusammenbringen - Anwendungsfall Transportauftrag](/de/hardware/proglove/sap-transportauftrag/)
 
-[Der Bosch hat alles im Blick - Teil I - KI-Funktionen der Bosch-Sicherheitskamera in Peakboard integrieren](/de/Der-Bosch-hat-alles-im-Blick-Teil-I-KI-Funktionen-der-Bosch-Sicherheitskamera-in-Peakboard-integrieren.html)
+[Der Bosch hat alles im Blick - Teil I - KI-Funktionen der Bosch-Sicherheitskamera in Peakboard integrieren](/de/hardware/kameras/bosch-kamera-ki/)
 
-[I/O, los geht's - Das Advantech-WISE-4012-Modul verstehen und mit Peakboard ein bisschen zaubern](/de/I-O-los-gehts-Das-Advantech-WISE-4012-Modul-verstehen-und-mit-Peakboard-ein-bisschen-zaubern.html)
+[I/O, los geht's - Das Advantech-WISE-4012-Modul verstehen und mit Peakboard ein bisschen zaubern](/de/hardware/io-module/advantech-wise-4012/)
 
-[I/O, los geht's - Ganz verrückt nach dem Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D](/de/I-O-los-gehts-Ganz-verrueckt-nach-dem-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html)
+[I/O, los geht's - Ganz verrückt nach dem Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D](/de/hardware/io-module/pepperl-fuchs-io-link-master/)
 
 [Tschüss, Papier - Papierlos mit Peakboard, SAP und Woutex E-Ink-Displays](/de/sap/woutex/)
 
-[Pimp my GETT - Den GETT BlackLine Smart Panel PC in Peakboard integrieren](/de/Pimp-my-GETT-Den-GETT-BlackLine-Smart-Panel-PC-in-Peakboard-integrieren.html)
+[Pimp my GETT - Den GETT BlackLine Smart Panel PC in Peakboard integrieren](/de/hardware/gett-blackline-panel-pc/)
 
 ## Roboter
 
-[Wenn Boards ins Rollen kommen - Teil I - Peakboard und wheel.me-Roboter verbinden](/de/Wenn-Boards-ins-Rollen-kommen-Teil-I-Peakboard-und-wheelme-Roboter-verbinden.html)
+[Wenn Boards ins Rollen kommen - Teil I - Peakboard und wheel.me-Roboter verbinden](/de/hardware/roboter/wheel-me/)
 
-[Wenn Boards ins Rollen kommen - Teil II - wheel.me-Roboter mit Peakboard navigieren](/de/Wenn-Boards-ins-Rollen-kommen-Teil-II-wheelme-Roboter-mit-Peakboard-navigieren.html)
+[Wenn Boards ins Rollen kommen - Teil II - wheel.me-Roboter mit Peakboard navigieren](/de/hardware/roboter/wheel-me-navigation/)
 
 ## Office 365
 
@@ -112,7 +112,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [Erwischt! - Der ultimative Leitfaden zur Behandlung von Exceptions in Lua](/de/Erwischt-Der-ultimative-Leitfaden-zur-Behandlung-von-Exceptions-in-Lua.html)
 
-[I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln](/de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html)
+[I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln](/de/hardware/io-module/icp-das-et-2254/)
 
 [Abgetaucht in die Daten - Komplexes JSON meistern und erkennen, dass die Erderwärmung real ist](/de/Abgetaucht-in-die-Daten-Komplexes-JSON-meistern-und-erkennen-dass-die-Erderwaermung-real-ist.html)
 

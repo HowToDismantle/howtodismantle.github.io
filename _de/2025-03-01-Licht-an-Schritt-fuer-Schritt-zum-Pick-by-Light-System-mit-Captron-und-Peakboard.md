@@ -1,7 +1,7 @@
 ---
 title: Licht an - Schritt für Schritt zum Pick-by-Light-System mit Captron und Peakboard
 date: 2025-03-01 03:00:00 +0200
-en_url: /Lights-On-A-Step-by-Step-Guide-to-Designing-a-Pick-by-Light-System-with-Captron-and-Peakboard.html
+en_url: /hardware/pick-by-light/
 tags: hardware
 image: /assets/2025-03-01/title.png
 image_header: /assets/2025-03-01/title_landscape.png
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: CaptronPBL.pbmx
     url: /assets/2025-03-01/CaptronPBL.pbmx
+redirect_from:
+  - /de/Licht-an-Schritt-fuer-Schritt-zum-Pick-by-Light-System-mit-Captron-und-Peakboard.html
+permalink: /de/hardware/pick-by-light/
 ---
 In diesem Blog geht es oft darum, wie Peakboard-Anwendungen mit Hardwarekomponenten kommunizieren, die in Produktion und Logistik eingesetzt werden. Im heutigen Artikel sehen wir uns ein Pick-by-Light-System von Captron im Detail an. Captron ist ein deutscher Hersteller mit Sitz im schönen Bayern.
 
@@ -42,7 +45,7 @@ Die erste Tabelle, die wir brauchen, enthält die Auftragspositionen, wie im fol
 
 ![Bild](/assets/2025-03-01/030.png)
 
-Sie hat die typischen Spalten wie Materialnummer, Menge und den Lagerort bzw. das Lagerfach, in dem die Teile liegen. Wir gehen davon aus, dass diese Datenstruktur von einem ERP-System befüllt wurde. Diesen Teil sparen wir uns hier, weil wir ihn bereits in früheren Artikeln behandelt haben (z. B. [einen Transportauftrag aus SAP holen](/de/Barcode-Glueck-Teil-III-ProGlove-und-SAP-zusammenbringen-Anwendungsfall-Transportauftrag.html)).
+Sie hat die typischen Spalten wie Materialnummer, Menge und den Lagerort bzw. das Lagerfach, in dem die Teile liegen. Wir gehen davon aus, dass diese Datenstruktur von einem ERP-System befüllt wurde. Diesen Teil sparen wir uns hier, weil wir ihn bereits in früheren Artikeln behandelt haben (z. B. [einen Transportauftrag aus SAP holen](/de/hardware/proglove/sap-transportauftrag/)).
 
 Damit unser Beispiel so einfach wie möglich bleibt, füllen wir diese Tabelle mit zufälligen Platzhalterdaten, sobald der Benutzer auf den Button **Launch New Order** klickt. Die Details finden sich in der [PBMX](/assets/2025-03-01/CaptronPBL.pbmx).
 

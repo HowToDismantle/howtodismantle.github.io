@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: BACnetTestApp.pbmx
     url: /assets/2025-12-13/BACnetTestApp.pbmx
+redirect_from:
+  - /Peakboard-Meets-BACnet-Your-First-Steps-into-Building-Automation.html
+permalink: /hardware/bacnet/
 ---
 Peakboard version 4.1 introduced the new BACnet data source! BACnet (Building Automation and Control Network) is an open communication protocol designed for building automation systems. It's widely used in large buildings, factories, and smart infrastructure, for centralized monitoring and control of energy systems. In this article, we'll take a look at how to connect a Peakboard application to a BACnet device.
 

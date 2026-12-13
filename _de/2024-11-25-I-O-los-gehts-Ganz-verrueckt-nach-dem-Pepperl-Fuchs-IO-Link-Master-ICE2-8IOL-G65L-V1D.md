@@ -1,20 +1,23 @@
 ---
 title: I/O, los geht's - Ganz verrückt nach dem Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D
 date: 2024-11-25 12:00:00 +0200
-en_url: /I-O-Lets-Go-Going-crazy-for-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html
+en_url: /hardware/io-modules/pepperl-fuchs-io-link-master/
 tags: hardware mqtt api opcua
 image: /assets/2024-11-25/title.png
 image_header: /assets/2024-11-25/title_landscape.png
 read_more_links:
   - name: I/O, los geht's - Per Anhalter durch die I/O-Geräte
-    url: /de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html
+    url: /de/hardware/io-module/io-module-ueberblick/
   - name: Website von Pepperl+Fuchs
     url: https://www.pepperl-fuchs.com/germany/de/classid_4996.htm?view=productdetails&prodid=96749
 downloads:
   - name: PFIOLinkMaster.pbmx
     url: /assets/2024-11-25/PFIOLinkMaster.pbmx
+redirect_from:
+  - /de/I-O-los-gehts-Ganz-verrueckt-nach-dem-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html
+permalink: /de/hardware/io-module/pepperl-fuchs-io-link-master/
 ---
-In diesem Blog haben wir bereits einige verschiedene Wege besprochen, Sensoren in eine Peakboard-Anwendung einzubinden. Einen Überblick über diese Artikel gibt [Per Anhalter durch die I/O-Geräte](/de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html).
+In diesem Blog haben wir bereits einige verschiedene Wege besprochen, Sensoren in eine Peakboard-Anwendung einzubinden. Einen Überblick über diese Artikel gibt [Per Anhalter durch die I/O-Geräte](/de/hardware/io-module/io-module-ueberblick/).
 
 Im heutigen Artikel sehen wir uns eine anspruchsvollere und etwas teurere Art von I/O-Modul an: einen IO-Link-Master.
 

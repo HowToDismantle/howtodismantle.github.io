@@ -1,7 +1,7 @@
 ---
 title: Auf die Waage, fertig, los - CAS-PDN-Waagen an Peakboard anbinden
 date: 2026-01-30 00:00:00 +0000
-en_url: /The-Weigh-Forward-Connecting-CAS-PDN-Scales-to-Peakboard.html
+en_url: /hardware/cas-pdn/
 tags: hardware
 image: /assets/2026-01-30/title.jpg
 image_header: /assets/2026-01-30/title.jpg
@@ -22,6 +22,9 @@ downloads:
     url: /assets/2026-01-30/CASPDNScales.pbmx
   - name: scale_baking.pbmx
     url: /assets/2026-01-30/scale_baking.pbmx
+redirect_from:
+  - /de/Auf-die-Waage-fertig-los-CAS-PDN-Waagen-an-Peakboard-anbinden.html
+permalink: /de/hardware/cas-pdn/
 ---
 [CAS](http://www.globalcas.com/) ist ein koreanisches Unternehmen, das Waagen für Industrie und Handel herstellt. In diesem Artikel zeigen wir, wie wir uns mit Peakboard mit diesen Waagen verbinden. (Kleiner Spoiler: Es ist einfach!)
 

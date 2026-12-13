@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: ET2254TestBoard.pbmx
     url: /assets/2024-08-06/ET2254TestBoard.pbmx
+redirect_from:
+  - /I-O-Lets-Go-Unleashing-the-ICP-DAS-ET-2254-with-MQTT-and-Peakboard.html
+permalink: /hardware/io-modules/icp-das-et-2254/
 ---
 [ICP DAS](https://www.icpdas.com/) is a Taiwan-based company that sells industrial components for automation. In today's article, we'll take a closer look at [ET-2254](https://www.icpdas.com/en/product/ET-2254), a 16-channel I/O module that provides digital input and output pins, and comes with a cool MQTT interface that makes it easy to create a stable connection to a Peakboard app.
 

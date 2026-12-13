@@ -1,19 +1,22 @@
 ---
 title: I/O, los geht's - Das Advantech-WISE-4012-Modul verstehen und mit Peakboard ein bisschen zaubern
 date: 2024-10-17 12:00:00 +0200
-en_url: /I-O-Lets-go-Understanding-the-Advantech-WISE-4012-module-and-use-Peakboard-to-do-some-magic-with-it.html
+en_url: /hardware/io-modules/advantech-wise-4012/
 tags: hardware mqtt api
 image: /assets/2024-10-17/title.png
 read_more_links:
   - name: Bedienungsanleitung des WISE-4012 (Englisch)
     url: https://www.digimax.it/media_import/INDUSTRIAL%20PC/ADVANTECH/IoT%20-%20INTERNET%20OF%20THINGS/WISE-4012/WISE-4012_MAN_001.pdf
   - name: I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln
-    url: /de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html
+    url: /de/hardware/io-module/icp-das-et-2254/
 downloads:
   - name: Wise4012TestBoard.pbmx
     url: /assets/2024-10-17/Wise4012TestBoard.pbmx
+redirect_from:
+  - /de/I-O-los-gehts-Das-Advantech-WISE-4012-Modul-verstehen-und-mit-Peakboard-ein-bisschen-zaubern.html
+permalink: /de/hardware/io-module/advantech-wise-4012/
 ---
-In den letzten Wochen haben wir uns zwei I/O-Module von ICP DAS angesehen: das [ET-2254](/de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html) und das [U-7560M](/de/I-O-los-gehts-Die-ICP-DAS-U-7500-Serie-mit-OPC-UA-entfesseln.html). In diesem Artikel nehmen wir uns das Advantech WISE-4012 vor. Dieses Modul wird per WLAN ins Netzwerk eingebunden. Es bietet zwei rein digitale Ausgänge und vier analoge/digitale Eingänge.
+In den letzten Wochen haben wir uns zwei I/O-Module von ICP DAS angesehen: das [ET-2254](/de/hardware/io-module/icp-das-et-2254/) und das [U-7560M](/de/hardware/io-module/icp-das-u-7500/). In diesem Artikel nehmen wir uns das Advantech WISE-4012 vor. Dieses Modul wird per WLAN ins Netzwerk eingebunden. Es bietet zwei rein digitale Ausgänge und vier analoge/digitale Eingänge.
 
 Wir sehen uns den klassischen Kommunikationsweg über MQTT an und zusätzlich eine Alternative: den REST-Webservice. Je nach Anwendungsfall kann REST die bessere Wahl gegenüber MQTT sein, weil kein MQTT-Broker nötig ist.
 

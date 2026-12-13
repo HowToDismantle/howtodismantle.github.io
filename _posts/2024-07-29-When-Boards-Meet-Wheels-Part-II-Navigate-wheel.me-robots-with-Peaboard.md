@@ -6,7 +6,7 @@ tags: hardware
 image: /assets/2024-07-29/title.png
 read_more_links:
   - name: When Boards Meet Wheels - Part I - How to connect Peakboard and wheel.me robots
-    url: /When-Boards-Meet-Wheels-Part-I-How-to-connect-Peakboard-and-wheel.me-robots.html
+    url: /hardware/robots/wheel-me/
   - name: wheel.me website
     url: https://www.wheel.me/
   - name: Peakboard wheel.me Extension
@@ -14,8 +14,11 @@ read_more_links:
 downloads:
   - name: WheelMePlayground.pbmx
     url: /assets/2024-07-29/WheelMePlayground.pbmx
+redirect_from:
+  - /When-Boards-Meet-Wheels-Part-II-Navigate-wheel.me-robots-with-Peaboard.html
+permalink: /hardware/robots/wheel-me-navigation/
 ---
-In the [first part](/When-Boards-Meet-Wheels-Part-I-How-to-connect-Peakboard-and-wheel.me-robots.html) of our series on how to build Peakboard applications with wheel.me, we learned how to connect to the wheel.me API and get information about floors, positions, and robots.
+In the [first part](/hardware/robots/wheel-me/) of our series on how to build Peakboard applications with wheel.me, we learned how to connect to the wheel.me API and get information about floors, positions, and robots.
 
 In this article, we will learn how to move the robots, and how to build a command stand for the wheel.me fleet inside a production environment.
 Just as a reminder, we will stick to the floor and positions of the simulation environment, as shown in this map from the wheel.me portal:

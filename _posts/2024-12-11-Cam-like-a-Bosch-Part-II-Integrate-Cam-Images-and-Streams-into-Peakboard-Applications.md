@@ -7,7 +7,7 @@ image: /assets/2024-12-11/title.png
 image_header: /assets/2024-12-11/title_landscape.jpg
 read_more_links:
   - name: Cam like a Bosch - Part I - Integrate Bosch security cam AI features with Peakboard
-    url: /Cam-like-a-Bosch-Part-I-Integrate-Bosch-security-cam-AI-features-with-Peakboard.html
+    url: /hardware/cameras/bosch-camera-ai/
   - name: Peakboard Hardware Guide
     url: /hardwareguide
   - name: Bosch Cam Product Page
@@ -21,8 +21,11 @@ read_more_links:
 downloads:
   - name: BoschCamParkingLot.pbmx
     url: /assets/2024-11-09/BoschCamParkingLot.pbmx
+redirect_from:
+  - /Cam-like-a-Bosch-Part-II-Integrate-Cam-Images-and-Streams-into-Peakboard-Applications.html
+permalink: /hardware/cameras/camera-image-rtsp-stream/
 ---
-A couple of weeks ago, we discussed how to use the Bosch security cam to [monitor the occupancy level of a parking lot](/Cam-like-a-Bosch-Part-I-Integrate-Bosch-security-cam-AI-features-with-Peakboard.html). In today's article, we'll discuss how to integrate the camera image into a Peakboard application.
+A couple of weeks ago, we discussed how to use the Bosch security cam to [monitor the occupancy level of a parking lot](/hardware/cameras/bosch-camera-ai/). In today's article, we'll discuss how to integrate the camera image into a Peakboard application.
 
 There are two different methods:
 * Regularly download and refresh a web image.

@@ -1,13 +1,13 @@
 ---
 title: Die Kunst des Druckens - Einstieg in den Etikettendruck mit dem Seiko SLP720RT
 date: 2025-01-28 02:00:00 +0200
-en_url: /The-Art-of-Printing-Getting-started-with-label-printing-on-Seiko-SLP720RT.html
+en_url: /hardware/printing/seiko-slp720rt/
 tags: hardware printing
 image: /assets/2025-01-28/title.png
 image_header: /assets/2025-01-28/title_landscape.png
 read_more_links:
-  - name: Artikel rund um Drucken (Englisch)
-    url: /category/printing
+  - name: Artikel rund um Drucken
+    url: /de/hardware/drucker/
   - name: POS-Printer-Extension von Peakboard (Englisch)
     url: https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter
   - name: ZPL-Online-Designer (Englisch)
@@ -17,6 +17,9 @@ read_more_links:
 downloads:
   - name: ESCPOSPrinter.pbmx
     url: /assets/2025-01-28/ESCPOSPrinter.pbmx
+redirect_from:
+  - /de/Die-Kunst-des-Druckens-Einstieg-in-den-Etikettendruck-mit-dem-Seiko-SLP720RT.html
+permalink: /de/hardware/drucker/seiko-slp720rt/
 ---
 In industriellen Anwendungen sind Peakboard Boxen häufig mit anderen Geräten verbunden. Das gilt für große Fertigungsmaschinen und Förderanlagen, aber auch für kleinere Geräte wie Drucker. Wir haben bereits gezeigt, wie sich Peakboard mit [E-Ink-Displays](/de/sap/woutex/) einsetzen lässt, doch in modernen Logistikprozessen finden sich nach wie vor oft gedruckte Anhänger, Papiere und Etiketten. Im heutigen Artikel geht es darum, wie wir einen Etikettendrucker in Peakboard einbinden.
 
