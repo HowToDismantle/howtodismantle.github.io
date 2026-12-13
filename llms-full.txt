@@ -98,7 +98,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 
 <!-- AUTOGEN:START — content between the AUTOGEN markers is regenerated from sitemap.xml; do not edit by hand -->
 
-### All blog posts (177)
+### All blog posts (176)
 
 - 2026-12-07 — Read SAP CATS time entries in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-cats-read/
 - 2026-11-30 — SAP missing parts list on the shop floor with Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/missing-parts-list/
@@ -109,7 +109,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2026-10-26 — SAP DMS upload from a Peakboard application: https://how-to-dismantle-a-peakboard-box.com/sap/sap-dms-upload/
 - 2026-10-18 — Sneak Peek - Meet Peakboard LINK: https://how-to-dismantle-a-peakboard-box.com/Sneak-Peek-Meet-Peakboard-LINK.html
 - 2026-10-11 — Mind the Gap - How to Calculate Time Between Events in Peakboard: https://how-to-dismantle-a-peakboard-box.com/Mind-the-Gap-How-to-Calculate-Time-Between-Events-in-Peakboard.html
-- 2026-10-05 — I/O, Let's Go - Synergy Logic SLM-MX: https://how-to-dismantle-a-peakboard-box.com/hardware/io-modules/synergy-logic-slm-mx/
+- 2026-10-05 — I/O, Let's Go - Synergy Logic SLM-MX: https://how-to-dismantle-a-peakboard-box.com/I-O-Lets-Go-Synergy-Logic-SLM-MX.html
 - 2026-09-28 — SAP DMS documents shown in a Peakboard application: https://how-to-dismantle-a-peakboard-box.com/sap/sap-dms/
 - 2026-09-21 — Smarter Assembly Lines - Leveraging STEP Files for Worker Assistance Systems: https://how-to-dismantle-a-peakboard-box.com/Smarter-Assembly-Lines-Leveraging-STEP-Files-for-Worker-Assistance-Systems.html
 - 2026-09-14 — Welcome to the Future - Introducing Peakboard 4.4: https://how-to-dismantle-a-peakboard-box.com/Welcome-to-the-Future-Introducing-Peakboard-4.4.html
@@ -117,11 +117,11 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2026-08-30 — Warp Speed ERP - The Peakboard to Business Central Playbook: https://how-to-dismantle-a-peakboard-box.com/Warp-Speed-ERP-The-Peakboard-to-Business-Central-Playbook.html
 - 2026-08-23 — The Matrix of Time - Rendering Office 365 Calendars with the Peakboard Calendar Control: https://how-to-dismantle-a-peakboard-box.com/The-Matrix-of-Time-Rendering-Office-365-Calendars-with-the-Peakboard-Calendar-Control.html
 - 2026-08-16 — Bring Your Schedule to the Shop Floor - Integrating Office 365 Calendar with Peakboard: https://how-to-dismantle-a-peakboard-box.com/Bring-Your-Schedule-to-the-Shop-Floor-Integrating-Office-365-Calendar-with-Peakboard.html
-- 2026-08-09 — Zero Blind Spots, Zero Latency - Bringing GVision 360° AI Cameras into Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/cameras/gvision-360-camera/
+- 2026-08-09 — Zero Blind Spots, Zero Latency - Bringing GVision 360° AI Cameras into Peakboard: https://how-to-dismantle-a-peakboard-box.com/Zero-Blind-Spots-Zero-Latency-Bringing-GVision-360-AI-Cameras-into-Peakboard.html
 - 2026-08-02 — Data Sovereignty Dismantled - Where Peakboard Fits: https://how-to-dismantle-a-peakboard-box.com/Data-Sovereignty-Dismantled-Where-Peakboard-Fits.html
 - 2026-07-26 — Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App: https://how-to-dismantle-a-peakboard-box.com/Vibe-Coding-for-the-Factory-Floor-Why-Peakboard-Beats-a-Generic-AI-Web-App.html
 - 2026-07-19 — From v1 to v2 - The Peakboard Hub API Just Got an Upgrade: https://how-to-dismantle-a-peakboard-box.com/From-v1-to-v2-The-Peakboard-Hub-API-Just-Got-an-Upgrade.html
-- 2026-07-12 — From Sensor to Screen - Hooking up LoRaWAN to Peakboard via The Things Network: https://how-to-dismantle-a-peakboard-box.com/hardware/lorawan-the-things-network/
+- 2026-07-12 — From Sensor to Screen - Hooking up LoRaWAN to Peakboard via The Things Network: https://how-to-dismantle-a-peakboard-box.com/From-Sensor-to-Screen-Hooking-up-LoRaWAN-to-Peakboard-via-The-Things-Network.html
 - 2026-07-05 — Leveling Up Your Kanban - Turning Microsoft Planner into a Peakboard Power-Up: https://how-to-dismantle-a-peakboard-box.com/Leveling-Up-Your-Kanban-Turning-Microsoft-Planner-into-a-Peakboard-Power-Up.html
 - 2026-06-28 — Filter Like a Pro - Mastering Search Forms in Peakboard: https://how-to-dismantle-a-peakboard-box.com/Filter-Like-a-Pro-Mastering-Search-Forms-in-Peakboard.html
 - 2026-06-21 — Stop Repeating Yourself - How Custom Components Save Hours of Design: https://how-to-dismantle-a-peakboard-box.com/Stop-Repeating-Yourself-How-Custom-Components-Save-Hours-of-Design.html
@@ -129,26 +129,26 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2026-06-07 — Peakboard 4.3 - Optimized, Refined, and Ready for Scale: https://how-to-dismantle-a-peakboard-box.com/Peakboard-4.3-Optimized-Refined-and-Ready-for-Scale.html
 - 2026-05-31 — Holy Guacamole - Web-Enabling Your Peakboard Applications: https://how-to-dismantle-a-peakboard-box.com/Holy-Guacamole-Web-Enabling-Your-Peakboard-Applications.html
 - 2026-05-24 — Look Ma, No GUI! Automating Peakboard Installs from the Command Line: https://how-to-dismantle-a-peakboard-box.com/Look-Ma-No-GUI-Automating-Peakboard-Installs-from-the-Command-Line.html
-- 2026-05-17 — Eye in the Sky Meets Data on the Fly - Axis Q3556 and Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/cameras/axis-q3556/
-- 2026-05-11 — I/O, Let's Go - Advantech ADAM-6051: https://how-to-dismantle-a-peakboard-box.com/hardware/io-modules/adam-6051/
-- 2026-05-04 — Advanced OPC UA - Orchestrating and Processing Complex Nodes: https://how-to-dismantle-a-peakboard-box.com/Advanced-OPC-UA-Orchestrating-and-Processing-Complex-Nodes.html
+- 2026-05-17 — Eye in the Sky Meets Data on the Fly - Axis Q3556 and Peakboard: https://how-to-dismantle-a-peakboard-box.com/Eye-in-the-Sky-Meets-Data-on-the-Fly-Axis-Q3556-and-Peakboard.html
+- 2026-05-11 — I/O, Let's Go - Advantech ADAM-6051: https://how-to-dismantle-a-peakboard-box.com/I-O-Lets-Go-Advantech-ADAM-6051.html
+- 2026-05-04 — OPC UA complex data types with arrays and nested objects: https://how-to-dismantle-a-peakboard-box.com/opc-ua/opc-ua-complex-data-types/
 - 2026-04-26 — Sound the Alarm - How to Send Peakboard Alerts to SIGNL4: https://how-to-dismantle-a-peakboard-box.com/Sound-the-Alarm-How-to-Send-Peakboard-Alerts-to-SIGNL4.html
 - 2026-04-19 — Side-by-Side - Making Peakboard BYOD Play Nice among other Windows Apps: https://how-to-dismantle-a-peakboard-box.com/Side-by-Side-Making-Peakboard-BYOD-Play-Nice-among-other-Windows-Apps.html
 - 2026-04-12 — Master of the Dataverse - How to connect your Peakboard App to the Microsoft Power Platform: https://how-to-dismantle-a-peakboard-box.com/Master-of-the-Dataverse-How-to-connect-your-Peakboard-App-to-the-Microsoft-Power-Platform.html
-- 2026-04-04 — Advanced OPC UA - Function Calls in Peakboard: https://how-to-dismantle-a-peakboard-box.com/Advanced-OPC-UA-Function-Calls-in-Peakboard.html
-- 2026-03-27 — The Eyes-On Interface - A Deep Dive into Peakboard Camera Integration: https://how-to-dismantle-a-peakboard-box.com/hardware/cameras/camera-integration/
+- 2026-04-04 — OPC UA methods and how to call them from Peakboard: https://how-to-dismantle-a-peakboard-box.com/opc-ua/opc-ua-methods/
+- 2026-03-27 — The Eyes-On Interface - A Deep Dive into Peakboard Camera Integration: https://how-to-dismantle-a-peakboard-box.com/The-Eyes-On-Interface-A-Deep-Dive-into-Peakboard-Camera-Integration.html
 - 2026-03-19 — Infinite Precision - Engineering High-End UI with Parameterized Data Flows and Nested Styled Lists: https://how-to-dismantle-a-peakboard-box.com/Infinite-Precision-Engineering-High-End-UI-with-Parameterized-Data-Flows-and-Nested-Styled-Lists.html
 - 2026-03-11 — From UI to PNG - The Technical Guide to Peakboard Screenshot Automation: https://how-to-dismantle-a-peakboard-box.com/From-UI-to-PNG-The-Technical-Guide-to-Peakboard-Screenshot-Automation.html
-- 2026-03-03 — Peakboard Pocket Edition - Turning a Rugged Handheld SCORPION 6X V2 into a Mobile Mission Control: https://how-to-dismantle-a-peakboard-box.com/hardware/scorpion-6x-handheld/
+- 2026-03-03 — Peakboard Pocket Edition - Turning a Rugged Handheld SCORPION 6X V2 into a Mobile Mission Control: https://how-to-dismantle-a-peakboard-box.com/Peakboard-Pocket-Edition-Turning-a-Rugged-Handheld-SCORPION-6X-V2-into-a-Mobile-Mission-Control.html
 - 2026-02-22 — Life, the Universe, and Low-Code - Unpacking Peakboard 4.2: https://how-to-dismantle-a-peakboard-box.com/Life-the-Universe-and-Low-Code-Unpacking-Peakboard-4.2.html
 - 2026-02-15 — Plug-in, Baby - The Ultimate Guide to Building Your Own Peakboard Extensions - Event-triggered data sources: https://how-to-dismantle-a-peakboard-box.com/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Event-triggered-data-sources.html
 - 2026-02-07 — The Log Files Strike Back – A Nerd’s Guide to Peakboard Debugging: https://how-to-dismantle-a-peakboard-box.com/The-Log-Files-Strike-Back-A-Nerds-Guide-to-Peakboard-Debugging.html
-- 2026-01-30 — The 'Weigh' Forward - Connecting CAS PDN Scales to Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/cas-pdn/
+- 2026-01-30 — The 'Weigh' Forward - Connecting CAS PDN Scales to Peakboard: https://how-to-dismantle-a-peakboard-box.com/The-Weigh-Forward-Connecting-CAS-PDN-Scales-to-Peakboard.html
 - 2026-01-22 — Draw, Sign, Approve – A New Interactive Drawing Area for Peakboard: https://how-to-dismantle-a-peakboard-box.com/Draw-Sign-Approve-A-New-Interactive-Drawing-Area-for-Peakboard.html
 - 2026-01-14 — Plug-in, Baby - The Ultimate Guide to Building Your Own Peakboard Extensions - Fun with Functions: https://how-to-dismantle-a-peakboard-box.com/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html
 - 2026-01-05 — Stream Dream - Bringing Azure Event Hub Data to Life in Peakboard: https://how-to-dismantle-a-peakboard-box.com/Stream-Dream-Bringing-Azure-Event-Hub-Data-to-Life-in-Peakboard.html
 - 2025-12-20 — It's Christmas - time to look back: https://how-to-dismantle-a-peakboard-box.com/Its-Christmas-time-to-look-back.html
-- 2025-12-13 — Peakboard Meets BACnet – Your First Steps in Building Automation: https://how-to-dismantle-a-peakboard-box.com/hardware/bacnet/
+- 2025-12-13 — Peakboard Meets BACnet – Your First Steps in Building Automation: https://how-to-dismantle-a-peakboard-box.com/Peakboard-Meets-BACnet-Your-First-Steps-into-Building-Automation.html
 - 2025-12-05 — Plug-in, Baby - The ultimate guide to build your own Peakboard extensions - Parameters and User Input: https://how-to-dismantle-a-peakboard-box.com/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html
 - 2025-11-27 — From Folder to Fame – How Hub Files Became a Dynamic Bulletin Board: https://how-to-dismantle-a-peakboard-box.com/From-Folder-to-Fame-How-Hub-Files-Became-a-Dynamic-Infoboard.html
 - 2025-11-19 — Snow Business Like Data Business - Peakboard Meets Snowflake: https://how-to-dismantle-a-peakboard-box.com/Snow-Business-Like-Data-Business-Peakboard-Meets-Snowflake.html
@@ -175,49 +175,49 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2025-06-07 — Custom SAP function modules executed with integration flows: https://how-to-dismantle-a-peakboard-box.com/sap/custom-function-modules/
 - 2025-05-28 — All Aboard the API Express - Peakboard Meets Deutsche Bahn: https://how-to-dismantle-a-peakboard-box.com/All-Aboard-the-API-Express-Peakboard-Meets-Deutsche-Bahn.html
 - 2025-05-19 — Rain or Shine - Visualizing Weather Data with openweathermap.org and Peakboard: https://how-to-dismantle-a-peakboard-box.com/Rain-or-Shine-Visualizing-Weather-Data-with-openweathermap.org-and-Peakboard.html
-- 2025-05-12 — Print Charming - How ZPL Turns Your Bixolon XD5-40 printer into a Label Wizard: https://how-to-dismantle-a-peakboard-box.com/hardware/printing/bixolon-xd5-40-zpl/
+- 2025-05-12 — Print Charming - How ZPL Turns Your Bixolon XD5-40 printer into a Label Wizard: https://how-to-dismantle-a-peakboard-box.com/Print-Charming-How-ZPL-Turns-Your-Bixolon-XD5-40-into-a-Label-Wizard.html
 - 2025-05-04 — SAP HANA ODBC connection set up for Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-hana-odbc/
 - 2025-04-26 — SAP Integration Suite connected to the Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/sap/sap-integration-suite/
 - 2025-04-18 — Peak-a-Boo! Revealing Peakboard Hub List Data in your Power BI Dashboards: https://how-to-dismantle-a-peakboard-box.com/Peak-a-Boo-Revealing-Peakboard-Hub-List-Data-in-your-Power-BI-Dashboards.html
 - 2025-04-10 — PowerShell and Remote Desktop Connection - How to really dismantle a Peakboard box: https://how-to-dismantle-a-peakboard-box.com/PowerShell-and-Remote-Desktop-How-to-really-dismantle-a-Peakboard-box.html
 - 2025-04-01 — Peakboard Meets Shelly - Building a Smart Dashboard for Tracking Temperature and Humidity: https://how-to-dismantle-a-peakboard-box.com/mqtt/shelly-mqtt/
 - 2025-03-25 — SharePoint Lists in Beast Mode – Powered by Peakboard: https://how-to-dismantle-a-peakboard-box.com/SharePoint-Lists-in-Beast-Mode-Powered-by-Peakboard.html
-- 2025-03-17 — The Art of Printing - Mastering Bixolon SRP-Q300 Series receipt printer with with enhanced ESC/POS commands and tables: https://how-to-dismantle-a-peakboard-box.com/hardware/printing/bixolon-srp-q300-esc-pos/
+- 2025-03-17 — The Art of Printing - Mastering Bixolon SRP-Q300 Series receipt printer with with enhanced ESC/POS commands and tables: https://how-to-dismantle-a-peakboard-box.com/The-Art-of-Printing-Mastering-Bixolon-SRP-Q300-Series-label-printer-with-with-enhanced-ESCPOS-commands-and-tables.html
 - 2025-03-09 — Cracking the code - Part III - Reading and writing lists with Peakboard Hub API: https://how-to-dismantle-a-peakboard-box.com/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html
-- 2025-03-01 — Lights On - A Step-by-Step Guide to Designing a Pick-by-Light System with Captron and Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/pick-by-light/
+- 2025-03-01 — Lights On - A Step-by-Step Guide to Designing a Pick-by-Light System with Captron and Peakboard: https://how-to-dismantle-a-peakboard-box.com/Lights-On-A-Step-by-Step-Guide-to-Designing-a-Pick-by-Light-System-with-Captron-and-Peakboard.html
 - 2025-02-21 — MQTT broker explained and how to run one on a Peakboard Box: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-broker/
 - 2025-02-13 — Elevate Your Workflow - Building a Next-Gen Continuous Improvement Board with Office 365 To Do: https://how-to-dismantle-a-peakboard-box.com/Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
 - 2025-02-04 — Cloud to Factory - Building an Azure Logic App to Access Peakboard Boxes with Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/From-Cloud-to-Factory-Building-an-Azure-Logic-App-to-Access-Peakboard-Boxes-via-the-Peakboard-Hub.html
-- 2025-01-28 — The Art of Printing - Getting started with label printing on Seiko SLP720RT: https://how-to-dismantle-a-peakboard-box.com/hardware/printing/seiko-slp720rt/
+- 2025-01-28 — The Art of Printing - Getting started with label printing on Seiko SLP720RT: https://how-to-dismantle-a-peakboard-box.com/The-Art-of-Printing-Getting-started-with-label-printing-on-Seiko-SLP720RT.html
 - 2025-01-19 — Sssslithering Through APIs - Python Unleashed for Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/Sssslithering-Through-APIs-Python-Unleashed-for-Peakboard-Hub.html
 - 2025-01-12 — Getting started with the new Office 365 Data Sources: https://how-to-dismantle-a-peakboard-box.com/Getting-started-with-the-new-Office-365-Data-Sources.html
 - 2025-01-03 — Cracking the code - Part II - Calling functions remotely by using Peakboard Hub API: https://how-to-dismantle-a-peakboard-box.com/Cracking-the-code-Part-II-Calling-functions-remotely.html
 - 2024-12-19 — Iterating Through 2024 - The Year in Debug Mode: https://how-to-dismantle-a-peakboard-box.com/Iterating-Through-2024-The-Year-in-Debug-Mode.html
-- 2024-12-11 — Cam like a Bosch - Part II - Integrate Cam Images and Streams into Peakboard Applications: https://how-to-dismantle-a-peakboard-box.com/hardware/cameras/camera-image-rtsp-stream/
+- 2024-12-11 — Cam like a Bosch - Part II - Integrate Cam Images and Streams into Peakboard Applications: https://how-to-dismantle-a-peakboard-box.com/Cam-like-a-Bosch-Part-II-Integrate-Cam-Images-and-Streams-into-Peakboard-Applications.html
 - 2024-12-03 — RFC_READ_TEXT explained with production order texts in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/rfc-read-text/
-- 2024-11-25 — I/O, Let's Go - Going crazy for Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D: https://how-to-dismantle-a-peakboard-box.com/hardware/io-modules/pepperl-fuchs-io-link-master/
+- 2024-11-25 — I/O, Let's Go - Going crazy for Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D: https://how-to-dismantle-a-peakboard-box.com/I-O-Lets-Go-Going-crazy-for-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html
 - 2024-11-17 — Cracking the code - Part I - Getting started with Peakboard Hub API: https://how-to-dismantle-a-peakboard-box.com/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
-- 2024-11-09 — Cam like a Bosch - Part I - Integrate Bosch security cam AI features with Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/cameras/bosch-camera-ai/
-- 2024-11-02 — Pimp my GETT - How to integrate the GETT BlackLine Smart Panel PC with Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/gett-blackline-panel-pc/
-- 2024-10-25 — Barcode Bliss - Part III - Bringing ProGlove and SAP together - Transfer Order Use Case: https://how-to-dismantle-a-peakboard-box.com/hardware/proglove/sap-transfer-order/
-- 2024-10-17 — I/O, Let's go - Understanding the Advantech WISE-4012 module and use Peakboard to do some magic with it: https://how-to-dismantle-a-peakboard-box.com/hardware/io-modules/advantech-wise-4012/
+- 2024-11-09 — Cam like a Bosch - Part I - Integrate Bosch security cam AI features with Peakboard: https://how-to-dismantle-a-peakboard-box.com/Cam-like-a-Bosch-Part-I-Integrate-Bosch-security-cam-AI-features-with-Peakboard.html
+- 2024-11-02 — Pimp my GETT - How to integrate the GETT BlackLine Smart Panel PC with Peakboard: https://how-to-dismantle-a-peakboard-box.com/Pimp-my-GETT-How-to-integrate-the-GETT-Blackline-Smart-Panel-PC-with-Peakboard.html
+- 2024-10-25 — Barcode Bliss - Part III - Bringing ProGlove and SAP together - Transfer Order Use Case: https://how-to-dismantle-a-peakboard-box.com/Barcode-Bliss-Part-III-Bringing-ProGlove-and-SAP-together-Transfer-Order-Use-Case.html
+- 2024-10-17 — I/O, Let's go - Understanding the Advantech WISE-4012 module and use Peakboard to do some magic with it: https://how-to-dismantle-a-peakboard-box.com/I-O-Lets-go-Understanding-the-Advantech-WISE-4012-module-and-use-Peakboard-to-do-some-magic-with-it.html
 - 2024-10-08 — Woutex e-ink displays with SAP data from Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/woutex/
 - 2024-10-01 — The Ultimate Guide to Building an Enterprise Template for Peakboard Applications: https://how-to-dismantle-a-peakboard-box.com/The-Ultimate-Guide-to-build-Enterprise-Templates-for-Peakboard-applications.html
 - 2024-09-23 — Enhancing Lean Management - Automated Safety Cross Integration via SAP and Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/safety-cross/
-- 2024-09-15 — I/O, Let's go - The hitchhiker's guide to I/O devices: https://how-to-dismantle-a-peakboard-box.com/hardware/io-modules/io-devices-guide/
+- 2024-09-15 — I/O, Let's go - The hitchhiker's guide to I/O devices: https://how-to-dismantle-a-peakboard-box.com/I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html
 - 2024-09-07 — The Great Data Tango - Mastering PowerBI and Peakboard Integration with Filters: https://how-to-dismantle-a-peakboard-box.com/The-Great-Data-Tango-Mastering-PowerBI-and-Peakboard-Integration-with-Filter.html
-- 2024-08-30 — Barcode Bliss - Part II - Sending Feedback to ProGlove Scanners: https://how-to-dismantle-a-peakboard-box.com/hardware/proglove/scanner-feedback/
-- 2024-08-22 — I/O, Let's Go - Unleashing the ICP DAS U-7500 series for cool I/O action with OPC UA: https://how-to-dismantle-a-peakboard-box.com/hardware/io-modules/icp-das-u-7500/
-- 2024-08-14 — Barcode Bliss - Part I - Integrating ProGlove Scanners with Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/proglove/scanner-integration/
-- 2024-08-06 — I/O, Let's Go - Unleashing the ICP DAS ET-2254 with MQTT and Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/io-modules/icp-das-et-2254/
-- 2024-07-28 — When Boards Meet Wheels - Part II - Navigate wheel.me robots with Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/robots/wheel-me-navigation/
+- 2024-08-30 — Barcode Bliss - Part II - Sending Feedback to ProGlove Scanners: https://how-to-dismantle-a-peakboard-box.com/Barcode-Bliss-Part-II-Sending-Feedback-to-ProGlove-Scanners.html
+- 2024-08-22 — I/O, Let's Go - Unleashing the ICP DAS U-7500 series for cool I/O action with OPC UA: https://how-to-dismantle-a-peakboard-box.com/I-O-Lets-Go-Unleashing-the-ICP-DAS-U-7500-series-for-cool-I-O-action-with-OPC-UA.html
+- 2024-08-14 — Barcode Bliss - Part I - Integrating ProGlove Scanners with Peakboard: https://how-to-dismantle-a-peakboard-box.com/Barcode-Bliss-Part-I-Integrating-ProGlove-Scanners-with-Peakboard.html
+- 2024-08-06 — I/O, Let's Go - Unleashing the ICP DAS ET-2254 with MQTT and Peakboard: https://how-to-dismantle-a-peakboard-box.com/I-O-Lets-Go-Unleashing-the-ICP-DAS-ET-2254-with-MQTT-and-Peakboard.html
+- 2024-07-28 — When Boards Meet Wheels - Part II - Navigate wheel.me robots with Peakboard: https://how-to-dismantle-a-peakboard-box.com/When-Boards-Meet-Wheels-Part-II-Navigate-wheel.me-robots-with-Peaboard.html
 - 2024-07-21 — SAP use cases on the shop floor with Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/use-cases/
 - 2024-07-13 — Brick by Brick - Writing data back to Databricks from a Peakboard application: https://how-to-dismantle-a-peakboard-box.com/Brick-by-Brick-Writing-data-back-to-Databricks-from-a-Peakboard-application.html
-- 2024-07-05 — When Boards Meet Wheels - Part I - How to connect Peakboard and wheel.me robots: https://how-to-dismantle-a-peakboard-box.com/hardware/robots/wheel-me/
-- 2024-06-26 — Beckhoff on my mind - Part 2 - Writing back to TwinCAT PLCs: https://how-to-dismantle-a-peakboard-box.com/hardware/twincat/write-back/
+- 2024-07-05 — When Boards Meet Wheels - Part I - How to connect Peakboard and wheel.me robots: https://how-to-dismantle-a-peakboard-box.com/When-Boards-Meet-Wheels-Part-I-How-to-connect-Peakboard-and-wheel.me-robots.html
+- 2024-06-26 — Beckhoff on my mind - Part 2 - Writing back to TwinCAT PLCs: https://how-to-dismantle-a-peakboard-box.com/Beckhoff-on-my-mind-Part-2-Writing-back-to-Twincat-PLCs.html
 - 2024-06-18 — Brick by Brick - Connecting Databricks and Peakboard: https://how-to-dismantle-a-peakboard-box.com/Brick-by-Brick-Connecting-Databricks-and-Peakboard.html
 - 2024-06-11 — Lua try catch with pcall and error handling in Peakboard - Catch Me If You Can: https://how-to-dismantle-a-peakboard-box.com/Catch-Me-If-You-Can-The-ultimate-Guide-on-how-to-handle-Exceptions-in-LUA.html
-- 2024-06-03 — Beckhoff on my mind - Part 1 - Connecting TwinCAT PLCs: https://how-to-dismantle-a-peakboard-box.com/hardware/twincat/connection/
+- 2024-06-03 — Beckhoff on my mind - Part 1 - Connecting TwinCAT PLCs: https://how-to-dismantle-a-peakboard-box.com/Beckhoff-on-my-mind-Part-1-Connecting-Twincat-PLCs.html
 - 2024-05-28 — Unlocking Microsoft's Dataverse with Peakboard: https://how-to-dismantle-a-peakboard-box.com/Unlocking-Microsofts-Dataverse-with-Peakboard.html
 - 2024-05-18 — SAP OData explained and used as a data source in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-odata/
 - 2024-05-09 — Data Deep Dive - Techniques for Mastering Complex JSON and understand that Global Warming is real: https://how-to-dismantle-a-peakboard-box.com/Data-Deep-Dive-Techniques-for-Mastering-Complex-JSON-and-understand-that-Global-Warming-is-real.html
@@ -231,7 +231,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2024-03-07 — Taming JSON - How to use JPath in Peakboard scripts: https://how-to-dismantle-a-peakboard-box.com/Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html
 - 2024-02-29 — BAPI_PRODORD_GET_DETAIL explained with an example in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/bapi-prodord-get-detail/
 - 2024-02-21 — Mastering dynamic file loading - How to load CSV files without knowing their names: https://how-to-dismantle-a-peakboard-box.com/Mastering-dynamic-file-loading-How-to-load-CSV-files-without-knowing-their-name.html
-- 2024-02-13 — Dismantle the smart.click Button - How to build an order and alert system with a narrowband IoT button: https://how-to-dismantle-a-peakboard-box.com/hardware/smart-click-button/
+- 2024-02-13 — Dismantle the smart.click Button - How to build an order and alert system with a narrowband IoT button: https://how-to-dismantle-a-peakboard-box.com/Dismantle-the-smart.click-button-How-to-build-an-order-and-alert-system-with-a-narrowband-IoT-button.html
 - 2024-02-04 — Mastering the Merge - A Guide to Seamless Tableau Integration in Peakboard Applications: https://how-to-dismantle-a-peakboard-box.com/Mastering-the-Merge-A-Guide-to-Seamless-Tableau-Integration-in-Peakboard-Applications.html
 - 2024-01-28 — SAP production order confirmation terminal built with Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/production-order-confirmation/
 - 2024-01-20 — Reading and writing Sharepoint lists with Graph extension: https://how-to-dismantle-a-peakboard-box.com/Reading-and-writing-Sharepoint-lists-with-Graph-extension.html
@@ -252,15 +252,14 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2023-09-12 — Understanding locks when using SQL Server to store fast changing machine or sensor data: https://how-to-dismantle-a-peakboard-box.com/Understanding-locks-when-using-SQL-Server-to-store-fast-changing-machine-or-sensor-data.html
 - 2023-09-05 — Peakboard Hub Online - An introduction for complete beginners: https://how-to-dismantle-a-peakboard-box.com/Peakboard-Hub-Online-An-introduction-for-complete-beginners.html
 - 2023-08-29 — Using Matomo's Reporting API with XML processing: https://how-to-dismantle-a-peakboard-box.com/Dismantle-Matomo-Reporting-API-with-XML-processing.html
-- 2023-08-21 — Farm like a boss - Monitoring soil humidity with the new Peakboard Edge 2 box: https://how-to-dismantle-a-peakboard-box.com/hardware/peakboard-edge-soil-humidity/
+- 2023-08-21 — Farm like a boss - Monitoring soil humidity with the new Peakboard Edge 2 box: https://how-to-dismantle-a-peakboard-box.com/Farm-like-a-boss-monitoring-soil-humidity-with-the-new-Peakboard-Edge-2-box.html
 - 2023-08-12 — Dismantle O365 group calendars with MS Graph API: https://how-to-dismantle-a-peakboard-box.com/Dismantle-O365-group-calendars-with-MS-Graph.html
-- 2023-08-02 — How to measure the heartbeat of a fridge - Best practice for handling continuous sensor data: https://how-to-dismantle-a-peakboard-box.com/hardware/shelly/power-consumption/
+- 2023-08-02 — How to measure the heartbeat of a fridge - Best practice for handling continuous sensor data: https://how-to-dismantle-a-peakboard-box.com/How-to-measure-the-heartbeat-of-a-fridge-Best-Practice-for-handling-continious-sensors-data.html
 - 2023-07-21 — MS Graph API - Show user's online status by getting it with a POST call: https://how-to-dismantle-a-peakboard-box.com/MS-Graph-API-Show-User-Online-status-by-using-POST-call-to-get-data.html
 - 2023-07-11 — Send Teams messages with the Graph API from Peakboard: https://how-to-dismantle-a-peakboard-box.com/MS-Graph-Send-messages-to-Teams-group.html
 - 2023-07-02 — MS Graph API - Use reports to show company email usage statistics: https://how-to-dismantle-a-peakboard-box.com/MS-Graph-API-Use-Report-to-show-companys-email-usage-statistics.html
 - 2023-06-23 — RFC function module built for use in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/rfc-function-module/
 - 2023-06-09 — MS Graph API - Understand the basics and get started: https://how-to-dismantle-a-peakboard-box.com/MS-Graph-API-Understand-the-basis-and-get-started.html
-- 2023-06-01 — OPC UA Basics - Calling functions in OPC UA to turn the AC on and off: https://how-to-dismantle-a-peakboard-box.com/OPC-UA-Basics-Calling-functions-in-OPC-UA-and-switch-the-AC-off.html
 - 2023-05-23 — How to handle historian machine state data in SQL queries and turn it into useful information with the LEAD command: https://how-to-dismantle-a-peakboard-box.com/How-to-handle-historian-machine-state-data-in-SQL-queries-and-turn-it-into-useful-information-with-LEAD-command.html
 - 2023-05-15 — OPC UA Basics - Getting started with a public OPC UA server: https://how-to-dismantle-a-peakboard-box.com/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html
 - 2023-05-08 — Use Conditional Formatting with icons for machine states - no scripts, no code: https://how-to-dismantle-a-peakboard-box.com/Use-Conditional-Formatting-with-icons-for-machine-states-no-script-no-code.html
@@ -272,7 +271,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2023-03-01 — Easy as Pi - Turning a Raspberry Pi into a Thin Client for Peakboard LINK: https://how-to-dismantle-a-peakboard-box.com/Easy-as-Pi-Turning-a-Raspberry-Pi-into-a-Thin-Client-for-Peakboard-LINK.html
 - 2023-02-28 — Folders All the Way Down - Building a Safety Instruction Browser with the Hierarchy Control: https://how-to-dismantle-a-peakboard-box.com/Folders-All-the-Way-Down-Building-a-Safety-Instruction-Browser-with-the-Hierarchy-Control.html
 - 2023-02-27 — MQTT button with the Shelly Button1 and Peakboard: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-button/
-- 2023-02-09 — Fun with Shelly Plug S - Switching Power on and off: https://how-to-dismantle-a-peakboard-box.com/hardware/shelly/plug-s/
+- 2023-02-09 — Fun with Shelly Plug S - Switching Power on and off: https://how-to-dismantle-a-peakboard-box.com/Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html
 - 2023-01-28 — How to manage and organise team access for Peakboard boxes in large organisations: https://how-to-dismantle-a-peakboard-box.com/How-to-manage-and-organise-team-access-for-Peakboard-boxes-in-large-organisations.html
 - 2023-01-19 — SAP Query explained and used in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-query/
 - 2023-01-10 — SAP MDX queries on SAP BW with Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-mdx/
