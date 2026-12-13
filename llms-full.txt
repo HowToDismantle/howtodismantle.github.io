@@ -180,12 +180,12 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2025-04-26 — SAP Integration Suite connected to the Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/sap/sap-integration-suite/
 - 2025-04-18 — Peak-a-Boo! Revealing Peakboard Hub List Data in your Power BI Dashboards: https://how-to-dismantle-a-peakboard-box.com/Peak-a-Boo-Revealing-Peakboard-Hub-List-Data-in-your-Power-BI-Dashboards.html
 - 2025-04-10 — PowerShell and Remote Desktop Connection - How to really dismantle a Peakboard box: https://how-to-dismantle-a-peakboard-box.com/PowerShell-and-Remote-Desktop-How-to-really-dismantle-a-Peakboard-box.html
-- 2025-04-01 — Peakboard Meets Shelly - Building a Smart Dashboard for Tracking Temperature and Humidity: https://how-to-dismantle-a-peakboard-box.com/mqtt/shelly-mqtt/
+- 2025-04-01 — Peakboard Meets Shelly - Building a Smart Dashboard for Tracking Temperature and Humidity: https://how-to-dismantle-a-peakboard-box.com/Peakboard-Meets-Shelly-Building-a-Smart-Dashboard-for-Tracking-Temperature-and-Humidity.html
 - 2025-03-25 — SharePoint Lists in Beast Mode – Powered by Peakboard: https://how-to-dismantle-a-peakboard-box.com/SharePoint-Lists-in-Beast-Mode-Powered-by-Peakboard.html
 - 2025-03-17 — The Art of Printing - Mastering Bixolon SRP-Q300 Series receipt printer with with enhanced ESC/POS commands and tables: https://how-to-dismantle-a-peakboard-box.com/The-Art-of-Printing-Mastering-Bixolon-SRP-Q300-Series-label-printer-with-with-enhanced-ESCPOS-commands-and-tables.html
 - 2025-03-09 — Cracking the code - Part III - Reading and writing lists with Peakboard Hub API: https://how-to-dismantle-a-peakboard-box.com/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html
 - 2025-03-01 — Lights On - A Step-by-Step Guide to Designing a Pick-by-Light System with Captron and Peakboard: https://how-to-dismantle-a-peakboard-box.com/Lights-On-A-Step-by-Step-Guide-to-Designing-a-Pick-by-Light-System-with-Captron-and-Peakboard.html
-- 2025-02-21 — DIY Guide - Transform Your Peakboard Box into an MQTT Server: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-broker/
+- 2025-02-21 — DIY Guide - Transform Your Peakboard Box into an MQTT Server: https://how-to-dismantle-a-peakboard-box.com/DIY-Guide-Transform-Your-Peakboard-Box-into-an-MQTT-Server.html
 - 2025-02-13 — Elevate Your Workflow - Building a Next-Gen Continuous Improvement Board with Office 365 To Do: https://how-to-dismantle-a-peakboard-box.com/Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
 - 2025-02-04 — Cloud to Factory - Building an Azure Logic App to Access Peakboard Boxes with Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/From-Cloud-to-Factory-Building-an-Azure-Logic-App-to-Access-Peakboard-Boxes-via-the-Peakboard-Hub.html
 - 2025-01-28 — The Art of Printing - Getting started with label printing on Seiko SLP720RT: https://how-to-dismantle-a-peakboard-box.com/The-Art-of-Printing-Getting-started-with-label-printing-on-Seiko-SLP720RT.html
@@ -222,7 +222,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2024-05-18 — SAP OData explained and used as a data source in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-odata/
 - 2024-05-09 — Data Deep Dive - Techniques for Mastering Complex JSON and understand that Global Warming is real: https://how-to-dismantle-a-peakboard-box.com/Data-Deep-Dive-Techniques-for-Mastering-Complex-JSON-and-understand-that-Global-Warming-is-real.html
 - 2024-05-01 — Nested RFC parameters handled in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/nested-rfc-parameters/
-- 2024-04-24 — Modbus Madness - How to address a Modbus RTU sensor from scratch: https://how-to-dismantle-a-peakboard-box.com/Modbus-Madness-How-to-address-a-modbus-RTU-sensor-from-scratch.html
+- 2024-04-24 — Modbus RTU explained by reading a sensor from scratch: https://how-to-dismantle-a-peakboard-box.com/modbus/modbus-rtu/
 - 2024-04-15 — SAP exception handling in Lua scripts: https://how-to-dismantle-a-peakboard-box.com/sap/exception-handling-lua/
 - 2024-04-07 — Integrating Node-RED and Peakboard - Part II - Sending Alerts to a Peakboard application: https://how-to-dismantle-a-peakboard-box.com/Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html
 - 2024-03-31 — SAP calls from Lua scripts in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/lua-scripting/
@@ -267,11 +267,11 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2023-05-01 — Store machine states in SQL Server and build a data historian (best practice): https://how-to-dismantle-a-peakboard-box.com/Best-Practice-Store-machine-states-in-SQL-Server-and-build-data-historian.html
 - 2023-04-24 — Best Practice - Use Power BI for integrating maps: https://how-to-dismantle-a-peakboard-box.com/best-practice-powerbi-for-map-integration.html
 - 2023-04-10 — Dismantle Number Value Formatting: https://how-to-dismantle-a-peakboard-box.com/Dismantle-Number-Value-Formatting.html
-- 2023-03-27 — Fun with n8n.io - Catch a Zendesk ticket and use complex MQTT to process it in Peakboard: https://how-to-dismantle-a-peakboard-box.com/mqtt/n8n-mqtt/
+- 2023-03-27 — Fun with n8n.io - Catch a Zendesk ticket and use complex MQTT to process it in Peakboard: https://how-to-dismantle-a-peakboard-box.com/Fun-with-n8n.io-Catch-a-Zendesk-ticket-and-use-complex-MQTT-to-process-in-Peakboard.html
 - 2023-03-13 — Load dynamic images and build your own weather widget with weatherapi.com: https://how-to-dismantle-a-peakboard-box.com/Load-dynamic-images-and-build-your-own-weather-widget-with-weatherapi.com.html
 - 2023-03-01 — Easy as Pi - Turning a Raspberry Pi into a Thin Client for Peakboard LINK: https://how-to-dismantle-a-peakboard-box.com/Easy-as-Pi-Turning-a-Raspberry-Pi-into-a-Thin-Client-for-Peakboard-LINK.html
 - 2023-02-28 — Folders All the Way Down - Building a Safety Instruction Browser with the Hierarchy Control: https://how-to-dismantle-a-peakboard-box.com/Folders-All-the-Way-Down-Building-a-Safety-Instruction-Browser-with-the-Hierarchy-Control.html
-- 2023-02-27 — Building an emergency button with Shelly Button1 and MQTT: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-button/
+- 2023-02-27 — Building an emergency button with Shelly Button1 and MQTT: https://how-to-dismantle-a-peakboard-box.com/Building-an-emergency-button-with-Shelly-Button1-and-MQTT.html
 - 2023-02-09 — Fun with Shelly Plug S - Switching Power on and off: https://how-to-dismantle-a-peakboard-box.com/Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html
 - 2023-01-28 — How to manage and organise team access for Peakboard boxes in large organisations: https://how-to-dismantle-a-peakboard-box.com/How-to-manage-and-organise-team-access-for-Peakboard-boxes-in-large-organisations.html
 - 2023-01-19 — SAP Query explained and used in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-query/
