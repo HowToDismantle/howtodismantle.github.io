@@ -19,7 +19,7 @@ def fm_split(text):
 
 moves = []  # (old_en, new_en, en_file, old_de, new_de, de_file)
 for r in en_rows:
-    old_en, new_en = r[6], r[5].replace(BASE, "")
+    old_en, new_en = r[6].splitlines()[0].strip(), r[5].replace(BASE, "")  # extra old addresses: merged articles, handled by hand
     key = r[9] or r[5].rstrip("/").rsplit("/",1)[-1]
     if args and (key not in args): continue
     en_file = next(p for p in (repo / "_posts").glob("*.md") if "/" + p.stem[11:] + ".html" == old_en)

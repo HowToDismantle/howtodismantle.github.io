@@ -17,3 +17,6 @@ modbus:
 mqtt:
   en: /mqtt/
   de: /de/mqtt/
+opcua:
+  en: /opc-ua/
+  de: /de/opc-ua/

@@ -88,6 +88,6 @@ In kleinen Szenarien kann eine Peakboard Box mit der Erweiterung MQTT Server auc
 
 ## MQTT im Vergleich mit Modbus und OPC UA
 
-[Modbus](/de/modbus/) ist ein einfaches Frage-Antwort-Protokoll: Der Client fragt ein Gerät nach nummerierten Registern, und die Werte tragen weder Namen noch Einheiten. [OPC UA](/de/category/opcua.html) bietet ein durchsuchbares Informationsmodell mit Datentypen, Methoden und Sicherheit, braucht aber auf beiden Seiten mehr Ressourcen. MQTT transportiert nur Nachrichten und überlässt ihre Bedeutung dem Inhalt. Damit ist es das schlankeste der drei Protokolle und der einfachste Weg, viele Geräte zusammenzubringen. In der Praxis werden die Protokolle kombiniert: Ein Gateway liest Modbus oder OPC UA und veröffentlicht die Werte auf einem MQTT-Broker.
+[Modbus](/de/modbus/) ist ein einfaches Frage-Antwort-Protokoll: Der Client fragt ein Gerät nach nummerierten Registern, und die Werte tragen weder Namen noch Einheiten. [OPC UA](/de/opc-ua/) bietet ein durchsuchbares Informationsmodell mit Datentypen, Methoden und Sicherheit, braucht aber auf beiden Seiten mehr Ressourcen. MQTT transportiert nur Nachrichten und überlässt ihre Bedeutung dem Inhalt. Damit ist es das schlankeste der drei Protokolle und der einfachste Weg, viele Geräte zusammenzubringen. In der Praxis werden die Protokolle kombiniert: Ein Gateway liest Modbus oder OPC UA und veröffentlicht die Werte auf einem MQTT-Broker.
 
 Mehr zur MQTT-Anbindung in Peakboard steht auf der [MQTT-Seite von Peakboard](https://www.peakboard.com/datenanbindung/mqtt).

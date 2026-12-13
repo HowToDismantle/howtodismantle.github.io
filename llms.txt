@@ -75,7 +75,7 @@ Thematic groupings of related posts:
 - MQTT: https://how-to-dismantle-a-peakboard-box.com/mqtt/
 - MS Graph: https://how-to-dismantle-a-peakboard-box.com/category/msgraph.html
 - Office 365: https://how-to-dismantle-a-peakboard-box.com/category/office365.html
-- OPC UA: https://how-to-dismantle-a-peakboard-box.com/category/opcua.html
+- OPC UA: https://how-to-dismantle-a-peakboard-box.com/opc-ua/
 - Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/category/peakboardhub.html
 - Peakboard Hub API: https://how-to-dismantle-a-peakboard-box.com/category/peakboardhubapi.html
 - Printing: https://how-to-dismantle-a-peakboard-box.com/category/printing.html

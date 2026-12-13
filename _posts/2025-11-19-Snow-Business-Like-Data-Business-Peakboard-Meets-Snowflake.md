@@ -59,7 +59,7 @@ following columns:
 
 This app idea is based on an OPC UA article we did two years ago, about [how to
 connect to an A/C via OPC
-UA](https://how-to-dismantle-a-peakboard-box.com/OPC-UA-Basics-Calling-functions-in-OPC-UA-and-switch-the-AC-off.html).
+UA](/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html).
 
 For production workloads, you would typically create the table through an
 automated deployment script, apply proper clustering keys, and enable time

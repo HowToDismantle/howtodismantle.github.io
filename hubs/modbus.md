@@ -80,6 +80,6 @@ Many I/O modules offer Modbus TCP next to MQTT or OPC UA. Our [overview of I/O d
 
 ## Modbus compared with OPC UA and MQTT
 
-Modbus transports numbers in numbered registers and nothing else. Which register holds which value, in which unit and with which scaling, is written only in the device manual. [OPC UA](/category/opcua.html) describes data with names, types and structures and brings security built in, and [MQTT](/mqtt/) distributes messages through a broker to any number of subscribers. For a single meter or sensor, Modbus is often the fastest way to the data; for larger plants, the three protocols frequently work side by side.
+Modbus transports numbers in numbered registers and nothing else. Which register holds which value, in which unit and with which scaling, is written only in the device manual. [OPC UA](/opc-ua/) describes data with names, types and structures and brings security built in, and [MQTT](/mqtt/) distributes messages through a broker to any number of subscribers. For a single meter or sensor, Modbus is often the fastest way to the data; for larger plants, the three protocols frequently work side by side.
 
 More on the Modbus connection in Peakboard is available on the [Peakboard page for Modbus](https://www.peakboard.com/en/data-connection/modbus).

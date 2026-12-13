@@ -1,25 +1,37 @@
 ---
-title: OPC UA für Fortgeschrittene - Funktionsaufrufe in Peakboard
+title: "OPC-UA-Methoden aus Peakboard aufrufen"
+description: "OPC-UA-Methoden sind Funktionen auf einem OPC-UA-Server. Wir erklären Objekt- und Methodenknoten und Node-IDs und rufen Methoden per Baustein in Peakboard auf."
 date: 2026-04-04 00:00:00 +0000
-en_url: /Advanced-OPC-UA-Function-Calls-in-Peakboard.html
+en_url: /opc-ua/opc-ua-methods/
 tags: opcua
 image: /assets/2026-04-04/title.png
 image_header: /assets/2026-04-04/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um OPC UA (Englisch)
-    url: /category/opcua
-  - name: OPC-UA-Grundlagen - Klimaanlage per OPC-UA-Funktionsaufruf ein- und ausschalten
-    url: /de/OPC-UA-Grundlagen-Klimaanlage-per-OPC-UA-Funktionsaufruf-ein-und-ausschalten.html
+  - name: Artikel rund um OPC UA
+    url: /de/opc-ua/
 downloads:
   - name: OPCUAMethods.pbmx
     url: /assets/2026-04-04/OPCUAMethods.pbmx
+redirect_from:
+  - /de/OPC-UA-Grundlagen-Klimaanlage-per-OPC-UA-Funktionsaufruf-ein-und-ausschalten.html
+  - /de/OPC-UA-fuer-Fortgeschrittene-Funktionsaufrufe-in-Peakboard.html
+permalink: /de/opc-ua/opc-ua-methoden/
 ---
-
-Treue Langzeitleser dieses Blogs erinnern sich vielleicht an einen Artikel aus dem Juni 2023 darüber, [wie man OPC-UA-Funktionen aufruft](/de/OPC-UA-Grundlagen-Klimaanlage-per-OPC-UA-Funktionsaufruf-ein-und-ausschalten.html). Damals haben wir mit einem externen OPC UA Client namens UaExpert die richtige Node-ID aufgespürt und dann etwas LUA-Code geschrieben, um die Funktion an der Klimaanlage auszulösen. Mit dem aktuellen Release 4.2, das Anfang 2026 erschienen ist, sind diese Zeiten endlich vorbei! Der Peakboard Designer unterstützt jetzt vollständig den Aufruf von OPC-UA-Funktionen über Building Blocks. Das sehen wir uns jetzt kurz an.
+Eine OPC-UA-Methode ist eine Funktion, die ein [OPC-UA](/de/opc-ua/)-Server an einem seiner Objekte anbietet, etwa eine Maschine starten oder einen Tank füllen, und ein Client ruft sie mit der Node-ID des Objekts, der Node-ID der Methode und gegebenenfalls Eingabeargumenten auf. Seit Version 4.2 ruft Peakboard OPC-UA-Methoden mit den Bausteinen Call method und Call method with return value auf, ganz ohne Lua.
 
 Die zugehörige [pbmx](/assets/2026-04-04/OPCUAMethods.pbmx)-Datei steht zum Download bereit. Sie ist voll funktionsfähig und nutzt einen öffentlichen OPC UA Server. Koffein nicht inklusive.
 
+
+## Was ist eine OPC-UA-Methode?
+
+Im Adressraum eines OPC-UA-Servers ist alles ein Knoten. Variablenknoten enthalten Werte wie eine Temperatur, Objektknoten fassen zusammengehörige Knoten zusammen, zum Beispiel alles zu einer Klimaanlage, und Methodenknoten sind Funktionen, die an einem Objekt hängen. OPC-UA-Browser wie [UaExpert](https://www.unified-automation.com/products/development-tools/uaexpert.html) zeigen Methoden mit einem rosafarbenen Kästchen-Icon.
+
+Für den Aufruf einer Methode braucht ein Client zwei Node-IDs: die ID des Objekts, zu dem die Methode gehört, und die ID der Methode selbst. Eine Node-ID besteht aus einem Namespace-Index und einem Bezeichner. Auf dem Demo-Server `opc.tcp://opcuaserver.com:48010` aus unserem [Artikel zum öffentlichen OPC-UA-Server](/de/OPC-UA-Grundlagen-Erste-Schritte-mit-einem-oeffentlichen-OPC-UA-Server.html) heißt das Objekt der Klimaanlage `ns=3;s=AirConditioner_1` und seine Startmethode `ns=3;s=AirConditioner_1.Start`. Wie Funktionen in einer Programmiersprache können Methoden Eingabeargumente annehmen und Ausgabeargumente zurückgeben.
+
+![Attribute-Bereich in UaExpert mit der Node-ID eines OPC-UA-Methodenknotens auf dem öffentlichen Klimaanlagen-Demo-Server](/assets/2023-06-01/030.png)
+
+Bis Peakboard 4.2 brauchte ein Methodenaufruf eine Zeile Lua mit genau diesen beiden Node-IDs. Heute durchsuchen die Bausteine die Methoden einer Datenquelle direkt, wie das folgende Beispiel zeigt.
 
 ## Die Voraussetzungen
 

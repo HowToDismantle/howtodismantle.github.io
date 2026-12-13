@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Advanced OPC UA - Orchestrating and Processing Complex Nodes
+title: "OPC UA complex data types with arrays and nested objects"
+description: "OPC UA complex data types deliver arrays and nested objects in one node. We read a dynamic array and a nested server status in Peakboard and process both."
 date: 2026-05-04 00:00:00 +0000
 tags: opcua
 image: /assets/2026-05-04/title.png
@@ -8,13 +9,17 @@ image_header: /assets/2026-05-04/title.png
 bg_alternative: true
 read_more_links:
   - name: More OPC UA
-    url: /category/opcua
+    url: /opc-ua/
 downloads:
   - name: ComplexOPCUANodes.pbmx
     url: /assets/2026-05-04/ComplexOPCUANodes.pbmx
+redirect_from:
+  - /Advanced-OPC-UA-Orchestrating-and-Processing-Complex-Nodes.html
+permalink: /opc-ua/opc-ua-complex-data-types/
 ---
+OPC UA complex data types deliver several values in a single node, for example a dynamic array or a nested structure such as the server status, and Peakboard hands them over as a JSON value that dataflows and building blocks turn into tables and single values. More about the protocol itself is in our [OPC UA overview](/opc-ua/).
 
-We have discussed [OPC UA](/category/opcua) extensively. It is one of the top five most used data sources with Peakboard, especially in factories and industrial environments. Most OPC UA values exchanged between Peakboard applications and OPC UA servers are scalar values that are mapped to one of the three Peakboard data types: string, number, or boolean. In this article, we focus on complex data types that deliver multiple or dynamic information elements in a single OPC UA node—most commonly arrays. We will discuss two examples and how to handle them: a dynamic array and a complex, multi-nested object.
+We have discussed [OPC UA](/opc-ua/) extensively. It is one of the top five most used data sources with Peakboard, especially in factories and industrial environments. Most OPC UA values exchanged between Peakboard applications and OPC UA servers are scalar values that are mapped to one of the three Peakboard data types: string, number, or boolean. In this article, we focus on complex data types that deliver multiple or dynamic information elements in a single OPC UA node—most commonly arrays. We will discuss two examples and how to handle them: a dynamic array and a complex, multi-nested object.
 
 ## The setup
 

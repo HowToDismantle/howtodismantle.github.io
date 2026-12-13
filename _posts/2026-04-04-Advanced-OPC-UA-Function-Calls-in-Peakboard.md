@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Advanced OPC UA - Function Calls in Peakboard
+title: "OPC UA methods and how to call them from Peakboard"
+description: "OPC UA methods are functions on an OPC UA server. We explain object nodes, method nodes and node IDs, and call methods from Peakboard with building blocks."
 date: 2026-04-04 00:00:00 +0000
 tags: opcua
 image: /assets/2026-04-04/title.png
@@ -8,18 +9,29 @@ image_header: /assets/2026-04-04/title.png
 bg_alternative: true
 read_more_links:
   - name: More OPC UA
-    url: /category/opcua
-  - name: OPC UA Basics - Calling functions in OPC UA to turn the AC on and off
-    url: /OPC-UA-Basics-Calling-functions-in-OPC-UA-and-switch-the-AC-off.html
+    url: /opc-ua/
 downloads:
   - name: OPCUAMethods.pbmx
     url: /assets/2026-04-04/OPCUAMethods.pbmx
+redirect_from:
+  - /OPC-UA-Basics-Calling-functions-in-OPC-UA-and-switch-the-AC-off.html
+  - /Advanced-OPC-UA-Function-Calls-in-Peakboard.html
+permalink: /opc-ua/opc-ua-methods/
 ---
-
-Loyal long-time readers of this blog might remember an article from June 2023 about [how to call OPC UA functions](/OPC-UA-Basics-Calling-functions-in-OPC-UA-and-switch-the-AC-off.html). Back then, we used an external OPC UA client called UaExpert to hunt down the right node ID and then wrote some LUA code to trigger the function on the A/C. With the latest release 4.2 that arrived in early 2026, those days are finally over! The Peakboard Designer now fully supports the use of Building Blocks to call OPC UA functions. We're going to have a brief look at this now.
+An OPC UA method is a function that an [OPC UA](/opc-ua/) server offers on one of its objects, such as starting a machine or filling a tank, and a client calls it with the node ID of the object, the node ID of the method and any input arguments. Since version 4.2, Peakboard calls OPC UA methods with the building blocks Call method and Call method with return value, without a single line of Lua.
 
 Feel free to download the accompanying [pbmx](/assets/2026-04-04/OPCUAMethods.pbmx) file, which is fully functional and relies on a public OPC UA server. Caffeine not included.
 
+
+## What is an OPC UA method?
+
+In the address space of an OPC UA server, everything is a node. Variable nodes hold values such as a temperature, object nodes group the nodes that belong together, for example everything about one air conditioner, and method nodes are functions attached to an object. OPC UA browsers such as [UaExpert](https://www.unified-automation.com/products/development-tools/uaexpert.html) show methods with a pink box icon.
+
+To call a method, a client needs two node IDs: the ID of the object the method belongs to and the ID of the method itself. A node ID combines a namespace index with an identifier. On the demo server `opc.tcp://opcuaserver.com:48010` from our [public OPC UA server article](/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html), the air conditioner object is `ns=3;s=AirConditioner_1`, and its start method is `ns=3;s=AirConditioner_1.Start`. Like functions in a programming language, methods can take input arguments and return output arguments.
+
+![UaExpert attributes pane showing the node ID of an OPC UA method node on the public air conditioner demo server](/assets/2023-06-01/030.png)
+
+Up to Peakboard 4.2, a method call needed a line of Lua with exactly these two node IDs. Today, the building blocks browse the methods of a data source directly, as the following example shows.
 
 ## The requirements
 

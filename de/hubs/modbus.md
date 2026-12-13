@@ -84,6 +84,6 @@ Viele I/O-Module bieten Modbus TCP neben MQTT oder OPC UA an. Unsere [Übersicht
 
 ## Modbus im Vergleich mit OPC UA und MQTT
 
-Modbus transportiert Zahlen in nummerierten Registern, sonst nichts. Welches Register welchen Wert enthält, in welcher Einheit und mit welcher Skalierung, steht nur im Gerätehandbuch. [OPC UA](/de/category/opcua.html) beschreibt Daten mit Namen, Typen und Strukturen und bringt Sicherheit von Haus aus mit, und [MQTT](/de/mqtt/) verteilt Nachrichten über einen Broker an beliebig viele Abonnenten. Für einen einzelnen Zähler oder Sensor ist Modbus oft der schnellste Weg zu den Daten; in größeren Anlagen arbeiten die drei Protokolle häufig nebeneinander.
+Modbus transportiert Zahlen in nummerierten Registern, sonst nichts. Welches Register welchen Wert enthält, in welcher Einheit und mit welcher Skalierung, steht nur im Gerätehandbuch. [OPC UA](/de/opc-ua/) beschreibt Daten mit Namen, Typen und Strukturen und bringt Sicherheit von Haus aus mit, und [MQTT](/de/mqtt/) verteilt Nachrichten über einen Broker an beliebig viele Abonnenten. Für einen einzelnen Zähler oder Sensor ist Modbus oft der schnellste Weg zu den Daten; in größeren Anlagen arbeiten die drei Protokolle häufig nebeneinander.
 
 Mehr zur Modbus-Anbindung in Peakboard steht auf der [Peakboard-Seite zu Modbus](https://www.peakboard.com/datenanbindung/modbus).

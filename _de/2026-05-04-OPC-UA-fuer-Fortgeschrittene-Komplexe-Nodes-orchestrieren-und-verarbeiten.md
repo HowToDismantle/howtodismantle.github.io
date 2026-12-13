@@ -1,20 +1,25 @@
 ---
-title: OPC UA für Fortgeschrittene - Komplexe Nodes orchestrieren und verarbeiten
+title: "Komplexe OPC-UA-Datentypen in Peakboard verarbeiten"
+description: "Komplexe OPC-UA-Datentypen liefern Arrays und verschachtelte Objekte in einem Knoten. Wir lesen beides in Peakboard aus und verarbeiten die Werte weiter."
 date: 2026-05-04 00:00:00 +0000
-en_url: /Advanced-OPC-UA-Orchestrating-and-Processing-Complex-Nodes.html
+en_url: /opc-ua/opc-ua-complex-data-types/
 tags: opcua
 image: /assets/2026-05-04/title.png
 image_header: /assets/2026-05-04/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um OPC UA (Englisch)
-    url: /category/opcua
+  - name: Artikel rund um OPC UA
+    url: /de/opc-ua/
 downloads:
   - name: ComplexOPCUANodes.pbmx
     url: /assets/2026-05-04/ComplexOPCUANodes.pbmx
+redirect_from:
+  - /de/OPC-UA-fuer-Fortgeschrittene-Komplexe-Nodes-orchestrieren-und-verarbeiten.html
+permalink: /de/opc-ua/opc-ua-datentypen/
 ---
+Komplexe OPC-UA-Datentypen liefern mehrere Werte in einem einzigen Knoten, zum Beispiel ein dynamisches Array oder eine verschachtelte Struktur wie den Serverstatus, und Peakboard übergibt sie als JSON-Wert, den Datenflüsse und Bausteine in Tabellen und Einzelwerte zerlegen. Mehr über das Protokoll steht in unserem [Überblick zu OPC UA](/de/opc-ua/).
 
-Über [OPC UA](/category/opcua) haben wir schon ausführlich geschrieben. Es gehört zu den fünf meistgenutzten Datenquellen in Peakboard, vor allem in Fabriken und industriellen Umgebungen. Die meisten OPC-UA-Werte, die zwischen Peakboard-Anwendungen und OPC UA Servern ausgetauscht werden, sind skalare Werte, die auf einen der drei Peakboard-Datentypen abgebildet werden: String, Zahl oder Boolean. In diesem Artikel geht es um komplexe Datentypen, die mehrere oder dynamische Informationselemente in einem einzigen OPC UA Node liefern - meistens Arrays. Wir sehen uns zwei Beispiele an und wie wir mit ihnen umgehen: ein dynamisches Array und ein komplexes, mehrfach verschachteltes Objekt.
+Über [OPC UA](/de/opc-ua/) haben wir schon ausführlich geschrieben. Es gehört zu den fünf meistgenutzten Datenquellen in Peakboard, vor allem in Fabriken und industriellen Umgebungen. Die meisten OPC-UA-Werte, die zwischen Peakboard-Anwendungen und OPC UA Servern ausgetauscht werden, sind skalare Werte, die auf einen der drei Peakboard-Datentypen abgebildet werden: String, Zahl oder Boolean. In diesem Artikel geht es um komplexe Datentypen, die mehrere oder dynamische Informationselemente in einem einzigen OPC UA Node liefern - meistens Arrays. Wir sehen uns zwei Beispiele an und wie wir mit ihnen umgehen: ein dynamisches Array und ein komplexes, mehrfach verschachteltes Objekt.
 
 ## Der Aufbau
 
