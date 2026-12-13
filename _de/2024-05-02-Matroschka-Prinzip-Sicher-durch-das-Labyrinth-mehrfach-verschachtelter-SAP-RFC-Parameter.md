@@ -10,7 +10,7 @@ read_more_links:
   - name: Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden
     url: /de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
-    url: /de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html
+    url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPMultinestedTables.pbmx
     url: /assets/2024-05-02/SAPMultinestedTables.pbmx

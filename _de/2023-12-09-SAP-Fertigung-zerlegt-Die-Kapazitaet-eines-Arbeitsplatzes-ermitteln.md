@@ -10,7 +10,7 @@ read_more_links:
   - name: SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen
     url: /de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
-    url: /de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html
+    url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: Source Code for RFC - z_pb_get_workplace.txt
     url: /assets/2023-12-09/z_pb_get_workplace.txt

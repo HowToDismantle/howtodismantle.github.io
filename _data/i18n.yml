@@ -7,6 +7,7 @@ en:
   home_label: Home
   breadcrumb: Breadcrumb
   by_author: by
+  hub_articles: All articles on this topic
   published_in: Published in
   uncategorized: Uncategorized
   resources: Resources
@@ -70,6 +71,7 @@ de:
   home_label: Startseite
   breadcrumb: Brotkrumen-Navigation
   by_author: von
+  hub_articles: Alle Artikel zu diesem Thema
   published_in: Veröffentlicht in
   uncategorized: Ohne Kategorie
   resources: Ressourcen

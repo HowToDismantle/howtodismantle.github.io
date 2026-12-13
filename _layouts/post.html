@@ -34,7 +34,7 @@ layout: base
                 {% endif %}
 
                     {% if page.tags and page.tags.size > 0 %}
-                    <a href="{{ i18n_prefix }}/category/{{ page.tags[0] | slugify }}"
+                    <a href="{% include tag-url.html tag=page.tags.first %}"
                        class="inline-flex items-center px-4 py-1.5 mb-4 text-xs font-bold uppercase tracking-widest bg-accent-cyan text-black w-fit hover:text-white transition-colors">
                         {{ page.tags[0] }}
                     </a>
@@ -44,7 +44,7 @@ layout: base
                         {{ t.published_in }}
                         {% if page.tags and page.tags.size > 0 %}
                             {% for tag in page.tags %}
-                                <a href="{{ i18n_prefix }}/category/{{ tag | slugify }}"
+                                <a href="{% include tag-url.html tag=tag %}"
                                    class="{% unless page.bg_alternative %}text-white hover:text-accent-cyan{% else %}text-gray-900 dark:text-white hover:text-accent-cyan{% endunless %} transition-colors">
                                     {{ tag }}
                                 </a>{% unless forloop.last %}, {% endunless %}
@@ -81,7 +81,7 @@ layout: base
                 {{ t.published_in }}
                 {% if page.tags and page.tags.size > 0 %}
                     {% for tag in page.tags %}
-                        <a href="{{ i18n_prefix }}/category/{{ tag | slugify }}" class="text-gray-900 dark:text-white hover:text-accent-cyan transition-colors">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+                        <a href="{% include tag-url.html tag=tag %}" class="text-gray-900 dark:text-white hover:text-accent-cyan transition-colors">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
                     {% endfor %}
                 {% else %}
                     <span class="text-gray-900 dark:text-white">{{ t.uncategorized }}</span>

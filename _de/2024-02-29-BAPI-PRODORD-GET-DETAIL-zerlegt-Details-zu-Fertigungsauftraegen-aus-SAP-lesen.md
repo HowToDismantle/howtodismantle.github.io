@@ -2,7 +2,7 @@
 title: "BAPI_PRODORD_GET_DETAIL erklärt mit Beispiel in Peakboard"
 description: "BAPI_PRODORD_GET_DETAIL liest Details von SAP-Fertigungsaufträgen wie die Komponenten in Peakboard ein. Mit Parametern, XQL-Aufruf, Screenshots und Download."
 date: 2024-02-29 12:00:00 +0200
-en_url: /Dismantle-BAPI_PRODORD_GET_DETAIL-How-to-get-production-order-details-from-SAP.html
+en_url: /sap/bapi-prodord-get-detail/
 tags: sap
 image: /assets/2024-02-29/title.png
 read_more_links:
@@ -15,6 +15,9 @@ read_more_links:
 downloads:
   - name: SAPProdOrderGetDetails.pbmx
     url: /assets/2024-02-29/SAPProdOrderGetDetails.pbmx
+redirect_from:
+  - /de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html
+permalink: /de/sap/bapi-prodord-get-detail/
 ---
 `BAPI_PRODORD_GET_DETAIL` ist ein Standard-BAPI von SAP, das die Details eines Fertigungsauftrags liefert: Der Importparameter `NUMBER` nimmt die Auftragsnummer auf, und die Struktur `ORDER_OBJECTS` legt fest, welche Teile zurückkommen, etwa Kopfdaten, Vorgänge oder Komponenten. In diesem Artikel rufen wir es per XQL aus Peakboard auf und zeigen die Komponenten eines Fertigungsauftrags in einer Tabelle an.
 

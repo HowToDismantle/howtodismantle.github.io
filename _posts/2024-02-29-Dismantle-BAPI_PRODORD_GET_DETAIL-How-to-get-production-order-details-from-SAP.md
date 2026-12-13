@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: SAPProdOrderGetDetails.pbmx
     url: /assets/2024-02-29/SAPProdOrderGetDetails.pbmx
+redirect_from:
+  - /Dismantle-BAPI_PRODORD_GET_DETAIL-How-to-get-production-order-details-from-SAP.html
+permalink: /sap/bapi-prodord-get-detail/
 ---
 `BAPI_PRODORD_GET_DETAIL` is a standard SAP BAPI that returns the details of a production order: the import parameter `NUMBER` takes the order number, and the `ORDER_OBJECTS` structure selects which parts come back, such as the header, the operations or the components. In this article, we call it from Peakboard with an XQL statement and show the components of a production order in a table.
 

@@ -16,13 +16,23 @@ layout: base
         </div>
 
         <!-- Category Title: sci-fi dossier header -->
-        {% include page-header-scifi.html title=page.title icon=page.icon %}
+        {%- assign cat_heading = page.heading | default: page.title -%}
+        {% include page-header-scifi.html title=cat_heading icon=page.icon %}
+
+        {%- comment -%} Topic hub (SEO plan): its own explanatory text above the article list {%- endcomment -%}
+        {% if page.hub %}
+        <div class="prose prose-dismantle max-w-none text-gray-900 dark:text-light dark:prose-invert mb-12">
+            {{ content }}
+        </div>
+        <h2 class="font-heading text-2xl font-extrabold text-gray-900 dark:text-light mb-6">{{ t.hub_articles }}</h2>
+        {% endif %}
 
         <!-- Posts Grid -->
-        {%- if i18n_lang == "de" -%}
-            {%- assign cat_posts = i18n_posts | where_exp: "p", "p.tags contains page.category" -%}
-        {%- else -%}
-            {%- assign cat_posts = site.tags[page.category] -%}
+        {%- comment -%} Articles with the tag, plus (for a hub) every article inside its folder {%- endcomment -%}
+        {%- assign cat_posts = i18n_posts | where_exp: "p", "p.tags contains page.category" -%}
+        {%- if page.hub -%}
+            {%- assign cat_dir_posts = i18n_posts | where_exp: "p", "p.url contains page.url" -%}
+            {%- assign cat_posts = cat_posts | concat: cat_dir_posts | uniq | sort: "date" | reverse -%}
         {%- endif %}
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {% for post in cat_posts %}

@@ -10,7 +10,7 @@ read_more_links:
   - name: SAP on fire - how to perfectly integrate LUA scripting with SAP
     url: /SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html
   - name: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
-    url: /Dismantle-BAPI_PRODORD_GET_DETAIL-How-to-get-production-order-details-from-SAP.html
+    url: /sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPMultinestedTables.pbmx
     url: /assets/2024-05-02/SAPMultinestedTables.pbmx

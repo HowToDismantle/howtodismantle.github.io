@@ -22,7 +22,7 @@
             </h3>
             <div class="flex flex-wrap gap-2 mt-2">
                 {% for tag in include.post.tags %}
-                    <a href="{{ i18n_prefix }}/category/{{ tag | slugify }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-secondary">#{{ tag }}</a>
+                    <a href="{% include tag-url.html tag=tag %}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-secondary">#{{ tag }}</a>
                 {% endfor %}
             </div>
             <p class="mt-4 text-gray-500 dark:text-gray-400">{{ include.post.content | strip_html | truncatewords: 50 }}</p>

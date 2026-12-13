@@ -10,7 +10,7 @@ read_more_links:
   - name: Das SAP-System fit für die Ausführung von Reports machen
     url: /de/Das-SAP-System-fit-fuer-die-Ausfuehrung-von-Reports-machen.html
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
-    url: /de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html
+    url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPWorkplaceOperations.pbmx
     url: /assets/2024-01-03/SAPWorkplaceOperations.pbmx

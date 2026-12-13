@@ -8,9 +8,12 @@ how-to-dismantle-a-peakboard-box.com from the live sitemap.xml.
 Replaces only the content between <!-- AUTOGEN:START --> and <!-- AUTOGEN:END -->
 markers, leaving the rest of llms-full.txt untouched.
 
-This script is specifically tailored for the blog: it expects all blog posts
-to live at the site root with `.html` extension, in reverse-chronological order
-by their <lastmod> date in the sitemap.
+This script is specifically tailored for the blog. Blog posts live either at
+the site root with a `.html` extension (/Some-Post.html) or, after the move to
+topic folders, under a folder with a trailing slash (/sap/rfc-read-text/).
+Posts are listed newest first by their <lastmod> date in the sitemap; pages
+without <lastmod> (hubs, categories) are skipped. Titles come from the
+English search index (/search.json).
 
 Usage:
     python update-llms-txt-blog.py                    # uses defaults
@@ -19,6 +22,7 @@ Usage:
 """
 
 import argparse
+import json
 import re
 import sys
 import urllib.request
@@ -27,6 +31,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 DEFAULT_SITEMAP = "https://how-to-dismantle-a-peakboard-box.com/sitemap.xml"
+DEFAULT_SEARCH_INDEX = "https://how-to-dismantle-a-peakboard-box.com/search.json"
 DEFAULT_LLMS_PATH = "llms-full.txt"
 SITE_BASE = "https://how-to-dismantle-a-peakboard-box.com"
 
@@ -53,16 +58,28 @@ def fetch_sitemap(url: str) -> str:
         return response.read().decode("utf-8")
 
 
+def fetch_titles(url: str) -> dict:
+    """Map post path -> title from the blog's search index. Empty on failure,
+    then titles fall back to the slug."""
+    try:
+        with urllib.request.urlopen(url, timeout=30) as response:
+            items = json.loads(response.read().decode("utf-8"))
+        return {i["url"]: i["title"] for i in items if i.get("url") and i.get("title")}
+    except Exception as exc:  # noqa: BLE001 - titles are a nice-to-have
+        print(f"  WARNING: could not read titles from {url}: {exc}")
+        return {}
+
+
 def parse_posts(xml_text: str):
     """Extract blog posts from the sitemap as (slug, date) tuples.
 
     A blog post is any URL that:
-    - lives directly under the site root (no subdirectory)
-    - has .html extension
-    - is not a meta page (about, search, archive, etc.)
-    - has a <lastmod> date
+    - is /<slug>.html directly under the site root, or
+      /<folder>/.../<slug>/ inside a topic folder (trailing slash)
+    - is not a meta page (about, search, archive, German pages, etc.)
+    - has a <lastmod> date (hubs and category pages have none)
 
-    Returns posts sorted by date, newest first.
+    Returns (path, slug, date) tuples sorted by date, newest first.
     """
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     root = ET.fromstring(xml_text)
@@ -77,24 +94,24 @@ def parse_posts(xml_text: str):
         if not url.startswith(SITE_BASE):
             continue
         path = url[len(SITE_BASE):]
-        # Filter: must be /<something>.html with no further slashes
-        if not path.endswith(".html"):
-            continue
         if any(path.startswith(p) for p in SKIP_PREFIXES):
             continue
-        # Must be /xxx.html, not /sub/xxx.html
-        if path.count("/") != 1:
+        at_root = path.endswith(".html") and path.count("/") == 1
+        in_folder = path.endswith("/") and path.count("/") >= 3
+        if not (at_root or in_folder):
             continue
         # Need a date
         if lastmod_elem is None or lastmod_elem.text is None:
             continue
         # Extract just YYYY-MM-DD from ISO datetime
         date_str = lastmod_elem.text[:10]
-        slug = path.lstrip("/").rsplit(".html", 1)[0]
-        posts.append((slug, date_str))
+        slug = path.rstrip("/").rsplit("/", 1)[-1]
+        if slug.endswith(".html"):
+            slug = slug[: -len(".html")]
+        posts.append((path, slug, date_str))
 
     # Newest first
-    posts.sort(key=lambda p: p[1], reverse=True)
+    posts.sort(key=lambda p: p[2], reverse=True)
     return posts
 
 
@@ -104,15 +121,16 @@ def display_title(slug: str) -> str:
     return slug.replace("-", " ")
 
 
-def render_block(posts) -> str:
+def render_block(posts, titles) -> str:
     """Render the snapshot block (everything between the markers)."""
     out = []
     out.append(MARKER_START)
     out.append("")
     out.append(f"### All blog posts ({len(posts)})")
     out.append("")
-    for slug, date_str in posts:
-        out.append(f"- {date_str} — {display_title(slug)}: {SITE_BASE}/{slug}.html")
+    for path, slug, date_str in posts:
+        title = titles.get(path) or display_title(slug)
+        out.append(f"- {date_str} — {title}: {SITE_BASE}{path}")
     out.append("")
     out.append(MARKER_END)
     return "\n".join(out)
@@ -145,6 +163,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--llms", default=DEFAULT_LLMS_PATH, help="Path to llms-full.txt")
     parser.add_argument("--sitemap", default=DEFAULT_SITEMAP, help="Sitemap URL")
+    parser.add_argument("--search-index", default=DEFAULT_SEARCH_INDEX, help="search.json URL (post titles)")
     parser.add_argument("--dry-run", action="store_true", help="Print without writing")
     args = parser.parse_args()
 
@@ -159,11 +178,12 @@ def main():
     posts = parse_posts(xml_text)
     print(f"  Blog posts: {len(posts)}")
     if posts:
-        print(f"  Newest: {posts[0][1]} — {posts[0][0]}")
-        print(f"  Oldest: {posts[-1][1]} — {posts[-1][0]}")
+        print(f"  Newest: {posts[0][2]} — {posts[0][0]}")
+        print(f"  Oldest: {posts[-1][2]} — {posts[-1][0]}")
 
     today = date.today().isoformat()
-    new_block = render_block(posts)
+    titles = fetch_titles(args.search_index)
+    new_block = render_block(posts, titles)
 
     original = llms_path.read_text(encoding="utf-8")
     updated = update_snapshot_date(original, today)

@@ -1,0 +1,9 @@
+{%- comment -%}
+  Prints the URL of a tag's overview page in the current language.
+  Usage: {% include tag-url.html tag=some.tag %}
+  Moved tags come from _data/tag_urls.yml, all others use /category/<tag>.
+{%- endcomment -%}
+{%- assign tu_tag = include.tag | slugify -%}
+{%- assign tu = site.data.tag_urls[tu_tag] -%}
+{%- if tu -%}{%- if i18n_lang == "de" -%}{{ tu.de }}{%- else -%}{{ tu.en }}{%- endif -%}
+{%- else -%}{{ i18n_prefix }}/category/{{ tu_tag }}{%- endif -%}

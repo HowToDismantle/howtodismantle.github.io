@@ -36,7 +36,7 @@ The following screenshots show what a long text in SAP looks like. We start from
 
 ## Build the Peakboard application
 
-In a previous article, we explained how to [download a production order](/Dismantle-BAPI_PRODORD_GET_DETAIL-How-to-get-production-order-details-from-SAP.html). We used `BAPI_PRODORD_GET_DETAIL` to get a list of components that are used in the order.
+In a previous article, we explained how to [download a production order](/sap/bapi-prodord-get-detail/). We used `BAPI_PRODORD_GET_DETAIL` to get a list of components that are used in the order.
 
 Here, we do the same thing, except we download the operations instead of the components. In the Peakboard application, we place two text fields for the production order number and operation number and bind them to two variables that we will use later.
 

@@ -12,7 +12,7 @@ read_more_links:
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
     url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
-    url: /de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html
+    url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPSuperSophisticatedBAPICalls.pbmx
     url: /assets/2024-03-15/SAPSuperSophisticatedBAPICalls.pbmx
@@ -22,7 +22,7 @@ In einem früheren Artikel haben wir besprochen, [wie ein idealer SAP-RFC-Funkti
 
 In der Praxis haben wir es häufig mit Funktionsbausteinen zu tun, die nicht in diese Struktur passen. Das gilt besonders für die Standard-BAPIs von SAP. Die eigentlichen Nutzdaten kommen dort oft in mehreren Tabellen oder in mehreren skalaren, nicht tabellenartigen Datenstrukturen zurück. Dieser Artikel zeigt, wie wir in Peakboard mit dieser Situation umgehen.
 
-Für die folgenden drei Beispiele verwenden wir den Standard-BAPI `BAPI_PRODORD_GET_DETAIL`. Zu diesem BAPI gibt es auch einen eigenen Artikel: [So verwenden wir `BAPI_PRODORD_GET_DETAIL`](/de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html).
+Für die folgenden drei Beispiele verwenden wir den Standard-BAPI `BAPI_PRODORD_GET_DETAIL`. Zu diesem BAPI gibt es auch einen eigenen Artikel: [So verwenden wir `BAPI_PRODORD_GET_DETAIL`](/de/sap/bapi-prodord-get-detail/).
 
 ## Mehrere Tabellen verarbeiten
 

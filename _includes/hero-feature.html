@@ -20,7 +20,7 @@
   <div class="relative z-10 flex flex-col justify-end p-8 md:p-12 lg:p-14">
     <!-- Category Chip -->
     {% if featured.tags and featured.tags.size > 0 %}
-    <a href="{{ i18n_prefix }}/category/{{ featured.tags[0] | slugify }}"
+    <a href="{% include tag-url.html tag=featured.tags.first %}"
        class="inline-flex items-center px-4 py-1.5 mb-4 text-xs font-bold uppercase tracking-widest bg-accent-cyan text-black w-fit hover:text-white transition-colors">
       {{ featured.tags[0] }}
     </a>

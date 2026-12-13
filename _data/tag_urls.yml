@@ -1,0 +1,8 @@
+# Tags whose category page has moved to a topic hub (SEO plan, tab
+# "Sitemap Wunsch"). Every link to a tag goes through
+# _includes/tag-url.html: tags listed here link to their hub, all other
+# tags still link to /category/<tag> (or /de/category/<tag>).
+#
+# sap:
+#   en: /sap/
+#   de: /de/sap/

@@ -33,7 +33,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [SAP-Fertigung zerlegt - Ein Rückmeldeterminal für Fertigungsaufträge ganz ohne Code](/de/SAP-Fertigung-zerlegt-Ein-Rueckmeldeterminal-fuer-Fertigungsauftraege-ganz-ohne-Code.html)
 
-[BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen](/de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html)
+[BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen](/de/sap/bapi-prodord-get-detail/)
 
 [HubSpot API zerlegt - Interaktives Formular zur direkten Übermittlung von Kontaktdaten an HubSpot per REST API](/de/HubSpot-API-zerlegt-Interaktives-Formular-zur-direkten-Uebermittlung-von-Kontaktdaten-an-HubSpot-per-REST-API.html)
 

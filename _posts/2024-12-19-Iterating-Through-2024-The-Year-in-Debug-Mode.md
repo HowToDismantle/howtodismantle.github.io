@@ -33,7 +33,7 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 [Dismantle SAP Production - Build a Production Order Confirmation Terminal with no code](/SAP-Production-Build-a-Production-Order-Confirmation-Terminal-with-no-code.html)
 
-[Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP](/Dismantle-BAPI_PRODORD_GET_DETAIL-How-to-get-production-order-details-from-SAP.html)
+[Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP](/sap/bapi-prodord-get-detail/)
 
 [Dismantle Hubspot API - Create an interactive form to submit contact data directly to Hubspot by using a REST API](/Dismantle-Hubspot-API-Create-an-interactive-form-to-submit-contact-data-directly-to-Hubspot-by-using-REST-API.html)
 

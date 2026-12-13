@@ -36,7 +36,7 @@ Die folgenden Screenshots zeigen, wie ein Langtext in SAP aussieht. Wir starten 
 
 ## Die Peakboard-Anwendung bauen
 
-In einem früheren Artikel haben wir erklärt, wie sich ein [Fertigungsauftrag herunterladen](/de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html) lässt. Dort haben wir `BAPI_PRODORD_GET_DETAIL` verwendet, um eine Liste der Komponenten zu holen, die im Auftrag verwendet werden.
+In einem früheren Artikel haben wir erklärt, wie sich ein [Fertigungsauftrag herunterladen](/de/sap/bapi-prodord-get-detail/) lässt. Dort haben wir `BAPI_PRODORD_GET_DETAIL` verwendet, um eine Liste der Komponenten zu holen, die im Auftrag verwendet werden.
 
 Hier machen wir dasselbe, laden aber statt der Komponenten die Vorgänge herunter. In der Peakboard-Anwendung platzieren wir zwei Textfelder für die Fertigungsauftragsnummer und die Vorgangsnummer und binden sie an zwei Variablen, die wir später verwenden.
 

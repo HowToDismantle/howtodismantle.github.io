@@ -10,7 +10,7 @@ read_more_links:
   - name: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
     url: /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
   - name: BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen
-    url: /de/BAPI-PRODORD-GET-DETAIL-zerlegt-Details-zu-Fertigungsauftraegen-aus-SAP-lesen.html
+    url: /de/sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPProdOrderConfirmation.pbmx
     url: /assets/2024-01-28/SAPProdOrderConfirmation.pbmx

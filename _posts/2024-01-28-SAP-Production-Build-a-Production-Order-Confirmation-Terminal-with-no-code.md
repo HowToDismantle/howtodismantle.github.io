@@ -10,7 +10,7 @@ read_more_links:
   - name: How to build a perfect RFC function module to use in Peakboard
     url: /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
   - name: Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP
-    url: /Dismantle-BAPI_PRODORD_GET_DETAIL-How-to-get-production-order-details-from-SAP.html
+    url: /sap/bapi-prodord-get-detail/
 downloads:
   - name: SAPProdOrderConfirmation.pbmx
     url: /assets/2024-01-28/SAPProdOrderConfirmation.pbmx
