@@ -1,6 +1,7 @@
 ---
 layout: post
-title: SAP on fire - how to perfectly integrate LUA scripting with SAP
+title: "SAP calls from Lua scripts in Peakboard"
+description: "SAP calls from Lua scripts in Peakboard: we get the SAP connection with connections.getfromid and run XQL with its execute method, without any data source."
 date: 2024-03-31 12:00:00 +0200
 tags: sap lua
 image: /assets/2024-03-31/title.png
@@ -18,6 +19,9 @@ redirect_from:
   - /SAP-on-fire-how-to-perfectly-integrate-LUA-scripting-with-SAP.html
 permalink: /sap/lua-scripting/
 ---
+
+SAP calls from Lua scripts in Peakboard go through the SAP connection object: `connections.getfromid` returns the connection, and its `execute` method runs any XQL statement against SAP without a data source. In this article, we call `BAPI_MATERIAL_GET_DETAIL` this way and process its results in Lua.
+
 Because SAP is one of the top 3 systems used with Peakboard, there are already [a lot of SAP articles](https://how-to-dismantle-a-peakboard-box.com/sap/) available on this blog. But those articles cover how to access SAP for reading and writing from a data source.
 
 In this article, we will learn how to make sophisticated SAP calls directly from a LUA script, without creating a data source.

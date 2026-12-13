@@ -1,5 +1,6 @@
 ---
-title: Weil niemand MI05 mag - So gelingt die SAP-Inventur
+title: "MI05 in SAP erklärt und mit Peakboard umgesetzt"
+description: "MI05 in SAP ändert die Zählung eines Inventurbelegs. Wir ersetzen die Transaktion durch eine Tablet-App in Peakboard, die mit BAPI_MATPHYSINV_COUNT bucht."
 date: 2025-09-16 03:00:00 +0000
 en_url: /sap/mi05/
 tags: sap usecase
@@ -17,6 +18,7 @@ redirect_from:
 permalink: /de/sap/mi05/
 ---
 
+MI05 ist in SAP die Transaktion zum Ändern der Zählung eines Inventurbelegs, in der Lagermitarbeiter die gezählte Menge jeder Position von Hand erfassen oder korrigieren. In diesem Artikel ersetzen wir sie durch eine Tablet-App in Peakboard, die den Beleg mit `BAPI_MATPHYSINV_GETDETAIL` liest und die Zählung mit `BAPI_MATPHYSINV_COUNT` bucht.
 
 Auf diesem Blog haben wir schon viele verschiedene Wege gezeigt, [SAP mit Peakboard zu integrieren](/de/sap/). In diesem Artikel sehen wir uns die [Inventurkomponente](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/1e61bd534f22b44ce10000000a174cb4.html) von SAP an. Mit ihr zählen Lagermitarbeiter die Bestände körperlich und erfassen die Zahlen anschließend in SAP.
 

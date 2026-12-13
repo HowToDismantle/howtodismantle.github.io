@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Nine Lives, Forty Hours - Submitting time entries to SAP CATS
+title: "SAP CATS time entries submitted from Peakboard"
+description: "SAP CATS collects working times for HR, CO and PS. We post time entries from a Peakboard terminal with BAPI_CATIMESHEETMGR_INSERT and commit them in SAP."
 date: 2026-11-09 00:00:00 +0000
 tags: sap usecase
 image: /assets/2026-11-09/title.png
@@ -20,6 +21,9 @@ redirect_from:
   - /Nine-Lives-Forty-Hours-Submitting-time-entries-to-SAP-CATS.html
 permalink: /sap/sap-cats/
 ---
+
+SAP CATS (Cross-Application Time Sheet) is the single entry point for working times in SAP, which it passes on to HR, CO, PS, PM and CS; from outside SAP, the BAPI `BAPI_CATIMESHEETMGR_INSERT` writes new time entries. In this article, we call it from a Peakboard terminal on the shop floor and commit the posting with `BAPI_TRANSACTION_COMMIT`.
+
 Every hour someone works on the shop floor has to end up somewhere in SAP. It has to land on the order, the project or the cost centre that caused it, otherwise the costing is wrong and nobody can tell what a part really costs to make. In SAP, the place where all of that comes together is CATS, the Cross-Application Time Sheet.
 
 CATS is a single entry point for working times that are then distributed into whatever component needs them: HR for payroll and time management, CO for cost allocation, PS for project confirmations, PM and CS for service orders. The worker enters their hours once, and CATS takes care of the rest.

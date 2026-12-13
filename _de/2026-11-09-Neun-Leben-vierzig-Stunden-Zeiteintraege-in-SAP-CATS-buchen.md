@@ -1,5 +1,6 @@
 ---
-title: Neun Leben, vierzig Stunden - Zeiteinträge in SAP CATS buchen
+title: "SAP-CATS-Zeiten aus Peakboard erfassen"
+description: "SAP CATS sammelt Arbeitszeiten für HR, CO und PS. Wir buchen Zeiten von einem Peakboard-Terminal mit BAPI_CATIMESHEETMGR_INSERT und schreiben sie in SAP fest."
 date: 2026-11-09 00:00:00 +0000
 en_url: /sap/sap-cats/
 tags: sap usecase
@@ -20,6 +21,9 @@ redirect_from:
   - /de/Neun-Leben-vierzig-Stunden-Zeiteintraege-in-SAP-CATS-buchen.html
 permalink: /de/sap/sap-cats/
 ---
+
+SAP CATS (Cross-Application Time Sheet, Arbeitszeitblatt) ist der zentrale Einstieg für Arbeitszeiten in SAP und verteilt sie an HR, CO, PS, PM und CS; von außerhalb von SAP schreibt der BAPI `BAPI_CATIMESHEETMGR_INSERT` neue Zeiteinträge. In diesem Artikel rufen wir ihn von einem Peakboard-Terminal in der Fertigung auf und schließen die Buchung mit `BAPI_TRANSACTION_COMMIT` ab.
+
 Jede Stunde, die jemand auf dem Shopfloor arbeitet, muss irgendwo in SAP landen. Sie muss auf dem Auftrag, dem Projekt oder der Kostenstelle ankommen, die sie verursacht hat, sonst stimmt die Kalkulation nicht, und niemand kann sagen, was die Fertigung eines Teils wirklich kostet. In SAP ist der Ort, an dem all das zusammenläuft, CATS, das Cross-Application Time Sheet.
 
 CATS ist ein zentraler Einstiegspunkt für Arbeitszeiten, die anschließend auf die Komponenten verteilt werden, die sie brauchen: HR für Entgeltabrechnung und Zeitwirtschaft, CO für die Leistungsverrechnung, PS für Projektrückmeldungen, PM und CS für Serviceaufträge. Der Mitarbeiter erfasst seine Stunden einmal, und CATS kümmert sich um den Rest.

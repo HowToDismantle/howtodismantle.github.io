@@ -1,5 +1,7 @@
 ---
-title: SAP-Fertigung zerlegt - Die nächsten Aufträge eines Arbeitsplatzes mit der Transaktion COOIS in Peakboard abrufen
+title: "COOIS in SAP erklärt und in einer Peakboard-Anwendung gezeigt"
+seo_title: "COOIS in SAP erklärt und in einer Peakboard-App gezeigt"
+description: "COOIS in SAP listet Fertigungsaufträge und Vorgänge. Wir führen den Report PPIO_ENTRY aus Peakboard aus und zeigen die nächsten Aufträge am Arbeitsplatz."
 date: 2024-01-03 00:00:00 +0200
 en_url: /sap/coois/
 tags: sap
@@ -18,6 +20,8 @@ redirect_from:
   - /de/SAP-Fertigung-zerlegt-Die-naechsten-Auftraege-eines-Arbeitsplatzes-mit-der-Transaktion-COOIS-in-Peakboard-abrufen.html
 permalink: /de/sap/coois/
 ---
+
+COOIS ist das Auftragsinformationssystem für Fertigungsaufträge in SAP, die Standard-Transaktion, um Aufträge und Vorgänge mit vielen Selektionsoptionen aufzulisten; dahinter steht der Report `PPIO_ENTRY`. In diesem Artikel führen wir diesen Report aus Peakboard aus und zeigen die nächsten Aufträge eines Arbeitsplatzes an.
 
 In einem anderen Artikel ging es darum, [wie wir die Kapazität eines Arbeitsplatzes ermitteln](/de/sap/arbeitsplatzkapazitaet/). Dieser Artikel behandelt einen gängigen Weg, die Aufträge eines Arbeitsplatzes aufzulisten oder zu verarbeiten.
 

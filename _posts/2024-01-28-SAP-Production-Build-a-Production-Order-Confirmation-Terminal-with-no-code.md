@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Dismantle SAP Production - Build a Production Order Confirmation Terminal with no code
+title: "SAP production order confirmation terminal built with Peakboard"
+seo_title: "SAP production order confirmation terminal in Peakboard"
+description: "SAP production order confirmation without code: BAPI_PRODORDCONF_GET_TT_PROP proposes the values, BAPI_PRODORDCONF_CREATE_TT posts them from Peakboard."
 date: 2024-01-28 12:00:00 +0200
 tags: sap
 image: /assets/2024-01-28/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /SAP-Production-Build-a-Production-Order-Confirmation-Terminal-with-no-code.html
 permalink: /sap/production-order-confirmation/
 ---
+
+An SAP production order confirmation reports yield, scrap and activity times for an operation; from outside SAP, the BAPI `BAPI_PRODORDCONF_GET_TT_PROP` proposes the values for a confirmation number and `BAPI_PRODORDCONF_CREATE_TT` posts them. In this article, we build a confirmation terminal in Peakboard with these BAPIs and without writing code.
 
 Peakboard is often used with SAP in production environments. One of the most common use cases is building interactive terminals for confirming operations of production orders.
 

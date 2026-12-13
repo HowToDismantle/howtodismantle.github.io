@@ -1,6 +1,7 @@
 ---
 layout: post
-title: New ways to access SAP - How OData saves the Day in the SAP Soap Opera
+title: "SAP OData explained and used as a data source in Peakboard"
+description: "SAP OData exposes SAP data as a REST service. We publish a function module through SEGW, read it in Peakboard and explain when OData beats RFC and when not."
 date: 2024-05-18 12:00:00 +0200
 tags: sap
 image: /assets/2024-05-18/title.png
@@ -20,6 +21,9 @@ redirect_from:
   - /New-ways-to-access-SAP-How-OData-saves-the-Day-in-the-SAP-Soap-Opera.html
 permalink: /sap/sap-odata/
 ---
+
+SAP OData is a REST-based protocol through which an SAP Gateway service exposes SAP data as JSON or XML over HTTP, as an alternative to the RFC protocol behind Peakboard's built-in SAP data source. In this article, we publish the function module `Z_PB_DELIVERY_MONITOR` as an OData service in transaction `SEGW`, read it in Peakboard and explain why RFC remains the better choice in most cases.
+
 In this blog, we've talked a lot about how to connect [Peakboard and SAP](https://how-to-dismantle-a-peakboard-box.com/sap/). We've always used Peakboard's built-in SAP integration, which is based on SAP's RFC protocol. In more than 95% of all cases, this is the best choice for a perfect, smooth, and fast SAP connection.
 
 However, there are times when it makes sense to use OData instead of RFC. For example, it makes sense to use OData if the company standard is to use Odata, and if external systems are not allowed to use a direct SAP connection. 

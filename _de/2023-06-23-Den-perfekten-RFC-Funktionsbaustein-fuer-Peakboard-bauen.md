@@ -1,5 +1,6 @@
 ---
-title: Den perfekten RFC-Funktionsbaustein für Peakboard bauen
+title: "RFC-Funktionsbaustein für Peakboard anlegen"
+description: "Ein RFC-Funktionsbaustein ist die ideale SAP-Schnittstelle für Peakboard: skalare Importe, eine Ergebnistabelle. Wir bauen einen für einen Auslieferungsmonitor."
 date: 2023-06-23 12:00:00 +0200
 en_url: /sap/rfc-function-module/
 tags: sap
@@ -8,6 +9,9 @@ redirect_from:
   - /de/Den-perfekten-RFC-Funktionsbaustein-fuer-Peakboard-bauen.html
 permalink: /de/sap/rfc-funktionsbaustein/
 ---
+
+Ein RFC-Funktionsbaustein ist ein remotefähiger ABAP-Funktionsbaustein, den andere Systeme aufrufen können, und für Peakboard hat der ideale Baustein skalare Importparameter und liefert genau eine Tabelle. In diesem Artikel bauen wir einen solchen RFC-Funktionsbaustein, `Z_PB_DELIVERY_MONITOR`, für einen Auslieferungsmonitor und rufen ihn aus Peakboard auf.
+
 Mit den verfügbaren Peakboard-Konnektoren gibt es mehrere Möglichkeiten, auf verschiedene SAP-Objekte zuzugreifen: Reports, MDX, BAPIs/Funktionsbausteine, Tabellen, Queries usw. Welche die richtige ist, hängt oft davon ab, was bereits vorhanden ist und was der Kunde selbst bauen kann. Ein Beispiel: Gibt es bereits einen Report, der die gesuchten Daten liefert, nehmen wir den Report. Lassen sich die Daten einfach aus ein oder zwei Tabellen holen, die nicht zu groß und zu lang sind, nehmen wir die Tabellen.
 
 Die Frage ist aber: Wenn wir völlig frei in der Wahl der Waffen sind, wie würden wir dann die perfekte SAP-Schnittstelle bauen? Die Antwort: Die ideale Schnittstelle ist ein remote-fähiger Funktionsbaustein (RFC). Und dieser RFC sollte bestimmten Regeln folgen, damit das Leben so einfach wie möglich wird. Diese Regeln beschreibt dieser Artikel.

@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Expect the unexpected - How to handle SAP exceptions in LUA scripting
+title: "SAP exception handling in Lua scripts"
+description: "SAP exception handling in Lua: we wrap the XQL call in trycatch, check ex.type for SAP and read the ABAP exception name from ex.code in a Peakboard script."
 date: 2024-04-16 00:00:00 +0200
 tags: sap lua
 image: /assets/2024-04-16/title.png
@@ -18,6 +19,9 @@ redirect_from:
   - /Expect-the-unexpected-How-to-handle-SAP-exceptions-in-LUA-scripting.html
 permalink: /sap/exception-handling-lua/
 ---
+
+SAP exception handling in Lua scripts means catching the classic ABAP exceptions that RFC function modules and BAPIs raise, which transaction `SE37` lists on the Exceptions tab. In this article, we wrap the XQL call in `trycatch`, check whether `ex.type` is `SAP` and read the name of the exception from `ex.code` in Peakboard.
+
 As readers of this blog know, we have [a lot of articles about SAP](https://how-to-dismantle-a-peakboard-box.com/sap/). The last one was [SAP on fire - how to perfectly integrate LUA scripting with SAP](/sap/lua-scripting/). But there was something missing in that article, which we will discuss now.
 
 In this article, we will learn how to handle ABAP exceptions when calling RFC function modules or BAPIs, in SAP, from Peakboard.

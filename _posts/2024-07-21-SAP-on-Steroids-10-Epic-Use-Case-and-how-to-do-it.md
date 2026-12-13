@@ -1,6 +1,7 @@
 ---
 layout: post
-title: SAP on Steroids - 10 Epic Use Cases and how to build them
+title: "SAP use cases on the shop floor with Peakboard"
+description: "Ten SAP use cases with Peakboard, from delivery monitors and order confirmations to transfer orders, quality notes and inventory, with the SAP objects used."
 date: 2024-07-21 12:00:00 +0200
 tags: sap
 image: /assets/2024-07-21/title.png
@@ -15,6 +16,9 @@ redirect_from:
   - /SAP-on-Steroids-10-Epic-Use-Case-and-how-to-do-it.html
 permalink: /sap/use-cases/
 ---
+
+The most common SAP use cases with Peakboard are monitors and terminals on the shop floor and in the warehouse, such as an outbound delivery monitor, production order confirmations, transfer orders, quality notes and inventory counts. In this article, we list ten SAP use cases and explain which SAP objects each one uses.
+
 Besides the SQL Server, SAP is the most used data source in Peakboard applications. We already have many [SAP articles](/sap/) on this blog.
 In this article, we'll list the 10 most common use cases for the SAP data source, and give a quick rundown on how to build them. Of course, the examples in this list may not fit your particular need. But in most cases, they are a good starting point or inspiration for building personalized applications.
 

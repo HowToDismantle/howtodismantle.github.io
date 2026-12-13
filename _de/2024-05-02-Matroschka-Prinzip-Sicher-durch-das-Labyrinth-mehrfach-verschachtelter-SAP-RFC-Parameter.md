@@ -1,5 +1,6 @@
 ---
-title: Matroschka-Prinzip - Sicher durch das Labyrinth mehrfach verschachtelter SAP-RFC-Parameter
+title: "Verschachtelte RFC-Parameter in Peakboard verarbeiten"
+description: "Verschachtelte RFC-Parameter sind Tabellen, deren Zellen weitere Tabellen enthalten, etwa bei dynamischen Selektionen. Wir füllen sie mit XQL ab Peakboard 3.8."
 date: 2024-05-02 01:00:00 +0200
 en_url: /sap/nested-rfc-parameters/
 tags: sap
@@ -18,6 +19,9 @@ redirect_from:
   - /de/Matroschka-Prinzip-Sicher-durch-das-Labyrinth-mehrfach-verschachtelter-SAP-RFC-Parameter.html
 permalink: /de/sap/verschachtelte-rfc-parameter/
 ---
+
+Verschachtelte RFC-Parameter sind Tabellenparameter, in denen eine Zelle wieder eine Tabelle enthält, wie bei dynamischen Selektionstabellen, etwa `I_SELOPT` in unserem Beispielbaustein `Z_PB_MAT_SELECTION`. In diesem Artikel füllen wir diese mehrfach verschachtelten Tabellen mit XQL, das Peakboard ab Version 3.8 unterstützt.
+
 In den 90ern war der Aufruf von SAP-RFC-Funktionsbausteinen noch ziemlich überschaubar. Es gab Import-, Export- und Tabellenparameter. Import- und Exportparameter waren entweder skalar oder strukturiert - und damit war die Sache erledigt.
 
 Im Lauf der Jahre wurden immer komplexere Parameter in dieses Schema gepresst, und moderne SAP-Systeme unterstützen inzwischen auch "Changings".

@@ -1,5 +1,6 @@
 ---
-title: Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln
+title: "SAP-Fehlerbehandlung in Lua-Skripten"
+description: "SAP-Fehlerbehandlung in Lua: Wir packen den XQL-Aufruf in trycatch, prüfen ex.type auf SAP und lesen den Namen der ABAP-Exception aus ex.code."
 date: 2024-04-16 00:00:00 +0200
 en_url: /sap/exception-handling-lua/
 tags: sap lua
@@ -18,6 +19,9 @@ redirect_from:
   - /de/Erstens-kommt-es-anders-SAP-Exceptions-in-Lua-Skripten-behandeln.html
 permalink: /de/sap/fehlerbehandlung-lua/
 ---
+
+SAP-Fehlerbehandlung in Lua-Skripten heißt, die klassischen ABAP-Exceptions abzufangen, die RFC-Funktionsbausteine und BAPIs auslösen und die die Transaktion `SE37` im Reiter Ausnahmen auflistet. In diesem Artikel packen wir den XQL-Aufruf in `trycatch`, prüfen, ob `ex.type` den Wert `SAP` hat, und lesen den Namen der Exception aus `ex.code` in Peakboard.
+
 Wer diesen Blog liest, weiß: Es gibt hier [jede Menge Artikel über SAP](/de/sap/). Der letzte war [Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden](/de/sap/lua-scripting/). In diesem Artikel fehlte allerdings noch etwas, das wir jetzt nachholen.
 
 Hier sehen wir uns an, wie wir ABAP-Exceptions behandeln, wenn wir aus Peakboard heraus RFC-Funktionsbausteine oder BAPIs in SAP aufrufen.

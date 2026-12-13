@@ -1,6 +1,7 @@
 ---
 layout: post
-title: From Empty to Full - How to Fire SAP Kanban Events from a Peakboard Box
+title: "SAP Kanban events triggered from a Peakboard Box"
+description: "SAP Kanban control cycles switch containers between full and empty. We read them with BAPI_KANBAN_GETLIST_ALL and set the status from a Peakboard Box."
 date: 2026-09-07 00:00:00 +0000
 tags: sap usecase
 image: /assets/2026-09-07/title.png
@@ -17,6 +18,7 @@ redirect_from:
 permalink: /sap/sap-kanban/
 ---
 
+SAP Kanban controls material flow with control cycles whose containers switch between full and empty, visible in transaction `PKMC`; from outside SAP, `BAPI_KANBAN_GETLIST_ALL` reads the containers and `BAPI_KANBAN_CHANGESTATUS` sets a new status. In this article, we show a control cycle in Peakboard and trigger SAP Kanban events from a Peakboard Box.
 
 Kanban is a lean, pull-based method for controlling material flow on the shop floor. Instead of producing or replenishing to a forecast, each container (or "box") of parts is only refilled once it runs empty, which keeps inventory low and signals demand in real time. SAP implements this concept through Kanban control cycles, where every cycle defines a fixed number of boxes that continuously cycle between a full and an empty status as parts are consumed and replenished.
 

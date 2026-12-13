@@ -1,5 +1,6 @@
 ---
-title: Lean Management auf dem nächsten Level - Automatisiertes Sicherheitskreuz mit SAP und Peakboard
+title: "Safety Cross automatisch mit SAP-Daten in Peakboard füllen"
+description: "Ein Safety Cross zeigt Unfälle pro Tag des Monats in Grün, Orange oder Rot. Wir füllen es in Peakboard automatisch aus SAP-HR-Abwesenheiten der Tabelle PA2001."
 date: 2024-09-23 12:00:00 +0200
 en_url: /sap/safety-cross/
 tags: sap
@@ -18,6 +19,9 @@ redirect_from:
   - /de/Lean-Management-auf-dem-naechsten-Level-Automatisiertes-Sicherheitskreuz-mit-SAP-und-Peakboard.html
 permalink: /de/sap/safety-cross/
 ---
+
+Ein Safety Cross (Sicherheitskreuz) ist eine Lean-Tafel mit 31 Feldern, eins für jeden Tag des Monats, die grün, orange oder rot gefärbt werden, je nachdem, ob an diesem Tag ein Unfall passiert ist. In diesem Artikel füllen wir es in Peakboard automatisch aus SAP-HR-Daten und lesen dafür die Abwesenheiten mit dem Subtyp `0270` aus der Tabelle `PA2001` für den laufenden Monat.
+
 Ein [Sicherheitskreuz (Safety Cross)](https://www.google.com/search?q=what+is+a+sfety+cross&rlz=1C1GEWG_deDE994DE994&oq=what+is+a+sfety+cross&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTILCAEQABgNGBMYgAQyCwgCEAAYDRgTGIAEMgsIAxAAGA0YExiABDILCAQQABgNGBMYgAQyCwgFEAAYDRgTGIAEMgsIBhAAGA0YExiABDILCAcQABgNGBMYgAQyCggIEAAYDRgTGB4yCggJEAAYExgWGB7SAQgzNDMwajBqNKgCALACAQ&sourceid=chrome&ie=UTF-8) ist eine der gängigsten Methoden, um Arbeitssicherheit in der Lean-Produktion sichtbar zu machen.
 
 Das Kreuz besteht üblicherweise aus 31 Rechtecken, die für die 31 Tage eines Monats stehen. Jeden Tag wird das entsprechende Rechteck eingefärbt, je nachdem, was passiert ist:

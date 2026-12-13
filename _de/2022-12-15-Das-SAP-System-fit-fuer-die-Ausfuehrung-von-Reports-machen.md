@@ -1,5 +1,6 @@
 ---
-title: Das SAP-System fit für die Ausführung von Reports machen
+title: "SAP-Reports für Peakboard ausführbar machen"
+description: "Einen SAP-Report von außen ausführen braucht einen kleinen generischen Baustein. Wir legen DDIC-Struktur und RFC-Baustein an, damit Peakboard Reports startet."
 date: 2022-12-15 12:00:00 +0200
 en_url: /sap/report-execution/
 tags: sap
@@ -14,6 +15,9 @@ redirect_from:
   - /de/Das-SAP-System-fit-fuer-die-Ausfuehrung-von-Reports-machen.html
 permalink: /de/sap/reports-ausfuehren/
 ---
+
+Einen SAP-Report von außerhalb von SAP auszuführen, erfordert einen kleinen generischen Funktionsbaustein, weil sich ABAP-Reports nicht direkt per RFC aufrufen lassen. In diesem Artikel legen wir die DDIC-Struktur `ZTAB1024` in der `SE11` und den remotefähigen Funktionsbaustein `Z_XTRACT_IS_REMOTE_REPORT` in der `SE37` an, damit Peakboard Reports ausführen und ihre Ausgabe lesen kann.
+
 Peakboard unterstützt viele verschiedene Objekttypen, auf die sich in SAP zugreifen lässt. Neben RFC-Funktionsbausteinen, Queries, Tabellen und MDX-Befehlen ist es auch möglich, ABAP-Reports auszuführen und zu verarbeiten. Dafür muss im SAP-System ein kleiner, generischer Funktionsbaustein installiert werden. Wie das geht, erklärt dieser Artikel.
 
 Zuerst melden wir uns mit einem Benutzer an SAP an, der Entwicklerrechte hat und ABAP-Code installieren darf. Im Lauf des Vorgangs werden eine Entwicklungsklasse und gegebenenfalls ein Transportauftrag benötigt, in dem die neuen Objekte abgelegt werden. Wer nicht weiß, wie das geht, fragt am besten einen Kollegen oder Google.

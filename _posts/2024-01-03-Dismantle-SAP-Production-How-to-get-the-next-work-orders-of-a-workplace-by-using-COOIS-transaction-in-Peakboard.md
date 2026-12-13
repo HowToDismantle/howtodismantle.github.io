@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Dismantle SAP Production - How to get the next work orders of a workplace by using COOIS transaction in Peakboard
+title: "COOIS in SAP explained and shown in a Peakboard application"
+description: "COOIS in SAP lists production orders and operations. We run the report PPIO_ENTRY behind it from Peakboard to show the next work orders of a work center."
 date: 2024-01-03 00:00:00 +0200
 tags: sap
 image: /assets/2024-01-03/title.png
@@ -18,6 +19,8 @@ redirect_from:
   - /Dismantle-SAP-Production-How-to-get-the-next-work-orders-of-a-workplace-by-using-COOIS-transaction-in-Peakboard.html
 permalink: /sap/coois/
 ---
+
+COOIS is the SAP production order information system, the standard transaction for listing production orders and their operations with many selection options; the report behind it is `PPIO_ENTRY`. In this article, we run that report from Peakboard and show the next work orders of a work center.
 
 In another article, we discussed [how to get the capacity of a workplace](/sap/work-center-capacity/). This article covers a common way to list or process the work orders of a workplace.
 

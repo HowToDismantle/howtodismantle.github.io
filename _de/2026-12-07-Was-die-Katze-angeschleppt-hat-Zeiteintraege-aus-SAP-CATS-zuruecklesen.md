@@ -1,5 +1,6 @@
 ---
-title: Was die Katze angeschleppt hat - Zeiteinträge aus SAP CATS zurücklesen
+title: "SAP-CATS-Zeiten in Peakboard auslesen"
+description: "SAP CATS auslesen in Peakboard: mit BAPI_CATIMESHEETRECORD_GETLIST oder direkt aus der Tabelle CATSDB. Wir vergleichen beide Wege für ein Terminal."
 date: 2026-12-07 00:00:00 +0000
 en_url: /sap/sap-cats-read/
 tags: sap usecase
@@ -20,6 +21,9 @@ redirect_from:
   - /de/Was-die-Katze-angeschleppt-hat-Zeiteintraege-aus-SAP-CATS-zuruecklesen.html
 permalink: /de/sap/sap-cats-auslesen/
 ---
+
+SAP CATS auslesen lässt sich von außerhalb von SAP auf zwei Wegen: mit dem BAPI `BAPI_CATIMESHEETRECORD_GETLIST`, der die Zeiteinträge eines Mitarbeiters für einen Zeitraum liefert, oder mit einem direkten Zugriff auf die darunterliegende Tabelle `CATSDB`. In diesem Artikel vergleichen wir beide Wege und zeigen die Einträge neben dem [CATS-Buchungsterminal](/de/sap/sap-cats/) in Peakboard an.
+
 Im [letzten Artikel](/de/sap/sap-cats/) haben wir ein Shopfloor-Terminal gebaut, das Stunden in die SAP Cross-Application Time Sheet (CATS) bucht. Drei Felder, ein Button, und die Zeit steht in CATS, mit der richtigen Kostenstelle und Leistungsart dahinter.
 
 Das ist die halbe Zeiterfassung. Die andere Hälfte ist die Frage, die jeder Werker stellt, sobald der Button gedrückt ist: *und was steht jetzt auf meinem Zeitblatt?* Ein Buchungsterminal, das Eingaben nur schluckt, ist ein Briefkasten. Die Leute vertrauen ihm viel mehr, wenn es zeigt, was angekommen ist - und sie bemerken ihre eigenen Fehler lange bevor der Vorgesetzte es tut. Das ist der eigentliche Gewinn.

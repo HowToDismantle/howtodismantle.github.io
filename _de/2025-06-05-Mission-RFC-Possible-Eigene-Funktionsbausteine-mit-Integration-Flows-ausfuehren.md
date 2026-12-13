@@ -1,5 +1,7 @@
 ---
-title: Mission RFC Possible - Eigene Funktionsbausteine mit Integration Flows ausführen
+title: "Eigene SAP-Funktionsbausteine mit Integration Flows ausführen"
+seo_title: "Eigene SAP-Funktionsbausteine per Integration Flow ausführen"
+description: "Eigener SAP-Funktionsbaustein on premise über den Cloud Connector: Ein Integration Flow stellt ihn als JSON-Endpunkt für Peakboard zur Verfügung."
 date: 2025-06-07 03:00:00 +0200
 en_url: /sap/custom-function-modules/
 tags: sap
@@ -20,6 +22,9 @@ redirect_from:
   - /de/Mission-RFC-Possible-Eigene-Funktionsbausteine-mit-Integration-Flows-ausfuehren.html
 permalink: /de/sap/eigene-funktionsbausteine/
 ---
+
+Einen eigenen SAP-Funktionsbaustein in einem On-Premise-System ruft die SAP Integration Suite über den Cloud Connector auf, und ein Integration Flow stellt ihn als JSON-Endpunkt bereit. In diesem Artikel bauen wir einen solchen iFlow für den RFC-Funktionsbaustein `Z_PB_DELIVERY_MONITOR` und rufen ihn aus Peakboard auf.
+
 Vor ein paar Wochen haben wir SAP BTP und die SAP Integration Suite vorgestellt und gezeigt, wie sich ein [Integration Flow mit dem Peakboard Hub verbinden](/de/sap/sap-integration-suite/) lässt.
 In diesem Artikel bauen wir einen Integration Flow, der einen JSON-Endpunkt bereitstellt, den Peakboard aufrufen kann.
 

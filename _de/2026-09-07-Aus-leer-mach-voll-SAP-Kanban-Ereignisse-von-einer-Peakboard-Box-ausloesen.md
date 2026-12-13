@@ -1,5 +1,6 @@
 ---
-title: Aus leer mach voll - SAP-Kanban-Ereignisse von einer Peakboard Box auslösen
+title: "SAP-Kanban-Signale von der Peakboard Box auslösen"
+description: "SAP-Kanban-Regelkreise schalten Behälter zwischen voll und leer. Wir lesen sie mit BAPI_KANBAN_GETLIST_ALL und setzen den Status von einer Peakboard Box aus."
 date: 2026-09-07 00:00:00 +0000
 en_url: /sap/sap-kanban/
 tags: sap usecase
@@ -17,6 +18,7 @@ redirect_from:
 permalink: /de/sap/sap-kanban/
 ---
 
+SAP Kanban steuert den Materialfluss über Regelkreise, deren Behälter zwischen voll und leer wechseln, zu sehen in der Transaktion `PKMC`; von außerhalb von SAP liest `BAPI_KANBAN_GETLIST_ALL` die Behälter, und `BAPI_KANBAN_CHANGESTATUS` setzt einen neuen Status. In diesem Artikel zeigen wir einen Regelkreis in Peakboard an und lösen SAP-Kanban-Signale von einer Peakboard Box aus.
 
 Kanban ist eine schlanke, verbrauchsgesteuerte Methode zur Steuerung des Materialflusses in der Fertigung. Statt nach einer Prognose zu produzieren oder nachzuschieben, wird jeder Behälter (oder jede "Box") mit Teilen erst dann wieder befüllt, wenn er leer ist. Das hält die Bestände niedrig und meldet den Bedarf in Echtzeit. SAP setzt dieses Konzept über Kanban-Regelkreise um: Jeder Regelkreis legt eine feste Anzahl von Behältern fest, die ständig zwischen dem Status voll und leer wechseln, während Teile verbraucht und wieder aufgefüllt werden.
 

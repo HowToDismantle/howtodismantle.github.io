@@ -1,6 +1,7 @@
 ---
 layout: post
-title: The ultimate SAP Ninja guide on how to handle multiple BAPI returns 
+title: "BAPI return tables handled in Peakboard"
+description: "BAPI return values often come in several tables and structures, while a Peakboard data source returns one table. We show three ways to handle that in Peakboard."
 date: 2024-03-15 12:00:00 +0200
 tags: sap
 image: /assets/2024-03-15/title.png
@@ -20,6 +21,8 @@ redirect_from:
   - /The-ultimate-SAP-Ninja-guide-on-how-to-handle-multiple-BAPI-returns.html
 permalink: /sap/bapi-return/
 ---
+
+Many SAP BAPIs return their result in several tables and structures, while a Peakboard data source delivers exactly one table. In this article, we show three ways to handle BAPI return tables and structures in Peakboard, using `BAPI_PRODORD_GET_DETAIL` as the example.
 
 In an earlier article, we discussed [how to build an ideal SAP RFC function modules to be connected to Peakboard](/sap/rfc-function-module/). The basic idea is that the RFC has multiple scalar input parameters, and it returns a single table with the payload. This architecture serves the Peakboard side perfectly, because every data source's output is exactly one table. However, that's often not how it works in the real world.
 

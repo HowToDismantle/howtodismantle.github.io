@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Easy access to complex SAP data - How to have fun with SAP Queries
+title: "SAP Query explained and used in Peakboard"
+description: "SAP Query explained: how queries are built in SQ01 on tables, joins or logical databases, and how Peakboard runs them with an RFC user and no SAP installation."
 date: 2023-01-19 12:00:00 +0200
 tags: sap
 image: /assets/2023-01-19/title.png
@@ -13,6 +14,9 @@ redirect_from:
   - /Easy-access-to-complex-SAP-data-or-how-to-have-fun-with-SAP-Queries.html
 permalink: /sap/sap-query/
 ---
+
+An SAP Query is a report that business users define without ABAP code in transaction `SQ01`, based on a table, a table join or a logical database. In this article, we explain how a query is built and call it from Peakboard's SAP data source with only an RFC user, without installing anything in SAP.
+
 SAP Queries can be seen as a very early version of what we call self-service business intelligence. In this article, we cover some basic information about SAP Queries and how to use them in Peakboard.
 
 One important thing before we start: There's no installation necessary in SAP. You only need an RFC user with enough permissions to access the system and execute a query. That's it!

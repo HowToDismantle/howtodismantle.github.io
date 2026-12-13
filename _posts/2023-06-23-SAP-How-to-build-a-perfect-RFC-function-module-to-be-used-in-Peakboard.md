@@ -1,6 +1,7 @@
 ---
 layout: post
-title: How to build a perfect RFC function module to use in Peakboard
+title: "RFC function module built for use in Peakboard"
+description: "An RFC function module is the ideal SAP interface for Peakboard: scalar imports, one result table. We build one for a delivery monitor and call it."
 date: 2023-06-23 12:00:00 +0200
 tags: sap
 image: /assets/2023-06-23/title.jpg
@@ -8,6 +9,9 @@ redirect_from:
   - /SAP-How-to-build-a-perfect-RFC-function-module-to-be-used-in-Peakboard.html
 permalink: /sap/rfc-function-module/
 ---
+
+An RFC function module is a remote-enabled ABAP function module that other systems can call, and for Peakboard the ideal one has scalar import parameters and returns exactly one table. In this article, we build such an RFC function module, `Z_PB_DELIVERY_MONITOR`, for a delivery monitor and call it from Peakboard.
+
 Within the available Peakboard connectors, there are multiple options for accessing different SAP objects: reports, MDX, BAPI/function modules, tables, queries, etc. The right one to use often depends on what is already there and what the customer is able to build on their own. For example: When you already have a report in place that delivers the data you're looking for, you should take the report. If you can easily get the data from one or two tables which are not too large and long, take them. 
 
 However, the question is: If you are totally free to choose your weapon, how would you build the perfect SAP interface? And the answer is: The ideal interface is a remote-enabled function module (RFC). And this RFC should follow certain rules to make life as easy as possible. These rules are described in this article.

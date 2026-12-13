@@ -1,5 +1,6 @@
 ---
-title: SAP im Turbomodus - 10 epische Anwendungsfälle und wie wir sie umsetzen
+title: "SAP-Anwendungsfälle in der Fertigung mit Peakboard"
+description: "Zehn SAP-Anwendungsfälle mit Peakboard, vom Auslieferungsmonitor über Rückmeldungen und Transportaufträge bis zur Inventur, mit den SAP-Objekten dahinter."
 date: 2024-07-21 12:00:00 +0200
 en_url: /sap/use-cases/
 tags: sap
@@ -15,6 +16,9 @@ redirect_from:
   - /de/SAP-im-Turbomodus-10-epische-Anwendungsfaelle-und-wie-wir-sie-umsetzen.html
 permalink: /de/sap/anwendungsfaelle/
 ---
+
+Die häufigsten SAP-Anwendungsfälle mit Peakboard sind Monitore und Terminals in Fertigung und Lager, etwa ein Monitor für Auslieferungen, Rückmeldungen zu Fertigungsaufträgen, Transportaufträge, Qualitätsmeldungen und Inventuren. In diesem Artikel stellen wir zehn SAP-Anwendungsfälle vor und erklären, welche SAP-Objekte jeder davon nutzt.
+
 Neben dem SQL Server ist SAP die meistgenutzte Datenquelle in Peakboard-Anwendungen. Auf diesem Blog gibt es bereits zahlreiche [SAP-Artikel](/de/sap/).
 In diesem Artikel stellen wir die 10 häufigsten Anwendungsfälle für die SAP-Datenquelle vor und skizzieren kurz, wie sie sich umsetzen lassen. Natürlich passt nicht jedes Beispiel in dieser Liste genau zum jeweiligen Bedarf. In den meisten Fällen sind sie aber ein guter Ausgangspunkt oder eine Inspiration für eigene, individuelle Anwendungen.
 

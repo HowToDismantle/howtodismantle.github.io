@@ -1,5 +1,6 @@
 ---
-title: Spurlos verschwunden - Die SAP-Fehlteileliste mit Xtract Universal.iQ in die Fertigung bringen
+title: "SAP-Fehlteilliste in der Fertigung mit Peakboard"
+description: "Für die SAP-Fehlteilliste aus CO24 gibt es keinen BAPI. Wir führen den Report über Xtract Universal.iQ aus und zeigen die Fehlteile in Peakboard."
 date: 2026-11-30 00:00:00 +0000
 en_url: /sap/missing-parts-list/
 tags: sap usecase
@@ -20,6 +21,9 @@ redirect_from:
   - /de/Spurlos-verschwunden-Die-SAP-Fehlteileliste-mit-Xtract-Universal-iQ-in-die-Fertigung-bringen.html
 permalink: /de/sap/fehlteilliste/
 ---
+
+Die SAP-Fehlteilliste, Transaktion `CO24`, zeigt jede Komponente eines freigegebenen Fertigungsauftrags, die nicht vollständig verfügbar ist, und kein freigegebener BAPI liefert sie. In diesem Artikel führen wir den Report dahinter mit dem Report-Service von Xtract Universal.iQ aus und zeigen die Fehlteile über eine JSON-Datenquelle auf einem Peakboard-Board an.
+
 Peakboard bringt hervorragende SAP-Fähigkeiten mit. Die eingebaute SAP-Datenquelle ruft RFC-Funktionsbausteine und BAPIs auf, liest Tabellen, führt Queries aus und startet sogar ABAP-Reports, und all das haben wir in diesem Blog schon oft genutzt. Warum sollten wir also ein weiteres Produkt zwischen Peakboard und SAP schalten?
 
 Es gibt zwei gute Gründe, genau das mit [Xtract Universal.iQ](https://theobald-software.com) (kurz XIQ) zu tun:

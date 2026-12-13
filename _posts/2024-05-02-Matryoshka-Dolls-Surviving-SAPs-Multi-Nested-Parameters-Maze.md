@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Matryoshka Dolls - Surviving SAP's Multi-Nested RFC Parameters Maze
+title: "Nested RFC parameters handled in Peakboard"
+description: "Nested RFC parameters are tables whose cells hold other tables, as in dynamic selections. We fill these multi-nested tables with XQL from Peakboard 3.8 on."
 date: 2024-05-02 01:00:00 +0200
 tags: sap
 image: /assets/2024-05-02/title.png
@@ -18,6 +19,9 @@ redirect_from:
   - /Matryoshka-Dolls-Surviving-SAPs-Multi-Nested-Parameters-Maze.html
 permalink: /sap/nested-rfc-parameters/
 ---
+
+Nested RFC parameters are table parameters in which a cell holds another table, as in dynamic selection tables such as `I_SELOPT` in our sample function module `Z_PB_MAT_SELECTION`. In this article, we fill these multi-nested tables with XQL, which Peakboard supports from version 3.8 on.
+
 Back in the 90s, calling SAP RFC function modules was pretty straightforward. There were import, export, and table parameters. The imports and exports could either be scalar or structured---and that was the end of the story.
 
 Over the years, more complex parameters where pressed into this structure, and "Changings" became supported by modern SAP systems.

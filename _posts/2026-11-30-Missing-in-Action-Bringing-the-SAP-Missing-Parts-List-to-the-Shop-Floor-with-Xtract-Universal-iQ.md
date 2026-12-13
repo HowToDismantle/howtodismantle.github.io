@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Missing in Action - Bringing the SAP Missing Parts List to the Shop Floor with Xtract Universal.iQ
+title: "SAP missing parts list on the shop floor with Peakboard"
+description: "The SAP missing parts list from CO24 has no BAPI. We run the report with the Report service of Xtract Universal.iQ and show the shortages on a Peakboard board."
 date: 2026-11-30 00:00:00 +0000
 tags: sap usecase
 image: /assets/2026-11-30/title.jpg
@@ -20,6 +21,9 @@ redirect_from:
   - /Missing-in-Action-Bringing-the-SAP-Missing-Parts-List-to-the-Shop-Floor-with-Xtract-Universal-iQ.html
 permalink: /sap/missing-parts-list/
 ---
+
+The SAP missing parts list, transaction `CO24`, shows every component of a released production order that is not fully available, and no released BAPI returns it. In this article, we run the report behind it with the Report service of Xtract Universal.iQ and show the shortages on a Peakboard board through a JSON data source.
+
 Peakboard has excellent SAP capabilities. The built-in SAP data source calls RFC function modules and BAPIs, reads tables, runs queries and even executes ABAP reports, and we have used all of that many times on this blog. So why would we put another product between Peakboard and SAP?
 
 There are two good reasons to do exactly that with [Xtract Universal.iQ](https://theobald-software.com) (XIQ for short):

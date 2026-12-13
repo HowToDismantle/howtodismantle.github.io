@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Enhancing Lean Management - Automated Safety Cross Integration via SAP and Peakboard
+seo_title: "Safety cross filled automatically with SAP data in Peakboard"
+description: "A safety cross shows accidents per day of the month in green, orange or red. We fill it automatically in Peakboard from SAP HR absences in table PA2001."
 date: 2024-09-23 12:00:00 +0200
 tags: sap
 image: /assets/2024-09-23/title.png
@@ -18,6 +20,9 @@ redirect_from:
   - /Enhancing-Lean-Management-Automated-Safety-Cross-Integration-via-SAP-and-Peakboard.html
 permalink: /sap/safety-cross/
 ---
+
+A safety cross is a lean board with 31 fields, one for each day of the month, colored green, orange or red depending on whether an accident happened that day. In this article, we fill it automatically in Peakboard from SAP HR data, reading the absences with subtype `0270` from table `PA2001` for the current month.
+
 A [safety cross](https://www.google.com/search?q=what+is+a+sfety+cross&rlz=1C1GEWG_deDE994DE994&oq=what+is+a+sfety+cross&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTILCAEQABgNGBMYgAQyCwgCEAAYDRgTGIAEMgsIAxAAGA0YExiABDILCAQQABgNGBMYgAQyCwgFEAAYDRgTGIAEMgsIBhAAGA0YExiABDILCAcQABgNGBMYgAQyCggIEAAYDRgTGB4yCggJEAAYExgWGB7SAQgzNDMwajBqNKgCALACAQ&sourceid=chrome&ie=UTF-8) is one of the most common methods for visualizing safety in lean manufacturing.
 
 The cross typically consists of 31 rectangles, which represent the 31 days in a month. Each day, the corresponding rectangle is colored in, according to what happened:

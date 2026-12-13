@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Because Nobody Likes MI05 - How to handle SAP Inventory
+title: "MI05 in SAP explained and handled with Peakboard"
+description: "MI05 in SAP changes the count of a physical inventory document. We replace it with a tablet app in Peakboard that posts counts with BAPI_MATPHYSINV_COUNT."
 date: 2025-09-16 03:00:00 +0000
 tags: sap usecase
 image: /assets/2025-09-16/title.png
@@ -17,6 +18,7 @@ redirect_from:
 permalink: /sap/mi05/
 ---
 
+MI05 in SAP is the transaction for changing the inventory count of a physical inventory document, where warehouse staff enter or correct the counted quantity of each item by hand. In this article, we replace it with a tablet app in Peakboard that reads the document with `BAPI_MATPHYSINV_GETDETAIL` and posts the counts with `BAPI_MATPHYSINV_COUNT`.
 
 We've covered many different ways of [integrating SAP with Peakboard](/sap/) on this blog. In this article, we'll look at SAP's [physical inventory component](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/1e61bd534f22b44ce10000000a174cb4.html)---which lets warehouse staff do a physical inventory count, and then record the numbers in SAP.
 

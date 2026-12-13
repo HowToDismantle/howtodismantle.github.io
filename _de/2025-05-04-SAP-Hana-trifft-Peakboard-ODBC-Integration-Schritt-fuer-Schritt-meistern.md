@@ -1,5 +1,6 @@
 ---
-title: SAP Hana trifft Peakboard - ODBC-Integration Schritt für Schritt meistern
+title: "SAP-HANA-ODBC-Verbindung für Peakboard einrichten"
+description: "SAP HANA über ODBC mit dem Treiber HDBODBC: Wir installieren den HANA-Client, bauen den Connection String und lesen und schreiben HANA-Daten in Peakboard."
 date: 2025-05-04 03:00:00 +0200
 en_url: /sap/sap-hana-odbc/
 tags: sap bi
@@ -18,6 +19,9 @@ redirect_from:
   - /de/SAP-Hana-trifft-Peakboard-ODBC-Integration-Schritt-fuer-Schritt-meistern.html
 permalink: /de/sap/sap-hana-odbc/
 ---
+
+Eine SAP-HANA-ODBC-Verbindung nutzt den ODBC-Treiber `HDBODBC` aus dem SAP-HANA-Client und einen Connection String mit SQL-Endpunkt, Benutzer und Passwort. In diesem Artikel installieren wir den Treiber und lesen und schreiben eine SAP-HANA-Datenbank auf der SAP BTP mit der ODBC-Datenquelle von Peakboard.
+
 2011 brachte SAP mit SAP Hana eine völlig neue Art von Datenbank auf den Markt. Sie sollte SQL Server, Oracle und Informix als bevorzugtes Datenbank-Backend für SAP-Systeme ablösen. Heute, mehr als ein Jahrzehnt später, ist ein SAP-System mit etwas anderem als Hana kaum noch vorstellbar.
 
 Hana lässt sich aber auch "direkt" als ganz normale Datenbank nutzen, außerhalb des SAP-Kontexts. In diesem Artikel zeigen wir, wie eine Peakboard-Anwendung aus SAP-Hana-Datenbanken liest und in sie schreibt.

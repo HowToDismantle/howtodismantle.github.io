@@ -1,5 +1,6 @@
 ---
-title: Schnurstracks aus dem SAP DMS - Dokumente nach Peakboard holen
+title: "SAP-DMS-Dokumente in einer Peakboard-Anwendung anzeigen"
+description: "SAP DMS speichert Zeichnungen und Arbeitsanweisungen zum Material. Wir lesen ein Dokument mit einem eigenen Funktionsbaustein und zeigen es in Peakboard an."
 date: 2026-09-28 00:00:00 +0000
 en_url: /sap/sap-dms/
 tags: sap usecase
@@ -18,6 +19,9 @@ redirect_from:
   - /de/Schnurstracks-aus-dem-SAP-DMS-Dokumente-nach-Peakboard-holen.html
 permalink: /de/sap/sap-dms/
 ---
+
+SAP DMS (Dokumentenverwaltungssystem) speichert Dokumente wie technische Zeichnungen und Arbeitsanweisungen als Dokumentinfosätze, die mit Business-Objekten wie Materialien verknüpft sind; gepflegt werden sie in den Transaktionen `CV01N` bis `CV04N`. In diesem Artikel bauen wir den Funktionsbaustein `Z_PB_DOC_GET_BASE64`, der die Originaldatei als Base64-String liefert, und zeigen die aktuelle Zeichnung zu einem Material in einer Peakboard-Anwendung an.
+
 SAP speichert nicht nur Stammdaten und Bewegungsdaten, sondern verwaltet über sein Document Management System (DMS) auch Dokumente. Oft sind das technische Zeichnungen, genauso gut können es aber Arbeitsanweisungen, Montageanleitungen, Prüfblätter oder Qualitätszertifikate sein. Jedes Dokument ist mit den Geschäftsobjekten verknüpft, zu denen es gehört, etwa mit einem Material oder einem Auftrag. So hängen immer die richtigen Unterlagen am richtigen Teil.
 
 Auf dem Shopfloor ist das genau die Art von Information, die Werker vor sich haben müssen. In Peakboard holen wir solche Dokumente typischerweise für Werkerassistenz und Qualitätsprüfungen aus SAP: Wir zeigen die aktuelle Zeichnung direkt am Arbeitsplatz, führen einen Werker durch einen Montageschritt oder zeigen das Prüfblatt an, das ausgefüllt werden muss. Weil das Dokument direkt aus SAP kommt, sieht jeder immer die aktuelle, freigegebene Version statt eines veralteten Ausdrucks.

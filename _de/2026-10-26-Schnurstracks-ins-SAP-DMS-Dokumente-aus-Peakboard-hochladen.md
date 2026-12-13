@@ -1,5 +1,6 @@
 ---
-title: Schnurstracks ins SAP DMS - Dokumente aus Peakboard hochladen
+title: "SAP-DMS-Upload aus einer Peakboard-Anwendung"
+description: "SAP-DMS-Upload aus der Fertigung: Ein eigener Funktionsbaustein legt einen Dokumentinfosatz an, verknüpft ihn mit dem Material und checkt die Datei ein."
 date: 2026-10-26 00:00:00 +0000
 en_url: /sap/sap-dms-upload/
 tags: sap usecase
@@ -20,6 +21,9 @@ redirect_from:
   - /de/Schnurstracks-ins-SAP-DMS-Dokumente-aus-Peakboard-hochladen.html
 permalink: /de/sap/sap-dms-upload/
 ---
+
+Ein SAP-DMS-Upload von außerhalb von SAP braucht drei Schritte: einen Dokumentinfosatz anlegen, ihn mit einem Business-Objekt wie einem Material verknüpfen und die Datei im Content-Server einchecken. In diesem Artikel packen wir diese Schritte in den Funktionsbaustein `Z_PB_DOC_CREATE_BASE64` und rufen ihn aus einer Peakboard-Anwendung auf, die ein Foto oder PDF als Base64-String hochlädt.
+
 In unserem [letzten Artikel zum SAP DMS](/de/sap/sap-dms/) haben wir technische Zeichnungen aus dem SAP Document Management System geholt und auf einen Shopfloor-Bildschirm gebracht. Damit ist die lesende Seite abgedeckt: Der Werker sieht die aktuelle, freigegebene Zeichnung zu dem Teil, das vor ihm liegt.
 
 Aber auch auf dem Shopfloor entstehen Dokumente. Ein Qualitätsprüfer fotografiert ein Teil, das eine Prüfung bestanden hat oder durchgefallen ist, ein Werker scannt ein unterschriebenes Prüfblatt, oder eine Station erzeugt am Ende einer Charge einen kleinen Bericht. All das gehört ins SAP, verknüpft mit dem Material, das es beschreibt, damit jeder, der sich dieses Material später ansieht, die Dokumente direkt neben der Zeichnung findet.

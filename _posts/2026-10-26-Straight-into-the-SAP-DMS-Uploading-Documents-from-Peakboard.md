@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Straight into the SAP DMS - Uploading Documents from Peakboard
+title: "SAP DMS upload from a Peakboard application"
+description: "SAP DMS upload from the shop floor: a custom function module creates a document info record, links it to a material and checks in a file sent from Peakboard."
 date: 2026-10-26 00:00:00 +0000
 tags: sap usecase
 image: /assets/2026-10-26/title.png
@@ -20,6 +21,9 @@ redirect_from:
   - /Straight-into-the-SAP-DMS-Uploading-Documents-from-Peakboard.html
 permalink: /sap/sap-dms-upload/
 ---
+
+An SAP DMS upload from outside SAP takes three steps: create a document info record, link it to a business object such as a material and check the file into the content server. In this article, we wrap these steps in the function module `Z_PB_DOC_CREATE_BASE64` and call it from a Peakboard application that uploads a photo or PDF as a Base64 string.
+
 In our [last SAP DMS article](/sap/sap-dms/), we pulled technical drawings out of the SAP Document Management System and put them on a shop floor screen. That covers the reading side: the operator sees the current, released drawing for the part in front of them.
 
 But the shop floor also produces documents. A quality inspector takes a photo of a part that passed or failed a check, a worker scans a signed inspection sheet, or a station generates a small report at the end of a batch. All of these belong in SAP, attached to the material they describe, so that anyone looking at that material later finds them right next to the drawing.

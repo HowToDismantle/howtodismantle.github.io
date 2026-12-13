@@ -1,6 +1,7 @@
 ---
 layout: post
-title: How to make the SAP system fit for report execution
+title: "SAP report execution prepared for Peakboard"
+description: "SAP report execution from outside SAP needs a small generic function module. We create the DDIC structure and the RFC module so Peakboard can run ABAP reports."
 date: 2022-12-15 12:00:00 +0200
 tags: sap
 image: /assets/2022-12-15/title.png
@@ -14,6 +15,9 @@ redirect_from:
   - /How-to-make-the-SAP-system-fit-for-report-execution.html
 permalink: /sap/report-execution/
 ---
+
+SAP report execution from outside SAP needs a small generic function module, because ABAP reports cannot be called through RFC directly. In this article, we create the DDIC structure `ZTAB1024` in `SE11` and the remote-enabled function module `Z_XTRACT_IS_REMOTE_REPORT` in `SE37`, so that Peakboard can run reports and read their output.
+
 Peakboard supports a lot of different object types that you can access in SAP. Besides RFC function modules, queries, tables, and MDX commands, it is also possible to execute and process ABAP reports. In order to do so, it's necessary to install a small, generic function module in the SAP system. This article explains how to do this.
 
 First, log in to SAP with a user who has development rights and who can install ABAP code. During the process, you will need to provide a development class, and eventually, a transport request to put your new objects in. If you don't know how to do this, please ask a coworker or Google.

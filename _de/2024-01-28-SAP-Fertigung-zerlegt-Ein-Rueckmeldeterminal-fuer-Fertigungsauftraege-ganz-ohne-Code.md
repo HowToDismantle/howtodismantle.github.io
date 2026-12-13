@@ -1,5 +1,6 @@
 ---
-title: SAP-Fertigung zerlegt - Ein Rückmeldeterminal für Fertigungsaufträge ganz ohne Code
+title: "SAP-Rückmeldung zum Fertigungsauftrag mit Peakboard"
+description: "SAP-Rückmeldung zum Fertigungsauftrag ohne Code: BAPI_PRODORDCONF_GET_TT_PROP schlägt die Werte vor, BAPI_PRODORDCONF_CREATE_TT bucht sie aus Peakboard."
 date: 2024-01-28 12:00:00 +0200
 en_url: /sap/production-order-confirmation/
 tags: sap
@@ -18,6 +19,8 @@ redirect_from:
   - /de/SAP-Fertigung-zerlegt-Ein-Rueckmeldeterminal-fuer-Fertigungsauftraege-ganz-ohne-Code.html
 permalink: /de/sap/rueckmeldung-fertigungsauftrag/
 ---
+
+Eine SAP-Rückmeldung zum Fertigungsauftrag meldet Gutmenge, Ausschuss und Leistungszeiten eines Vorgangs; von außerhalb von SAP schlägt der BAPI `BAPI_PRODORDCONF_GET_TT_PROP` die Werte zu einer Rückmeldenummer vor, und `BAPI_PRODORDCONF_CREATE_TT` bucht sie. In diesem Artikel bauen wir mit diesen BAPIs ein Rückmeldeterminal in Peakboard, ganz ohne Code.
 
 Peakboard wird in der Produktion häufig zusammen mit SAP eingesetzt. Einer der häufigsten Anwendungsfälle sind interaktive Terminals, an denen Vorgänge von Fertigungsaufträgen rückgemeldet werden.
 

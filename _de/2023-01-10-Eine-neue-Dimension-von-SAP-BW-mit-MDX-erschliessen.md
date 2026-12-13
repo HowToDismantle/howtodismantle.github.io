@@ -1,5 +1,6 @@
 ---
-title: Eine neue Dimension von SAP BW mit MDX erschließen
+title: "SAP-MDX-Abfragen auf SAP BW mit Peakboard"
+description: "SAP MDX ist die Abfragesprache für Cubes und Queries in SAP BW. Wir erklären die Grundsyntax, testen sie in MDXTEST und führen MDX-Abfragen aus Peakboard aus."
 date: 2023-01-10 12:00:00 +0200
 en_url: /sap/sap-mdx/
 tags: sap
@@ -16,6 +17,9 @@ redirect_from:
   - /de/Eine-neue-Dimension-von-SAP-BW-mit-MDX-erschliessen.html
 permalink: /de/sap/sap-mdx/
 ---
+
+SAP MDX (Multidimensional Expressions) ist die Abfragesprache für Cubes und Queries in SAP BW, mit Mengen von Elementen in Zeilen und Spalten, ähnlich wie ein SQL-Statement; ausprobieren lassen sich Statements in der Transaktion `MDXTEST`. In diesem Artikel erklären wir die Grundsyntax und führen MDX-Abfragen auf SAP BW mit der SAP-Datenquelle von Peakboard aus.
+
 SAP Business Warehouse (BW) lässt sich als Modul im SAP-Produktportfolio betrachten, das für Analysen eingesetzt wird. Üblicherweise senden die Module der operativen Umgebung (z. B. FI für Finanzwesen oder MM für Materialwirtschaft) ihre Daten an das BW. Dort werden die Daten zu speziellen Reporting-Objekten wie InfoObjects, Cubes, DSOs usw. verarbeitet. Am Ende dieser Kette stehen Visualisierungswerkzeuge wie BusinessObjects (BO) oder auch einfach Excel, die auf diese BW-Objekte zugreifen.
 
 SAP ist nicht der einzige Softwarehersteller, der Lösungen für die Datenanalyse anbietet; es gibt noch viele weitere. Deshalb hat die Branche einen standardisierten Weg entwickelt, um auf Objekte im Analysesystem zuzugreifen. Dieser Standard heißt MDX (Multidimensional Expressions). Es handelt sich um eine Art Sprache, mit der sich genau festlegen lässt, welche Daten wie abgefragt werden. Wenn wir auf die Daten in einem SAP BW zugreifen wollen, verwenden wir dafür MDX.

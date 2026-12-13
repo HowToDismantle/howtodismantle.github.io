@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Breaking the Ice - How SAP Integration Suite and Peakboard Hub Became Best Friends
+title: "SAP Integration Suite connected to the Peakboard Hub"
+description: "SAP Integration Suite on SAP BTP: we build an integration flow that sends a transfer order to the Peakboard Hub API and stores it in a Hub table."
 date: 2025-04-26 03:00:00 +0200
 tags: peakboardhub peakboardhubapi sap
 image: /assets/2025-04-26/title.png
@@ -18,6 +19,9 @@ redirect_from:
   - /Breaking-the-Ice-How-SAP-Integration-Suite-and-Peakboard-Hub-Became-Best-Friends.html
 permalink: /sap/sap-integration-suite/
 ---
+
+The SAP Integration Suite is the integration service of SAP BTP, where integration flows (iFlows) connect SAP and non-SAP systems through APIs. In this article, we build an iFlow that sends a transfer order to the Peakboard Hub API and stores it in a Hub table, as a blueprint for any communication from SAP to the Peakboard Hub.
+
 The future of SAP is clear: Everything will be cloud based. The age of on-prem SAP systems is over. And when it comes to connecting systems---both SAP and non-SAP---with one another, the best solution is SAP BTP (Business Technology Platform).
 
 A big part of SAP BTP is the SAP Integration Suite. This is where all the API magic happens, and where communication with the outside world is built and configured (more precisely, the outside-of-SAP world). One of the artifacts we can build with the SAP Integration Suite is an integration flow (iFlow). This is what we will do today.

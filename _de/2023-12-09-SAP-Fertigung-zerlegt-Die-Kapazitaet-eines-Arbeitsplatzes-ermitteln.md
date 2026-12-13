@@ -1,5 +1,6 @@
 ---
-title: SAP-Fertigung zerlegt - Die Kapazität eines Arbeitsplatzes ermitteln
+title: "SAP-Arbeitsplatzkapazität mit Peakboard auslesen"
+description: "Für die SAP-Arbeitsplatzkapazität gibt es keinen RFC-Baustein. Wir kapseln CR_CAPACITY_AVAILABLE in einem remotefähigen Baustein und lesen ihn aus Peakboard."
 date: 2023-12-09 12:00:00 +0200
 en_url: /sap/work-center-capacity/
 tags: sap
@@ -20,6 +21,8 @@ redirect_from:
   - /de/SAP-Fertigung-zerlegt-Die-Kapazitaet-eines-Arbeitsplatzes-ermitteln.html
 permalink: /de/sap/arbeitsplatzkapazitaet/
 ---
+
+Für die SAP-Arbeitsplatzkapazität bietet SAP keinen freigegebenen RFC-fähigen Funktionsbaustein, aber der interne Baustein `CR_CAPACITY_AVAILABLE` berechnet sie. In diesem Artikel kapseln wir ihn in einem remotefähigen Funktionsbaustein und rufen ihn aus Peakboard auf, um die verfügbare Kapazität eines Arbeitsplatzes für eine Auslastungsanzeige zu lesen.
 
 Einer der fünf häufigsten Anwendungsfälle für Peakboard in der Produktion ist die Anzeige der aktuellen Aufträge, Vorgänge und der Auslastung eines oder mehrerer Arbeitsplätze.
 

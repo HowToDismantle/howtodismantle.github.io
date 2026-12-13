@@ -1,5 +1,6 @@
 ---
-title: Tschüss, Papier - Papierlos mit Peakboard, SAP und Woutex E-Ink-Displays
+title: "Woutex E-Ink-Displays mit SAP-Daten aus Peakboard"
+description: "Woutex E-Ink-Displays ersetzen Papieretiketten an Paletten und Lagerplätzen. Wir lesen eine SAP-Auslieferung in Peakboard und senden sie ans Display."
 date: 2024-10-09 01:00:00 +0200
 en_url: /sap/woutex/
 tags: hardware sap
@@ -14,6 +15,9 @@ redirect_from:
   - /de/Tschuess-Papier-Papierlos-mit-Peakboard-SAP-und-Woutex-E-Ink-Displays.html
 permalink: /de/sap/woutex/
 ---
+
+Woutex E-Ink-Displays sind batteriebetriebene Ersatzetiketten für Papier, die nur Strom brauchen, wenn sich ihr Bild ändert, und ihre Inhalte über einen Hub-Server mit JSON-Schnittstelle erhalten. In diesem Artikel lesen wir eine SAP-Auslieferung mit ihrem Kunden in Peakboard und senden die Daten mit der Funktion `ChangeContent` an ein Woutex-Display.
+
 Peakboard-Anwendungen kommen häufig in papierlosen Umgebungen zum Einsatz. Was aber, wenn ein Stück Papier nötig ist, um eine Palette, ein Paket oder einen Lagerplatz zu kennzeichnen? Eine Antwort darauf ist ein papierloses E-Ink-Display.
 
 In diesem Artikel zeigen wir, wie Daten aus einer Peakboard-Anwendung auf ein [Woutex E-Ink-Display](https://woutex-paperless.de/) übertragen werden. Und um das Ganze noch etwas schicker zu machen, verwenden wir keine beliebigen Informationen, sondern eine Auslieferung aus SAP als logische Grundlage für die Anzeige.

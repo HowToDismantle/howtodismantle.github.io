@@ -1,5 +1,6 @@
 ---
-title: Feuer und Flamme für SAP - Lua-Skripte perfekt mit SAP verbinden
+title: "SAP-Aufrufe aus Lua-Skripten in Peakboard"
+description: "SAP-Aufrufe aus Lua-Skripten in Peakboard: Wir holen die SAP-Verbindung mit connections.getfromid und führen XQL mit execute aus, ganz ohne eigene Datenquelle."
 date: 2024-03-31 12:00:00 +0200
 en_url: /sap/lua-scripting/
 tags: sap lua
@@ -18,6 +19,9 @@ redirect_from:
   - /de/Feuer-und-Flamme-fuer-SAP-Lua-Skripte-perfekt-mit-SAP-verbinden.html
 permalink: /de/sap/lua-scripting/
 ---
+
+SAP-Aufrufe aus Lua-Skripten in Peakboard laufen über das Verbindungsobjekt: `connections.getfromid` liefert die SAP-Verbindung, und ihre Methode `execute` führt beliebiges XQL gegen SAP aus, ohne Datenquelle. In diesem Artikel rufen wir so `BAPI_MATERIAL_GET_DETAIL` auf und verarbeiten das Ergebnis in Lua.
+
 Da SAP zu den drei Systemen gehört, die am häufigsten zusammen mit Peakboard eingesetzt werden, gibt es auf diesem Blog bereits [viele SAP-Artikel](/de/sap/). Diese Artikel behandeln aber den lesenden und schreibenden Zugriff auf SAP über eine Datenquelle.
 
 In diesem Artikel sehen wir uns an, wie wir anspruchsvolle SAP-Aufrufe direkt aus einem Lua-Skript heraus absetzen, ganz ohne Datenquelle.

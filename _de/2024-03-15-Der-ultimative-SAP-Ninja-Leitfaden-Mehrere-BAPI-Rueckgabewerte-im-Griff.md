@@ -1,5 +1,6 @@
 ---
-title: Der ultimative SAP-Ninja-Leitfaden - Mehrere BAPI-Rückgabewerte im Griff
+title: "BAPI-Return-Tabellen in Peakboard auswerten"
+description: "BAPI-Rückgaben kommen oft in mehreren Tabellen und Strukturen, eine Peakboard-Datenquelle liefert genau eine Tabelle. Wir zeigen drei Lösungswege in Peakboard."
 date: 2024-03-15 12:00:00 +0200
 en_url: /sap/bapi-return/
 tags: sap
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Der-ultimative-SAP-Ninja-Leitfaden-Mehrere-BAPI-Rueckgabewerte-im-Griff.html
 permalink: /de/sap/bapi-return/
 ---
+
+Viele SAP-BAPIs liefern ihr Ergebnis in mehreren Tabellen und Strukturen, eine Peakboard-Datenquelle liefert dagegen genau eine Tabelle. In diesem Artikel zeigen wir drei Wege, BAPI-Return-Tabellen und -Strukturen in Peakboard auszuwerten, am Beispiel von `BAPI_PRODORD_GET_DETAIL`.
 
 In einem früheren Artikel haben wir besprochen, [wie ein idealer SAP-RFC-Funktionsbaustein für die Anbindung an Peakboard aussieht](/de/sap/rfc-funktionsbaustein/). Die Grundidee: Der RFC hat mehrere skalare Eingabeparameter und gibt eine einzige Tabelle mit den Nutzdaten zurück. Diese Architektur passt perfekt zur Peakboard-Seite, denn jede Datenquelle liefert genau eine Tabelle. In der Praxis sieht es allerdings oft anders aus.
 

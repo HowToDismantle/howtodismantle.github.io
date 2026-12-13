@@ -1,6 +1,7 @@
 ---
 layout: post
-title: What the Cat Dragged In - Reading time entries back out of SAP CATS
+title: "Read SAP CATS time entries in Peakboard"
+description: "Read SAP CATS time entries in Peakboard with BAPI_CATIMESHEETRECORD_GETLIST or a direct select on table CATSDB. We compare both ways for a shop floor terminal."
 date: 2026-12-07 00:00:00 +0000
 tags: sap usecase
 image: /assets/2026-12-07/title.png
@@ -20,6 +21,9 @@ redirect_from:
   - /What-the-Cat-Dragged-In-Reading-time-entries-back-out-of-SAP-CATS.html
 permalink: /sap/sap-cats-read/
 ---
+
+To read SAP CATS time entries from outside SAP, we either call the BAPI `BAPI_CATIMESHEETRECORD_GETLIST`, which returns the time sheet records of an employee for a date range, or select directly from the table `CATSDB` underneath it. In this article, we compare both ways and show the entries next to the [SAP CATS posting terminal](/sap/sap-cats/) in Peakboard.
+
 In the [last article](/sap/sap-cats/) we built a shop floor terminal that posts hours into the SAP Cross-Application Time Sheet. Three fields, one button, and the time is in CATS with the right cost centre and activity type behind it.
 
 That is half of a time sheet. The other half is the question every operator asks the moment the button has been pressed: *and what is on my sheet now?* A posting terminal that only ever swallows input is a letterbox. People trust it a lot more when it shows them what went in - and they notice their own mistakes long before the supervisor does, which is the real win.

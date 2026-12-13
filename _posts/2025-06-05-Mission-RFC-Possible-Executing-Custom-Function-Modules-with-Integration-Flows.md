@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Mission RFC Possible – Executing Custom Function Modules with Integration Flows
+title: "Custom SAP function modules executed with integration flows"
+description: "A custom SAP function module on premise, called through the Cloud Connector: we build an integration flow that exposes it as a JSON endpoint for Peakboard."
 date: 2025-06-07 03:00:00 +0200
 tags: sap
 image: /assets/2025-06-05/title.png
@@ -20,6 +21,9 @@ redirect_from:
   - /Mission-RFC-Possible-Executing-Custom-Function-Modules-with-Integration-Flows.html
 permalink: /sap/custom-function-modules/
 ---
+
+A custom SAP function module in an on-premise system can be called from the SAP Integration Suite through the Cloud Connector, and an integration flow can expose it as a JSON endpoint. In this article, we build such an iFlow for the RFC function module `Z_PB_DELIVERY_MONITOR` and call it from Peakboard.
+
 A couple of weeks ago, we took introduced SAP BTP and the SAP Integration Suite. We explained how to [connect an integration flow to Peakboard Hub](/sap/sap-integration-suite/).
 In this article, we will explain how to build an integration flow that exposes a JSON endpoint that Peakboard can call.
 

@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Dismantle SAP Production - How to determine workplace capacity
+title: "SAP work center capacity read with Peakboard"
+description: "SAP work center capacity has no released RFC module. We wrap CR_CAPACITY_AVAILABLE in a remote-enabled function module and read it from Peakboard."
 date: 2023-12-09 12:00:00 +0200
 tags: sap
 image: /assets/2023-12-09/title.png
@@ -20,6 +21,8 @@ redirect_from:
   - /Dismantle-SAP-Production-How-to-determine-workplace-capacity.html
 permalink: /sap/work-center-capacity/
 ---
+
+SAP has no released RFC function module that returns the available capacity of a work center, but the internal function module `CR_CAPACITY_AVAILABLE` calculates it. In this article, we wrap it in a remote-enabled function module and call it from Peakboard to read the SAP work center capacity for a load display.
 
 One of the top 5 use cases for Peakboard in production environments is showing the current orders, operations, and load of one or more workplaces.
 
