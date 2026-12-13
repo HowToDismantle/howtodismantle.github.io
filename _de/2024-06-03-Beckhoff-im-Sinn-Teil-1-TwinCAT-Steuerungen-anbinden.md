@@ -1,5 +1,6 @@
 ---
-title: Beckhoff im Sinn - Teil 1 - TwinCAT-Steuerungen anbinden
+title: "Beckhoff TwinCAT mit Peakboard verbinden"
+description: "Beckhoff TwinCAT 3 mit Peakboard verbinden: Wir richten die ADS-Route zwischen Peakboard und SPS ein und lesen die SPS-Variablen in eine Peakboard-Anwendung."
 date: 2024-06-03 12:00:00 +0200
 en_url: /hardware/twincat/connection/
 tags: hardware twincat
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Beckhoff-im-Sinn-Teil-1-TwinCAT-Steuerungen-anbinden.html
 permalink: /de/hardware/twincat/anbindung/
 ---
+Beckhoff TwinCAT 3 macht aus einem Industrie-PC eine SPS, und Peakboard liest ihre Variablen über das ADS-Protokoll von Beckhoff, sobald eine Route zwischen beiden Systemen eingerichtet ist. Im ersten Teil unserer [TwinCAT](/de/hardware/twincat/)-Reihe erklären wir die Grundlagen von TwinCAT, richten die Route ein und lesen SPS-Variablen in eine Peakboard-Anwendung.
+
 TwinCAT von der deutschen Firma Beckhoff gehört zu den weltweit beliebtesten SPS-Plattformen. Dieser Artikel ist eine grundlegende Einführung, wie Beckhoff TwinCAT 3 mit Peakboard-Anwendungen verbunden wird. Außerdem sehen wir uns ein paar Grundlagen dazu an, wie TwinCAT im Hintergrund arbeitet.
 
 ## Installation und erste Schritte

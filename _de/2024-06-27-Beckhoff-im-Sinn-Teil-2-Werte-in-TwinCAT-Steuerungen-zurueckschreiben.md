@@ -1,5 +1,6 @@
 ---
-title: Beckhoff im Sinn - Teil 2 - Werte in TwinCAT-Steuerungen zurückschreiben
+title: "Werte aus Peakboard in Beckhoff TwinCAT zurückschreiben"
+description: "Werte aus Peakboard in eine Beckhoff-TwinCAT-SPS zurückschreiben: Ein kleiner Rechner schickt zwei Zahlen an die SPS, die sie addiert und das Ergebnis liefert."
 date: 2024-06-27 00:00:00 +0200
 en_url: /hardware/twincat/write-back/
 tags: hardware twincat
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Beckhoff-im-Sinn-Teil-2-Werte-in-TwinCAT-Steuerungen-zurueckschreiben.html
 permalink: /de/hardware/twincat/zurueckschreiben/
 ---
+Werte in eine Beckhoff-TwinCAT-SPS zurückzuschreiben braucht in Peakboard nur einen Baustein, sobald die ADS-Verbindung aus Teil 1 steht. Im zweiten Teil unserer [TwinCAT](/de/hardware/twincat/)-Reihe bauen wir einen Rechner: Peakboard schreibt zwei Zahlen in SPS-Variablen, die SPS addiert sie, und Peakboard liest das Ergebnis zurück.
+
 Willkommen zum zweiten Teil unserer Serie über Beckhoff TwinCAT. In [Teil 1 - TwinCAT-Steuerungen anbinden](/de/hardware/twincat/anbindung/) ging es um die Grundlagen, wie TwinCAT und Peakboard verbunden werden. Im heutigen Artikel geht es darum, Werte nach TwinCAT zurückzuschreiben. Verglichen mit der recht kniffligen Router- und Verbindungsaufgabe aus dem ersten Teil ist das Zurückschreiben ziemlich einfach.
 
 ## Das TwinCAT-Programm

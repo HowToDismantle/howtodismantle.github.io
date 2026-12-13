@@ -1,6 +1,8 @@
 ---
 layout: post
-title: How to measure the heartbeat of a fridge - Best practice for handling continuous sensor data
+title: "How to measure the heartbeat of a fridge - Best practice for handling continuous sensor data"
+seo_title: "Measuring fridge power consumption with a Shelly plug"
+description: "We measure the power consumption of a fridge with a Shelly plug every five seconds, store the values on the Peakboard Box and show the curve in a chart."
 date: 2023-08-02 12:00:00 +0200
 tags: hardware
 image: /assets/2023-08-02/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /How-to-measure-the-heartbeat-of-a-fridge-Best-Practice-for-handling-continious-sensors-data.html
 permalink: /hardware/shelly/power-consumption/
 ---
+To measure power consumption continuously, a Peakboard application polls the status API of a Shelly plug every five seconds and appends each value with a timestamp to a table variable that is stored on the Peakboard Box. In this article, we use this pattern to record the power curve of a fridge and show it in a chart, a best practice for any continuous sensor data.
+
 With a regular fridge, you can gain insights into the power consumption of everyday household appliances. Today, we will look at how to measure and visualize the power consumption of a fridge, using Peakboard.
 
 To take the measurements, we use the same Shelly plug we that we discussed a couple of months ago. Please make sure to have read and understood [that article](/hardware/shelly/plug-s/), because some basic knowledge about Shelly and its API is required to understand what we are doing today.

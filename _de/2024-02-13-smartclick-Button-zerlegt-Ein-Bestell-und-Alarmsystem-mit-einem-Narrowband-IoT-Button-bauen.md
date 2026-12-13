@@ -1,5 +1,6 @@
 ---
-title: smart.click Button zerlegt - Ein Bestell- und Alarmsystem mit einem Narrowband-IoT-Button bauen
+title: "Bestell- und Alarmsystem mit dem smart.click Button bauen"
+description: "Der smart.click Button ist ein batteriebetriebener Narrowband-IoT-Taster im Mobilfunknetz. Wir machen aus jedem Druck Bestellungen und Alarme in Peakboard."
 date: 2024-02-13 12:00:00 +0200
 en_url: /hardware/smart-click-button/
 tags: api hardware mqtt
@@ -18,6 +19,7 @@ redirect_from:
   - /de/smartclick-Button-zerlegt-Ein-Bestell-und-Alarmsystem-mit-einem-Narrowband-IoT-Button-bauen.html
 permalink: /de/hardware/smart-click-button/
 ---
+Der smart.click Button von IOX Lab ist ein batteriebetriebener Narrowband-IoT-Taster, der jeden Druck über das Mobilfunknetz sendet und deshalb weder WLAN noch Firmennetz braucht. In diesem Artikel bauen wir eine Peakboard-Anwendung, die diese Tastendrücke empfängt und daraus ein Bestell- und Alarmsystem macht, etwa für einen ausgelagerten Produktionsbereich oder das Werk eines Kunden.
 
 Im heutigen Artikel geht es um Narrowband-IoT-Geräte. Solche Geräte sind in der Regel weder mit einem WLAN noch mit einem lokalen Firmennetzwerk verbunden. Stattdessen nutzen sie das Mobilfunknetz, um sich mit einem Server zu verbinden. Technische Details stehen im Wikipedia-Artikel zu [Narrowband IoT](https://en.wikipedia.org/wiki/Narrowband_IoT).
 

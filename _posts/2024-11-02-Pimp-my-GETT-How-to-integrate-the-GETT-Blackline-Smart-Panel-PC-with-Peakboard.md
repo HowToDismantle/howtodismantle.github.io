@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Pimp my GETT - How to integrate the GETT BlackLine Smart Panel PC with Peakboard
+title: "Pimp my GETT - How to integrate the GETT BlackLine Smart Panel PC with Peakboard"
+seo_title: "GETT BlackLine Smart Panel PC buttons in Peakboard"
+description: "The GETT BlackLine Smart Panel PC runs Peakboard BYOD and has six function keys and an RFID reader. We use the buttons to switch screens in a Peakboard app."
 date: 2024-11-02 12:00:00 +0200
 tags: hardware
 image: /assets/2024-11-02/title.jpg
@@ -16,6 +18,7 @@ redirect_from:
   - /Pimp-my-GETT-How-to-integrate-the-GETT-Blackline-Smart-Panel-PC-with-Peakboard.html
 permalink: /hardware/gett-blackline-panel-pc/
 ---
+The GETT BlackLine Smart Panel PC is a rugged panel PC for food production and harsh environments that runs the Peakboard BYOD runtime and comes with six function buttons and an RFID reader. Because the buttons send the keys F1 to F6, a Peakboard application catches them with the global Key pressed event, and in this article we use them to switch between screens.
 
 Since the official release of Peakboard BYOD in 2023, more and more Peakboard users have installed the BYOD runtime on their own devices. This is especially popular in environments with special requirements for screens---for example, in food production or in extreme heat or dirt.
 

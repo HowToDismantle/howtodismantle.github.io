@@ -1,5 +1,6 @@
 ---
-title: Spaß mit dem Shelly Plug S - Strom ein- und ausschalten
+title: "Shelly Plug S mit Peakboard ein- und ausschalten"
+description: "Der Shelly Plug S schaltet Geräte über eine einfache REST-API. Wir bauen eine Peakboard-App mit Umschalter für eine Lampe und einer Anzeige ihrer Leistung."
 date: 2023-02-09 12:00:00 +0200
 en_url: /hardware/shelly/plug-s/
 tags: hardware
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Spass-mit-dem-Shelly-Plug-S-Strom-ein-und-ausschalten.html
 permalink: /de/hardware/shelly/plug-s/
 ---
+Der Shelly Plug S ist ein WLAN-Zwischenstecker, der ein angeschlossenes Gerät schaltet und dessen Stromverbrauch misst, und er lässt sich direkt über eine einfache REST-API steuern, ganz ohne Cloud. In diesem Artikel bauen wir eine Peakboard-Anwendung mit einem Umschalter, der eine Lampe ein- und ausschaltet, und einer Anzeige für die aktuelle Leistung.
+
 [Shelly](https://www.shelly.cloud/) ist ein Unternehmen mit Sitz in Deutschland und den USA, das Geräte für die Hausautomatisierung anbietet. Die Produkte sind unter Hausautomatisierungs-Enthusiasten beliebt, weil sie sich im Gegensatz zu Konkurrenzprodukten ganz einfach über Standardtechnologien wie REST und MQTT ansprechen lassen.
 
 Andere Hersteller versuchen verzweifelt, ihr eigenes Ökosystem, ihre App, ihre Cloud usw. zu verkaufen. Shelly hat all das zwar auch, baut aber keinen Zaun um die eigene Cloud oder die eigenen Produkte.

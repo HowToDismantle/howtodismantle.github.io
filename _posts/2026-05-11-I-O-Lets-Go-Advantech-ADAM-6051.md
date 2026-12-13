@@ -1,6 +1,7 @@
 ---
 layout: post
-title: I/O, Let's Go - Advantech ADAM-6051
+title: "ADAM-6051 explained and connected to Peakboard"
+description: "The Advantech ADAM-6051 is an Ethernet I/O module with 12 inputs, 2 outputs and 2 counters. We configure it and build a Peakboard dashboard via MQTT."
 date: 2026-05-11 02:00:00 +0200
 tags: hardware mqtt api opcua modbus
 image: /assets/2026-05-11/title.png
@@ -21,6 +22,8 @@ redirect_from:
   - /I-O-Lets-Go-Advantech-ADAM-6051.html
 permalink: /hardware/io-modules/adam-6051/
 ---
+The Advantech ADAM-6051 is a compact Ethernet I/O module with 12 digital inputs, 2 digital outputs and 2 counters that speaks [Modbus](/modbus/) TCP, MQTT and SNMP. In this article, we configure it with the Advantech desktop utility and build a Peakboard dashboard that reads the inputs and switches the outputs over [MQTT](/mqtt/).
+
 In this blog, we've discussed a few different ways to integrate sensors into a Peakboard application. We can find an overview of these articles in [The hitchhiker's guide to I/O devices](/hardware/io-modules/io-devices-guide/).
 
 In today's article, we'll take a look at the ADAM-6051 by Advantech. The ADAM-6051 is a compact, Ethernet-based I/O module that provides 12 digital input channels and 2 digital output channels, along with 2 built-in counters. It supports Modbus/TCP, MQTT, and SNMP protocols. In this article, we will walk through the basic steps of configuration and then primarily use the MQTT interface to build a demo dashboard that reads input states and controls output channels.

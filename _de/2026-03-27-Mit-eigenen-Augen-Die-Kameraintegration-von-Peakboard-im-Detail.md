@@ -1,5 +1,6 @@
 ---
-title: Mit eigenen Augen - Die Kameraintegration von Peakboard im Detail
+title: "Kameras in Peakboard einbinden mit dem Video-Control"
+description: "Seit Peakboard 4.2 zeigt das Video-Control jede Kamera, die Windows erkennt. Wir gehen seine Eigenschaften durch und verarbeiten aufgenommene Bilder weiter."
 date: 2026-03-27 00:00:00 +0000
 en_url: /hardware/cameras/camera-integration/
 tags: peakboardhub image
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Mit-eigenen-Augen-Die-Kameraintegration-von-Peakboard-im-Detail.html
 permalink: /de/hardware/kameras/kamera-einbinden/
 ---
+Seit Version 4.2 nutzt das Video-Control von Peakboard jede Kamera, die Windows erkennt, als Quelle, von der USB-Webcam bis zur Front- und Rückkamera eines Tablets. In diesem Artikel gehen wir die Eigenschaften des Controls durch und zeigen, wie aufgenommene Bilder weiterverarbeitet werden, etwa per E-Mail verschickt oder in SharePoint, den Peakboard Hub oder eine externe API hochgeladen.
+
 Mit Version 4.2 ist ein lang erwartetes Feature endlich Wirklichkeit geworden: Jede Kamera, die Windows erkennt, kann jetzt als Quelle für das Video-Control dienen, egal ob es eine per USB angeschlossene externe Kamera ist oder eine, die fest im Gerät verbaut ist. Das reine Anzeigen des Kamerabilds hat für sich genommen nur begrenzten Nutzen, aber es ist auch ganz einfach, das aufgenommene Bild weiterzuverarbeiten und viele spannende Dinge damit anzustellen: es per E-Mail verschicken, in SharePoint oder den Peakboard Hub hochladen oder sogar an eine externe API weiterreichen. In diesem Artikel sehen wir uns genauer an, wie das Video-Control im Zusammenspiel mit einer angeschlossenen Kamera funktioniert.
 
 ## Die Eigenschaften des Controls im Überblick

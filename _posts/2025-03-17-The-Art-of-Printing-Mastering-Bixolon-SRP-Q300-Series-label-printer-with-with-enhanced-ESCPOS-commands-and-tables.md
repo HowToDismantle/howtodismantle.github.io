@@ -1,6 +1,8 @@
 ---
 layout: post
-title: The Art of Printing - Mastering Bixolon SRP-Q300 Series receipt printer with with enhanced ESC/POS commands and tables
+title: "The Art of Printing - Mastering Bixolon SRP-Q300 Series receipt printer with enhanced ESC/POS commands and tables"
+seo_title: "Bixolon SRP-Q300 receipts with ESC/POS commands and tables"
+description: "The Bixolon SRP-Q300 is an 80 mm receipt printer. We print receipts with tables from Peakboard and send raw ESC/POS commands where no simple command exists."
 date: 2025-03-17 02:00:00 +0200
 tags: hardware printing
 image: /assets/2025-03-17/title.png
@@ -22,6 +24,8 @@ redirect_from:
   - /The-Art-of-Printing-Mastering-Bixolon-SRP-Q300-Series-label-printer-with-with-enhanced-ESCPOS-commands-and-tables.html
 permalink: /hardware/printing/bixolon-srp-q300-esc-pos/
 ---
+ESC/POS is the command language of receipt printers, and Peakboard sends it either as simplified commands of the POS printer extension or as raw ESC/POS codes. In this article of our [printing](/hardware/printing/) series, we print coffee shop receipts with tables on a Bixolon SRP-Q300 80 mm printer and add raw ESC/POS commands where no simplified one exists.
+
 A few weeks ago, we discussed [how to print with Peakboard](/hardware/printing/seiko-slp720rt/). We learned how to use the POS printer extension and how to use the simplified internal commands to send ESC/POS commands to the printer. In this article, we will deepen our understanding with the following:
 
 1. How to use the Bixolon SRP-Q300 printer

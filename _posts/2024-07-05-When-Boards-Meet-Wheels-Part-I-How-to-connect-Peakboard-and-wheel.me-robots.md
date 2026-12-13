@@ -1,6 +1,7 @@
 ---
 layout: post
-title: When Boards Meet Wheels - Part I - How to connect Peakboard and wheel.me robots
+title: "wheel.me robots connected to Peakboard"
+description: "wheel.me turns pallets and trays into autonomous robots with four smart wheels. We connect Peakboard to the wheel.me API and show floors, positions and robots."
 date: 2024-07-05 12:00:00 +0200
 tags: hardware
 image: /assets/2024-07-05/title.png
@@ -18,6 +19,8 @@ redirect_from:
   - /When-Boards-Meet-Wheels-Part-I-How-to-connect-Peakboard-and-wheel.me-robots.html
 permalink: /hardware/robots/wheel-me/
 ---
+wheel.me makes autonomous mobile robots from four intelligent wheels that are mounted under pallets or trays and controlled by a software backbone in the cloud or on premises. In this article, we connect Peakboard to that backbone with the wheel.me extension and read the floors, positions and robots of a wheel.me environment.
+
 [Wheel.me](https://www.wheel.me/) is a Norwegian company with a revolutionary concept for building autonomous vehicles. They don't actually sell an entire vehicle. Instead, they sell four intelligent wheels that can be mounted to all kinds of pallets or other trays, to transport them within a factory. The wheels have access to the local Wi-Fi, and they connect to a software backbone that's either hosted on AWS or on prem.
 
 This article explains how to use Peakboard to build an interface with the wheel.me backbone. In this article, we will see how to get information about the environment, like the floors, position, and robots. In [the second part of this topic](/hardware/robots/wheel-me-navigation/), we will focus on commanding the robots to move to certain positions and build an interactive logic for the wheel.me environment.

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Cam like a Bosch - Part II - Integrate Cam Images and Streams into Peakboard Applications
+title: "Cam like a Bosch - Part II - Integrate Cam Images and Streams into Peakboard Applications"
+seo_title: "Camera images and RTSP streams in Peakboard applications"
+description: "Two ways to show a camera picture in Peakboard: a web image that refreshes regularly, or a live RTSP stream. We compare both with a Bosch security camera."
 date: 2024-12-11 12:00:00 +0200
 tags: hardware
 image: /assets/2024-12-11/title.png
@@ -25,6 +27,8 @@ redirect_from:
   - /Cam-like-a-Bosch-Part-II-Integrate-Cam-Images-and-Streams-into-Peakboard-Applications.html
 permalink: /hardware/cameras/camera-image-rtsp-stream/
 ---
+A camera picture gets into a Peakboard application in two ways: as a still web image that is reloaded at a fixed interval, which saves bandwidth, or as a live RTSP stream for scenes that change within seconds. In this second part of our Bosch [camera](/hardware/cameras/) series, we embed both and explain which one fits which use case.
+
 A couple of weeks ago, we discussed how to use the Bosch security cam to [monitor the occupancy level of a parking lot](/hardware/cameras/bosch-camera-ai/). In today's article, we'll discuss how to integrate the camera image into a Peakboard application.
 
 There are two different methods:

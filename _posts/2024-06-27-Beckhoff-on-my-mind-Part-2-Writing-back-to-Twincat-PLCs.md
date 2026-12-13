@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Beckhoff on my mind - Part 2 - Writing back to TwinCAT PLCs
+title: "Beckhoff on my mind - Part 2 - Writing back to TwinCAT PLCs"
+description: "Writing values from Peakboard back to a Beckhoff TwinCAT PLC: a small calculator sends two numbers to the PLC, which adds them and returns the result."
 date: 2024-06-27 00:00:00 +0200
 tags: hardware twincat
 image: /assets/2024-06-27/title.png
@@ -16,6 +17,8 @@ redirect_from:
   - /Beckhoff-on-my-mind-Part-2-Writing-back-to-Twincat-PLCs.html
 permalink: /hardware/twincat/write-back/
 ---
+Writing values back to a Beckhoff TwinCAT PLC takes only a building block in Peakboard once the ADS connection from part 1 is in place. In this second part of our [TwinCAT](/hardware/twincat/) series, we build a calculator: Peakboard writes two numbers into PLC variables, the PLC adds them, and Peakboard reads the result back.
+
 Welcome to the second part of our Beckhoff TwinCAT series. In [Part 1 - Connecting TwinCAT PLCs](/hardware/twincat/connection/), we discussed the basics of connecting TwinCAT and Peakboard. In today's article, we will talk about writing back to TwinCAT. Compared to the relatively tricky router / connection task from the first part, writing back is fairly easy.
 
 ## The TwinCAT program

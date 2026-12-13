@@ -1,5 +1,6 @@
 ---
-title: Dem Kühlschrank den Puls fühlen - Best Practice für den Umgang mit kontinuierlichen Sensordaten
+title: "Stromverbrauch mit dem Shelly Plug messen und auswerten"
+description: "Wir messen den Stromverbrauch eines Kühlschranks alle fünf Sekunden mit einem Shelly Plug, speichern die Werte auf der Peakboard Box und zeigen den Verlauf an."
 date: 2023-08-02 12:00:00 +0200
 en_url: /hardware/shelly/power-consumption/
 tags: hardware
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Dem-Kuehlschrank-den-Puls-fuehlen-Best-Practice-fuer-den-Umgang-mit-kontinuierlichen-Sensordaten.html
 permalink: /de/hardware/shelly/stromverbrauch/
 ---
+Um den Stromverbrauch fortlaufend zu messen, fragt eine Peakboard-Anwendung alle fünf Sekunden die Status-API eines Shelly Plug ab und hängt jeden Wert mit Zeitstempel an eine Tabellenvariable an, die auf der Peakboard Box gespeichert wird. In diesem Artikel zeichnen wir so die Leistungskurve eines Kühlschranks auf und zeigen sie in einem Diagramm, ein bewährtes Muster für alle fortlaufenden Sensordaten.
+
 Schon an einem gewöhnlichen Kühlschrank lässt sich gut nachvollziehen, wie viel Strom alltägliche Haushaltsgeräte verbrauchen. Heute sehen wir uns an, wie wir den Stromverbrauch eines Kühlschranks mit Peakboard messen und visualisieren.
 
 Für die Messung verwenden wir denselben Shelly-Zwischenstecker, den wir vor ein paar Monaten vorgestellt haben. Es lohnt sich, [diesen Artikel](/de/hardware/shelly/plug-s/) vorher gelesen und verstanden zu haben, denn für das, was wir heute machen, sind einige Grundkenntnisse über Shelly und seine API nötig.

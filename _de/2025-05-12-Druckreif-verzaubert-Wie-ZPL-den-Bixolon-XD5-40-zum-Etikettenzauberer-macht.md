@@ -1,5 +1,6 @@
 ---
-title: Druckreif verzaubert - Wie ZPL den Bixolon XD5-40 zum Etikettenzauberer macht
+title: "Etiketten mit ZPL auf dem Bixolon XD5-40 drucken"
+description: "ZPL ist die Zebra Programming Language für Etikettendrucker. Wir bauen ein Standard-Versandetikett in ZPL und drucken es aus Peakboard auf einem Bixolon XD5-40."
 date: 2025-05-12 02:00:00 +0200
 en_url: /hardware/printing/bixolon-xd5-40-zpl/
 tags: hardware printing
@@ -24,6 +25,8 @@ redirect_from:
   - /de/Druckreif-verzaubert-Wie-ZPL-den-Bixolon-XD5-40-zum-Etikettenzauberer-macht.html
 permalink: /de/hardware/drucker/bixolon-xd5-40-zpl/
 ---
+ZPL (Zebra Programming Language) ist eine Druckersprache von Zebra Technologies, die ein Etikett mit Text, Linien und Barcodes als einfache Befehle beschreibt, und die meisten Industrie-Etikettendrucker verstehen sie. In diesem Artikel unserer [Druck](/de/hardware/drucker/)-Reihe bauen wir ein Standard-Versandetikett in ZPL und drucken es aus einer Peakboard-Anwendung auf einem Bixolon XD5-40.
+
 Vor ein paar Wochen haben wir eine Einführung gegeben, [wie man mit Peakboard druckt](/de/hardware/drucker/seiko-slp720rt/), und dort erklärt, wie die Printer-Extension mit High-Level-Befehlen funktioniert. In einem weiteren Artikel haben wir gezeigt, wie sich High-Level-Befehle mit Low-Level-[ESC/POS-Befehlen](/de/hardware/drucker/bixolon-srp-q300-esc-pos/) kombinieren lassen.
 
 Im heutigen Artikel geht es um die Zebra Programming Language, kurz ZPL. Das ist eine Druckersteuersprache, die von Zebra Technologies entwickelt wurde - einem Unternehmen, das sich auf Barcodedruck und Etikettierlösungen spezialisiert hat. Mit ZPL bauen und drucken wir ein Standard-Versandetikett.

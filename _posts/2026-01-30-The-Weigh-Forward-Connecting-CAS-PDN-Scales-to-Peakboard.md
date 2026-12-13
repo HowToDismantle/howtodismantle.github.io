@@ -1,6 +1,7 @@
 ---
 layout: post
-title: The 'Weigh' Forward - Connecting CAS PDN Scales to Peakboard
+title: "CAS PDN scales connected to Peakboard"
+description: "CAS PDN scales connect to Peakboard through the CAS extension. We pick the right data source, find the virtual COM port and show the weight in an application."
 date: 2026-01-30 00:00:00 +0000
 tags: hardware
 image: /assets/2026-01-30/title.jpg
@@ -26,6 +27,8 @@ redirect_from:
   - /The-Weigh-Forward-Connecting-CAS-PDN-Scales-to-Peakboard.html
 permalink: /hardware/cas-pdn/
 ---
+CAS PDN scales are industrial and commercial scales from the Korean manufacturer CAS that Peakboard reads with the CAS extension over a virtual COM port on USB. In this article, we install the extension, choose the PDN ECR Typ 14 data source, identify the port of the scale and show the current weight in a Peakboard application.
+
 [CAS](http://www.globalcas.com/) is a Korean company that makes industrial and commercial scales. In this article, we'll explain how to connect to those scales with Peakboard. (Spoiler alert: It's easy!)
 
 ## Install the CAS extension

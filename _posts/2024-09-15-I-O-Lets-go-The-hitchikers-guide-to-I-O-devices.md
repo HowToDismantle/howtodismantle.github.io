@@ -1,6 +1,7 @@
 ---
 layout: post
-title: I/O, Let's go - The hitchhiker's guide to I/O devices 
+title: "I/O, Let's go - The hitchhiker's guide to I/O devices"
+description: "I/O devices connect buttons, light barriers and traffic lights to Peakboard. We compare the five most common connection types and introduce five I/O modules."
 date: 2024-09-15 12:00:00 +0200
 tags: hardware mqtt api opcua modbus
 image: /assets/2024-09-15/title.png
@@ -11,6 +12,8 @@ redirect_from:
   - /I-O-Lets-go-The-hitchikers-guide-to-I-O-devices.html
 permalink: /hardware/io-modules/io-devices-guide/
 ---
+I/O devices connect simple sensors such as buttons, light barriers and temperature sensors, and actuators such as traffic lights and sirens, to a network, and Peakboard talks to them over OPC UA, MQTT, REST, Modbus or a direct connection. In this article, we compare these five connection types and introduce five [I/O modules](/hardware/io-modules/) with their strengths.
+
 In this blog, we've explained how to connect various devices to Peakboard, and build beautiful applications. One family of devices is I/O devices. These are used to connect any kind of sensor, like light barriers, buttons, and temperature sensors. On the output side, we often see actors like traffic lights and sound alarms.
 
 On the market, there are literally hundreds of these I/O devices, and the vast majority of them work very well with Peakboard. This can be confusing for customers who have just started their journey and are trying to figure out which brand or device they want to build their architecture on.

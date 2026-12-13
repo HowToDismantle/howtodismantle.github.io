@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Barcode Bliss - Part I - Integrating ProGlove Scanners with Peakboard
+title: "Barcode Bliss - Part I - Integrating ProGlove Scanners with Peakboard"
+seo_title: "ProGlove scanners integrated into Peakboard via MQTT"
+description: "ProGlove scanners sit on the back of the hand. We configure scanner and gateway in the ProGlove Insight portal and receive scans in Peakboard via USB and MQTT."
 date: 2024-08-14 12:00:00 +0200
 tags: hardware mqtt
 image: /assets/2024-08-14/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Barcode-Bliss-Part-I-Integrating-ProGlove-Scanners-with-Peakboard.html
 permalink: /hardware/proglove/scanner-integration/
 ---
+ProGlove scanners are barcode scanners worn on the back of the hand, and their gateway passes every scan to other systems either as keyboard input over USB or as an [MQTT](/mqtt/) message with metadata. In this first part of our [ProGlove](/hardware/proglove/) series, we configure scanner and gateway in the ProGlove Insight portal and process the scan event in a Peakboard application.
+
 ProGlove creates next-generation barcode scanners that are integrated into a glove, so the user can scan barcodes without having to pick up and put down a conventional barcode scanner. The scanner is always "at hand." For readers who've never seen a ProGlove scanner before, here's what it looks like:
 
 ![image](/assets/2024-08-14/010.png)

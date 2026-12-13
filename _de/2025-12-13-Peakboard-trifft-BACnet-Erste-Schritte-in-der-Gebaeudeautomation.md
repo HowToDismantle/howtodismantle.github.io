@@ -1,5 +1,6 @@
 ---
-title: Peakboard trifft BACnet - Erste Schritte in der Gebäudeautomation
+title: "Erste Schritte mit BACnet in Peakboard"
+description: "BACnet ist das offene Protokoll der Gebäudeautomation. Wir verbinden Peakboard über die BACnet-Datenquelle mit einem Raumregler, den wir mit YABE simulieren."
 date: 2025-12-13 00:00:00 +0000
 en_url: /hardware/bacnet/
 tags: hardware
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Peakboard-trifft-BACnet-Erste-Schritte-in-der-Gebaeudeautomation.html
 permalink: /de/hardware/bacnet/
 ---
+BACnet (Building Automation and Control Network) ist ein offenes Kommunikationsprotokoll der Gebäudeautomation, über das Heizung, Kühlung, Lüftung und Energiesysteme Daten austauschen, und seit Version 4.1 liest Peakboard es mit einer eigenen BACnet-Datenquelle. In diesem Artikel richten wir mit dem Open-Source-Werkzeug YABE einen simulierten Raumregler ein und verbinden eine Peakboard-Anwendung damit.
+
 Mit Peakboard 4.1 ist die neue BACnet-Datenquelle hinzugekommen! BACnet (Building Automation and Control Network) ist ein offenes Kommunikationsprotokoll für Systeme der Gebäudeautomation. Es ist in großen Gebäuden, Fabriken und intelligenter Infrastruktur weit verbreitet und dient dort der zentralen Überwachung und Steuerung von Energiesystemen. In diesem Artikel sehen wir uns an, wie wir eine Peakboard-Anwendung mit einem BACnet-Gerät verbinden.
 
 ## Testumgebung einrichten

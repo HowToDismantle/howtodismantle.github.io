@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Farm like a boss - Monitoring soil humidity with the new Peakboard Edge 2 box
+title: "Farm like a boss - Monitoring soil humidity with the new Peakboard Edge 2 box"
+seo_title: "Monitoring soil humidity with the Peakboard Edge 2 box"
+description: "The Peakboard Edge 2 reads analog sensors on four I/O ports. We connect a soil humidity and temperature sensor step by step and show its values in an app."
 date: 2023-08-21 02:00:00 +0200
 tags: hardware
 image: /assets/2023-08-21/title.png
@@ -14,6 +16,7 @@ redirect_from:
   - /Farm-like-a-boss-monitoring-soil-humidity-with-the-new-Peakboard-Edge-2-box.html
 permalink: /hardware/peakboard-edge-soil-humidity/
 ---
+The Peakboard Edge 2, released in fall 2023, is an I/O box with four ports that reads analog sensors with a measuring range, not only on/off signals like its predecessor. In this article, we wire a soil humidity and temperature sensor to the Edge 2 step by step and show both values in a Peakboard application.
 
 In fall 2023, a new version of the Peakboard Edge box was released. Version 1 was released in 2019 and only allows for very simple sensors with an on/off state (e.g. light sensors). Edge 2 allows for and fully supports analogue sensors that operate in a certain range.
 

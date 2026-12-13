@@ -1,5 +1,6 @@
 ---
-title: Die Kunst des Druckens - Bondrucker der Bixolon SRP-Q300-Serie mit erweiterten ESC/POS-Befehlen und Tabellen meistern
+title: "Bixolon SRP-Q300 mit ESC/POS-Befehlen und Tabellen ansteuern"
+description: "Der Bixolon SRP-Q300 ist ein 80-mm-Bondrucker. Wir drucken Belege mit Tabellen aus Peakboard und senden reine ESC/POS-Befehle, wo es keinen einfachen gibt."
 date: 2025-03-17 02:00:00 +0200
 en_url: /hardware/printing/bixolon-srp-q300-esc-pos/
 tags: hardware printing
@@ -22,6 +23,8 @@ redirect_from:
   - /de/Die-Kunst-des-Druckens-Bondrucker-der-Bixolon-SRP-Q300-Serie-mit-erweiterten-ESCPOS-Befehlen-und-Tabellen-meistern.html
 permalink: /de/hardware/drucker/bixolon-srp-q300-esc-pos/
 ---
+ESC/POS ist die Befehlssprache von Bondruckern, und Peakboard sendet sie entweder als vereinfachte Befehle der POS-Printer-Erweiterung oder als reine ESC/POS-Codes. In diesem Artikel unserer [Druck](/de/hardware/drucker/)-Reihe drucken wir Kassenbons mit Tabellen auf einem Bixolon SRP-Q300 mit 80 mm Papierbreite und ergänzen reine ESC/POS-Befehle, wo es keinen vereinfachten gibt.
+
 Vor ein paar Wochen ging es darum, [wie man mit Peakboard druckt](/de/hardware/drucker/seiko-slp720rt/). Wir haben gesehen, wie die POS-Printer-Extension funktioniert und wie sich mit den vereinfachten internen Befehlen ESC/POS-Befehle an den Drucker schicken lassen. In diesem Artikel vertiefen wir das Wissen mit folgenden Themen:
 
 1. Wie der Bixolon-Drucker SRP-Q300 verwendet wird

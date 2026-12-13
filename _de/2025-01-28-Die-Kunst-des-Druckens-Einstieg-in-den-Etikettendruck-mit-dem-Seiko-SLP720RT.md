@@ -1,5 +1,6 @@
 ---
-title: Die Kunst des Druckens - Einstieg in den Etikettendruck mit dem Seiko SLP720RT
+title: "Etikettendruck mit dem Seiko SLP720RT und Peakboard"
+description: "Etikettendruck mit Peakboard: Wir schicken Druckaufträge mit der POS-Printer-Erweiterung direkt per TCP/IP an einen Seiko SLP720RT, schneller als jeder Treiber."
 date: 2025-01-28 02:00:00 +0200
 en_url: /hardware/printing/seiko-slp720rt/
 tags: hardware printing
@@ -21,6 +22,8 @@ redirect_from:
   - /de/Die-Kunst-des-Druckens-Einstieg-in-den-Etikettendruck-mit-dem-Seiko-SLP720RT.html
 permalink: /de/hardware/drucker/seiko-slp720rt/
 ---
+Für den Etikettendruck schickt eine Peakboard-Anwendung ihre Druckaufträge direkt per TCP/IP an den Drucker statt über einen Windows-Treiber, damit die Reaktion schnell bleibt. Im ersten Artikel unserer [Druck](/de/hardware/drucker/)-Reihe verbinden wir den Etikettendrucker Seiko SLP720RT mit der POS-Printer-Erweiterung und drucken Etiketten mit ihren vereinfachten Befehlen.
+
 In industriellen Anwendungen sind Peakboard Boxen häufig mit anderen Geräten verbunden. Das gilt für große Fertigungsmaschinen und Förderanlagen, aber auch für kleinere Geräte wie Drucker. Wir haben bereits gezeigt, wie sich Peakboard mit [E-Ink-Displays](/de/sap/woutex/) einsetzen lässt, doch in modernen Logistikprozessen finden sich nach wie vor oft gedruckte Anhänger, Papiere und Etiketten. Im heutigen Artikel geht es darum, wie wir einen Etikettendrucker in Peakboard einbinden.
 
 Für unser Beispiel verwenden wir einen SLP720RT-Drucker von Seiko. Peakboard basiert auf Microsoft Windows, daher läge es nahe, für die Kommunikation mit dem Drucker einen Windows-Treiber zu verwenden. Das tun wir aber aus Performancegründen nicht. Reaktionsschnelligkeit ist bei jeder Mensch-Maschine-Interaktion entscheidend. Unsere Peakboard-Anwendung kommuniziert daher direkt über eine TCP/IP-Verbindung mit dem Drucker. Das ist mit Abstand der schnellste Kommunikationsweg.

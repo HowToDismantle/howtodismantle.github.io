@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Barcode Bliss - Part III - Bringing ProGlove and SAP together - Transfer Order Use Case
+title: "Barcode Bliss - Part III - Bringing ProGlove and SAP together - Transfer Order Use Case"
+seo_title: "ProGlove and SAP transfer orders handled in Peakboard"
+description: "A complete use case with ProGlove and SAP: workers scan their way through an SAP transfer order, and Peakboard confirms each step with feedback on the scanner."
 date: 2024-10-25 12:00:00 +0200
 tags: hardware mqtt
 image: /assets/2024-10-25/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Barcode-Bliss-Part-III-Bringing-ProGlove-and-SAP-together-Transfer-Order-Use-Case.html
 permalink: /hardware/proglove/sap-transfer-order/
 ---
+An SAP transfer order tells the warehouse to move goods from one storage bin to another, and with ProGlove scanners and Peakboard a worker can handle it entirely by scanning. In this third part of our [ProGlove](/hardware/proglove/) series, we read the transfer order from [SAP](/sap/), guide the worker through each item with feedback on the scanner and confirm the order in SAP.
+
 In [part one](/hardware/proglove/scanner-integration/) and [part two](/hardware/proglove/scanner-feedback/) of our ProGlove mini-series, we discussed the basics of integrating ProGlove scanners into Peakboard applications. We used both the USB and MQTT modes to get the scan event and related metadata. We also discussed options to send feedback to the scanner operator, such as a light with various colors and a small display that's mounted to the scanner.
 
 In this article, we'll put together what we've already learned, in order to build a complete use case. We will handle a typical transfer order from SAP using only Peakboard and ProGlove.

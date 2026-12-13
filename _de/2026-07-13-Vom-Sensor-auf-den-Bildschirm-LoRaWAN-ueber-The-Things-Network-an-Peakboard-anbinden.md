@@ -1,5 +1,7 @@
 ---
-title: Vom Sensor auf den Bildschirm - LoRaWAN über The Things Network an Peakboard anbinden
+title: "LoRaWAN-Sensoren über The Things Network in Peakboard anzeigen"
+seo_title: "LoRaWAN-Sensoren über The Things Network in Peakboard"
+description: "LoRaWAN überträgt kleine Sensordaten über Kilometer. Wir melden einen Sensor im The Things Network an und empfangen seine Werte per MQTT in Peakboard."
 date: 2026-07-13 00:00:00 +0200
 en_url: /hardware/lorawan-the-things-network/
 tags: hardware mqtt
@@ -26,6 +28,8 @@ redirect_from:
   - /de/Vom-Sensor-auf-den-Bildschirm-LoRaWAN-ueber-The-Things-Network-an-Peakboard-anbinden.html
 permalink: /de/hardware/lorawan-the-things-network/
 ---
+LoRaWAN ist ein stromsparendes Funkprotokoll, das kleine Mengen Sensordaten über mehrere Kilometer überträgt, mit Batterien, die jahrelang halten, und The Things Network ist ein offenes Community-Netz, das diese Nachrichten empfängt und weiterleitet, zum Beispiel per [MQTT](/de/mqtt/). In diesem Artikel melden wir einen Sensor im The Things Network an und zeigen seine dekodierten Werte in einer Peakboard-Anwendung.
+
 Bevor wir auch nur ein Stück Peakboard anfassen, klären wir kurz, womit wir es eigentlich zu tun haben. **LoRaWAN** (Long Range Wide Area Network) ist ein stromsparendes Funkprotokoll für kleine Datenmengen über sehr große Entfernungen, im offenen Gelände manchmal mehrere Kilometer. Die Funkmodule sind günstig, die Batterien halten jahrelang, und die Datenraten sind für heutige Verhältnisse winzig. Genau diese Kombination wollen wir für Sensoren im Lager, an einer abgelegenen Maschine, auf einem Parkplatz oder überall dort, wo ein Kabel zu ziehen oder sich auf WLAN zu verlassen unpraktisch ist.
 
 **The Things Network** (TTN) ist ein von der Community getragenes, offen zugängliches LoRaWAN-Netz. Statt eigene Gateways aufzubauen und zu betreiben, können wir vorhandene Community-Gateways nutzen und die Infrastruktur von TTN den Netzwerkserver, die Authentifizierung und das Routing der Nachrichten für uns übernehmen lassen. Jeder Sensor, den wir registrieren, lebt in einer Application auf TTN, und TTN leitet die dekodierten Payloads dorthin weiter, wo wir sie haben wollen, unter anderem per MQTT. Genau diese Brücke werden wir hier nutzen.

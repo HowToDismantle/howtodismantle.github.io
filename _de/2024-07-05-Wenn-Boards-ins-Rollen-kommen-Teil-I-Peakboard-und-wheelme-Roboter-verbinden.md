@@ -1,5 +1,6 @@
 ---
-title: Wenn Boards ins Rollen kommen - Teil I - Peakboard und wheel.me-Roboter verbinden
+title: "wheel.me-Roboter mit Peakboard verbinden"
+description: "wheel.me macht Paletten mit vier intelligenten Rädern zu autonomen Robotern. Wir verbinden Peakboard mit wheel.me und zeigen Etagen, Positionen und Roboter."
 date: 2024-07-05 12:00:00 +0200
 en_url: /hardware/robots/wheel-me/
 tags: hardware
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Wenn-Boards-ins-Rollen-kommen-Teil-I-Peakboard-und-wheelme-Roboter-verbinden.html
 permalink: /de/hardware/roboter/wheel-me/
 ---
+wheel.me baut autonome mobile Roboter aus vier intelligenten Rädern, die unter Paletten oder Trays montiert und von einer Software in der Cloud oder vor Ort gesteuert werden. In diesem Artikel verbinden wir Peakboard mit der wheel.me-Erweiterung mit dieser Software und lesen Etagen, Positionen und Roboter einer wheel.me-Umgebung aus.
+
 [Wheel.me](https://www.wheel.me/) ist ein norwegisches Unternehmen mit einem revolutionären Konzept für den Bau autonomer Fahrzeuge. Verkauft wird eigentlich gar kein komplettes Fahrzeug, sondern vier intelligente Räder, die sich an alle möglichen Paletten oder andere Ladungsträger montieren lassen, um diese innerhalb einer Fabrik zu transportieren. Die Räder sind mit dem lokalen WLAN verbunden und kommunizieren mit einem Software-Backbone, der entweder auf AWS oder On-Premises gehostet wird.
 
 Dieser Artikel zeigt, wie wir mit Peakboard eine Schnittstelle zum wheel.me-Backbone bauen. Wir sehen uns an, wie wir Informationen über die Umgebung abrufen, etwa die Stockwerke, Positionen und Roboter. Im [zweiten Teil zu diesem Thema](/de/hardware/roboter/wheel-me-navigation/) geht es dann darum, den Robotern Fahrbefehle zu bestimmten Positionen zu geben und eine interaktive Logik für die wheel.me-Umgebung zu bauen.

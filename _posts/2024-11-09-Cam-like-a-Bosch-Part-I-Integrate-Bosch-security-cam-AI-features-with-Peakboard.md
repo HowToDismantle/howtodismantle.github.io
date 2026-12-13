@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Cam like a Bosch - Part I - Integrate Bosch security cam AI features with Peakboard
+title: "Cam like a Bosch - Part I - Integrate Bosch security cam AI features with Peakboard"
+seo_title: "Bosch FLEXIDOME camera AI features used in Peakboard"
+description: "The Bosch FLEXIDOME indoor 5100i detects people and vehicles on the camera. We use its AI object counting to show the occupancy of a parking lot in Peakboard."
 date: 2024-11-09 12:00:00 +0200
 tags: hardware image
 image: /assets/2024-11-09/title.png
@@ -21,6 +23,8 @@ redirect_from:
   - /Cam-like-a-Bosch-Part-I-Integrate-Bosch-security-cam-AI-features-with-Peakboard.html
 permalink: /hardware/cameras/bosch-camera-ai/
 ---
+The Bosch FLEXIDOME indoor 5100i IR is a security camera with built-in AI that detects and counts objects such as people and vehicles directly on the camera. In this first part of our Bosch [camera](/hardware/cameras/) series, we configure these AI features and show the live occupancy of two rows of a parking lot in a Peakboard dashboard.
+
 The German company Bosch offers an innovative camera called FLEXIDOME indoor 5100i IR - 8MP. Not only is it a normal security camera, but it also comes with a couple of interesting AI features for monitoring public spaces. 
 
 The camera can detect objects that are in its view. For example, it can detect people or vehicles and do a lot of magical stuff with this information. 

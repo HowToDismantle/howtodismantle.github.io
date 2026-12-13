@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Eye in the Sky Meets Data on the Fly - Axis Q3556 and Peakboard
+title: "Axis Q3556 connected to Peakboard"
+description: "The AXIS Q3556-LVE is a 4K dome camera with AI object detection on the device. We bring its stream and its detected objects into a Peakboard application."
 date: 2026-05-18 00:00:00 +0200
 tags: hardware image
 image: /assets/2026-05-18/title.png
@@ -20,6 +21,8 @@ redirect_from:
   - /Eye-in-the-Sky-Meets-Data-on-the-Fly-Axis-Q3556-and-Peakboard.html
 permalink: /hardware/cameras/axis-q3556/
 ---
+The AXIS Q3556-LVE is an outdoor dome camera with a 4K sensor, infrared illumination and a deep learning unit that detects and classifies people, vehicles and objects directly on the camera. In this article, we go through its basic configuration and bring both the video stream and the object detection results into a Peakboard application.
+
 The Swedish company Axis Communications is one of the world's leading manufacturers of network cameras and surveillance solutions. Their AXIS Q3556-LVE is a compact, outdoor-ready dome camera that comes with a 4K sensor, built-in IR illumination, and advanced analytics powered by ARTPEL, Axis's deep learning processing unit. Beyond just capturing video, the Q3556 can run edge-based AI to detect and classify objects, people, and vehicles directly on the device without needing a separate server.
 
 In this article we will have a look at the basic configuration settings of the camera and how to integrate advanced object detection along with the camera stream into a Peakboard application.

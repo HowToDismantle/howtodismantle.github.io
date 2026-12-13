@@ -1,5 +1,6 @@
 ---
-title: I/O, los geht's - Das Advantech-WISE-4012-Modul verstehen und mit Peakboard ein bisschen zaubern
+title: "Advantech WISE-4012 erklärt und mit Peakboard verbunden"
+description: "Das Advantech WISE-4012 ist ein WLAN-I/O-Modul mit vier Eingängen und zwei Ausgängen. Wir lesen es in Peakboard per MQTT und über seine REST-API ohne Broker."
 date: 2024-10-17 12:00:00 +0200
 en_url: /hardware/io-modules/advantech-wise-4012/
 tags: hardware mqtt api
@@ -16,6 +17,8 @@ redirect_from:
   - /de/I-O-los-gehts-Das-Advantech-WISE-4012-Modul-verstehen-und-mit-Peakboard-ein-bisschen-zaubern.html
 permalink: /de/hardware/io-module/advantech-wise-4012/
 ---
+Das Advantech WISE-4012 ist ein WLAN-I/O-Modul mit vier Eingängen, die analog oder digital arbeiten, und zwei digitalen Ausgängen; dieselben Schritte gelten für die Variante WISE-4012E. In diesem Artikel richten wir das Modul ein und lesen es in Peakboard auf zwei Wegen: per [MQTT](/de/mqtt/) und über seinen REST-Webservice, der keinen MQTT-Broker braucht.
+
 In den letzten Wochen haben wir uns zwei I/O-Module von ICP DAS angesehen: das [ET-2254](/de/hardware/io-module/icp-das-et-2254/) und das [U-7560M](/de/hardware/io-module/icp-das-u-7500/). In diesem Artikel nehmen wir uns das Advantech WISE-4012 vor. Dieses Modul wird per WLAN ins Netzwerk eingebunden. Es bietet zwei rein digitale Ausgänge und vier analoge/digitale Eingänge.
 
 Wir sehen uns den klassischen Kommunikationsweg über MQTT an und zusätzlich eine Alternative: den REST-Webservice. Je nach Anwendungsfall kann REST die bessere Wahl gegenüber MQTT sein, weil kein MQTT-Broker nötig ist.

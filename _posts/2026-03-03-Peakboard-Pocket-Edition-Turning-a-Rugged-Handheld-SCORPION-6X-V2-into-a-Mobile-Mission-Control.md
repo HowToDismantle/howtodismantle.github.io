@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Peakboard Pocket Edition - Turning a Rugged Handheld SCORPION 6X V2 into a Mobile Mission Control
+title: "Peakboard Pocket Edition - Turning a Rugged Handheld SCORPION 6X V2 into a Mobile Mission Control"
+seo_title: "SCORPION 6X V2 rugged handheld running Peakboard apps"
+description: "The SCORPION 6X V2 is a rugged Windows handheld with a 6-inch screen. We install Peakboard BYOD and design apps for its narrow 700 x 1600 portrait display."
 date: 2026-03-03 00:00:00 +0000
 tags: hardware
 image: /assets/2026-03-03/title.png
@@ -24,6 +26,8 @@ redirect_from:
   - /Peakboard-Pocket-Edition-Turning-a-Rugged-Handheld-SCORPION-6X-V2-into-a-Mobile-Mission-Control.html
 permalink: /hardware/scorpion-6x-handheld/
 ---
+The SCORPION 6X V2 is a rugged handheld for industrial use that runs Windows, so it can run Peakboard applications once the Peakboard BYOD runtime is installed. In this article, we set up the device and show how to design apps for its narrow 700 x 1600 pixel portrait screen, which turns it into a mobile control center.
+
 The [SCORPION 6X V2](https://www.scorpion-rugged.de/6-modelle/scorpion-6x-v2-windows/) is a rugged handheld device built for industrial environments. This compact yet powerful device features a 6-inch display, robust construction that withstands drops and harsh conditions, and impressive battery life. What makes it particularly interesting for Peakboard is that it runs Windows, making it an ideal candidate for running Peakboard apps. However, the device doesn't come with Peakboard pre-installed. To get your SCORPION 6X V2 up and running with Peakboard, you'll need to install [Peakboard BYOD](/Peakboard-BYOD-The-beginners-guide-to-BYOD-setup.html) (Bring Your Own Device). This turns your handheld into a powerful mobile mission control center.
 
 ## Screen Resolution and Layout

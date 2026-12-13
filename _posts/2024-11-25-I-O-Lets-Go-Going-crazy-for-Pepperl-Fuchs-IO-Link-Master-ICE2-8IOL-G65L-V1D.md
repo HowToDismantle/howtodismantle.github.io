@@ -1,6 +1,8 @@
 ---
 layout: post
-title: I/O, Let's Go - Going crazy for Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D
+title: "I/O, Let's Go - Going crazy for Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D"
+seo_title: "Pepperl+Fuchs IO-Link master ICE2 connected to Peakboard"
+description: "An IO-Link master connects smart sensors through IO-Link plugs. We connect the Pepperl+Fuchs ICE2-8IOL-G65L-V1D and an ultrasonic sensor to Peakboard."
 date: 2024-11-25 12:00:00 +0200
 tags: hardware mqtt api opcua
 image: /assets/2024-11-25/title.png
@@ -17,6 +19,8 @@ redirect_from:
   - /I-O-Lets-Go-Going-crazy-for-Pepperl-Fuchs-IO-Link-Master-ICE2-8IOL-G65L-V1D.html
 permalink: /hardware/io-modules/pepperl-fuchs-io-link-master/
 ---
+An IO-Link master is an I/O module that connects sensors through standardized IO-Link plugs instead of bare wires and passes on their measured values and parameters. In this article, we connect the Pepperl+Fuchs IO-Link master ICE2-8IOL-G65L-V1D with an ultrasonic distance sensor to Peakboard and read the distance to the next object.
+
 In this blog, we've discussed a few different ways to integrate sensors into a Peakboard application. You can see an overview of these articles in [The hitchhiker's guide to I/O devices](/hardware/io-modules/io-devices-guide/).
 
 In today's article, we'll take a look at a sophisticated and slightly more expensive type of I/O module---an IO-Link master.

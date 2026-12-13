@@ -1,5 +1,6 @@
 ---
-title: I/O, los geht's - Per Anhalter durch die I/O-Geräte
+title: "I/O-Module für Peakboard im Überblick"
+description: "I/O-Module verbinden Taster, Lichtschranken und Ampeln mit Peakboard. Wir vergleichen die fünf häufigsten Anbindungsarten und stellen fünf I/O-Module vor."
 date: 2024-09-15 12:00:00 +0200
 en_url: /hardware/io-modules/io-devices-guide/
 tags: hardware mqtt api opcua modbus
@@ -11,6 +12,8 @@ redirect_from:
   - /de/I-O-los-gehts-Per-Anhalter-durch-die-I-O-Geraete.html
 permalink: /de/hardware/io-module/io-module-ueberblick/
 ---
+I/O-Module verbinden einfache Sensoren wie Taster, Lichtschranken und Temperaturfühler sowie Aktoren wie Ampeln und Sirenen mit dem Netzwerk, und Peakboard spricht mit ihnen über OPC UA, MQTT, REST, Modbus oder eine direkte Verbindung. In diesem Artikel vergleichen wir diese fünf Anbindungsarten und stellen fünf [I/O-Module](/de/hardware/io-module/) mit ihren Stärken vor.
+
 In diesem Blog haben wir schon oft erklärt, wie sich verschiedenste Geräte an Peakboard anbinden und damit ansprechende Anwendungen bauen lassen. Eine Gerätefamilie sind die I/O-Geräte. Über sie werden alle möglichen Sensoren angeschlossen, etwa Lichtschranken, Taster und Temperatursensoren. Auf der Ausgangsseite finden sich häufig Aktoren wie Signalampeln und akustische Alarme.
 
 Auf dem Markt gibt es buchstäblich Hunderte solcher I/O-Geräte, und die allermeisten davon funktionieren sehr gut mit Peakboard. Für Kunden, die gerade erst anfangen und herausfinden wollen, auf welche Marke oder welches Gerät sie ihre Architektur aufbauen sollen, kann das verwirrend sein.

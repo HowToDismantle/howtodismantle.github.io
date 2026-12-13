@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Beckhoff on my mind - Part 1 - Connecting TwinCAT PLCs
+title: "Beckhoff on my mind - Part 1 - Connecting TwinCAT PLCs"
+description: "Beckhoff TwinCAT 3 connected to Peakboard: we set up the ADS route between Peakboard and the PLC and read the PLC variables into a Peakboard application."
 date: 2024-06-03 12:00:00 +0200
 tags: hardware twincat
 image: /assets/2024-06-03/title.png
@@ -18,6 +19,8 @@ redirect_from:
   - /Beckhoff-on-my-mind-Part-1-Connecting-Twincat-PLCs.html
 permalink: /hardware/twincat/connection/
 ---
+Beckhoff TwinCAT 3 turns an industrial PC into a PLC, and Peakboard reads its variables over Beckhoff's ADS protocol once a route between the two systems is set up. In this first part of our [TwinCAT](/hardware/twincat/) series, we explain the basics of how TwinCAT works, configure the route and read PLC variables into a Peakboard application.
+
 TwinCAT is one of the world's most popular PLCs, made by the German company Beckhoff. This article serves as a basic introduction for connecting Beckhoff TwinCAT 3 to Peakboard applications. We will also cover some basic knowledge about how TwinCAT works in the backend. 
 
 ## Installation and first steps

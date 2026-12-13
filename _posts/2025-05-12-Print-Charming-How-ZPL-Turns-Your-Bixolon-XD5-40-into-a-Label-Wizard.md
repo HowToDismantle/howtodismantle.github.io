@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Print Charming - How ZPL Turns Your Bixolon XD5-40 printer into a Label Wizard
+title: "Print Charming - How ZPL Turns the Bixolon XD5-40 into a Label Wizard"
+seo_title: "ZPL label printing on the Bixolon XD5-40 with Peakboard"
+description: "ZPL is the Zebra Programming Language for label printers. We build a standard shipping label in ZPL and print it on a Bixolon XD5-40 from Peakboard."
 date: 2025-05-12 02:00:00 +0200
 tags: hardware printing
 image: /assets/2025-05-12/title.png
@@ -24,6 +26,8 @@ redirect_from:
   - /Print-Charming-How-ZPL-Turns-Your-Bixolon-XD5-40-into-a-Label-Wizard.html
 permalink: /hardware/printing/bixolon-xd5-40-zpl/
 ---
+ZPL (Zebra Programming Language) is a printer control language from Zebra Technologies that describes a label with text, lines and barcodes as plain commands, and most industrial label printers understand it. In this article of our [printing](/hardware/printing/) series, we build a standard shipping label in ZPL and print it on a Bixolon XD5-40 from a Peakboard application.
+
 A couple of weeks ago, we gave an introduction on [how to print with Peakboard](/hardware/printing/seiko-slp720rt/), where we explained how to use the printer extension with high-level commands. In another article, we explained how to mix high-level commands with low-level [ESC/POS commands](/hardware/printing/bixolon-srp-q300-esc-pos/).
 
 In today's article, we'll explain how to use the Zebra programming language, or ZPL, for short. It's a printer control language developed by Zebra Technologies---a company that specializes in barcode printing and labeling solutions. We'll use ZPL to build and print a standard shipping label.

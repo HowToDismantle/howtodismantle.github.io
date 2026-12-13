@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Dismantle the smart.click Button - How to build an order and alert system with a narrowband IoT button  
+title: "Dismantle the smart.click Button - How to build an order and alert system with a narrowband IoT button"
+seo_title: "smart.click IoT button as an order and alert system"
+description: "The smart.click Button is a battery-powered narrowband IoT button on the cellular network. We turn its button presses into orders and alerts in Peakboard."
 date: 2024-02-13 12:00:00 +0200
 tags: api hardware mqtt
 image: /assets/2024-02-13/title.png
@@ -18,6 +20,7 @@ redirect_from:
   - /Dismantle-the-smart.click-button-How-to-build-an-order-and-alert-system-with-a-narrowband-IoT-button.html
 permalink: /hardware/smart-click-button/
 ---
+The smart.click Button by IOX Lab is a battery-powered narrowband IoT button that sends its presses over the cellular network, so it needs neither Wi-Fi nor a company network. In this article, we build a Peakboard application that receives these presses and turns them into an order and alert system, for example for an off-site production area or a customer's plant.
 
 In today's article, we will discuss narrowband IoT devices. Narrowband IoT devices are usually not connected to any kind of Wi-Fi or local company network. Instead, they use the cellular network to connect to a server. For technical details, see this Wikpedia article on [Narrowband IoT](https://en.wikipedia.org/wiki/Narrowband_IoT).
 

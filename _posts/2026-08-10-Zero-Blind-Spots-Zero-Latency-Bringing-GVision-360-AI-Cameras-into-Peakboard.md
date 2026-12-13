@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Zero Blind Spots, Zero Latency - Bringing GVision 360° AI Cameras into Peakboard
+title: "Zero Blind Spots, Zero Latency - Bringing GVision 360° AI Cameras into Peakboard"
+seo_title: "GVision 360° and 720° AI cameras integrated into Peakboard"
+description: "GVision 360° and 720° AI cameras cover a whole room without blind spots. We show their RTSP stream in Peakboard and control the camera through its API."
 date: 2026-08-10 00:00:00 +0200
 tags: hardware ai image
 image: /assets/2026-08-10/title.png
@@ -28,6 +30,8 @@ redirect_from:
   - /Zero-Blind-Spots-Zero-Latency-Bringing-GVision-360-AI-Cameras-into-Peakboard.html
 permalink: /hardware/cameras/gvision-360-camera/
 ---
+GVision 360° and 720° AI cameras stitch four image sensors into one picture without blind spots and run AI inference on the device, and they deliver their video over RTSP and ONVIF with an API for everything else. In this article, we show the live stream in a Peakboard Video control and use the API as a control channel from the same application.
+
 Most factory and retail cameras are essentially flat slices of the world: point them somewhere, hope nothing interesting happens behind them. The GVision [360°](https://gvision-usa.com/product/360-degree-ai-surveillance-camera/) and [720°](https://gvision-usa.com/product/720-degree-ai-surveillance-camera/) AI surveillance cameras take the opposite approach - four CMOS sensors edge-stitched in real time, a built-in NPU for on-device inference, and a single device that covers an entire room (or, in the 720° model, an entire sphere) without a blind spot. They stream over RTSP and ONVIF Profile S, with a documented API for everything beyond the video - exactly the combination we like to see when we are about to build an industrial dashboard. In this article we wire both halves into Peakboard: the live video stream rendered as a control on a screen, and the API hooked up as a control channel we can drive from the same Designer project.
 
 ## Pulling the RTSP stream onto a screen

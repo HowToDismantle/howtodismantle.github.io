@@ -1,6 +1,8 @@
 ---
 layout: post
-title: The Eyes-On Interface - A Deep Dive into Peakboard Camera Integration
+title: "The Eyes-On Interface - A Deep Dive into Peakboard Camera Integration"
+seo_title: "Camera integration in Peakboard with the Video control"
+description: "Since Peakboard 4.2, the Video control shows any camera Windows recognizes. We walk through its properties and process captured images further."
 date: 2026-03-27 00:00:00 +0000
 tags: peakboardhub image
 image: /assets/2026-03-27/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /The-Eyes-On-Interface-A-Deep-Dive-into-Peakboard-Camera-Integration.html
 permalink: /hardware/cameras/camera-integration/
 ---
+Since version 4.2, the Peakboard Video control uses any camera that Windows recognizes as its source, from a USB webcam to the front and rear camera of a tablet. In this article, we walk through the properties of the control and show how captured images are processed further, for example sent by email or uploaded to SharePoint, the Peakboard Hub or an external API.
+
 With version 4.2, a long-awaited feature finally came to life: any camera recognized by Windows can now serve as the source for the Video control, whether it is a USB-connected external camera or an integrated one built into the device. Beyond simply displaying the camera feed, which on its own has limited value, it is also straightforward to process the captured image and do a lot of exciting things with it, such as sending it by email, uploading it to SharePoint, the Peakboard Hub, or even forwarding it to an external API. In this article, we will take a closer look at how the Video control works in the context of a connected camera.
 
 ## Walk through the control's properties

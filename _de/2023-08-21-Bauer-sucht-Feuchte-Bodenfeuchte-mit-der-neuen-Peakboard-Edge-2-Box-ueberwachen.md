@@ -1,5 +1,6 @@
 ---
-title: Bauer sucht Feuchte - Bodenfeuchte mit der neuen Peakboard Edge 2 Box überwachen
+title: "Bodenfeuchte messen mit der Peakboard Edge 2"
+description: "Die Peakboard Edge 2 liest analoge Sensoren an vier I/O-Ports. Wir schließen einen Sensor für Bodenfeuchte und Temperatur an und zeigen die Werte."
 date: 2023-08-21 02:00:00 +0200
 en_url: /hardware/peakboard-edge-soil-humidity/
 tags: hardware
@@ -14,6 +15,7 @@ redirect_from:
   - /de/Bauer-sucht-Feuchte-Bodenfeuchte-mit-der-neuen-Peakboard-Edge-2-Box-ueberwachen.html
 permalink: /de/hardware/peakboard-edge-bodenfeuchte/
 ---
+Die Peakboard Edge 2, erschienen im Herbst 2023, ist eine I/O-Box mit vier Ports, die analoge Sensoren mit Messbereich liest und nicht nur Ein/Aus-Signale wie ihr Vorgänger. In diesem Artikel schließen wir Schritt für Schritt einen Sensor für Bodenfeuchte und Temperatur an die Edge 2 an und zeigen beide Werte in einer Peakboard-Anwendung.
 
 Im Herbst 2023 ist eine neue Version der Peakboard Edge Box erschienen. Version 1 kam 2019 auf den Markt und unterstützt nur sehr einfache Sensoren mit einem Ein/Aus-Zustand (z. B. Lichtsensoren). Edge 2 unterstützt dagegen vollständig analoge Sensoren, die in einem bestimmten Wertebereich arbeiten.
 

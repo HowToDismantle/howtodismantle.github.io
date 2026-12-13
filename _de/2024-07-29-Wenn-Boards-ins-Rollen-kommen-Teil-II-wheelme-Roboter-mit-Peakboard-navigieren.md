@@ -1,5 +1,6 @@
 ---
-title: Wenn Boards ins Rollen kommen - Teil II - wheel.me-Roboter mit Peakboard navigieren
+title: "wheel.me-Roboter mit Peakboard steuern"
+description: "Wir schicken wheel.me-Roboter aus einer Peakboard-Anwendung mit der Funktion NavigateToPositionName an Positionen und bauen einen Leitstand für die Flotte."
 date: 2024-07-29 00:00:00 +0200
 en_url: /hardware/robots/wheel-me-navigation/
 tags: hardware
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Wenn-Boards-ins-Rollen-kommen-Teil-II-wheelme-Roboter-mit-Peakboard-navigieren.html
 permalink: /de/hardware/roboter/wheel-me-navigation/
 ---
+wheel.me-Roboter fahren zu einer Position, sobald die Funktion `NavigateToPositionName` der wheel.me-Erweiterung mit der Roboter-ID und dem Namen der Zielposition aufgerufen wird. Im zweiten Teil unserer [Roboter](/de/hardware/roboter/)-Reihe rufen wir diese Funktion über Peakboard-Bausteine auf und bauen einen Leitstand für eine wheel.me-Flotte in der Produktion.
+
 Im [ersten Teil](/de/hardware/roboter/wheel-me/) unserer Serie über Peakboard-Anwendungen mit wheel.me haben wir gelernt, wie wir uns mit der wheel.me-API verbinden und Informationen über Stockwerke, Positionen und Roboter abrufen.
 
 In diesem Artikel lernen wir, wie wir die Roboter bewegen und einen Leitstand für die wheel.me-Flotte in einer Produktionsumgebung bauen.

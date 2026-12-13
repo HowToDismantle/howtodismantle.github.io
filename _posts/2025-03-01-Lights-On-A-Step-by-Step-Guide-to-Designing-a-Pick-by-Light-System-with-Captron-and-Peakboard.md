@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Lights On - A Step-by-Step Guide to Designing a Pick-by-Light System with Captron and Peakboard
+title: "Pick-by-light system built with Captron and Peakboard"
+description: "A pick-by-light system lights up the bins to pick from. We control Captron LED strips from a Peakboard application that works through a pick list item by item."
 date: 2025-03-01 03:00:00 +0200
 tags: hardware
 image: /assets/2025-03-01/title.png
@@ -16,6 +17,8 @@ redirect_from:
   - /Lights-On-A-Step-by-Step-Guide-to-Designing-a-Pick-by-Light-System-with-Captron-and-Peakboard.html
 permalink: /hardware/pick-by-light/
 ---
+A pick-by-light system shows workers which bin to pick from by lighting up an LED next to it, which makes picking faster and reduces errors. In this article, we build such a system with LED strips from Captron and a Peakboard application that lights up the items of a pick list and switches each LED off once the item is picked.
+
 On this blog, we often discuss how Peakboard application can communicate with hardware components that are used in manufacturing and logistics. In today's article, we'll take a detailed look at a pick-by-light system from Captron. Captron is a German manufacturer based in the beautiful state of Bavaria, Southern Germany.
 
 One of the PBL technologies Captron makes is an [LED strip](https://www.captron.de/produkte/pick-by-light/). This strip is mounted onto the racks of manufacturing warehouses and workplaces, to help the workers take items from the correct warehouse bin. You can see the system in action from the video on the [Captron PBL page](https://www.captron.de/produkte/pick-by-light/).

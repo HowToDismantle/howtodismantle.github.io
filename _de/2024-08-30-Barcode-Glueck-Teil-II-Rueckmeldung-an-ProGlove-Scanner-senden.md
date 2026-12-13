@@ -1,5 +1,6 @@
 ---
-title: Barcode-Glück - Teil II - Rückmeldung an ProGlove-Scanner senden
+title: "Feedback an ProGlove-Scanner senden"
+description: "Peakboard sendet Rückmeldungen an ProGlove-Scanner: eine grüne oder rote LED nach jedem Scan sowie Lagerplatz und Produktdaten auf dem Display des Scanners."
 date: 2024-08-30 12:00:00 +0200
 en_url: /hardware/proglove/scanner-feedback/
 tags: hardware mqtt
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Barcode-Glueck-Teil-II-Rueckmeldung-an-ProGlove-Scanner-senden.html
 permalink: /de/hardware/proglove/scanner-feedback/
 ---
+ProGlove-Scanner können Rückmeldungen von der Anwendung empfangen, die den Scan verarbeitet, von einer farbigen LED bis zu Text auf einem kleinen Display, sodass der Werker nicht auf einen Bildschirm schauen muss. Im zweiten Teil unserer [ProGlove](/de/hardware/proglove/)-Reihe senden wir positives und negatives Feedback per MQTT und zeigen Lagerplatz und Produktmerkmale auf dem Scannerdisplay an.
+
 Im [ersten Teil](/de/hardware/proglove/scanner-einbinden/) unserer kleinen ProGlove-Serie haben wir die Grundlagen besprochen, wie sich ProGlove-Scanner in Peakboard-Anwendungen einbinden lassen. Wir haben sowohl den USB- als auch den MQTT-Modus genutzt, um das Scan-Ereignis samt einiger Metadaten zu erhalten. Im [dritten Teil der Serie](/de/hardware/proglove/sap-transportauftrag/) bauen wir einen vollständigen Anwendungsfall, indem wir einen Transportauftrag aus SAP mit ProGlove bearbeiten.
 
 In diesem Artikel sehen wir uns einige Möglichkeiten an, dem Werker, der den Scan ausführt, eine Rückmeldung zu geben. Das ist besonders nützlich, wenn der Werker nicht ständig auf den Bildschirm schauen will, es aber vielleicht tun muss, wenn etwas schiefgeht, um mehr über den Scan zu erfahren. Ein typischer Anwendungsfall ist das Scannen aller Produkte eines Auftrags:

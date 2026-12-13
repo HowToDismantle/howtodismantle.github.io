@@ -1,5 +1,6 @@
 ---
-title: Barcode-Glück - Teil I - ProGlove-Scanner in Peakboard integrieren
+title: "ProGlove-Scanner in Peakboard einbinden"
+description: "ProGlove-Scanner sitzen auf dem Handrücken. Wir richten Scanner und Gateway im ProGlove Insight Portal ein und empfangen Scans in Peakboard per USB und MQTT."
 date: 2024-08-14 12:00:00 +0200
 en_url: /hardware/proglove/scanner-integration/
 tags: hardware mqtt
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Barcode-Glueck-Teil-I-ProGlove-Scanner-in-Peakboard-integrieren.html
 permalink: /de/hardware/proglove/scanner-einbinden/
 ---
+ProGlove-Scanner sind Barcodescanner, die auf dem Handrücken getragen werden, und ihr Gateway gibt jeden Scan entweder als Tastatureingabe über USB oder als [MQTT](/de/mqtt/)-Nachricht mit Metadaten weiter. Im ersten Teil unserer [ProGlove](/de/hardware/proglove/)-Reihe richten wir Scanner und Gateway im ProGlove Insight Portal ein und verarbeiten das Scan-Ereignis in einer Peakboard-Anwendung.
+
 ProGlove baut Barcode-Scanner der nächsten Generation, die in einen Handschuh integriert sind. Der Werker kann damit Barcodes scannen, ohne einen herkömmlichen Scanner jedes Mal in die Hand nehmen und wieder ablegen zu müssen. Der Scanner ist immer "zur Hand". Für alle, die noch nie einen ProGlove-Scanner gesehen haben, so sieht er aus:
 
 ![Bild](/assets/2024-08-14/010.png)

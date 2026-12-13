@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Barcode Bliss - Part II - Sending Feedback to ProGlove Scanners
+title: "Barcode Bliss - Part II - Sending Feedback to ProGlove Scanners"
+seo_title: "Sending feedback to ProGlove scanners from Peakboard"
+description: "Peakboard sends feedback to ProGlove scanners: a green or red LED after each scan, and storage bin and product details on the display of the scanner."
 date: 2024-08-30 12:00:00 +0200
 tags: hardware mqtt
 image: /assets/2024-08-30/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Barcode-Bliss-Part-II-Sending-Feedback-to-ProGlove-Scanners.html
 permalink: /hardware/proglove/scanner-feedback/
 ---
+ProGlove scanners can receive feedback from the application that processes the scan, from a coloured LED to text on a small display, so the worker does not need to look at a screen. In this second part of our [ProGlove](/hardware/proglove/) series, we send positive and negative feedback via MQTT and show the storage bin and product attributes on the scanner display.
+
 In the [first part](/hardware/proglove/scanner-integration/) of our ProGlove miniseries, we discussed the basics of integrating ProGlove scanners into Peakboard applications. We used both the USB and MQTT modes to get the scan event, along with some metadata. In [the third part of the series](/hardware/proglove/sap-transfer-order/) we will build a full blown use case by handling a transfer order from SAP with ProGlove.
 
 In this article, we'll discuss some options for providing user feedback to the user performing a scan. This is especially useful for cases where the user doesn't want to look at the screen all the time, but may need to if something goes wrong, in order to learn more about the scan. A typical use case is when a user is scanning all the products of an order:

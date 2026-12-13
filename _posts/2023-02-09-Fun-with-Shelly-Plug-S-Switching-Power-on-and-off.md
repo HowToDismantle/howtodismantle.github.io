@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Fun with Shelly Plug S - Switching Power on and off
+title: "Fun with Shelly Plug S - Switching Power on and off"
+description: "The Shelly Plug S switches devices over a simple REST API. We build a Peakboard app with a toggle button that switches a lamp and a gauge that shows its power."
 date: 2023-02-09 12:00:00 +0200
 tags: hardware
 image: /assets/2023-02-09/title.jpg
@@ -16,6 +17,8 @@ redirect_from:
   - /Fun-with-Shelly-Plug-S-Switching-Power-on-and-off.html
 permalink: /hardware/shelly/plug-s/
 ---
+The Shelly Plug S is a Wi-Fi smart plug that switches a connected device and measures its power consumption, and it can be controlled directly over a simple REST API without any cloud. In this article, we build a Peakboard application with a toggle button that switches a lamp on and off and a gauge that shows the current power draw.
+
 [Shelly](https://www.shelly.cloud/) is a Germany and US based company that provides gadgets for home automation. Their products are popular among home automation enthusiasts, because unlike competing products, you can easily access Shelly's products with standard technologies like REST and MQTT.
 
 Other vendors desperately try to sell their own landscape, app, cloud, etc., and while the Shelly guys have those things too, they don't build a fence around their cloud or products.

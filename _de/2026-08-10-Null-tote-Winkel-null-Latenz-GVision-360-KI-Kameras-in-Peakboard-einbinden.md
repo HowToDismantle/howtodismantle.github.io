@@ -1,5 +1,6 @@
 ---
-title: Null tote Winkel, null Latenz - GVision 360°-KI-Kameras in Peakboard einbinden
+title: "GVision-360°-KI-Kameras in Peakboard einbinden"
+description: "GVision-KI-Kameras mit 360° und 720° erfassen einen ganzen Raum ohne tote Winkel. Wir zeigen ihren RTSP-Stream in Peakboard und steuern sie über ihre API."
 date: 2026-08-10 00:00:00 +0200
 en_url: /hardware/cameras/gvision-360-camera/
 tags: hardware ai image
@@ -28,6 +29,8 @@ redirect_from:
   - /de/Null-tote-Winkel-null-Latenz-GVision-360-KI-Kameras-in-Peakboard-einbinden.html
 permalink: /de/hardware/kameras/gvision-360-kamera/
 ---
+GVision-KI-Kameras mit 360° und 720° setzen vier Bildsensoren zu einem Bild ohne tote Winkel zusammen und führen KI-Auswertungen direkt auf dem Gerät aus; ihr Video liefern sie über RTSP und ONVIF, alles Weitere über eine API. In diesem Artikel zeigen wir den Livestream in einem Peakboard-Video-Control und nutzen die API aus derselben Anwendung als Steuerkanal.
+
 Die meisten Kameras in Fabriken und im Handel liefern im Grunde nur einen flachen Ausschnitt der Welt: Man richtet sie irgendwohin aus und hofft, dass hinter ihnen nichts Interessantes passiert. Die KI-Überwachungskameras von GVision mit [360°](https://gvision-usa.com/product/360-degree-ai-surveillance-camera/) und [720°](https://gvision-usa.com/product/720-degree-ai-surveillance-camera/) verfolgen den umgekehrten Ansatz: vier CMOS-Sensoren, deren Bilder in Echtzeit an den Kanten zusammengesetzt werden, eine eingebaute NPU für Inferenz direkt auf dem Gerät und ein einziges Gerät, das einen ganzen Raum (beim 720°-Modell sogar eine ganze Kugel) ohne toten Winkel abdeckt. Die Kameras streamen über RTSP und ONVIF Profile S und bieten für alles jenseits des Videos eine dokumentierte API - genau die Kombination, die wir sehen wollen, wenn wir ein industrielles Dashboard bauen. In diesem Artikel binden wir beide Hälften in Peakboard ein: den Live-Videostream als Control auf einem Bildschirm und die API als Steuerkanal, den wir aus demselben Designer-Projekt heraus bedienen.
 
 ## Den RTSP-Stream auf den Bildschirm holen

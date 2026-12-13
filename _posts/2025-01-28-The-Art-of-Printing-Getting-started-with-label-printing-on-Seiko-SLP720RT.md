@@ -1,6 +1,8 @@
 ---
 layout: post
-title: The Art of Printing - Getting started with label printing on Seiko SLP720RT
+title: "The Art of Printing - Getting started with label printing on Seiko SLP720RT"
+seo_title: "Label printing on the Seiko SLP720RT with Peakboard"
+description: "Label printing with Peakboard: we send print jobs directly over TCP/IP to a Seiko SLP720RT with the POS printer extension, faster than any Windows driver."
 date: 2025-01-28 02:00:00 +0200
 tags: hardware printing
 image: /assets/2025-01-28/title.png
@@ -21,6 +23,8 @@ redirect_from:
   - /The-Art-of-Printing-Getting-started-with-label-printing-on-Seiko-SLP720RT.html
 permalink: /hardware/printing/seiko-slp720rt/
 ---
+For label printing, a Peakboard application sends its print jobs directly over TCP/IP to the printer instead of going through a Windows driver, which keeps the response fast. In this first article of our [printing](/hardware/printing/) series, we connect a Seiko SLP720RT label printer with the POS printer extension and print labels with its simplified commands.
+
 In industrial applications, Peakboard Boxes are often connected to other devices. This is true for large manufacturing machines and conveyor systems, but also for smaller devices like printers. We've discussed how to use Peakboard with [e-ink displays](/sap/woutex/), but we often still find printed tags, papers, and labels in modern logistics processes. In today's article, we'll discuss how to integrate a label printer into Peakboard.
 
 For our example, we'll use a SLP720RT printer from Seiko. Peakboard is based on Microsoft Windows, so it seems obvious to use a Windows driver to communicate with the printer. But we don't do this, because of performance reasons. Responsiveness is critical in any human-machine interaction. So, our Peakboard application will instead communicate directly with the printer through a TCP/IP connection. This is by far the fastest way to communicate.

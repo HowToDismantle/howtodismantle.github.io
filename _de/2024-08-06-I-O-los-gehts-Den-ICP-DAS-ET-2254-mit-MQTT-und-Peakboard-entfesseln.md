@@ -1,5 +1,6 @@
 ---
-title: I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln
+title: "ICP DAS ET-2254 über MQTT mit Peakboard verbinden"
+description: "Das ICP DAS ET-2254 ist ein digitales I/O-Modul mit 16 Kanälen und MQTT. Wir richten es ein, lesen einen Taster und schalten eine Ampel aus Peakboard."
 date: 2024-08-06 12:00:00 +0200
 en_url: /hardware/io-modules/icp-das-et-2254/
 tags: hardware mqtt
@@ -14,6 +15,8 @@ redirect_from:
   - /de/I-O-los-gehts-Den-ICP-DAS-ET-2254-mit-MQTT-und-Peakboard-entfesseln.html
 permalink: /de/hardware/io-module/icp-das-et-2254/
 ---
+Das ICP DAS ET-2254 ist ein digitales I/O-Modul mit 16 Kanälen, die als Ein- oder Ausgänge arbeiten, und es sendet und empfängt seine Zustände per [MQTT](/de/mqtt/). In diesem Artikel richten wir das Modul über seine Weboberfläche ein, lesen einen Taster als Eingang und schalten aus einer Peakboard-Anwendung eine Ampel.
+
 [ICP DAS](https://www.icpdas.com/) ist ein taiwanesisches Unternehmen, das industrielle Komponenten für die Automatisierung vertreibt. Im heutigen Artikel sehen wir uns den [ET-2254](https://www.icpdas.com/en/product/ET-2254) genauer an: ein I/O-Modul mit 16 Kanälen, das digitale Ein- und Ausgangspins bereitstellt und eine praktische MQTT-Schnittstelle mitbringt, über die sich ganz einfach eine stabile Verbindung zu einer Peakboard-App herstellen lässt.
 
 Die meisten Kunden nutzen den ET-2254, um Peakboard an einfache Sensoren anzubinden, etwa an physische Taster oder Lichtschranken. Auf der Ausgangsseite sehen wir oft, dass Kunden damit Ampeln ansteuern und andere binäre Dinge erledigen.

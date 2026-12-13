@@ -1,5 +1,6 @@
 ---
-title: I/O, los geht's - Die ICP-DAS-U-7500-Serie mit OPC UA entfesseln
+title: "ICP DAS U-7500 über OPC UA mit Peakboard verbinden"
+description: "Das ICP DAS U-7560M aus der U-7500-Serie bietet sechs Eingänge und sechs Relais per OPC UA. Wir binden es direkt an Peakboard an, ohne MQTT-Broker dazwischen."
 date: 2024-08-22 12:00:00 +0200
 en_url: /hardware/io-modules/icp-das-u-7500/
 tags: hardware mqtt opcua
@@ -18,6 +19,8 @@ redirect_from:
   - /de/I-O-los-gehts-Die-ICP-DAS-U-7500-Serie-mit-OPC-UA-entfesseln.html
 permalink: /de/hardware/io-module/icp-das-u-7500/
 ---
+Die ICP-DAS-U-7500-Serie sind I/O-Module mit eingebautem [OPC-UA](/de/opc-ua/)-Server, sodass Peakboard sich direkt verbindet und fertige Einzelwerte erhält, ohne MQTT-Broker und ohne JSON-Verarbeitung. In diesem Artikel binden wir das U-7560M mit sechs digitalen Eingängen und sechs Relaisausgängen an und besprechen die Grenze bei der Zahl der Clients, die OPC-UA-Geräte meist haben.
+
 In einem [früheren Artikel](/de/hardware/io-module/icp-das-et-2254/) haben wir uns ein I/O-Modul des taiwanesischen Herstellers ICP DAS angesehen. Im heutigen Artikel geht es um ein weiteres I/O-Modul, diesmal aus der U-7500-Serie: den [U-7560](https://www.icpdas.com/en/product/U-7560M). Er hat 6 digitale Eingänge und 6 Relaisausgänge. Der wesentliche Unterschied: Er unterstützt OPC UA als Standardweg für die Verbindung.
 
 Wenn wir per MQTT auf I/O-Module zugreifen, brauchen wir immer eine Art MQTT-Broker dazwischen. Bei OPC UA ist das nicht der Fall. Mit OPC UA können wir Peakboard direkt mit dem I/O-Gerät verbinden. Außerdem muss bei OPC UA kein JSON-Stream verarbeitet werden, oder was auch immer das I/O-Modul sonst per MQTT verschickt. Bei OPC UA wird immer der passende skalare Wert übertragen, und der lässt sich ohne weitere Verarbeitung verwenden.

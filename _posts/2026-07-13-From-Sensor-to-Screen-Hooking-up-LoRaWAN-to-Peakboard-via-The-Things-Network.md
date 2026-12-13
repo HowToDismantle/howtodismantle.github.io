@@ -1,6 +1,8 @@
 ---
 layout: post
-title: From Sensor to Screen - Hooking up LoRaWAN to Peakboard via The Things Network
+title: "From Sensor to Screen - Hooking up LoRaWAN to Peakboard via The Things Network"
+seo_title: "LoRaWAN sensors in Peakboard via The Things Network"
+description: "LoRaWAN carries small sensor data over kilometers. We register a sensor in The Things Network and receive its decoded values in Peakboard via MQTT."
 date: 2026-07-13 00:00:00 +0200
 tags: hardware mqtt
 image: /assets/2026-07-13/title.png
@@ -26,6 +28,8 @@ redirect_from:
   - /From-Sensor-to-Screen-Hooking-up-LoRaWAN-to-Peakboard-via-The-Things-Network.html
 permalink: /hardware/lorawan-the-things-network/
 ---
+LoRaWAN is a low-power radio protocol that carries small amounts of sensor data over several kilometers on batteries that last for years, and The Things Network is an open community network that receives these messages and forwards them, for example via [MQTT](/mqtt/). In this article, we register a sensor in The Things Network and show its decoded values in a Peakboard application.
+
 Before we touch a single piece of Peakboard, let's quickly clarify what we are actually dealing with. **LoRaWAN** (Long Range Wide Area Network) is a low-power wireless protocol designed for small amounts of data over very long distances, sometimes several kilometers in open terrain. The radios are cheap, the batteries last for years, and the data rates are tiny by modern standards. That combination is exactly what we want for sensors out in a warehouse, on a remote machine, in a parking lot, or anywhere else where pulling a cable or relying on Wi-Fi is impractical.
 
 **The Things Network** (TTN) is a community-driven, openly accessible LoRaWAN network. Instead of building and operating our own gateways, we can use existing community gateways and let TTN's infrastructure handle the network server, the authentication, and the message routing for us. Every sensor we register lives in an application on TTN, and TTN forwards the decoded payloads to wherever we want them, including MQTT, which is exactly the bridge we are going to use here.

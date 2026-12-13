@@ -1,5 +1,6 @@
 ---
-title: Auf die Waage, fertig, los - CAS-PDN-Waagen an Peakboard anbinden
+title: "CAS-PDN-Waagen mit Peakboard verbinden"
+description: "CAS-PDN-Waagen verbinden sich über die CAS-Erweiterung mit Peakboard. Wir wählen die Datenquelle, finden den COM-Port und zeigen das Gewicht in einer App."
 date: 2026-01-30 00:00:00 +0000
 en_url: /hardware/cas-pdn/
 tags: hardware
@@ -26,6 +27,8 @@ redirect_from:
   - /de/Auf-die-Waage-fertig-los-CAS-PDN-Waagen-an-Peakboard-anbinden.html
 permalink: /de/hardware/cas-pdn/
 ---
+CAS-PDN-Waagen sind Industrie- und Ladenwaagen des koreanischen Herstellers CAS, die Peakboard mit der CAS-Erweiterung über einen virtuellen COM-Port am USB-Anschluss ausliest. In diesem Artikel installieren wir die Erweiterung, wählen die Datenquelle PDN ECR Typ 14, ermitteln den Port der Waage und zeigen das aktuelle Gewicht in einer Peakboard-Anwendung.
+
 [CAS](http://www.globalcas.com/) ist ein koreanisches Unternehmen, das Waagen für Industrie und Handel herstellt. In diesem Artikel zeigen wir, wie wir uns mit Peakboard mit diesen Waagen verbinden. (Kleiner Spoiler: Es ist einfach!)
 
 ## Die CAS-Extension installieren

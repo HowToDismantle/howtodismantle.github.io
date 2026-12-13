@@ -1,5 +1,6 @@
 ---
-title: Der Bosch hat alles im Blick - Teil II - Kamerabilder und Streams in Peakboard-Anwendungen einbinden
+title: "Kamerabilder und Streams in Peakboard-Anwendungen einbinden"
+description: "Zwei Wege, ein Kamerabild in Peakboard zu zeigen: ein Webbild, das regelmäßig neu lädt, oder ein RTSP-Livestream. Wir vergleichen beide mit einer Bosch-Kamera."
 date: 2024-12-11 12:00:00 +0200
 en_url: /hardware/cameras/camera-image-rtsp-stream/
 tags: hardware
@@ -25,6 +26,8 @@ redirect_from:
   - /de/Der-Bosch-hat-alles-im-Blick-Teil-II-Kamerabilder-und-Streams-in-Peakboard-Anwendungen-einbinden.html
 permalink: /de/hardware/kameras/kamerabild-rtsp-stream/
 ---
+Ein Kamerabild kommt auf zwei Wegen in eine Peakboard-Anwendung: als Standbild aus dem Web, das in festen Abständen neu geladen wird und Bandbreite spart, oder als RTSP-Livestream für Szenen, die sich innerhalb von Sekunden ändern. Im zweiten Teil unserer Bosch-[Kamera](/de/hardware/kameras/)-Reihe binden wir beides ein und zeigen, was zu welchem Einsatz passt.
+
 Vor ein paar Wochen haben wir gezeigt, wie sich mit der Bosch-Sicherheitskamera [die Belegung eines Parkplatzes überwachen](/de/hardware/kameras/bosch-kamera-ki/) lässt. Im heutigen Artikel geht es darum, das Kamerabild in eine Peakboard-Anwendung einzubinden.
 
 Dafür gibt es zwei Methoden:

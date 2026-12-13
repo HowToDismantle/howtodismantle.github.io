@@ -1,5 +1,6 @@
 ---
-title: Der Bosch hat alles im Blick - Teil I - KI-Funktionen der Bosch-Sicherheitskamera in Peakboard integrieren
+title: "KI-Funktionen einer Bosch-Kamera in Peakboard nutzen"
+description: "Die Bosch FLEXIDOME indoor 5100i erkennt Personen und Fahrzeuge direkt auf der Kamera. Wir zeigen mit ihrer KI-Objektzählung die Belegung eines Parkplatzes."
 date: 2024-11-09 12:00:00 +0200
 en_url: /hardware/cameras/bosch-camera-ai/
 tags: hardware image
@@ -21,6 +22,8 @@ redirect_from:
   - /de/Der-Bosch-hat-alles-im-Blick-Teil-I-KI-Funktionen-der-Bosch-Sicherheitskamera-in-Peakboard-integrieren.html
 permalink: /de/hardware/kameras/bosch-kamera-ki/
 ---
+Die Bosch FLEXIDOME indoor 5100i IR ist eine Sicherheitskamera mit eingebauter KI, die Objekte wie Personen und Fahrzeuge direkt auf der Kamera erkennt und zählt. Im ersten Teil unserer Bosch-[Kamera](/de/hardware/kameras/)-Reihe richten wir diese KI-Funktionen ein und zeigen die aktuelle Belegung von zwei Parkreihen in einem Peakboard-Dashboard.
+
 Das deutsche Unternehmen Bosch bietet mit der FLEXIDOME indoor 5100i IR - 8MP eine innovative Kamera an. Sie ist nicht nur eine gewöhnliche Sicherheitskamera, sondern bringt auch einige interessante KI-Funktionen für die Überwachung öffentlicher Bereiche mit.
 
 Die Kamera kann Objekte in ihrem Sichtfeld erkennen. Zum Beispiel erkennt sie Personen oder Fahrzeuge und kann mit diesen Informationen allerhand magische Dinge anstellen.

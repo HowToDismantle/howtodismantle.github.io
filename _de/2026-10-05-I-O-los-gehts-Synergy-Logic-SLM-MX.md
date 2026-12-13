@@ -1,5 +1,6 @@
 ---
-title: I/O, los geht's - Synergy Logic SLM-MX
+title: "Synergy Logic SLM-MX mit Peakboard verbinden"
+description: "Das Synergy Logic SLM-MX ist ein modularer Modbus-TCP-Buskoppler, keine SPS. Wir lesen seine Module in Peakboard und ermitteln die Adressbelegung."
 date: 2026-10-05 02:00:00 +0200
 en_url: /hardware/io-modules/synergy-logic-slm-mx/
 tags: hardware modbus
@@ -27,6 +28,8 @@ redirect_from:
   - /de/I-O-los-gehts-Synergy-Logic-SLM-MX.html
 permalink: /de/hardware/io-module/synergy-logic-slm-mx/
 ---
+Das Synergy Logic SLM-MX ist ein Buskoppler und keine SPS: ein [Modbus](/de/modbus/)-TCP-Server mit einer Schiene aus steckbaren I/O-Modulen, dessen Adressbelegung davon abhängt, welche Module gesteckt sind. In diesem Artikel ermitteln wir die Adressbelegung für unseren Aufbau und lesen und schalten die Module direkt aus Peakboard, ohne Steuerung dazwischen.
+
 In [Per Anhalter durch die I/O-Geräte](/de/hardware/io-module/io-module-ueberblick/) haben wir fünf I/O-Blöcke nebeneinandergestellt und nach Konnektivität und Preis verglichen. Alle fünf hatten etwas gemeinsam, das wir nie erwähnt haben, weil es nichts zu erwähnen gab: Die Anzahl der I/Os stand auf der Verpackung. Ein WISE-4012 hat vier Eingänge und zwei Ausgänge. Ein [ADAM-6051](/de/hardware/io-module/adam-6051/) hat zwölf und zwei. Wir kaufen die Form, die wir brauchen, und das Datenblatt sagt uns, welches Register was enthält.
 
 Die SLM-Familie von Synergy Logic funktioniert so nicht. In diesem Artikel geht es darum, was sich ändert, wenn die Adresstabelle davon abhängt, was wir eingesteckt haben.

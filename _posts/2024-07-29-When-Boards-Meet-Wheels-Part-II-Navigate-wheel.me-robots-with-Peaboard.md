@@ -1,6 +1,8 @@
 ---
 layout: post
-title: When Boards Meet Wheels - Part II - Navigate wheel.me robots with Peakboard 
+title: "When Boards Meet Wheels - Part II - Navigate wheel.me robots with Peakboard"
+seo_title: "Navigating wheel.me robots from a Peakboard application"
+description: "We send wheel.me robots to positions from a Peakboard app with the NavigateToPositionName function and build a command stand for a wheel.me fleet."
 date: 2024-07-29 00:00:00 +0200
 tags: hardware
 image: /assets/2024-07-29/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /When-Boards-Meet-Wheels-Part-II-Navigate-wheel.me-robots-with-Peaboard.html
 permalink: /hardware/robots/wheel-me-navigation/
 ---
+wheel.me robots move to a position as soon as the function `NavigateToPositionName` of the wheel.me extension is called with the robot ID and the name of the target position. In this second part of our [robots](/hardware/robots/) series, we call this function from Peakboard building blocks and build a command stand for a wheel.me fleet in production.
+
 In the [first part](/hardware/robots/wheel-me/) of our series on how to build Peakboard applications with wheel.me, we learned how to connect to the wheel.me API and get information about floors, positions, and robots.
 
 In this article, we will learn how to move the robots, and how to build a command stand for the wheel.me fleet inside a production environment.

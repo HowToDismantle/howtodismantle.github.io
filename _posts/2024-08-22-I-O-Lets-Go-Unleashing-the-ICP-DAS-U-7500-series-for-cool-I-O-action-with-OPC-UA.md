@@ -1,6 +1,8 @@
 ---
 layout: post
-title: I/O, Let's Go - Unleashing the ICP DAS U-7500 series for cool I/O action with OPC UA 
+title: "I/O, Let's Go - Unleashing the ICP DAS U-7500 series for cool I/O action with OPC UA"
+seo_title: "ICP DAS U-7500 series connected to Peakboard via OPC UA"
+description: "The ICP DAS U-7560M from the U-7500 series offers six inputs and six relays over OPC UA. We connect it to Peakboard directly, without an MQTT broker in between."
 date: 2024-08-22 12:00:00 +0200
 tags: hardware mqtt opcua
 image: /assets/2024-08-22/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /I-O-Lets-Go-Unleashing-the-ICP-DAS-U-7500-series-for-cool-I-O-action-with-OPC-UA.html
 permalink: /hardware/io-modules/icp-das-u-7500/
 ---
+The ICP DAS U-7500 series are I/O modules with a built-in [OPC UA](/opc-ua/) server, so Peakboard connects to them directly and gets ready-to-use scalar values without an MQTT broker or JSON parsing. In this article, we connect the U-7560M with six digital inputs and six relay outputs and discuss the limit on the number of clients that OPC UA devices usually have.
+
 In a [previous article](/hardware/io-modules/icp-das-et-2254/), we discussed an I/O module made by the Taiwan-based company ICP DAS. In today's article, we will discuss another I/O module from the U-7500 series: the [U-7560](https://www.icpdas.com/en/product/U-7560M). It has 6 digital inputs and 6 relay outputs. The main difference is that it supports OPC UA as the standard way of connecting to it.
 
 When we use MQTT to access I/O modules, we always need some kind of MQTT broker in the middle. This is not the case with OPC UA. When using OPC UA, we can connect Peakboard directly to the I/O device. Additionally, OPC UA doesn't need to process any kind of JSON stream, or whatever the I/O module sends via MQTT. In OPC UA, the correct scalar value is always sent, and it can be used without further processing.

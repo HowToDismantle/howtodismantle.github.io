@@ -1,5 +1,6 @@
 ---
-title: Barcode-Glück - Teil III - ProGlove und SAP zusammenbringen - Anwendungsfall Transportauftrag
+title: "ProGlove und SAP verbinden am Beispiel Transportauftrag"
+description: "Ein kompletter Anwendungsfall mit ProGlove und SAP: Der Werker arbeitet einen SAP-Transportauftrag per Scan ab, Peakboard bestätigt jeden Schritt am Scanner."
 date: 2024-10-25 12:00:00 +0200
 en_url: /hardware/proglove/sap-transfer-order/
 tags: hardware mqtt
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Barcode-Glueck-Teil-III-ProGlove-und-SAP-zusammenbringen-Anwendungsfall-Transportauftrag.html
 permalink: /de/hardware/proglove/sap-transportauftrag/
 ---
+Ein SAP-Transportauftrag weist das Lager an, Ware von einem Lagerplatz an einen anderen zu bringen, und mit ProGlove-Scannern und Peakboard kann ein Werker ihn komplett per Scan abarbeiten. Im dritten Teil unserer [ProGlove](/de/hardware/proglove/)-Reihe lesen wir den Transportauftrag aus [SAP](/de/sap/), führen den Werker mit Rückmeldungen am Scanner durch jede Position und quittieren den Auftrag in SAP.
+
 In [Teil eins](/de/hardware/proglove/scanner-einbinden/) und [Teil zwei](/de/hardware/proglove/scanner-feedback/) unserer kleinen ProGlove-Serie haben wir die Grundlagen besprochen, wie sich ProGlove-Scanner in Peakboard-Anwendungen einbinden lassen. Wir haben sowohl den USB- als auch den MQTT-Modus genutzt, um das Scan-Ereignis und die zugehörigen Metadaten zu erhalten. Außerdem haben wir uns angesehen, wie wir dem Werker am Scanner Rückmeldung geben können, etwa über ein Licht in verschiedenen Farben und über ein kleines Display, das am Scanner montiert ist.
 
 In diesem Artikel setzen wir das bisher Gelernte zusammen und bauen einen vollständigen Anwendungsfall. Wir bearbeiten einen typischen Transportauftrag aus SAP, und zwar nur mit Peakboard und ProGlove.

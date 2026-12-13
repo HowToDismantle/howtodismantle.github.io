@@ -1,5 +1,6 @@
 ---
-title: Scharfer Blick, schnelle Daten - Axis Q3556 und Peakboard
+title: "Axis Q3556 mit Peakboard verbinden"
+description: "Die AXIS Q3556-LVE ist eine 4K-Dome-Kamera mit KI-Objekterkennung auf dem Gerät. Wir bringen ihren Stream und die erkannten Objekte in eine Peakboard-Anwendung."
 date: 2026-05-18 00:00:00 +0200
 en_url: /hardware/cameras/axis-q3556/
 tags: hardware image
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Scharfer-Blick-schnelle-Daten-Axis-Q3556-und-Peakboard.html
 permalink: /de/hardware/kameras/axis-q3556/
 ---
+Die AXIS Q3556-LVE ist eine Dome-Kamera für den Außenbereich mit 4K-Sensor, Infrarotbeleuchtung und einer Deep-Learning-Einheit, die Personen, Fahrzeuge und Objekte direkt auf der Kamera erkennt und einordnet. In diesem Artikel gehen wir die Grundeinstellungen durch und bringen sowohl den Videostream als auch die Ergebnisse der Objekterkennung in eine Peakboard-Anwendung.
+
 Das schwedische Unternehmen Axis Communications ist einer der weltweit führenden Hersteller von Netzwerkkameras und Überwachungslösungen. Die AXIS Q3556-LVE ist eine kompakte, außentaugliche Dome-Kamera mit 4K-Sensor, integrierter IR-Beleuchtung und fortschrittlicher Bildanalyse auf Basis von ARTPEL, der Deep-Learning-Prozessoreinheit von Axis. Die Q3556 nimmt aber nicht nur Video auf, sondern kann auch KI direkt auf dem Gerät (Edge) ausführen, um Objekte, Personen und Fahrzeuge zu erkennen und zu klassifizieren, ganz ohne separaten Server.
 
 In diesem Artikel werfen wir einen Blick auf die grundlegenden Konfigurationseinstellungen der Kamera und darauf, wie wir die erweiterte Objekterkennung zusammen mit dem Kamerastream in eine Peakboard-Anwendung integrieren.

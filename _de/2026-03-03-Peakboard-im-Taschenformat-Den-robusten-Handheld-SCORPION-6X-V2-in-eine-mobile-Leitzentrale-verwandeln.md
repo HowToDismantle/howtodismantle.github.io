@@ -1,5 +1,6 @@
 ---
-title: Peakboard im Taschenformat - Den robusten Handheld SCORPION 6X V2 in eine mobile Leitzentrale verwandeln
+title: "Peakboard auf dem Handheld SCORPION 6X V2 nutzen"
+description: "Der SCORPION 6X V2 ist ein robuster Windows-Handheld mit 6-Zoll-Display. Wir installieren Peakboard BYOD und gestalten Apps für sein schmales Hochformat."
 date: 2026-03-03 00:00:00 +0000
 en_url: /hardware/scorpion-6x-handheld/
 tags: hardware
@@ -24,6 +25,8 @@ redirect_from:
   - /de/Peakboard-im-Taschenformat-Den-robusten-Handheld-SCORPION-6X-V2-in-eine-mobile-Leitzentrale-verwandeln.html
 permalink: /de/hardware/scorpion-6x-handheld/
 ---
+Der SCORPION 6X V2 ist ein robuster Handheld für die Industrie, auf dem Windows läuft, sodass er Peakboard-Anwendungen ausführt, sobald die Peakboard-BYOD-Runtime installiert ist. In diesem Artikel richten wir das Gerät ein und zeigen, wie Anwendungen für sein schmales Hochformat-Display mit 700 x 1600 Pixeln gestaltet werden, damit es zur mobilen Leitstelle wird.
+
 Der [SCORPION 6X V2](https://www.scorpion-rugged.de/6-modelle/scorpion-6x-v2-windows/) ist ein robuster Handheld für industrielle Umgebungen. Das kompakte und doch leistungsstarke Gerät hat ein 6-Zoll-Display, eine widerstandsfähige Bauweise, die Stürze und raue Bedingungen wegsteckt, und eine beeindruckende Akkulaufzeit. Besonders interessant für Peakboard ist, dass er unter Windows läuft und sich damit hervorragend für Peakboard-Anwendungen eignet. Peakboard ist allerdings nicht vorinstalliert. Damit der SCORPION 6X V2 mit Peakboard läuft, installieren wir [Peakboard BYOD](/de/Peakboard-BYOD-Der-Einsteigerleitfaden-fuer-die-BYOD-Einrichtung.html) (Bring Your Own Device). So wird der Handheld zu einer leistungsfähigen mobilen Leitzentrale.
 
 ## Bildschirmauflösung und Layout

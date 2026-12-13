@@ -1,6 +1,7 @@
 ---
 layout: post
-title: I/O, Let's Go - Synergy Logic SLM-MX
+title: "Synergy Logic SLM-MX connected to Peakboard"
+description: "The Synergy Logic SLM-MX is a modular Modbus TCP bus coupler, not a PLC. We read its modules in Peakboard and work out an address map that depends on the rack."
 date: 2026-10-05 02:00:00 +0200
 tags: hardware modbus
 image: /assets/2026-10-05/title.png
@@ -27,6 +28,8 @@ redirect_from:
   - /I-O-Lets-Go-Synergy-Logic-SLM-MX.html
 permalink: /hardware/io-modules/synergy-logic-slm-mx/
 ---
+The Synergy Logic SLM-MX is a bus coupler, not a PLC: a [Modbus](/modbus/) TCP server with a rail of plug-in I/O modules behind it, so its address map depends on which modules are fitted. In this article, we work out that address map for our rack and read and switch the modules directly from Peakboard, with no controller in between.
+
 In [The hitchhiker's guide to I/O devices](/hardware/io-modules/io-devices-guide/) we lined up five I/O blocks and compared them on connectivity and price. All five shared something we never bothered to mention, because there was nothing to mention: the I/O count was printed on the box. A WISE-4012 has four inputs and two outputs. An [ADAM-6051](/hardware/io-modules/adam-6051/) has twelve and two. We buy the shape we need, and the datasheet tells us which register holds what.
 
 The Synergy Logic SLM family doesn't work like that. Today's article is about what changes when the address map depends on what we plugged in.
