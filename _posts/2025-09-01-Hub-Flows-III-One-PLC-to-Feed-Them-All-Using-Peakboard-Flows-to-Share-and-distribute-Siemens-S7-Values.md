@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Hub Flows III - One PLC to Feed Them All - Using Peakboard Flows to share and distribute Siemens S7 values
+title: "Hub Flows III - One PLC to Feed Them All - Using Peakboard Flows to share and distribute Siemens S7 values"
+seo_title: "Sharing Siemens S7 values with many apps via Hub Flows"
+description: "Many dashboards need the same Siemens S7 values. A Hub Flow reads the PLC once and writes the values into Hub variables that every Peakboard application uses."
 date: 2025-09-01 00:00:00 +0000
 tags: hubflows
 image: /assets/2025-09-01/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Hub-Flows-III-One-PLC-to-Feed-Them-All-Using-Peakboard-Flows-to-Share-and-distribute-Siemens-S7-Values.html
 permalink: /peakboard-hub/hub-flows/siemens-s7-values/
 ---
+When many Peakboard applications need the same values from a Siemens S7 PLC, a Hub Flow can read the PLC once and write the values into Hub variables, so the PLC has a single client and every dashboard gets the same data. In this third part of our [Hub Flows](/peakboard-hub/hub-flows/) series, we prepare the Hub variables, build and deploy the flow and consume the values in the applications.
+
 Hub Flows let you run automated tasks the background, without any user interaction. We covered the basics of Hub Flows in [Part I](/peakboard-hub/hub-flows/historize-mqtt-messages/) and [Part II](/peakboard-hub/hub-flows/sap-capacity-data/) of our Hub Flows series. In this article, we'll take a look at another typical use case with Hub Flows.
 
 ## The scenario

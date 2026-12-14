@@ -1,5 +1,6 @@
 ---
-title: Peakboard Hub Online - Sensordaten in Listen speichern
+title: "Sensordaten in Listen von Peakboard Hub Online speichern"
+description: "Listen in Peakboard Hub speichern Sensordaten zentral. Wir schreiben Messwerte einer Klimaanlage in eine Hub-Liste, lesen sie und werten sie mit SQL aus."
 date: 2023-09-20 01:00:00 +0200
 en_url: /peakboard-hub/hub-lists/sensor-data/
 tags: peakboardhub hardware
@@ -16,6 +17,7 @@ redirect_from:
   - /de/Peakboard-Hub-Online-Sensordaten-in-Listen-speichern.html
 permalink: /de/peakboard-hub/hub-listen/sensordaten/
 ---
+Eine Liste in Peakboard Hub Online ist eine Tabelle auf dem Hub, in die Peakboard-Anwendungen schreiben und aus der sie lesen, und damit ein einfacher zentraler Speicher für Sensordaten. In diesem Artikel schreiben wir die Messwerte einer Klimaanlage per Skript in eine Hub-Liste, lesen sie in Tabellen zurück und werten sie mit SQL aus. Weitere Artikel liegen in unserem Ordner [Hub-Listen](/de/peakboard-hub/hub-listen/).
 
 In diesem Artikel sehen wir uns an, wie wir Listen in Peakboard Hub Online (PBHO) nutzen. Wir schreiben Daten in eine Liste, lesen Daten aus einer Liste und aggregieren Daten aus einer Liste. Als Daten verwenden wir Sensordaten einer Klimaanlage.
 

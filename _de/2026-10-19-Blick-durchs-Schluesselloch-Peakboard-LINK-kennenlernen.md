@@ -1,5 +1,6 @@
 ---
-title: Blick durchs Schlüsselloch - Peakboard LINK kennenlernen
+title: "Peakboard LINK im ersten Überblick"
+description: "Peakboard LINK führt Peakboard-Anwendungen auf dem Hub-Server aus und zeigt sie in jedem Browser. Wir laden eine App in den Hub und erklären Instanzen."
 date: 2026-10-19 00:00:00 +0200
 en_url: /peakboard-hub/peakboard-link/
 tags: link peakboardhub
@@ -17,6 +18,8 @@ redirect_from:
   - /de/Blick-durchs-Schluesselloch-Peakboard-LINK-kennenlernen.html
 permalink: /de/peakboard-hub/peakboard-link/
 ---
+Peakboard LINK ist Teil von Peakboard Hub und führt eine Peakboard-Anwendung auf dem Hub-Server statt auf einer Box aus, während Benutzer sie in jedem Webbrowser öffnen und bedienen. Jede bestehende Anwendung läuft ohne Änderungen als LINK. In diesem Artikel laden wir eine Anwendung in den Hub, öffnen sie über LINK und erklären, wie sich Instanzen von einer normalen Webanwendung unterscheiden.
+
 Bisher brauchte jede Peakboard-Anwendung einen Ort, an dem sie läuft: eine physische Peakboard Box, die neben einem Bildschirm montiert ist, oder eine BYOD-Instanz, die auf einem Windows-Rechner installiert ist. Mit Peakboard LINK ändert sich das. LINK ist ein neuer Bestandteil von Peakboard Hub, der eine Peakboard-Anwendung komplett im Web hostet und ausführt. Die Anwendung läuft nicht mehr auf einer Box, sondern auf dem Peakboard-Hub-Server, und die Clients verbinden sich einfach mit einem beliebigen Browser, um sie zu nutzen. Und das ist keine reine Ansicht: Die Benutzer können mit der Anwendung genauso interagieren, wie sie es an einem Touchscreen vor einer Box tun würden.
 
 Das Beste daran ist, dass LINK voll kompatibel mit allem ist, was wir bereits kennen. Es gibt keine spezielle Art von Anwendung, die wir dafür bauen müssten. Jede Peakboard-Anwendung kann auf einer klassischen Box, auf einer Peakboard-BYOD-Instanz oder als LINK im Web laufen, ohne dass auch nur eine Zeile Skript oder eine einzige Datenquelle geändert werden muss.

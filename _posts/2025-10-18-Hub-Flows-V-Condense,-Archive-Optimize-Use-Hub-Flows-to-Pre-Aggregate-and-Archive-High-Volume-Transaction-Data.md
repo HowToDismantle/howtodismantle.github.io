@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Hub Flows V - Condense, Archive, Optimize - Use Hub Flows to Pre-Aggregate and Archive High-Volume Transaction Data
+title: "Hub Flows V - Condense, Archive, Optimize - Use Hub Flows to Pre-Aggregate and Archive High-Volume Transaction Data"
+seo_title: "Pre-aggregating and archiving machine data with Hub Flows"
+description: "Machines produce more raw data than dashboards need. One Hub Flow pre-aggregates sensor data into a summary list, and a second flow archives the raw data."
 date: 2025-10-18 00:00:00 +0000
 tags: hubflows
 image: /assets/2025-10-18/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /Hub-Flows-V-Condense,-Archive-Optimize-Use-Hub-Flows-to-Pre-Aggregate-and-Archive-High-Volume-Transaction-Data.html
 permalink: /peakboard-hub/hub-flows/archive-transaction-data/
 ---
+Machines and sensors produce far more raw data than most dashboards need, so a Hub Flow can condense it into minimum, maximum and average values in a summary list, and a second flow moves old raw data into an archive. In this fifth part of our [Hub Flows](/peakboard-hub/hub-flows/) series, we build both flows and show how they keep Hub lists small and applications fast.
+
 This article is part 5 of our [Hub Flows series](/peakboard-hub/hub-flows/). Today, we'll discuss how to handle high-volume transaction data. Before continuing, make sure you understand the [basics of the Hub Flows](/peakboard-hub/hub-flows/historize-mqtt-messages/).
 
 ## Introduction

@@ -1,5 +1,6 @@
 ---
-title: Der knallharte Leitfaden zum Datenhandling - Peakboard-Hub-Listen per SQL aggregieren und verknüpfen
+title: "Peakboard-Hub-Listen mit SQL aggregieren und verknüpfen"
+description: "Listen in Peakboard Hub verstehen SQL. Wir zählen und aggregieren Listendaten auf dem Hub und verknüpfen zwei Listen, sodass nur Ergebnisse übertragen werden."
 date: 2023-11-14 12:00:00 +0200
 en_url: /peakboard-hub/hub-lists/sql/
 tags: sqlserver peakboardhub
@@ -18,6 +19,7 @@ redirect_from:
   - /de/Der-knallharte-Leitfaden-zum-Datenhandling-Peakboard-Hub-Listen-per-SQL-aggregieren-und-verknuepfen.html
 permalink: /de/peakboard-hub/hub-listen/sql/
 ---
+Listen in Peakboard Hub nehmen SQL-Anweisungen an, sodass Aggregationen wie Anzahl, Summe und Durchschnitt und Verknüpfungen zwischen Listen auf dem Hub laufen und nur das Ergebnis übers Netz geht. In diesem Artikel schreiben wir Aggregatfunktionen, verknüpfen zwei Hub-Listen und zeigen, wann das besser ist, als alle Zeilen zu laden und in einem Datenfluss zu verarbeiten. Weitere Artikel liegen in unserem Ordner [Hub-Listen](/de/peakboard-hub/hub-listen/).
 
 In diesem Artikel sehen wir uns an, wie wir SQL-Anweisungen mit Aggregatfunktionen und Tabellen-Joins nutzen, um Daten aus Peakboard-Hub-Tabellen abzufragen.
 

@@ -1,5 +1,6 @@
 ---
-title: Die nächste Evolutionsstufe von Peakboard - Willkommen beim Hub 2.3
+title: "Peakboard Hub 2.3 im Überblick"
+description: "Peakboard Hub 2.3 bringt Peakboard LINK für Apps im Browser und verzichtet auf IIS als Grundlage. Wir zeigen beide Änderungen und viele kleinere Verbesserungen."
 date: 2026-11-02 00:00:00 +0100
 en_url: /peakboard-hub/hub-2-3/
 tags: peakboardhub administration
@@ -21,6 +22,8 @@ redirect_from:
   - /de/Die-naechste-Evolutionsstufe-von-Peakboard-Willkommen-beim-Hub-2.3.html
 permalink: /de/peakboard-hub/hub-2-3/
 ---
+Peakboard Hub 2.3 bringt zwei große Änderungen: [Peakboard LINK](/de/peakboard-hub/peakboard-link/), das Peakboard-Anwendungen im Browser ausführt, und eine neue Grundlage, die kein IIS mehr braucht. In diesem Artikel sehen wir uns beide an, dazu kleinere Verbesserungen wie Listenvalidierung, eine überarbeitete Dateiverwaltung, eine bessere Variablenseite und Importe im Hintergrund.
+
 Hin und wieder kommt ein Release, bei dem es weniger um die Liste neuer Buttons geht als darum, wohin sich ein Produkt entwickelt. [Peakboard Hub 2.3](https://help.peakboard.com/hub/Peakboard_Hub_on_premise/en-hub_version-history.html) ist so eines. An der Oberfläche bringt es den üblichen Stapel an Verbesserungen: Listen, die ihre Zellen gegen eine andere Liste validieren können, einen überarbeiteten Dateimanager, eine Variablenseite, die sich endlich wie eine richtige Tabelle verhält, Importe im Hintergrund, die die Oberfläche nicht mehr blockieren, und einen Hub, der weiterläuft und sich von selbst erholt, wenn die Datenbank kurz verschwindet. Alles willkommen, nichts davon revolutionär.
 
 Die beiden Änderungen, auf die es ankommt, sind anderer Art. Die eine bringt eine völlig neue Art, Peakboard-Anwendungen zu betreiben, und die andere baut still und leise das Fundament neu, auf dem der Hub steht. Sehen wir uns beide an.

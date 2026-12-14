@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Hub Flows I - Getting started and learning how to historize MQTT messages
+title: "Hub Flows I - Getting started and learning how to historize MQTT messages"
+seo_title: "Peakboard Hub Flows explained: historizing MQTT messages"
+description: "Peakboard Hub Flows run logic on the Hub server instead of a box. We explain the idea and build a first flow that stores MQTT temperature messages in a list."
 date: 2025-07-07 00:00:00 +0000
 tags: hubflows
 image: /assets/2025-07-07/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html
 permalink: /peakboard-hub/hub-flows/historize-mqtt-messages/
 ---
+Peakboard Hub Flows are Peakboard logic that runs on the Hub server without a screen, so tasks that should run centrally and continuously no longer need a box. In this first part of our [Hub Flows](/peakboard-hub/hub-flows/) series, we explain the idea, build a flow that writes MQTT temperature messages into a Hub list, deploy it and monitor it.
+
 Peakboard has always focused on UI-centric, local applications---unlike other systems like Tulip or Mendix. With Peakboard, all the processing happens on a local device (a Box or a BYOD instance), so you don't need to have a central server or a cloud to host your applications. This is a big advantage over the alternative solutions, and it's one of the main reasons why so many companies and developers choose Peakboard.
 
 But there *are* some use instances where it makes sense to have a central server host an application. That's why the Peakboard development team recently launched *Peakboard Hub Flows*. 

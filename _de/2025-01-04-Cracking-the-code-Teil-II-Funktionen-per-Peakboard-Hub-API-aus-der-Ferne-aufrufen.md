@@ -1,5 +1,6 @@
 ---
-title: Cracking the code - Teil II - Funktionen per Peakboard Hub API aus der Ferne aufrufen
+title: "Funktionen aus der Ferne mit der Peakboard Hub API aufrufen"
+description: "Mit der Peakboard Hub API rufen andere Systeme freigegebene Funktionen auf einer Box auf. Wir lösen einen Alarm mit Dauer aus und fragen seinen Zustand ab."
 date: 2025-01-04 00:00:00 +0200
 en_url: /peakboard-hub/hub-api/remote-functions/
 tags: api peakboardhub peakboardhubapi
@@ -19,6 +20,8 @@ redirect_from:
   - /de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html
 permalink: /de/peakboard-hub/hub-api/funktionen-aufrufen/
 ---
+Die Peakboard Hub API kann freigegebene Funktionen in einer Peakboard-Anwendung auf einer Box aufrufen, sodass ein Fremdsystem über den Hub Aktionen in der Fertigung auslöst. Im zweiten Teil unserer Reihe zur [Hub API](/de/peakboard-hub/hub-api/) starten wir auf einer Box einen Alarm mit einem Parameter für seine Dauer und rufen eine zweite Funktion auf, die meldet, ob der Alarm noch angezeigt wird.
+
 In unserem [ersten Artikel](/de/peakboard-hub/hub-api/erste-schritte/) über die Peakboard Hub API haben wir gezeigt, wie wir einen API-Key bekommen, eine Verbindung zum Hub aufbauen und Informationen über die Boxen abrufen, die mit dem Hub verbunden sind.
 Im heutigen Artikel geht es darum, wie wir freigegebene, öffentliche Funktionen auf einer Box von außen aufrufen.
 

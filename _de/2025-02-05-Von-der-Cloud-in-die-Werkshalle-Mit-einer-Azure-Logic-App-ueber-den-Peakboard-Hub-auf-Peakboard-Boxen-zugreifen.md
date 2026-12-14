@@ -1,5 +1,6 @@
 ---
-title: Von der Cloud in die Werkshalle - Mit einer Azure Logic App über den Peakboard Hub auf Peakboard Boxen zugreifen
+title: "Peakboard Boxen aus einer Azure Logic App ansteuern"
+description: "Eine Azure Logic App erreicht Peakboard Boxen in der Fertigung über die Hub API. Wir bauen in Azure einen Workflow, der Funktionen einer Peakboard-App aufruft."
 date: 2025-02-05 00:00:00 +0200
 en_url: /peakboard-hub/hub-api/azure-logic-app/
 tags: peakboardhubapi peakboardhub
@@ -15,6 +16,8 @@ redirect_from:
   - /de/Von-der-Cloud-in-die-Werkshalle-Mit-einer-Azure-Logic-App-ueber-den-Peakboard-Hub-auf-Peakboard-Boxen-zugreifen.html
 permalink: /de/peakboard-hub/hub-api/azure-logic-app/
 ---
+Eine Azure Logic App kann über die Peakboard Hub API Funktionen in einer Peakboard-Anwendung in der Fertigung aufrufen, und die gesicherte Verbindung des Hub durch die Werks-Firewall bringt den Aufruf zur Box. In diesem Artikel bauen wir einen einfachen Logic-App-Workflow, der die Alarm-Anwendung aus unserem [Artikel zum Aufruf von Funktionen](/de/peakboard-hub/hub-api/funktionen-aufrufen/) auslöst.
+
 Mit dem Peakboard Hub Online lassen sich Cloud-Apps und Cloud-Dienste ganz einfach mit Anwendungen verbinden, die direkt am Arbeitsplatz eines Werkers in der Fabrik laufen. Das ist einer der größten Vorteile, wenn wir Peakboard Boxen mit dem Hub verbinden. In diesem Artikel zeigen wir, wie wir mit einer Azure Logic App einen einfachen Workflow bauen, der Funktionen in einer Peakboard-Anwendung aufruft. Die Möglichkeiten dieser Technik sind schier grenzenlos.
 
 Die Azure Logic App kommuniziert über die Standard-Hub-API mit dem Hub. Und der Hub hat eine sichere Verbindung durch die Firewall der Fabrik des Kunden hindurch bis zur Box. Damit lässt sich die Lücke zwischen Cloud-Diensten bzw. Cloud-Apps und allem, was im hochgesicherten Bereich der Produktions-IT sitzt, absolut sicher überbrücken.

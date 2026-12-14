@@ -1,6 +1,8 @@
 ---
 layout: post
-title: From Folder to Fame – How Hub Files Became a Dynamic Bulletin Board
+title: "From Folder to Fame - How Hub Files Became a Dynamic Bulletin Board"
+seo_title: "A dynamic PDF bulletin board built from Peakboard Hub files"
+description: "Since Peakboard 4.1, the Hub files data source loads files from Peakboard Hub. We build a bulletin board app that shows the PDFs of a Hub folder."
 date: 2025-11-27 00:00:00 +0000
 tags: peakboardhub usecase
 image: /assets/2025-11-27/title.png
@@ -13,6 +15,8 @@ redirect_from:
   - /From-Folder-to-Fame-How-Hub-Files-Became-a-Dynamic-Infoboard.html
 permalink: /peakboard-hub/hub-files/bulletin-board/
 ---
+Since Peakboard 4.1, the Hub files data source lets an application load documents straight from the file management of Peakboard Hub, so new PDFs appear on the screen as soon as they are uploaded. In this article, we build a dynamic bulletin board that lists the PDFs of a Hub folder and opens the one the user taps. More articles are in our [Hub files](/peakboard-hub/hub-files/) folder.
+
 Many people have been using Peakboard Hub as a file management system. And with [Peakboard version 4.1](/Peakboard-4.1-Is-Here-And-Its-a-Game-Changer.html), you can now use Hub files directly in your Peakboard applications, with the new *Hub files data source*. This opens the door to a wide array of exciting possibilities!
 
 In today's article, we're going to explain how to use the new Hub files data source. We'll build a dynamic bulletin board application that lets the user view informational PDFs.

@@ -1,5 +1,7 @@
 ---
-title: Ordner über Ordner - Ein Browser für Sicherheitsanweisungen mit dem Hierarchie-Control
+title: "Sicherheitsunterweisungen mit dem Hierarchie-Control durchsuchen"
+seo_title: "Sicherheitsunterweisungen mit dem Hierarchie-Control"
+description: "Sicherheitsunterweisungen als PDF in verschachtelten Hub-Ordnern: Das Hierarchie-Control zeigt den Ordnerbaum zur Laufzeit, ein Tipp öffnet das PDF daneben."
 date: 2026-12-14 00:00:00 +0000
 en_url: /peakboard-hub/hub-files/hierarchy-control/
 tags: ui peakboardhub dataflows
@@ -24,6 +26,8 @@ redirect_from:
   - /de/Ordner-ueber-Ordner-Ein-Browser-fuer-Sicherheitsanweisungen-mit-dem-Hierarchie-Control.html
 permalink: /de/peakboard-hub/hub-dateien/hierarchie-control/
 ---
+Das Hierarchie-Control von Peakboard kann einen Ordnerbaum aus Peakboard Hub zur Laufzeit anzeigen, sodass ein Terminal verschachtelte Ordner mit Sicherheitsunterweisungen zeigt, ohne dass ein Ordner oder Button im Projekt angelegt ist. In diesem Artikel lesen wir die Dateien aus dem Hub, formen sie mit einem Dataflow zu einer Hierarchie und öffnen das angetippte PDF im PDF-Viewer. Weitere Artikel liegen in unserem Ordner [Hub-Dateien](/de/peakboard-hub/hub-dateien/).
+
 Jedes Werk hat sie: Sicherheitsanweisungen für die Presse, den Schweißplatz, den Gabelstapler, den Säureschrank. Meist sind es PDFs, und meist liegen sie in einer Ordnerstruktur, die irgendjemand vor Jahren angelegt hat und die mit jeder neuen Maschine weiterwächst. Die Leute in der Fertigung brauchen sie direkt an der Maschine, und die Leute, die sie schreiben, wollen ein neues PDF in einen Ordner legen und damit fertig sein.
 
 In diesem Artikel bauen wir ein Terminal, das genau das leistet. Die PDFs liegen in der Dateiverwaltung des Peakboard Hub, in beliebig vielen verschachtelten Ordnern. Auf dem Board zeigt ein **Hierarchie-Control** diesen Ordnerbaum, und ein Tipp auf eine Anweisung öffnet das PDF im **PDF-Viewer** daneben.

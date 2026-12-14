@@ -1,5 +1,6 @@
 ---
-title: Peakboard Hub Online - Eine Einführung für absolute Einsteiger
+title: "Peakboard Hub Online für Einsteiger"
+description: "Peakboard Hub Online ist die SaaS-Version von Peakboard Hub. Wir starten, vergleichen sie mit dem Hub vor Ort und zeigen Boxen, Verbindungen, Listen und Alarme."
 date: 2023-09-05 02:00:00 +0200
 en_url: /peakboard-hub/peakboard-hub-online/
 tags: peakboardhub
@@ -15,6 +16,7 @@ redirect_from:
   - /de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html
 permalink: /de/peakboard-hub/peakboard-hub-online/
 ---
+Peakboard Hub Online ist die SaaS-Version von Peakboard Hub, dem zentralen Server, der Peakboard Boxen verwaltet, gemeinsame Listen speichert und Alarme verschickt, ganz ohne eigenen Server. In diesem Artikel starten wir mit Hub Online, vergleichen es mit dem Hub im eigenen Rechenzentrum und werfen einen ersten Blick auf Boxen, Verbindungen, Listen, Alarme, Organisationen und Benutzergruppen. Alle weiteren Artikel liegen in unserem Ordner [Peakboard Hub](/de/peakboard-hub/).
 
 Peakboard hat vor Kurzem [Peakboard Hub Online](https://hub.peakboard.com) veröffentlicht, eine SaaS-Version von Peakboard Hub. Bisher gab es Peakboard Hub nur als On-Premises-Produkt. Mit Peakboard Hub Online lässt sich jetzt frei wählen, welche Version zum Einsatz kommt.
 

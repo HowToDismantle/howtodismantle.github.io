@@ -1,5 +1,6 @@
 ---
-title: Die Schleusentore öffnen sich - Peakboard Hub lernt, MCP zu sprechen
+title: "Peakboard Hub per MCP mit KI-Assistenten verbinden"
+description: "Seit Hub 2.3 spricht Peakboard Hub das Model Context Protocol. Wir erklären MCP, die Freigaben des Hub und die Anmeldung und verbinden einen Assistenten."
 date: 2026-11-23 00:00:00 +0000
 en_url: /peakboard-hub/hub-api/mcp/
 tags: ai peakboardhubapi peakboardhub
@@ -19,6 +20,8 @@ redirect_from:
   - /de/Die-Schleusentore-oeffnen-sich-Peakboard-Hub-lernt-MCP-zu-sprechen.html
 permalink: /de/peakboard-hub/hub-api/mcp/
 ---
+Das Model Context Protocol (MCP) ist ein offenes Protokoll, mit dem ein KI-Assistent Werkzeuge und Daten anderer Systeme nutzt, und seit Version 2.3 bietet Peakboard Hub einen MCP-Server, sodass ein Assistent Boxen, Listen und Variablen sieht. In diesem Artikel erklären wir MCP, was der Hub freigibt, wie die Authentifizierung begrenzt, worauf der Assistent zugreifen darf, und verbinden Schritt für Schritt einen Assistenten.
+
 Ein KI-Assistent für sich allein ist ein sehr belesener Kollege, der noch nie im Werk war. Er kann erklären, was ein Kanban-Regelkreis ist, hat aber keine Ahnung, ob die Box in Halle 2 online ist, welche Linie heute Morgen stand oder was gerade in der Shared Variable List steht, aus der das Schichtboard gespeist wird. Alles, was er über unsere Welt weiß, ist das, was wir ins Chatfenster kopieren.
 
 Das Model Context Protocol schließt genau diese Lücke, und seit Hub 2.3 spricht der Peakboard Hub es. Dieser Artikel ist eine kurze Einführung in das, was MCP eigentlich ist, gefolgt von einer Schritt-für-Schritt-Anleitung, wie wir den Hub mit einem KI-Assistenten verbinden. Die Authentifizierung ist der Teil, den man am besten langsam liest, denn sie entscheidet, was der Assistent anfassen darf.

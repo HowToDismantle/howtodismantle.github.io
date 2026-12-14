@@ -1,5 +1,6 @@
 ---
-title: Hub Flows III - Eine SPS, sie alle zu versorgen - Siemens-S7-Werte mit Peakboard Flows teilen und verteilen
+title: "Siemens-S7-Werte mit Hub Flows verteilen (Hub Flows III)"
+description: "Viele Dashboards brauchen dieselben Siemens-S7-Werte. Ein Hub Flow liest die SPS einmal und schreibt die Werte in Hub-Variablen, die jede Anwendung nutzt."
 date: 2025-09-01 00:00:00 +0000
 en_url: /peakboard-hub/hub-flows/siemens-s7-values/
 tags: hubflows
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Hub-Flows-III-Eine-SPS-sie-alle-zu-versorgen-Siemens-S7-Werte-mit-Peakboard-Flows-teilen-und-verteilen.html
 permalink: /de/peakboard-hub/hub-flows/siemens-s7-werte/
 ---
+Wenn viele Peakboard-Anwendungen dieselben Werte aus einer Siemens-S7-SPS brauchen, kann ein Hub Flow die SPS einmal lesen und die Werte in Hub-Variablen schreiben, sodass die SPS nur einen Client hat und jedes Dashboard dieselben Daten bekommt. Im dritten Teil unserer Reihe zu [Hub Flows](/de/peakboard-hub/hub-flows/) legen wir die Hub-Variablen an, bauen den Flow, stellen ihn bereit und nutzen die Werte in den Anwendungen.
+
 Mit Hub Flows lassen sich automatisierte Aufgaben im Hintergrund ausführen, ganz ohne Benutzerinteraktion. Die Grundlagen der Hub Flows haben wir in [Teil I](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) und [Teil II](/de/peakboard-hub/hub-flows/sap-kapazitaetsdaten/) unserer Hub-Flows-Serie behandelt. In diesem Artikel sehen wir uns einen weiteren typischen Anwendungsfall für Hub Flows an.
 
 ## Das Szenario

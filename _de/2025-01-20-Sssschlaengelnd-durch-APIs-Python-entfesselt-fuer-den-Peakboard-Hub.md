@@ -1,5 +1,6 @@
 ---
-title: Sssschlängelnd durch APIs - Python entfesselt für den Peakboard Hub
+title: "Peakboard Hub API mit Python nutzen"
+description: "Die Peakboard Hub API aus Python: Wir melden uns an, lesen alle Hub-Listen und ihre Daten, legen Datensätze an, ändern und löschen sie und nutzen SQL."
 date: 2025-01-20 01:00:00 +0200
 en_url: /peakboard-hub/hub-api/python/
 tags: api peakboardhub peakboardhubapi
@@ -17,6 +18,8 @@ redirect_from:
   - /de/Sssschlaengelnd-durch-APIs-Python-entfesselt-fuer-den-Peakboard-Hub.html
 permalink: /de/peakboard-hub/hub-api/python/
 ---
+Python spricht die Peakboard Hub API mit einfachen HTTP-Anfragen an: Es tauscht den API-Schlüssel gegen ein Zugriffstoken und ruft dann die Listen-Endpunkte auf, um Datensätze zu lesen, anzulegen, zu ändern und zu löschen. In diesem Artikel zeigen wir jeden dieser Aufrufe in Python und schließen mit SQL-Abfragen auf Hub-Listen. Die Grundlagen erklärt der erste Teil unserer Reihe zur [Hub API](/de/peakboard-hub/hub-api/erste-schritte/).
+
 Vor ein paar Wochen haben wir eine [Einführung in die Peakboard Hub API](/de/peakboard-hub/hub-api/erste-schritte/) gegeben. Außerdem gibt es eine Anleitung, wie wir mit der API [Listen im Peakboard Hub verwalten](/de/peakboard-hub/hub-api/listen/). In diesem Artikel dreht sich alles um die Nutzung der Peakboard Hub API mit Python. Legen wir los.
 
 ![Bild](/assets/2025-01-20/005.png)

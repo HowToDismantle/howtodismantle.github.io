@@ -1,5 +1,7 @@
 ---
-title: Hub Flows IV - Peakboard Flows in der Produktion - Asynchrone Verarbeitung von SAP-Rückmeldungen
+title: "SAP-Rückmeldungen asynchron mit Hub Flows verarbeiten (Hub Flows IV)"
+seo_title: "SAP-Rückmeldungen asynchron mit Hub Flows verarbeiten"
+description: "Eine Hub-Liste als Warteschlange: Peakboard-Apps legen SAP-Rückmeldungen dort ab, und ein Hub Flow schickt sie asynchron an SAP, sodass keine verloren geht."
 date: 2025-09-24 00:00:00 +0000
 en_url: /peakboard-hub/hub-flows/sap-confirmation-processing/
 tags: hubflows sap
@@ -16,6 +18,8 @@ redirect_from:
   - /de/Hub-Flows-IV-Peakboard-Flows-in-der-Produktion-Asynchrone-Verarbeitung-von-SAP-Rueckmeldungen.html
 permalink: /de/peakboard-hub/hub-flows/sap-rueckmeldungen/
 ---
+Eine Hub-Liste kann als Nachrichtenwarteschlange dienen: Die Peakboard-Anwendung legt jede Auftragsrückmeldung in der Liste ab, und ein Hub Flow schickt die Einträge im Hintergrund nacheinander an [SAP](/de/sap/), sodass der Werker nie auf SAP wartet und keine Rückmeldung verloren geht, wenn SAP nicht erreichbar ist. Im vierten Teil unserer Reihe zu [Hub Flows](/de/peakboard-hub/hub-flows/) bauen wir Warteschlange, Flow und Bereitstellung.
+
 In diesem Teil unserer [Hub-Flows-Serie](/de/peakboard-hub/hub-flows/) sehen wir uns ein weiteres gängiges Entwurfsmuster an: eine Message Queue, die Nachrichten asynchron versendet. Als Voraussetzung sollten die [Grundlagen der Hub Flows](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) bekannt sein.
 
 ## Was ist eine Message Queue?

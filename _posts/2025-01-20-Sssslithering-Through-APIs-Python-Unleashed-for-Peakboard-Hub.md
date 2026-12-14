@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Sssslithering Through APIs - Python Unleashed for Peakboard Hub
+title: "Sssslithering Through APIs - Python Unleashed for Peakboard Hub"
+seo_title: "Using the Peakboard Hub API with Python for list data"
+description: "The Peakboard Hub API from Python: we authenticate, list all Hub lists, read their data, create, edit and delete records and run SQL against the lists."
 date: 2025-01-20 01:00:00 +0200
 tags: api peakboardhub peakboardhubapi
 image: /assets/2025-01-20/title.png
@@ -17,6 +19,8 @@ redirect_from:
   - /Sssslithering-Through-APIs-Python-Unleashed-for-Peakboard-Hub.html
 permalink: /peakboard-hub/hub-api/python/
 ---
+Python talks to the Peakboard Hub API with plain HTTP requests: it exchanges the API key for an access token and then calls the list endpoints to read, create, change and delete records. In this article, we show each of these calls in Python and finish with SQL queries against Hub lists. The basics are in the first part of our [Hub API](/peakboard-hub/hub-api/getting-started/) series.
+
 A couple of weeks ago, we gave an [introduction to the Peakboard Hub API](/peakboard-hub/hub-api/getting-started/). We also have a guide for using the API to [manage lists in Peakboard Hub](/peakboard-hub/hub-api/lists/). This article is all about using the Peakboard Hub API in Python. Let's get started.
 
 ![image](/assets/2025-01-20/005.png)

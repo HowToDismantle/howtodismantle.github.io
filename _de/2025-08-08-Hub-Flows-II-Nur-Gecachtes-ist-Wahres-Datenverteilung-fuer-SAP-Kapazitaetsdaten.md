@@ -1,5 +1,6 @@
 ---
-title: Hub Flows II - Nur Gecachtes ist Wahres - Datenverteilung für SAP-Kapazitätsdaten
+title: "SAP-Kapazitätsdaten mit Hub Flows verteilen (Hub Flows II)"
+description: "Viele Peakboard-Apps brauchen dieselben SAP-Daten. Ein Hub Flow holt die Kapazitätsdaten einmal aus SAP in eine Hub-Liste, und alle Apps lesen dort."
 date: 2025-08-08 00:00:00 +0000
 en_url: /peakboard-hub/hub-flows/sap-capacity-data/
 tags: hubflows sap
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Hub-Flows-II-Nur-Gecachtes-ist-Wahres-Datenverteilung-fuer-SAP-Kapazitaetsdaten.html
 permalink: /de/peakboard-hub/hub-flows/sap-kapazitaetsdaten/
 ---
+Wenn viele Peakboard-Anwendungen dieselben SAP-Daten brauchen, kann ein Hub Flow [SAP](/de/sap/) einmal nach Zeitplan abfragen und das Ergebnis in einer Hub-Liste ablegen, sodass die Anwendungen aus dem Hub lesen und SAP einen Aufruf statt Dutzender bekommt. Im zweiten Teil unserer Reihe zu [Hub Flows](/de/peakboard-hub/hub-flows/) bauen wir diesen Zwischenspeicher für SAP-Kapazitätsdaten, stellen ihn bereit und nutzen ihn in einer Anwendung.
+
 Vor Kurzem haben wir eine [Einführung in Peakboard Hub Flows](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) gegeben. Dort haben wir die Grundlagen erklärt: wie Peakboard Hub Flows gebaut, deployt und überwacht werden. In diesem Artikel gehen wir einen Schritt weiter und zeigen ein Praxisszenario, in dem Hub Flows sehr hilfreich sind.
 
 ## Das Szenario

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Hub Flows IV - Peakboard Flows in Production - Asynchronous SAP Confirmation Processing
+title: "Hub Flows IV - Peakboard Flows in Production - Asynchronous SAP Confirmation Processing"
+seo_title: "Asynchronous SAP confirmations with Peakboard Hub Flows"
+description: "A Hub list as a message queue: Peakboard apps store SAP confirmations in the list, and a Hub Flow sends them to SAP asynchronously, so no confirmation is lost."
 date: 2025-09-24 00:00:00 +0000
 tags: hubflows sap
 image: /assets/2025-09-24/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /Hub-Flows-IV-Peakboard-Flows-in-Production-Asynchronous-SAP-Confirmation-Processing.html
 permalink: /peakboard-hub/hub-flows/sap-confirmation-processing/
 ---
+A Hub list can serve as a message queue: the Peakboard application stores each order confirmation in the list, and a Hub Flow sends the entries to [SAP](/sap/) one by one in the background, so the worker never waits for SAP and no confirmation is lost when SAP is unavailable. In this fourth part of our [Hub Flows](/peakboard-hub/hub-flows/) series, we build the queue, the flow and the deployment.
+
 In this part of our [Hub Flows series](/peakboard-hub/hub-flows/), we'll look at another common design pattern: A message queue that sends messages asynchronously. Before continuing, make sure you understand the [basics of Hub Flows](/peakboard-hub/hub-flows/historize-mqtt-messages/).
 
 ## What is a message queue?

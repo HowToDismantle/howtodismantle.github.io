@@ -1,5 +1,7 @@
 ---
-title: Hub Flows V - Verdichten, Archivieren, Optimieren - Voraggregation und Archivierung großer Transaktionsdatenmengen mit Hub Flows
+title: "Transaktionsdaten mit Hub Flows verdichten und archivieren (Hub Flows V)"
+seo_title: "Transaktionsdaten mit Hub Flows verdichten und archivieren"
+description: "Maschinen liefern mehr Rohdaten, als Dashboards brauchen. Ein Hub Flow verdichtet Sensordaten in eine Übersichtsliste, ein zweiter archiviert die Rohdaten."
 date: 2025-10-18 00:00:00 +0000
 en_url: /peakboard-hub/hub-flows/archive-transaction-data/
 tags: hubflows
@@ -16,6 +18,8 @@ redirect_from:
   - /de/Hub-Flows-V-Verdichten-Archivieren-Optimieren-Voraggregation-und-Archivierung-grosser-Transaktionsdatenmengen-mit-Hub-Flows.html
 permalink: /de/peakboard-hub/hub-flows/transaktionsdaten-archivieren/
 ---
+Maschinen und Sensoren liefern weit mehr Rohdaten, als die meisten Dashboards brauchen, deshalb kann ein Hub Flow sie zu Minimum, Maximum und Durchschnitt in einer Übersichtsliste verdichten, und ein zweiter Flow verschiebt alte Rohdaten ins Archiv. Im fünften Teil unserer Reihe zu [Hub Flows](/de/peakboard-hub/hub-flows/) bauen wir beide Flows und zeigen, wie sie Hub-Listen klein und Anwendungen schnell halten.
+
 Dieser Artikel ist Teil 5 unserer [Hub-Flows-Serie](/peakboard-hub/hub-flows/). Heute geht es darum, wie wir mit Transaktionsdaten in großen Mengen umgehen. Als Voraussetzung sollten die [Grundlagen der Hub Flows](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) bekannt sein.
 
 ## Einführung

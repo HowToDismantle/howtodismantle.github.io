@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Stream Dream - Bringing Azure Event Hub Data to Life in Peakboard
+title: "Stream Dream - Bringing Azure Event Hub Data to Life in Peakboard"
+seo_title: "Azure Event Hubs data in Peakboard apps and Hub Flows"
+description: "Azure Event Hubs ingests streams of machine telemetry. We set up Event Hubs, publish events from a Hub Flow and consume them in a Peakboard application."
 date: 2026-01-06 00:00:00 +0200
 tags: hubflows 
 image: /assets/2026-01-06/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Stream-Dream-Bringing-Azure-Event-Hub-Data-to-Life-in-Peakboard.html
 permalink: /peakboard-hub/hub-flows/azure-event-hub/
 ---
+Azure Event Hubs is a high-throughput service for streaming data such as machine telemetry, and Peakboard both publishes events to it and consumes them with its Event Hub data source. In this article, we set up the Event Hubs namespace and storage account in Azure, publish events from a Hub Flow and show them live in a Peakboard application. More flows are in our [Hub Flows](/peakboard-hub/hub-flows/) folder.
+
 Azure Event Hubs is a high-throughput, real-time data ingestion service. You can think of it as a large, scalable entry-point for streamed data (e.g. telemetry, logs, sensor data, clickstreams, IoT signals).
 
 In factory environments, Azure Event Hubs are often used to ingest telemetry and sensor data from machines. To learn the basics of Event Hubs and understand how data moves from publishers to consumers, check out Microsoft's [introduction to Azure Event Hubs](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about).

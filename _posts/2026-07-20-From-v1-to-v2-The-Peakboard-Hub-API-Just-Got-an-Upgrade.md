@@ -1,6 +1,8 @@
 ---
 layout: post
-title: From v1 to v2 - The Peakboard Hub API Just Got an Upgrade
+title: "From v1 to v2 - The Peakboard Hub API Just Got an Upgrade"
+seo_title: "Peakboard Hub API v2: new endpoints and what changed from v1"
+description: "The Peakboard Hub API v2 adds new endpoints. We walk through the two biggest: snapshotting a running box and moving files into and out of the Hub."
 date: 2026-07-20 00:00:00 +0200
 tags: peakboardhubapi peakboardhub
 image: /assets/2026-07-20/title.png
@@ -26,6 +28,8 @@ redirect_from:
   - /From-v1-to-v2-The-Peakboard-Hub-API-Just-Got-an-Upgrade.html
 permalink: /peakboard-hub/hub-api/v2/
 ---
+Version 2 of the Peakboard Hub API keeps the remote control of lists, alerts, variables and box functions and adds new endpoints, among them a snapshot of a running box and file upload and download. In this article, we walk through these two additions with examples. The earlier parts of our [Hub API](/peakboard-hub/hub-api/) series explain the basics.
+
 The Peakboard Hub Public API is the remote-control layer of the Hub. It lets us read and write lists, send alerts, push variables, trigger Building Block functions on a Box, and more, all from the outside, all over plain HTTPS. We have already covered the basics in this blog: how to get an API key and a JWT in [Cracking the code - Part I](/peakboard-hub/hub-api/getting-started/), how to invoke remote functions in [Part II](/peakboard-hub/hub-api/remote-functions/), and how to read and write Hub lists in [Part III](/peakboard-hub/hub-api/lists/). Power BI integration and the Azure Logic Apps walkthrough live one step away from those.
 
 Since June there is a fresh release of the Hub API, and two of the additions are big enough to warrant their own walkthroughs: a brand new endpoint that returns a live screenshot of a running Box, and a complete FileManagement area that lets us upload, version, download and delete files on the Hub. The full Swagger UI lives at [api.peakboard.com/public-api](https://api.peakboard.com/public-api/index.html). The version selector in the top right of the page lets us switch between the V1 and V2 spec documents.

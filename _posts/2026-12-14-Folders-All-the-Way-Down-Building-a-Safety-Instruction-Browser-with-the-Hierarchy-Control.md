@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Folders All the Way Down - Building a Safety Instruction Browser with the Hierarchy Control
+title: "Folders All the Way Down - Building a Safety Instruction Browser with the Hierarchy Control"
+seo_title: "Safety instruction browser with the Hierarchy control"
+description: "Safety instructions as PDFs in nested Hub folders: the Hierarchy control shows the folder tree at runtime, and a tap opens the PDF in the viewer next to it."
 date: 2026-12-14 00:00:00 +0000
 tags: ui peakboardhub dataflows
 image: /assets/2026-12-14/title.jpg
@@ -24,6 +26,8 @@ redirect_from:
   - /Folders-All-the-Way-Down-Building-a-Safety-Instruction-Browser-with-the-Hierarchy-Control.html
 permalink: /peakboard-hub/hub-files/hierarchy-control/
 ---
+The Peakboard Hierarchy control can show a folder tree from Peakboard Hub at runtime, so a terminal displays nested folders of safety instructions without any folder or button being built into the project. In this article, we read the files from the Hub, shape them into a hierarchy with a dataflow and open the tapped PDF in the PDF viewer. More articles are in our [Hub files](/peakboard-hub/hub-files/) folder.
+
 Every plant has them: safety instructions for the press, the welding station, the forklift, the acid cabinet. They are usually PDFs, and they usually live in a folder structure that somebody built years ago and that grows with every new machine. The people on the shop floor need them right next to the machine, and the people who write them want to drop a new PDF into a folder and be done with it.
 
 In this article we build a terminal that does exactly that. The PDFs are stored in the file management of the Peakboard Hub, in as many nested folders as we like. On the board, a **hierarchy control** shows that folder tree, and a tap on an instruction opens the PDF in the **PDF viewer** next to it.

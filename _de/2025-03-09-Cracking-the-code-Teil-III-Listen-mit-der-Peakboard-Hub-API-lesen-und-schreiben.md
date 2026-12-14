@@ -1,5 +1,6 @@
 ---
-title: Cracking the code - Teil III - Listen mit der Peakboard Hub API lesen und schreiben
+title: "Listen mit der Peakboard Hub API lesen und schreiben"
+description: "Die Listen-Endpunkte der Peakboard Hub API: Wir lesen Hub-Listen, fragen sie per SQL ab, legen neue Datensätze an, ändern bestehende und löschen sie von außen."
 date: 2025-03-09 03:00:00 +0200
 en_url: /peakboard-hub/hub-api/lists/
 tags: api peakboardhub peakboardhubapi
@@ -15,6 +16,7 @@ redirect_from:
   - /de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html
 permalink: /de/peakboard-hub/hub-api/listen/
 ---
+Die Peakboard Hub API hat Endpunkte, um Hub-Listen zu lesen, per SQL abzufragen und ihre Datensätze anzulegen, zu ändern und zu löschen, sodass andere Systeme Hub-Listen als gemeinsamen Datenspeicher nutzen. Im dritten Teil unserer Reihe zur [Hub API](/de/peakboard-hub/hub-api/) gehen wir jeden Endpunkt mit einer Beispielanfrage durch.
 
 Willkommen zum dritten Teil unserer Serie über die Peakboard Hub API. Die Grundlagen, etwa wie wir einen API-Key und ein Access Token bekommen, behandeln wir in unserem [Einstiegsartikel](/de/peakboard-hub/hub-api/erste-schritte/).
 

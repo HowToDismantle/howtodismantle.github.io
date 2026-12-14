@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Cracking the code - Part III - Reading and writing lists with Peakboard Hub API
+title: "Cracking the code - Part III - Reading and writing lists with Peakboard Hub API"
+seo_title: "Reading and writing lists with the Peakboard Hub API"
+description: "The list endpoints of the Peakboard Hub API: we read Hub lists, query them with SQL, add new records, change existing ones and delete records from outside."
 date: 2025-03-09 03:00:00 +0200
 tags: api peakboardhub peakboardhubapi
 image: /assets/2025-03-09/title.png
@@ -15,6 +17,7 @@ redirect_from:
   - /Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html
 permalink: /peakboard-hub/hub-api/lists/
 ---
+The Peakboard Hub API has endpoints to read Hub lists, query them with SQL and add, change and delete their records, so other systems can use Hub lists as a shared data store. In this third part of our [Hub API](/peakboard-hub/hub-api/) series, we go through each endpoint with an example request.
 
 Welcome to the third part of our Peakboard Hub API series. To learn the basics, like how to get an API key and access token, see our [getting started](/peakboard-hub/hub-api/getting-started/) article.
 

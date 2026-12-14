@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Cracking the code - Part II - Calling functions remotely by using Peakboard Hub API
+title: "Cracking the code - Part II - Calling functions remotely by using Peakboard Hub API"
+seo_title: "Calling functions on Peakboard Boxes via the Hub API"
+description: "With the Peakboard Hub API, other systems call shared functions on a Peakboard Box. We trigger an alarm with a duration and check its state with a return value."
 date: 2025-01-04 00:00:00 +0200
 tags: api peakboardhub peakboardhubapi
 image: /assets/2025-01-04/title.png
@@ -19,6 +21,8 @@ redirect_from:
   - /Cracking-the-code-Part-II-Calling-functions-remotely.html
 permalink: /peakboard-hub/hub-api/remote-functions/
 ---
+The Peakboard Hub API can call shared functions inside a Peakboard application running on a box, so a third-party system can trigger actions on the shop floor through the Hub. In this second part of our [Hub API](/peakboard-hub/hub-api/) series, we start an alarm on a box with a parameter for its duration and call a second function that returns whether the alarm is still showing.
+
 In our [first article](/peakboard-hub/hub-api/getting-started/) about the Peakboard Hub API, we discussed how to get an API key, establish a connection to the Hub, and get information about the boxes that are connected to the hub.
 In today's article, we will discuss how to call shared, public functions on a box from the outside.
 

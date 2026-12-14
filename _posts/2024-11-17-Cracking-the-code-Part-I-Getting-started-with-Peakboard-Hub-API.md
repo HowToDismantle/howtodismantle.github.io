@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Cracking the code - Part I - Getting started with Peakboard Hub API
+title: "Cracking the code - Part I - Getting started with Peakboard Hub API"
+seo_title: "Getting started with the Peakboard Hub API: key and token"
+description: "The Peakboard Hub API connects Peakboard Hub to other systems. We create an API key, exchange it for an access token and make the first call to list the boxes."
 date: 2024-11-17 12:00:00 +0200
 tags: api peakboardhub peakboardhubapi
 image: /assets/2024-11-17/title.png
@@ -17,6 +19,7 @@ redirect_from:
   - /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
 permalink: /peakboard-hub/hub-api/getting-started/
 ---
+The Peakboard Hub API is the REST interface of Peakboard Hub: an API key, which belongs to a user group, is exchanged for an access token, and that token authorizes calls to boxes, lists, alerts and more. In this first part of our [Hub API](/peakboard-hub/hub-api/) series, we create the key, authenticate and make the first call to list the boxes connected to the Hub.
 
 Since its official release in 2022, Peakboard Hub has become more and more popular among customers. Initially, it was only designed to be an administration interface for environments with 20+ boxes. Since then, many more functions have been added, and there's also a SaaS offering for customers who don't want to host their Hub on premises.
 

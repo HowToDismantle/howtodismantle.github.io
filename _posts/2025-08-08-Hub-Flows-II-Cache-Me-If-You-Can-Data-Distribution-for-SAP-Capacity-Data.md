@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Hub Flows II - Cache Me If You Can - Data Distribution for SAP Capacity Data
+title: "Hub Flows II - Data Distribution for SAP Capacity Data"
+description: "Many Peakboard apps need the same SAP data. A Hub Flow queries SAP capacity data once, caches it in a Hub list, and every app reads it from there instead."
 date: 2025-08-08 00:00:00 +0000
 tags: hubflows sap
 image: /assets/2025-08-08/title.png
@@ -16,6 +17,8 @@ redirect_from:
   - /Hub-Flows-II-Cache-Me-If-You-Can-Data-Distribution-for-SAP-Capacity-Data.html
 permalink: /peakboard-hub/hub-flows/sap-capacity-data/
 ---
+When many Peakboard applications need the same SAP data, a Hub Flow can query [SAP](/sap/) once on a schedule and store the result in a Hub list, so the applications read from the Hub and SAP gets one call instead of dozens. In this second part of our [Hub Flows](/peakboard-hub/hub-flows/) series, we build this cache for SAP capacity data, deploy it and consume it in an application.
+
 We recently gave an [introduction of Peakboard Hub Flows](/peakboard-hub/hub-flows/historize-mqtt-messages/). In that article, we explained the basics of how to build, deploy, and monitor Peakboard Hub Flows. In this article, we take Hub Flows one step further and showcase a real-world scenario where Hub Flows are very helpful.
 
 ## The scenario

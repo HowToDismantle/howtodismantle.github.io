@@ -1,5 +1,6 @@
 ---
-title: Von v1 auf v2 - Die Peakboard Hub API bekommt ein Upgrade
+title: "Peakboard Hub API v2 und was sich gegenüber v1 ändert"
+description: "Die Peakboard Hub API v2 bringt neue Endpunkte. Wir zeigen die zwei wichtigsten: einen Schnappschuss einer laufenden Box und Dateien in den Hub und heraus."
 date: 2026-07-20 00:00:00 +0200
 en_url: /peakboard-hub/hub-api/v2/
 tags: peakboardhubapi peakboardhub
@@ -26,6 +27,8 @@ redirect_from:
   - /de/Von-v1-auf-v2-Die-Peakboard-Hub-API-bekommt-ein-Upgrade.html
 permalink: /de/peakboard-hub/hub-api/v2/
 ---
+Version 2 der Peakboard Hub API behält die Fernsteuerung von Listen, Alarmen, Variablen und Box-Funktionen bei und bringt neue Endpunkte, darunter einen Schnappschuss einer laufenden Box sowie das Hoch- und Herunterladen von Dateien. In diesem Artikel gehen wir diese zwei Neuerungen mit Beispielen durch. Die Grundlagen erklären die früheren Teile unserer Reihe zur [Hub API](/de/peakboard-hub/hub-api/).
+
 Die Peakboard Hub Public API ist die Fernsteuerungsschicht des Hub. Mit ihr können wir Listen lesen und schreiben, Alerts senden, Variablen setzen, Building-Block-Funktionen auf einer Box auslösen und einiges mehr, alles von außen und alles über schlichtes HTTPS. Die Grundlagen haben wir in diesem Blog schon behandelt: wie wir an einen API-Key und ein JWT kommen in [Cracking the code - Teil I](/de/peakboard-hub/hub-api/erste-schritte/), wie wir Funktionen aus der Ferne aufrufen in [Teil II](/de/peakboard-hub/hub-api/funktionen-aufrufen/) und wie wir Hub-Listen lesen und schreiben in [Teil III](/de/peakboard-hub/hub-api/listen/). Die Anbindung an Power BI und die Anleitung zu Azure Logic Apps sind von dort nur einen Schritt entfernt.
 
 Seit Juni gibt es ein neues Release der Hub API, und zwei der Neuerungen sind groß genug für eine eigene Anleitung: ein brandneuer Endpunkt, der einen Live-Screenshot einer laufenden Box liefert, und ein kompletter Bereich FileManagement, über den wir Dateien im Hub hochladen, versionieren, herunterladen und löschen können. Die vollständige Swagger-Oberfläche liegt unter [api.peakboard.com/public-api](https://api.peakboard.com/public-api/index.html). Über die Versionsauswahl oben rechts auf der Seite lässt sich zwischen der V1- und der V2-Spezifikation umschalten.

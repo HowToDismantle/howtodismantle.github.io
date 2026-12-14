@@ -1,6 +1,8 @@
 ---
 layout: post
-title: The badass guide to data handling - Using SQL to aggregate and join Peakboard Hub List data
+title: "The badass guide to data handling - Using SQL to aggregate and join Peakboard Hub List data"
+seo_title: "Aggregating and joining Peakboard Hub lists with SQL"
+description: "Peakboard Hub lists understand SQL. We count and aggregate list data on the Hub and join two lists, so applications download results instead of raw rows."
 date: 2023-11-14 12:00:00 +0200
 tags: sqlserver peakboardhub
 image: /assets/2023-11-14/title.png
@@ -18,6 +20,7 @@ redirect_from:
   - /The-badass-guide-to-data-handling-Using-SQL-to-aggregate-and-join-Peakboard-Hub-List-data.html
 permalink: /peakboard-hub/hub-lists/sql/
 ---
+Peakboard Hub lists accept SQL statements, so aggregations such as counts, sums and averages and joins between lists run on the Hub and only the result travels over the network. In this article, we write aggregate functions and join two Hub lists, and explain when this beats loading all rows and processing them in a data flow. More articles are in our [Hub lists](/peakboard-hub/hub-lists/) folder.
 
 In today's article, we will learn how to use SQL statements with functions for aggregation and table join, in order to extract data from Peakboard Hub tables. 
 

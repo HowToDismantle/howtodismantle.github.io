@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Peakboard Hub Online - Use lists to store sensor data
+title: "Peakboard Hub Online - Use lists to store sensor data"
+seo_title: "Storing sensor data in lists of Peakboard Hub Online"
+description: "Peakboard Hub lists store sensor data centrally. We write air conditioner readings into a Hub Online list, read them back and aggregate them with SQL."
 date: 2023-09-20 01:00:00 +0200
 tags: peakboardhub hardware
 image: /assets/2023-09-20/title.png
@@ -16,6 +18,7 @@ redirect_from:
   - /Peakboard-Hub-Online-Using-lists-to-store-sensor-data.html
 permalink: /peakboard-hub/hub-lists/sensor-data/
 ---
+A list in Peakboard Hub Online is a table on the Hub that Peakboard applications write to and read from, which makes it a simple central store for sensor data. In this article, we write the readings of an air conditioner into a Hub list with a script, read them back into tables and aggregate them with SQL. More articles are in our [Hub lists](/peakboard-hub/hub-lists/) folder.
 
 In this article, we will learn how to use lists in Peakboard Hub Online (PBHO). We will learn how to write data to a list, how to read data from a list, and how to aggregate data from a list. The data we will use is sensor data from an air conditioner.
 
