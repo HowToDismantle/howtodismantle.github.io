@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Leveling Up Your Kanban - Turning Microsoft Planner into a Peakboard Power-Up
+title: "Leveling Up the Kanban - Turning Microsoft Planner into a Peakboard Power-Up"
+seo_title: "Microsoft Planner as a live Kanban board in Peakboard"
+description: "Microsoft Planner has no built-in Peakboard data source, so we use the Graph extension to show plans, buckets, tasks and checklists as a live Kanban board."
 date: 2026-07-06 00:00:00 +0200
 tags: msgraph office365
 image: /assets/2026-07-06/title.png
@@ -20,6 +22,8 @@ redirect_from:
   - /Leveling-Up-Your-Kanban-Turning-Microsoft-Planner-into-a-Peakboard-Power-Up.html
 permalink: /microsoft-365/graph-api/microsoft-planner/
 ---
+Microsoft Planner has no built-in Office 365 data source in Peakboard, so the Graph extension reads its plans, buckets and tasks through the Microsoft Graph API and turns them into a live Kanban board for the shop floor. In this article, we set up the Entra app, explain the Planner object model, show tasks with their checklists and create new tasks from Peakboard. The basics are in our [MS Graph API](/microsoft-365/graph-api/) folder.
+
 The Microsoft Graph API is the unified gateway to almost everything in the Microsoft 365 ecosystem. Whether it is users, groups, calendars, Teams messages, SharePoint lists, or - as in this article - Microsoft Planner, the Graph API exposes all of it through a single, consistent REST interface. Peakboard already ships with a whole set of built-in data sources for the most common Microsoft 365 scenarios, like calendars, Outlook, Teams, ToDo, and SharePoint lists. These cover a lot of ground out of the box, and for many projects they are all we need. The idea behind the Graph extension is to go beyond these built-in connectors and solve problems that they simply do not cover - and Microsoft Planner is a perfect example of exactly such a case. In this article, we will look at how to access Microsoft Planner from a Peakboard application using the Graph API, so we can turn our Planner boards into live, shop-floor-ready Kanban dashboards. One important note up front: there is an older Graph extension available [here](https://github.com/Peakboard/PeakboardExtensions/tree/master/GraphExtension), but it is no longer usable and only works with Peakboard versions below 4.1. From version 4.1 onwards, there is a new Graph extension that we will be using throughout this article, available [here](https://github.com/Peakboard/PeakboardExtensions/tree/master/MicrosoftGraph).
 
 ## Setting up the Azure Entra app

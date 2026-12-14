@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Bring Your Schedule to the Shop Floor - Integrating Office 365 Calendar with Peakboard
+title: "Bring the Schedule to the Shop Floor - Integrating Office 365 Calendar with Peakboard"
+seo_title: "Office 365 calendars in Peakboard with the calendar source"
+description: "Shift handovers, maintenance windows and audits live in Outlook. We bring Office 365 calendar entries to the line with the Peakboard calendar data source."
 date: 2026-08-17 00:00:00 +0200
 tags: msgraph office365
 image: /assets/2026-08-17/title.png
@@ -23,6 +25,8 @@ redirect_from:
   - /Bring-Your-Schedule-to-the-Shop-Floor-Integrating-Office-365-Calendar-with-Peakboard.html
 permalink: /microsoft-365/calendars/office-365-calendar/
 ---
+The Office 365 calendar data source in Peakboard reads the entries of a personal, shared or group calendar from Outlook without any hand-written Graph calls, so shift handovers, maintenance windows and audits show up on a screen next to the line. In this article, we connect a group calendar and look at the columns the data source returns. Our next article puts them into the [Calendar control](/microsoft-365/calendars/calendar-control/).
+
 A calendar feels like the most office-y of office tools - a thing for meeting rooms and HR onboarding sessions, not for the line. In practice the shop floor runs on schedules too: shift handover at six, planned maintenance windows on Tuesday morning, supplier audits booked weeks ahead, a training room with three groups queueing for it, a rolling cleaning rota across the machines. None of that lives in the MES; most of it lives in someone's Outlook calendar. Bringing those entries onto a Peakboard screen next to the line means the operator can see what is about to happen and when, without alt-tabbing into Outlook. One heads-up before we dive in: we wrote a [version of this story years ago](/microsoft-365/calendars/room-calendars/) when the only way to reach the calendar was a hand-rolled MS Graph call, and that article is no longer the path we would recommend. Peakboard now ships a proper native Office 365 calendar data source, which is the one we are going to use here. If we have not connected Peakboard to Office 365 yet, [Getting started with the new Office 365 Data Sources](/microsoft-365/office-365-data-sources/) is the prerequisite - it walks through the one-time app registration and consent dance, after which the data source we use in this article just shows up in the list.
 
 ## Personal calendars and group calendars

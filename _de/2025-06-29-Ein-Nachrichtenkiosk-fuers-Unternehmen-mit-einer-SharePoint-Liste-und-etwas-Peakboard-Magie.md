@@ -1,5 +1,7 @@
 ---
-title: Ein Nachrichtenkiosk fürs Unternehmen mit einer SharePoint-Liste (und etwas Peakboard-Magie)
+title: "Unternehmensnews mit einer SharePoint-Liste in Peakboard anzeigen"
+seo_title: "Unternehmensnews aus SharePoint in Peakboard anzeigen"
+description: "Ein Nachrichtenkiosk in Peakboard: News stehen mit formatiertem Text in einer SharePoint-Liste, Bilder in einer Bibliothek, Peakboard zeigt die neuesten."
 date: 2025-06-29 00:00:00 +0000
 en_url: /microsoft-365/sharepoint/company-newsstand/
 tags: office365
@@ -18,6 +20,8 @@ redirect_from:
   - /de/Ein-Nachrichtenkiosk-fuers-Unternehmen-mit-einer-SharePoint-Liste-und-etwas-Peakboard-Magie.html
 permalink: /de/microsoft-365/sharepoint/unternehmensnews/
 ---
+Eine SharePoint-Liste ist ein einfaches Redaktionssystem für Unternehmensnews auf Bildschirmen in der Fertigung: Redakteure schreiben die Meldungen in die Liste, Bilder liegen in einer SharePoint-Dokumentbibliothek, und Peakboard zeigt die neuesten Einträge. In diesem Artikel richten wir SharePoint ein, verarbeiten formatierten Text und verbinden die Listeneinträge mit ihren Bildern in einer Peakboard-App. Weitere Artikel liegen in unserem Ordner [SharePoint](/de/microsoft-365/sharepoint/).
+
 Office 365 dient in vielen Unternehmen als Daten-Backend für unterschiedliche Anwendungen.
 In früheren Artikeln haben wir gezeigt, wie sich [Peakboard und Office-365-Apps](/de/microsoft-365/) kombinieren lassen. In diesem Artikel erklären wir, wie wir mit SharePoint-Listen eine Kiosk-Anwendung bauen, die die neuesten Unternehmensnachrichten anzeigt.
 

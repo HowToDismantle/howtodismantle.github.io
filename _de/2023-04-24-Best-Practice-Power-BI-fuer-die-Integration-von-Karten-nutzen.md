@@ -1,5 +1,6 @@
 ---
-title: Best Practice - Power BI für die Integration von Karten nutzen
+title: "Karten aus Power BI in Peakboard einbinden"
+description: "Karten im Peakboard-Dashboard über Power BI: Wir bauen einen Bericht mit Blasenkarte, heften ihn an ein Dashboard und betten die Karte in Peakboard ein."
 date: 2023-04-24 12:00:00 +0200
 en_url: /microsoft-365/power-bi/maps/
 tags: tutorial bestpractice office365
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Best-Practice-Power-BI-fuer-die-Integration-von-Karten-nutzen.html
 permalink: /de/microsoft-365/power-bi/karten/
 ---
+Eine Peakboard-Anwendung kann eine Karte zeigen, indem sie eine Kachel aus einem Power-BI-Dashboard einbettet, sodass Kartenvisuals aus Power BI neben Live-Daten aus anderen Quellen auf demselben Bildschirm stehen. In diesem Artikel bauen wir einen Power-BI-Bericht mit einer Blasenkarte der zehn größten Volkswirtschaften Asiens, heften die Karte an ein Dashboard und setzen sie auf eine Peakboard-Oberfläche. Weitere Artikel liegen in unserem Ordner [Power BI](/de/microsoft-365/power-bi/).
+
 Viele nutzen Peakboard als Medium, um Power-BI-Dashboards mit anderen Daten zusammenzubringen und ein Dashboard zu bauen, das Visuals und Daten aus Power BI mit solchen aus anderen Quellen kombiniert. Im heutigen Artikel sehen wir uns an, wie genau das funktioniert. Wir bauen einen Power-BI-Bericht mit bestimmten Elementen, darunter eine Karte, die wir auf ein Peakboard-Canvas setzen.
 
 ## Den Power-BI-Bericht bauen

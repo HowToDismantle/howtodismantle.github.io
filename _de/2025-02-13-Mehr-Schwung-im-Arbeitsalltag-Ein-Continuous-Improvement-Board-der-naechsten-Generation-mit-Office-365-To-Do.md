@@ -1,5 +1,6 @@
 ---
-title: Mehr Schwung im Arbeitsalltag - Ein Continuous-Improvement-Board der nächsten Generation mit Office 365 To Do
+title: "Microsoft To Do für eine KVP-Anwendung in Peakboard nutzen"
+description: "Ein KVP-Board auf Basis von Microsoft To Do: Mit der Office-365-To-Do-Datenquelle legen Werker Verbesserungsaufgaben in Peakboard an und schließen sie ab."
 date: 2025-02-13 03:00:00 +0200
 en_url: /microsoft-365/microsoft-to-do/
 tags: office365
@@ -15,6 +16,7 @@ redirect_from:
   - /de/Mehr-Schwung-im-Arbeitsalltag-Ein-Continuous-Improvement-Board-der-naechsten-Generation-mit-Office-365-To-Do.html
 permalink: /de/microsoft-365/microsoft-to-do/
 ---
+Microsoft To Do kann als Datenbasis für ein KVP-Board dienen, denn die Office-365-To-Do-Datenquelle in Peakboard liest und schreibt die Aufgaben einer To-Do-Liste mit wenigen Klicks. In diesem Artikel richten wir die Datenquelle ein und bauen ein Board, in dem Werker neue Verbesserungsaufgaben anlegen und bestehende als erledigt markieren. Die Authentifizierung erklärt unser [Überblick über die Office-365-Datenquellen](/de/microsoft-365/office-365-datenquellen/).
 
 Mit den neuen Office-365-Datenquellen, die das Peakboard-Entwicklerteam Anfang 2025 eingeführt hat, lässt sich Microsoft To Do mit wenigen Klicks anbinden. In diesem Artikel richten wir die Office-365-To-Do-Datenquelle ein. Wir bauen ein typisches Board, auf dem Werker ihre täglichen Aufgaben rund um die Verbesserung der Produktionsprozesse verfolgen können - ein "Continuous Improvement (CI) Board".
 

@@ -1,5 +1,6 @@
 ---
-title: Die Matrix der Zeit - Office-365-Kalender mit dem Kalender-Control von Peakboard darstellen
+title: "Office-365-Kalender mit dem Kalender-Control darstellen"
+description: "Das Kalender-Control von Peakboard zeigt Termine als Raster aus Tagen und Stunden. Wir verbinden es mit Office 365, wechseln Woche und Monat und zeigen Details."
 date: 2026-08-24 00:00:00 +0200
 en_url: /microsoft-365/calendars/calendar-control/
 tags: ui office365
@@ -24,6 +25,8 @@ redirect_from:
   - /de/Die-Matrix-der-Zeit-Office-365-Kalender-mit-dem-Kalender-Control-von-Peakboard-darstellen.html
 permalink: /de/microsoft-365/kalender/kalender-control/
 ---
+Das Kalender-Control von Peakboard zeichnet Termine als Blöcke in einem Raster aus Tagen und Stunden und braucht dafür nur eine Datenquelle und die Spalten für Betreff, Beginn und Ende. In diesem Artikel verbinden wir es mit einer [Office-365-Kalender-Datenquelle](/de/microsoft-365/kalender/office-365-kalender/), vergleichen Wochen- und Monatsansicht und öffnen beim Antippen eines Termins ein Pop-up mit den Details.
+
 Letzte Woche haben wir [einen Office-365-Gruppenkalender in Peakboard geholt](/de/microsoft-365/kalender/office-365-kalender/) und zugesehen, wie seine Einträge im Vorschaubereich des Designers als fünf ordentliche Spalten ankommen: Subject, Start, End, Body und Location. Fünf ordentliche Spalten sind perfekt für eine gestaltete Liste oder eine KPI-Kachel, aber ein Kalender ist im Grunde eine Matrix - die Tage laufen in die eine Richtung, die Stunden in die andere, und die Termine liegen als Blöcke an den Schnittpunkten. Peakboard bringt ein eigenes Kalender-Control mit, das genau dieses Raster zeichnet, und in diesem Artikel richten wir es auf die Datenquelle von letzter Woche und machen aus den Zeilen wieder etwas, das tatsächlich wie ein Kalender aussieht.
 
 ## Das Control mit den Daten verbinden

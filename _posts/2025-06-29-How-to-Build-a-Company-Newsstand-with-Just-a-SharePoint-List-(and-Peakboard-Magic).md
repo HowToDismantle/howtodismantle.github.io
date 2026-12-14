@@ -1,6 +1,8 @@
 ---
 layout: post
-title: How to Build a Company Newsstand with a SharePoint List (and Peakboard Magic)
+title: "How to Build a Company Newsstand with a SharePoint List (and Peakboard Magic)"
+seo_title: "Company news from a SharePoint list on Peakboard screens"
+description: "A company newsstand on Peakboard screens: news is kept in a SharePoint list with rich text and pictures from a document library, and Peakboard shows the latest."
 date: 2025-06-29 00:00:00 +0000
 tags: office365
 image: /assets/2025-06-29/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /How-to-Build-a-Company-Newsstand-with-Just-a-SharePoint-List-(and-Peakboard-Magic).html
 permalink: /microsoft-365/sharepoint/company-newsstand/
 ---
+A SharePoint list makes a simple editorial backend for company news on shop floor screens: editors write the news in the list, pictures sit in a SharePoint document library, and Peakboard shows the latest entries. In this article, we configure SharePoint, handle rich text formatting and combine the list items with their pictures in a Peakboard newsstand app. More articles are in our [SharePoint](/microsoft-365/sharepoint/) folder.
+
 Office 365 is often used as a data backend for different applications within a company.
 In previous articles, we explained how to combine [Peakboard and Office 365 apps](/microsoft-365/). In this article, we explain how to use SharePoint lists to build a newsstand app that shows the latest company news.
 

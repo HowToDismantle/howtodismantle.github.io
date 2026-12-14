@@ -1,5 +1,6 @@
 ---
-title: Von der Werkshalle ins Chatfenster - Peakboard trifft Microsoft Teams
+title: "Microsoft Teams in eine Peakboard-Anwendung einbinden"
+description: "Microsoft Teams in der Fertigung: Mit der Office-365-Teams-Datenquelle bauen wir einen Chat, in dem Werker Kanalnachrichten lesen, senden und beantworten."
 date: 2025-07-15 00:00:00 +0000
 en_url: /microsoft-365/microsoft-teams/
 tags: office365
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Von-der-Werkshalle-ins-Chatfenster-Peakboard-trifft-Microsoft-Teams.html
 permalink: /de/microsoft-365/microsoft-teams/
 ---
+Die Office-365-Teams-Datenquelle in Peakboard liest die Nachrichten eines Teams-Kanals und sendet neue Nachrichten und Antworten, sodass Werker und Büro ohne PC im selben Kanal miteinander sprechen. In diesem Artikel richten wir die Datenquelle ein und bauen einen einfachen Chat-Client in Peakboard. Wie Nachrichten direkt über die Graph API gesendet werden, zeigt [Teams-Nachrichten mit der Graph API senden](/de/microsoft-365/graph-api/teams-nachricht-senden/).
+
 Wir haben schon viele Artikel darüber veröffentlicht, wie sich [Office 365 mit Peakboard](/de/microsoft-365/) integrieren lässt. In diesem Artikel widmen wir uns erneut Office 365 - diesmal aber mit der Frage, wie wir Microsoft Teams in Peakboard integrieren.
 
 ## Anwendungsbeispiele

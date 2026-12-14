@@ -1,6 +1,8 @@
 ---
 layout: post
-title: SharePoint Lists in Beast Mode – Powered by Peakboard
+title: "SharePoint Lists in Beast Mode - Powered by Peakboard"
+seo_title: "SharePoint lists in Peakboard via the Office 365 data source"
+description: "SharePoint lists as a data store for Peakboard: we read list items with the Office 365 SharePoint data source and write new and changed items back to the list."
 date: 2025-03-25 00:00:00 +0000
 tags: office365
 image: /assets/2025-03-25/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /SharePoint-Lists-in-Beast-Mode-Powered-by-Peakboard.html
 permalink: /microsoft-365/sharepoint/lists-office-365-data-source/
 ---
+The Office 365 SharePoint data source lets a Peakboard application read the items of a SharePoint list and write new or changed items back, which makes SharePoint lists a simple data store that Power Automate and other Microsoft 365 tools can use as well. In this article, we connect a list, show its items and build the write-back. More articles are in our [SharePoint](/microsoft-365/sharepoint/) folder.
+
 In the first major update of 2025, the Peakboard dev team added a new series of Office 365 data sources. Office 365 has become increasingly important as a backend for many companies, with many different use cases. In today's article, we'll discuss how to read and write SharePoint lists from Peakboard applications. You can also check out our other [Office 365 articles](/microsoft-365/).
 
 SharePoint lists may be a wise choice for data storage, especially when the data is used or processed within the Office 365 ecosystem (e.g., in Power Automate).

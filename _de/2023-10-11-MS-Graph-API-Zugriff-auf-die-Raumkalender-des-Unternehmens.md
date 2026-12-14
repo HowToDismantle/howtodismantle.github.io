@@ -1,5 +1,6 @@
 ---
-title: MS Graph API - Zugriff auf die Raumkalender des Unternehmens
+title: "Raumkalender mit der MS Graph API in Peakboard anzeigen"
+description: "Raumkalender in Peakboard: Wir listen alle Besprechungsräume mit dem Graph-Aufruf findRooms auf und zeigen die Termine des gewählten Raums in einem Dashboard."
 date: 2023-10-11 12:00:00 +0200
 en_url: /microsoft-365/calendars/room-calendars/
 tags: msgraph office365
@@ -18,6 +19,8 @@ redirect_from:
   - /de/MS-Graph-API-Zugriff-auf-die-Raumkalender-des-Unternehmens.html
 permalink: /de/microsoft-365/kalender/raumkalender/
 ---
+Besprechungsräume sind in Microsoft 365 Ressourcenpostfächer mit eigenem Kalender, deshalb listet Peakboard sie mit dem Graph-Aufruf `findRooms` auf und liest die Termine jedes Raums über `/users/{raum}/events`. In diesem Artikel bauen wir ein Dashboard, in dem der Benutzer einen Raum aus einer Liste wählt und dessen Buchungen sieht. Heute ist die [Office-365-Kalender-Datenquelle](/de/microsoft-365/kalender/office-365-kalender/) der einfachere Weg.
+
 In diesem Artikel sehen wir uns an, wie sich Raumkalender mit der Graph API von Microsoft in Peakboard integrieren lassen.
 
 Wir bauen ein Dashboard, in dem der Anwender einen Raum auswählt und anschließend die Termine dieses Raums angezeigt bekommt.

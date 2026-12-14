@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Best Practice - Use Power BI for integrating maps
+title: "Best Practice - Use Power BI for integrating maps"
+description: "Maps in a Peakboard dashboard via Power BI: we build a report with a bubble map, pin it to a Power BI dashboard and embed that map in a Peakboard application."
 date: 2023-04-24 12:00:00 +0200
 tags: tutorial bestpractice office365
 image: /assets/2023-04-24/title.png
@@ -16,6 +17,8 @@ redirect_from:
   - /best-practice-powerbi-for-map-integration.html
 permalink: /microsoft-365/power-bi/maps/
 ---
+A Peakboard application can show a map by embedding a Power BI dashboard tile, so map visuals from Power BI sit next to live data from other sources on the same screen. In this article, we build a Power BI report with a bubble map of Asia's ten largest economies, pin the map to a dashboard and put it on a Peakboard canvas. More articles are in our [Power BI](/microsoft-365/power-bi/) folder.
+
 A lot of people use Peakboard as a medium to integrate Power BI dashboards with other data, and create a dashboard that mashes up both non-Power-BI with Power-BI visuals and data. In today's article, we will see how to do just that. We will build a Power BI report with certain elements, including a map which we will put onto a Peakboard canvas.
 
 ## Building the Power BI report

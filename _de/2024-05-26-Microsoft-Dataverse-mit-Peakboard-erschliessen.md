@@ -1,5 +1,7 @@
 ---
-title: Microsoft Dataverse mit Peakboard erschließen
+title: "Microsoft Dataverse mit der Dynamics-Extension anbinden (bis Peakboard 4.0)"
+seo_title: "Microsoft Dataverse mit der Dynamics-Extension anbinden"
+description: "Microsoft Dataverse in Peakboard bis Version 4.0: Wir registrieren eine App in Entra ID und lesen Dataverse-Entitäten sicher mit der Dynamics-Extension."
 date: 2024-05-28 02:00:00 +0200
 en_url: /microsoft-365/dataverse/dynamics-extension/
 tags: bestpractice office365
@@ -18,6 +20,8 @@ redirect_from:
   - /de/Microsoft-Dataverse-mit-Peakboard-erschliessen.html
 permalink: /de/microsoft-365/dataverse/dynamics-extension/
 ---
+Microsoft Dataverse ist die Cloud-Datenbank hinter Dynamics 365 und Power Apps, und Peakboard bis Version 4.0 liest ihre Entitäten mit der Dynamics-Extension und einer in Microsoft Entra ID registrierten App statt mit Benutzername und Passwort. In diesem Artikel richten wir die App-Registrierung ein und fragen Dataverse Schritt für Schritt ab. Ab Peakboard 4.1 ersetzt die [Dataverse-Extension](/de/microsoft-365/dataverse/dataverse-extension/) diesen Weg.
+
 Das Rückgrat jeder Dynamics-365-Anwendung ist Microsoft Dataverse. Das gilt für Standard-D365-Apps wie CRM oder Business Central, aber auch für jede Art von Power App. Dataverse lässt sich also als eine Art cloudbasierte Datenbank betrachten.
 
 Dieser Artikel ist eine Schritt-für-Schritt-Anleitung für den Zugriff auf Dataverse-Entitäten. Der knifflige Teil ist die Authentifizierung. Grundsätzlich ist der Zugriff auf die Dataverse-Daten mit normalem Benutzernamen und Passwort möglich, aber definitiv nicht empfehlenswert.

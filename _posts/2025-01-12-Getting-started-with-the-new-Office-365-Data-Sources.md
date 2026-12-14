@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Getting started with the new Office 365 Data Sources
+title: "Getting started with the new Office 365 Data Sources"
+description: "Since 2025, Peakboard has data sources for Office 365 that wrap the Graph API. We explain how authentication and authorization work for all of them."
 date: 2025-01-12 00:00:00 +0000
 tags: office365
 image: /assets/2025-01-12/title.jpg
@@ -14,6 +15,8 @@ redirect_from:
   - /Getting-started-with-the-new-Office-365-Data-Sources.html
 permalink: /microsoft-365/office-365-data-sources/
 ---
+Since early 2025, Peakboard has built-in Office 365 data sources for calendars, Outlook, Teams, To Do and SharePoint lists, which use the Microsoft Graph API under the hood without any manual API calls. In this article, we explain how these data sources authenticate and which permissions they need, the common basis for all other articles in our [Microsoft 365](/microsoft-365/) folder.
+
 Over a year ago, we published a series of articles about the [Microsoft Graph API](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/graph-api/). We used the Graph API to access different objects from Office 365: calendars, SharePoint lists, Teams chats, and more.
 
 In early 2025, Peakboard introduced new data sources that allow you access Office 365 objects without having to use the Graph API. The Graph API is still being used under the hood, but it's encapsulated in the data sources, making it much easier for Peakboard users.

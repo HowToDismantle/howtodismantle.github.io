@@ -15,6 +15,11 @@ downloads:
     url: /assets/2023-07-11/GraphSendMessageToTeamsGroup.pbmx
 redirect_from:
   - /de/MS-Graph-API-Nachrichten-an-eine-Teams-Gruppe-senden.html
+faq:
+  - q: Welche Berechtigung braucht die Graph API, um eine Teams-Nachricht zu senden?
+    a: "Für einen angemeldeten Benutzer reicht die delegierte Berechtigung `ChannelMessage.Send`, um eine Nachricht in einen Teams-Kanal zu senden. `ChannelMessage.Send.Group` ist eine ressourcenspezifische Berechtigung für eine Teams-App, die in genau einem Team installiert ist, und die Anwendungsberechtigung `Teamwork.Migrate.All` ist nur für die Migration von Nachrichten vorgesehen."
+  - q: Wie sendet man mit der Graph API eine Nachricht in einen Teams-Kanal?
+    a: "Mit einer POST-Anfrage an `https://graph.microsoft.com/v1.0/teams/{group-id}/channels/{channel-id}/messages`, deren JSON-Body den Nachrichtentext enthält. Die Gruppen-ID liefert der Endpunkt `/groups`, die Kanal-ID der Endpunkt `/teams/{group-id}/allChannels`, beide lassen sich im Graph Explorer nachschlagen."
 permalink: /de/microsoft-365/graph-api/teams-nachricht-senden/
 ---
 Um mit der Microsoft Graph API eine Teams-Nachricht zu senden, schicken wir einen JSON-Body an den Endpunkt `/teams/{group-id}/channels/{channel-id}/messages`, mit einem delegierten Benutzer und der Berechtigung `ChannelMessage.Send`. In diesem Artikel ermitteln wir Gruppen- und Kanal-ID im Graph Explorer und senden die Nachricht aus einer Peakboard-Anwendung mit der MS Graph Extension.
@@ -48,6 +53,12 @@ https://graph.microsoft.com/v1.0/teams/f2f256ca-7d65-410f-8b57-2fa0499e087a/allC
 {% endhighlight %}
 
 ![Bild](/assets/2023-07-11/020.png)
+
+## Welche Berechtigung braucht das Senden einer Teams-Nachricht?
+
+Die Berechtigung hängt davon ab, wer die Nachricht sendet. In diesem Artikel sendet ein angemeldeter Benutzer, und Microsoft nennt `ChannelMessage.Send` als delegierte Berechtigung mit den geringsten Rechten, um eine Nachricht in einem Kanal zu posten. `Group.ReadWrite.All` funktioniert auch, wird von Microsoft aber nur noch aus Gründen der Abwärtskompatibilität unterstützt, deshalb nutzen wir sie nicht.
+
+`ChannelMessage.Send.Group` ist eine andere Art von Berechtigung. Sie ist eine ressourcenspezifische Berechtigung (Resource-Specific Consent, RSC) vom Typ Anwendung, mit der eine Teams-App Nachrichten in die Kanäle eines Teams senden darf. Sie wird nicht mandantenweit in Microsoft Entra ID vergeben: Die Teams-App deklariert sie im Abschnitt `authorization.permissions.resourceSpecific` ihres App-Manifests, und die Freigabe gilt nur für das Team, in dem die App installiert ist. Eine Peakboard-Anwendung, die wie in diesem Artikel als angemeldeter Benutzer sendet, braucht sie nicht. Die Anwendungsberechtigung, die Microsoft für diesen Endpunkt nennt, `Teamwork.Migrate.All`, ist nur für die Migration von Nachrichten vorgesehen, nicht für das alltägliche Senden.
 
 ## Die Datenquelle für den Aufruf anlegen
 
@@ -86,3 +97,7 @@ Hier die Building Blocks hinter dem Button. Die Graph-Funktion findet sich auf d
 Hier das Endergebnis:
 
 ![Bild](/assets/2023-07-11/060.gif)
+
+## Weitere Anwendungsfälle der Graph API
+
+Das gleiche Muster funktioniert für viele andere Bereiche von Microsoft 365. Unser Ordner [MS Graph API](/de/microsoft-365/graph-api/) zeigt, wie wir den [Online-Status von Nutzern anzeigen](/de/microsoft-365/graph-api/online-status/), die [E-Mail-Nutzung auswerten](/de/microsoft-365/graph-api/e-mail-statistiken/) und [Microsoft Planner zum Kanban-Board machen](/de/microsoft-365/graph-api/microsoft-planner/), und der Ordner [Kalender](/de/microsoft-365/kalender/) behandelt [Gruppenkalender](/de/microsoft-365/kalender/gruppenkalender/) und [Raumkalender](/de/microsoft-365/kalender/raumkalender/). Um Teams-Nachrichten ganz ohne Graph-Aufrufe zu lesen und zu beantworten, ist die eingebaute [Teams-Datenquelle](/de/microsoft-365/microsoft-teams/) der einfachere Weg.

@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Warp Speed ERP - The Peakboard to Business Central Playbook
+title: "Warp Speed ERP - The Peakboard to Business Central Playbook"
+description: "Business Central data on the shop floor: we register an app in Microsoft Entra ID, grant it access in Business Central and connect Peakboard via OData."
 date: 2026-08-31 00:00:00 +0200
 tags: bestpractice office365
 image: /assets/2026-08-31/title.png
@@ -19,6 +20,8 @@ redirect_from:
   - /Warp-Speed-ERP-The-Peakboard-to-Business-Central-Playbook.html
 permalink: /microsoft-365/business-central/
 ---
+Peakboard reads Microsoft Dynamics 365 Business Central through its OData API, using an app registered in Microsoft Entra ID and the OAuth2 client credentials flow, so items, orders and production orders reach shop floor screens. In this article, we do the one-time setup in Entra and in Business Central, including the permission sets that are easy to forget, and wire up the OData data source in Peakboard.
+
 Microsoft Dynamics 365 Business Central is where a lot of mid-market manufacturers land when SAP feels like too much ceremony. It stores what any ERP does - items, purchase orders, sales orders, production orders, stock movements - and exposes almost all of it through a REST/OData API secured by the same Azure AD identity we already use for the rest of our Microsoft stack. That combination makes it a natural backend for Peakboard the moment we step out of the office and onto the shop floor. Logistics is the obvious first fit: a goods-in screen reading open purchase orders straight from Business Central, a picker's terminal walking through outstanding sales orders line by line, an andon board driven by item stock levels. Production is the next: a tile next to the line showing the active production order, the target quantity and how much has been reported back - so the operator sees ERP truth without ever alt-tabbing into it. Business Central plus Peakboard earns its keep the moment the real-time decision the operator has to make already has its source of truth in the ERP. The rest of the playbook walks through exactly how.
 
 ## The one-time Entra setup

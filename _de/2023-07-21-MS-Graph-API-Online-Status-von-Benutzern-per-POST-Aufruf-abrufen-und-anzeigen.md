@@ -1,5 +1,6 @@
 ---
-title: MS Graph API - Online-Status von Benutzern per POST-Aufruf abrufen und anzeigen
+title: "Online-Status von Nutzern mit der MS Graph API anzeigen"
+description: "Wer ist gerade online? Wir kombinieren zwei Aufrufe der Graph API, die Benutzerliste und einen POST auf getPresencesByUserId, und zeigen den Status an."
 date: 2023-07-21 03:00:00 +0200
 en_url: /microsoft-365/graph-api/user-presence/
 tags: msgraph api office365
@@ -16,6 +17,8 @@ redirect_from:
   - /de/MS-Graph-API-Online-Status-von-Benutzern-per-POST-Aufruf-abrufen-und-anzeigen.html
 permalink: /de/microsoft-365/graph-api/online-status/
 ---
+Um zu zeigen, wer in einem Microsoft-365-Tenant gerade online ist, liest eine Peakboard-Anwendung zuerst alle Benutzer über den Graph-Endpunkt `/users` und schickt ihre IDs dann per POST an `/communications/getPresencesByUserId`, der für jeden Benutzer die Verfügbarkeit liefert. In diesem Artikel bauen wir beide Aufrufe und zeigen, wie zwei voneinander abhängige API-Aufrufe in Peakboard zusammenspielen.
+
 Dieser Artikel behandelt einen schönen Anwendungsfall für MS Graph: alle Benutzer eines Tenants auflisten, die gerade aktiv oder online sind. Gleichzeitig ist er ein gutes Beispiel dafür, wie sich zwei verschiedene API-Aufrufe kombinieren lassen, die voneinander abhängen.
 
 Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt dieser Artikel: [MS Graph API - Grundlagen und erste Schritte](/de/microsoft-365/graph-api/grundlagen/)

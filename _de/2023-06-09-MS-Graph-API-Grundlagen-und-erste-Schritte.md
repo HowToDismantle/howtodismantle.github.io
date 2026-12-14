@@ -1,5 +1,6 @@
 ---
-title: MS Graph API - Grundlagen und erste Schritte
+title: "Grundlagen der MS Graph API mit Peakboard"
+description: "Grundlagen der MS Graph API für Peakboard: App in Entra ID registrieren, Aufrufe im Graph Explorer testen und die drei Listentypen der Extension nutzen."
 date: 2023-06-09 12:00:00 +0200
 en_url: /microsoft-365/graph-api/basics/
 tags: msgraph office365
@@ -8,6 +9,8 @@ redirect_from:
   - /de/MS-Graph-API-Grundlagen-und-erste-Schritte.html
 permalink: /de/microsoft-365/graph-api/grundlagen/
 ---
+Die Microsoft Graph API ist die gemeinsame REST-Schnittstelle zu fast allen Daten in Microsoft 365, und Peakboard ruft sie über die MS-Graph-Extension auf, sobald eine App-Registrierung in Microsoft Entra ID (früher Azure AD) die Berechtigungen vergibt. In diesem Artikel registrieren wir die App, testen Aufrufe im Graph Explorer und erklären die drei Listentypen der Extension, die Grundlage aller Artikel in unserem Ordner [MS Graph API](/de/microsoft-365/graph-api/).
+
 Dieser Artikel behandelt die Grundlagen der Verwendung der MS Graph API mit Peakboard. Das ist etwas trocken, aber es muss sein. Sorry dafür.
 
 ## Die Extension

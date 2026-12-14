@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Master of the Dataverse - How to connect your Peakboard App to the Microsoft Power Platform
+title: "Master of the Dataverse - How to connect a Peakboard App to the Microsoft Power Platform"
+seo_title: "Microsoft Dataverse connected to Peakboard via extension"
+description: "From Peakboard 4.1, the Dataverse extension connects to the Power Platform. We register an app in Entra ID and query entities directly or with FetchXML."
 date: 2026-04-12 00:00:00 +0000
 tags: office365
 image: /assets/2026-04-12/title.png
@@ -17,6 +19,8 @@ redirect_from:
   - /Master-of-the-Dataverse-How-to-connect-your-Peakboard-App-to-the-Microsoft-Power-Platform.html
 permalink: /microsoft-365/dataverse/dataverse-extension/
 ---
+From version 4.1, Peakboard connects to Microsoft Dataverse, the data platform of the Power Platform, with the Dataverse extension, which authenticates only through an app registration with a client secret in Microsoft Entra ID. In this article, we register the app and query Dataverse both directly by entity and with FetchXML. It replaces the older [Dynamics extension](/microsoft-365/dataverse/dynamics-extension/).
+
 In early 2024, we discussed how to [access Microsoft Dynamics CRM data](/microsoft-365/dataverse/dynamics-extension/). Since then, Microsoft has changed the backend, and the architecture for handling extensions on the Peakboard side has shifted significantly. As a result, starting with Peakboard version 4.1, the Dynamics Extension is no longer available. It has been officially replaced by the [Dataverse extension](https://templates.peakboard.com/extensions/Microsoft-Dataverse/en). In this article, we will explore how to use the new Dataverse extension.
 
 One of the main differences is that the new extension supports only client secret and app registration for authentication — no more username/password. When accessing Dataverse data, you can either query an entity directly or use FetchXML, which is a common and powerful way to define Dataverse queries.

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: The Matrix of Time - Rendering Office 365 Calendars with the Peakboard Calendar Control
+title: "The Matrix of Time - Rendering Office 365 Calendars with the Peakboard Calendar Control"
+seo_title: "Office 365 calendars shown with the Calendar control"
+description: "The Peakboard Calendar control draws events as a grid of days and hours. We connect it to an Office 365 calendar, switch week and month and show details."
 date: 2026-08-24 00:00:00 +0200
 tags: ui office365
 image: /assets/2026-08-24/title.png
@@ -24,6 +26,8 @@ redirect_from:
   - /The-Matrix-of-Time-Rendering-Office-365-Calendars-with-the-Peakboard-Calendar-Control.html
 permalink: /microsoft-365/calendars/calendar-control/
 ---
+The Peakboard Calendar control draws calendar entries as blocks in a grid of days and hours, and it only needs a data source and the columns for subject, start and end. In this article, we point it at an [Office 365 calendar data source](/microsoft-365/calendars/office-365-calendar/), compare week and month view and open a pop-up with the details when an entry is tapped.
+
 Last week we [pulled an Office 365 group calendar into Peakboard](/microsoft-365/calendars/office-365-calendar/) and watched its entries land in the Designer's preview pane as five neat columns: Subject, Start, End, Body and Location. Five neat columns are perfect for a styled list or a KPI tile, but a calendar is fundamentally a matrix - days running one way, hours the other, events laid out as blocks at the intersection. Peakboard ships a dedicated Calendar control that draws exactly that grid, and in this article we point it at the data source we built last week and turn those rows back into something that actually looks like a calendar.
 
 ## Pointing the control at the data

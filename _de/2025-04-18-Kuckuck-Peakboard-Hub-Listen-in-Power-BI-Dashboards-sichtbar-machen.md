@@ -1,5 +1,6 @@
 ---
-title: Kuckuck! Peakboard-Hub-Listen in Power-BI-Dashboards sichtbar machen
+title: "Peakboard-Hub-Listen in Power BI auswerten"
+description: "Peakboard-Hub-Listen in Power BI: Wir tauschen den API-Schlüssel gegen ein Token, laden die Listen über die Hub-API und machen daraus eine Tabelle."
 date: 2025-04-18 03:00:00 +0200
 en_url: /microsoft-365/power-bi/hub-lists/
 tags: api peakboardhub peakboardhubapi office365
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Kuckuck-Peakboard-Hub-Listen-in-Power-BI-Dashboards-sichtbar-machen.html
 permalink: /de/microsoft-365/power-bi/hub-listen/
 ---
+Power BI liest Daten aus Listen des Peakboard Hub über die Peakboard Hub API: Ein Power-Query-Skript tauscht den API-Schlüssel gegen ein Zugriffstoken, fordert die Listendaten als JSON an und wandelt sie in eine Tabelle um. In diesem Artikel bauen wir diese Abfrage Schritt für Schritt und nutzen das Ergebnis in einem Power-BI-Bericht. Die Grundlagen der API erklärt unser [Einstieg in die Peakboard Hub API](/de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html).
+
 Der Peakboard Hub ist nicht nur für die Verwaltung von Boxen da. Oft dient er auch als Datenspeicher. Und wo Daten gespeichert werden, ist die Datenanalyse nicht weit. Genau darum geht es heute: Wir zeigen, wie Power BI Daten verarbeiten kann, die im Peakboard Hub gespeichert sind.
 
 Für diesen Artikel setzen wir die Grundlagen der Peakboard Hub API voraus, vor allem diese Punkte:

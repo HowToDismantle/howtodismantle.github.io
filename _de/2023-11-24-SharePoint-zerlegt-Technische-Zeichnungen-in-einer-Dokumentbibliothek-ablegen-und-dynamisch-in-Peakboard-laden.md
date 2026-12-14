@@ -1,5 +1,7 @@
 ---
-title: SharePoint zerlegt - Technische Zeichnungen in einer Dokumentbibliothek ablegen und dynamisch in Peakboard laden
+title: "Technische Zeichnungen aus einer SharePoint-Dokumentbibliothek laden"
+seo_title: "Technische Zeichnungen aus SharePoint in Peakboard laden"
+description: "Technische Zeichnungen als PDF in der Fertigung: Wir legen sie in einer SharePoint-Bibliothek ab und laden in Peakboard die passende Zeichnung zum Produkt."
 date: 2023-11-24 12:00:00 +0200
 en_url: /microsoft-365/sharepoint/document-library/
 tags: bestpractice office365
@@ -11,6 +13,7 @@ redirect_from:
   - /de/SharePoint-zerlegt-Technische-Zeichnungen-in-einer-Dokumentbibliothek-ablegen-und-dynamisch-in-Peakboard-laden.html
 permalink: /de/microsoft-365/sharepoint/dokumentbibliothek/
 ---
+Eine SharePoint-Dokumentbibliothek eignet sich gut, um technische Zeichnungen, Arbeitsanweisungen und Prüfanweisungen als PDF abzulegen, und Peakboard bindet sie als Cloud-Ressource ein und tauscht die Datei zur Laufzeit. In diesem Artikel verbinden wir eine Dokumentbibliothek mit einem Peakboard-Projekt und schreiben ein kurzes Skript, das die Zeichnung des Produkts zeigt, das der Werker auswählt. Weitere Artikel liegen in unserem Ordner [SharePoint](/de/microsoft-365/sharepoint/).
 
 In Fabriken sehen wir oft Bildschirme, auf denen technische Zeichnungen der eigenen Produkte angezeigt werden. Am häufigsten ist das in der manuellen oder teilautomatisierten Fertigung und im Qualitätsmanagement der Fall.
 

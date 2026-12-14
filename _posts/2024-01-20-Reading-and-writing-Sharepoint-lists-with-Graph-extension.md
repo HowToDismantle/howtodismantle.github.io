@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Reading and writing Sharepoint lists with Graph extension
+title: "Reading and writing SharePoint lists with Graph extension"
+description: "SharePoint lists with multi-factor authentication: we read and write list items from Peakboard with the MS Graph extension, including numeric columns."
 date: 2024-01-20 12:00:00 +0200
 tags: msgraph office365
 image: /assets/2024-01-20/title.png
@@ -20,6 +21,8 @@ redirect_from:
   - /Reading-and-writing-Sharepoint-lists-with-Graph-extension.html
 permalink: /microsoft-365/sharepoint/lists-graph-extension/
 ---
+To read and write SharePoint lists from Peakboard in a tenant with multi-factor authentication, the MS Graph extension calls the list endpoints of the Graph API with a delegated user. In this article, we read the items of a sample list and add and update items, including numeric columns, which the API treats differently from text. Today, the [Office 365 SharePoint data source](/microsoft-365/sharepoint/lists-office-365-data-source/) covers most of this.
+
 In this article, we will learn how to read and write a Sharepoint list in an Office 365 environment. Before we start, make sure you understand the [basics of the MS Graph API extension](/microsoft-365/graph-api/basics/).
 
 Peakboard offers native access to Sharepoint lists.

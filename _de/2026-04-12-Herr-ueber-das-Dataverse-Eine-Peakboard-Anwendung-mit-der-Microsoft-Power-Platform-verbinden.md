@@ -1,5 +1,7 @@
 ---
-title: Herr über das Dataverse - Eine Peakboard-Anwendung mit der Microsoft Power Platform verbinden
+title: "Microsoft Dataverse mit der Dataverse-Extension an Peakboard anbinden"
+seo_title: "Microsoft Dataverse mit der Extension an Peakboard anbinden"
+description: "Ab Peakboard 4.1 verbindet die Dataverse-Extension mit der Power Platform. Wir registrieren eine App in Entra ID und lesen Entitäten direkt oder per FetchXML."
 date: 2026-04-12 00:00:00 +0000
 en_url: /microsoft-365/dataverse/dataverse-extension/
 tags: office365
@@ -17,6 +19,8 @@ redirect_from:
   - /de/Herr-ueber-das-Dataverse-Eine-Peakboard-Anwendung-mit-der-Microsoft-Power-Platform-verbinden.html
 permalink: /de/microsoft-365/dataverse/dataverse-extension/
 ---
+Ab Version 4.1 verbindet sich Peakboard mit der Dataverse-Extension mit Microsoft Dataverse, der Datenplattform der Power Platform, und authentifiziert sich dabei nur über eine App-Registrierung mit Client Secret in Microsoft Entra ID. In diesem Artikel registrieren wir die App und fragen Dataverse sowohl direkt über eine Entität als auch per FetchXML ab. Sie ersetzt die ältere [Dynamics-Extension](/de/microsoft-365/dataverse/dynamics-extension/).
+
 Anfang 2024 haben wir gezeigt, wie man [auf Daten aus Microsoft Dynamics CRM zugreift](/de/microsoft-365/dataverse/dynamics-extension/). Seitdem hat Microsoft das Backend umgebaut, und auch die Architektur, mit der Peakboard Extensions verwaltet, hat sich deutlich verändert. Deshalb ist die Dynamics-Extension ab Peakboard-Version 4.1 nicht mehr verfügbar. Sie wurde offiziell durch die [Dataverse-Extension](https://templates.peakboard.com/extensions/Microsoft-Dataverse/en) ersetzt. In diesem Artikel sehen wir uns an, wie die neue Dataverse-Extension verwendet wird.
 
 Einer der wichtigsten Unterschiede: Die neue Extension unterstützt zur Authentifizierung nur noch Client-Secret und App-Registrierung - Benutzername und Passwort gibt es nicht mehr. Beim Zugriff auf Dataverse-Daten können wir entweder eine Entität direkt abfragen oder FetchXML verwenden, eine verbreitete und mächtige Art, Dataverse-Abfragen zu definieren.

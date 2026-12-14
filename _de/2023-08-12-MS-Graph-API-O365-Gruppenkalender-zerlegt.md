@@ -1,5 +1,6 @@
 ---
-title: MS Graph API - O365-Gruppenkalender zerlegt
+title: "Office-365-Gruppenkalender mit der MS Graph API auslesen"
+description: "Office-365-Gruppenkalender in Peakboard: Wir lesen die Termine eines geteilten Gruppenkalenders über die MS Graph API und grenzen sie mit $filter ein."
 date: 2023-08-12 03:00:00 +0200
 en_url: /microsoft-365/calendars/group-calendars/
 tags: msgraph api office365
@@ -15,6 +16,8 @@ redirect_from:
   - /de/MS-Graph-API-O365-Gruppenkalender-zerlegt.html
 permalink: /de/microsoft-365/kalender/gruppenkalender/
 ---
+Ein Microsoft-365-Gruppenkalender ist ein Kalender, den ein ganzes Team oder Unternehmen teilt, und Peakboard liest seine Termine über den Graph-Endpunkt `/groups/{group-id}/calendar/events`. In diesem Artikel ermitteln wir die Gruppen-ID, laden mit dem Parameter `$filter` nur kommende Termine und bauen daraus ein Dashboard. Heute ist die [Office-365-Kalender-Datenquelle](/de/microsoft-365/kalender/office-365-kalender/) der einfachere Weg.
+
 Dieser Artikel behandelt einen häufigen Anwendungsfall bei der Verwendung der MS Graph API mit Peakboard: den Zugriff auf Kalendertermine und deren Verarbeitung. Außerdem sehen wir, wie sich der Parameter `$filter` in der Graph API verwenden lässt.
 
 Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt dieser Artikel: [MS Graph API - Grundlagen und erste Schritte](/de/microsoft-365/graph-api/grundlagen/)

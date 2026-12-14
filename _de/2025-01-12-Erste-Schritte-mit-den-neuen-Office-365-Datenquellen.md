@@ -1,5 +1,6 @@
 ---
-title: Erste Schritte mit den neuen Office-365-Datenquellen
+title: "Office-365-Datenquellen in Peakboard im Überblick"
+description: "Seit 2025 hat Peakboard eigene Datenquellen für Office 365, die die Graph API kapseln. Wir erklären Anmeldung und Berechtigungen für alle davon."
 date: 2025-01-12 00:00:00 +0000
 en_url: /microsoft-365/office-365-data-sources/
 tags: office365
@@ -14,6 +15,8 @@ redirect_from:
   - /de/Erste-Schritte-mit-den-neuen-Office-365-Datenquellen.html
 permalink: /de/microsoft-365/office-365-datenquellen/
 ---
+Seit Anfang 2025 hat Peakboard eingebaute Office-365-Datenquellen für Kalender, Outlook, Teams, To Do und SharePoint-Listen, die im Hintergrund die Microsoft Graph API nutzen, ganz ohne eigene API-Aufrufe. In diesem Artikel erklären wir, wie sich diese Datenquellen authentifizieren und welche Berechtigungen sie brauchen, die gemeinsame Grundlage aller anderen Artikel in unserem Ordner [Microsoft 365](/de/microsoft-365/).
+
 Vor über einem Jahr haben wir eine Artikelserie über die [Microsoft Graph API](/de/microsoft-365/graph-api/) veröffentlicht. Darin haben wir die Graph API genutzt, um auf verschiedene Objekte aus Office 365 zuzugreifen: Kalender, SharePoint-Listen, Teams-Chats und mehr.
 
 Anfang 2025 hat Peakboard neue Datenquellen eingeführt, mit denen sich Office-365-Objekte ohne direkte Nutzung der Graph API ansprechen lassen. Unter der Haube kommt zwar weiterhin die Graph API zum Einsatz, sie ist aber in den Datenquellen gekapselt. Für Peakboard-Anwender wird das Ganze dadurch deutlich einfacher.

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Dismantle SharePoint - How to use a document library to store technical drawings and download them in Peakboard dynamically
+title: "Dismantle SharePoint - How to use a document library to store technical drawings and download them in Peakboard dynamically"
+seo_title: "Technical drawings from a SharePoint document library"
+description: "Technical drawings as PDFs on the shop floor: we store them in a SharePoint document library and load the right drawing in Peakboard for the chosen product."
 date: 2023-11-24 12:00:00 +0200
 tags: bestpractice office365
 image: /assets/2023-11-24/title.png
@@ -11,6 +13,7 @@ redirect_from:
   - /Dismantle-Sharepoint-How-to-use-a-document-library-to-store-techical-drawings-and-download-them-to-Peakboard-dynamically.html
 permalink: /microsoft-365/sharepoint/document-library/
 ---
+A SharePoint document library is a good place to keep technical drawings, work instructions and quality checklists as PDFs, and Peakboard loads them as a cloud resource and swaps the file at runtime. In this article, we link a document library to a Peakboard project and write a short script that shows the drawing of whichever product the worker selects. More articles are in our [SharePoint](/microsoft-365/sharepoint/) folder.
 
 We often see screens in factories with technical drawings of their products. This is most common in manual/semi-manual production and quality management. 
 

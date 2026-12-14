@@ -1,5 +1,6 @@
 ---
-title: SharePoint-Listen im Turbomodus - angetrieben von Peakboard
+title: "SharePoint-Listen mit der Office-365-Datenquelle nutzen"
+description: "SharePoint-Listen als Datenspeicher für Peakboard: Wir lesen Listeneinträge mit der Office-365-SharePoint-Datenquelle und schreiben neue und geänderte zurück."
 date: 2025-03-25 00:00:00 +0000
 en_url: /microsoft-365/sharepoint/lists-office-365-data-source/
 tags: office365
@@ -18,6 +19,8 @@ redirect_from:
   - /de/SharePoint-Listen-im-Turbomodus-angetrieben-von-Peakboard.html
 permalink: /de/microsoft-365/sharepoint/listen-office-365-datenquelle/
 ---
+Mit der Office-365-SharePoint-Datenquelle liest eine Peakboard-Anwendung die Einträge einer SharePoint-Liste und schreibt neue oder geänderte Einträge zurück, damit wird die SharePoint-Liste zum einfachen Datenspeicher, den auch Power Automate und andere Microsoft-365-Werkzeuge nutzen. In diesem Artikel binden wir eine Liste an, zeigen ihre Einträge und bauen das Zurückschreiben. Weitere Artikel liegen in unserem Ordner [SharePoint](/de/microsoft-365/sharepoint/).
+
 Mit dem ersten großen Update des Jahres 2025 hat das Peakboard-Entwicklerteam eine ganze Reihe neuer Office-365-Datenquellen hinzugefügt. Office 365 ist für viele Unternehmen als Backend immer wichtiger geworden, mit vielen unterschiedlichen Anwendungsfällen. Im heutigen Artikel sehen wir uns an, wie SharePoint-Listen aus Peakboard-Anwendungen gelesen und beschrieben werden. Weitere Beiträge finden sich unter unseren [Office-365-Artikeln](/de/microsoft-365/).
 
 SharePoint-Listen können eine gute Wahl für die Datenhaltung sein, vor allem wenn die Daten innerhalb des Office-365-Ökosystems verwendet oder weiterverarbeitet werden (z. B. in Power Automate).

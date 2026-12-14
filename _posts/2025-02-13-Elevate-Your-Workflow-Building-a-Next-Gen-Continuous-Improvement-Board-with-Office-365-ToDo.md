@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Elevate Your Workflow - Building a Next-Gen Continuous Improvement Board with Office 365 To Do
+title: "Elevate the Workflow - Building a Next-Gen Continuous Improvement Board with Office 365 To Do"
+seo_title: "Continuous improvement board in Peakboard with MS To Do"
+description: "A continuous improvement board on Microsoft To Do: with the Office 365 To Do data source, workers create improvement tasks and mark them done in Peakboard."
 date: 2025-02-13 03:00:00 +0200
 tags: office365
 image: /assets/2025-02-13/title.png
@@ -15,6 +17,7 @@ redirect_from:
   - /Elevate-Your-Workflow-Building-a-Next-Gen-Continuous-Improvement-Board-with-Office-365-ToDo.html
 permalink: /microsoft-365/microsoft-to-do/
 ---
+Microsoft To Do can serve as the backend of a continuous improvement board, because the Office 365 To Do data source in Peakboard reads and writes the tasks of a To Do list with just a few clicks. In this article, we set up the data source and build a board where factory workers create new improvement tasks and set existing ones to done. Authentication is explained in our [Office 365 data sources guide](/microsoft-365/office-365-data-sources/).
 
 With the new Office 365 data sources, introduced by the Peakboard dev team in early 2025, you can access Microsoft To Do with just a few clicks. In this article, you will learn how to set up the Office 365 To Do data source. We will build a standard board where factory workers can track their daily tasks around improving the production processes --- a "Continuous Improvement (CI) Board."
 

@@ -1,5 +1,6 @@
 ---
-title: ERP mit Warpgeschwindigkeit - Das Peakboard-Playbook für Business Central
+title: "Business Central mit Peakboard verbinden"
+description: "Business-Central-Daten in der Fertigung: Wir registrieren eine App in Entra ID, geben ihr Zugriff in Business Central und verbinden Peakboard über OData."
 date: 2026-08-31 00:00:00 +0200
 en_url: /microsoft-365/business-central/
 tags: bestpractice office365
@@ -19,6 +20,8 @@ redirect_from:
   - /de/ERP-mit-Warpgeschwindigkeit-Das-Peakboard-Playbook-fuer-Business-Central.html
 permalink: /de/microsoft-365/business-central/
 ---
+Peakboard liest Microsoft Dynamics 365 Business Central über die OData-API, mit einer in Microsoft Entra ID registrierten App und dem OAuth2-Client-Credentials-Verfahren, sodass Artikel, Aufträge und Fertigungsaufträge auf die Bildschirme in der Fertigung kommen. In diesem Artikel erledigen wir die einmalige Einrichtung in Entra und in Business Central, einschließlich der leicht vergessenen Berechtigungssätze, und verbinden die OData-Datenquelle in Peakboard.
+
 Microsoft Dynamics 365 Business Central ist das System, bei dem viele mittelständische Fertiger landen, wenn ihnen SAP zu viel Zeremonie ist. Es speichert, was jedes ERP speichert - Artikel, Bestellungen, Verkaufsaufträge, Fertigungsaufträge, Lagerbewegungen - und stellt fast alles davon über eine REST/OData-API bereit, abgesichert über dieselbe Azure-AD-Identität, die wir ohnehin für den Rest unseres Microsoft-Stacks nutzen. Diese Kombination macht es zu einem natürlichen Backend für Peakboard, sobald wir das Büro verlassen und in die Fertigung gehen. Die Logistik ist der naheliegende erste Kandidat: ein Wareneingangsbildschirm, der offene Bestellungen direkt aus Business Central liest, ein Kommissionierterminal, das offene Verkaufsaufträge Zeile für Zeile abarbeitet, ein Andon-Board, das von Lagerbeständen gesteuert wird. Die Produktion ist der nächste: eine Kachel neben der Linie, die den aktiven Fertigungsauftrag, die Sollmenge und die bereits rückgemeldete Menge zeigt - so sieht der Werker die Wahrheit aus dem ERP, ohne je per Alt-Tab hineinwechseln zu müssen. Business Central plus Peakboard zahlt sich genau dann aus, wenn die Echtzeitentscheidung, die der Werker treffen muss, ihre maßgebliche Datenquelle bereits im ERP hat. Der Rest dieses Playbooks zeigt Schritt für Schritt, wie das geht.
 
 ## Die einmalige Einrichtung in Entra

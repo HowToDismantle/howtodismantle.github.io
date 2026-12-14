@@ -1,5 +1,7 @@
 ---
-title: MS Graph API - Statistiken zur E-Mail-Nutzung im Unternehmen mit Reports anzeigen
+title: "E-Mail-Nutzungsstatistiken mit der MS Graph API in Peakboard anzeigen"
+seo_title: "E-Mail-Statistiken mit der MS Graph API in Peakboard"
+description: "Nutzungsberichte der Graph API zeigen, wie ein Microsoft-365-Tenant Outlook nutzt. Wir lesen die E-Mail-Aktivität von 30 Tagen und zeigen sie im Diagramm."
 date: 2023-07-02 12:00:00 +0200
 en_url: /microsoft-365/graph-api/email-usage-reports/
 tags: msgraph
@@ -8,6 +10,8 @@ redirect_from:
   - /de/MS-Graph-API-Statistiken-zur-E-Mail-Nutzung-im-Unternehmen-mit-Reports-anzeigen.html
 permalink: /de/microsoft-365/graph-api/e-mail-statistiken/
 ---
+Die Microsoft Graph API bietet Nutzungsberichte, die Administratoren Einblick in ihren Microsoft-365-Tenant geben, zum Beispiel `getEmailActivityCounts`, der die Zahl der gesendeten, empfangenen und gelesenen E-Mails pro Tag für die ganze Organisation liefert. In diesem Artikel rufen wir diesen Bericht für die letzten 30 Tage aus Peakboard ab, bereiten die Daten auf und zeigen sie in einem Diagramm.
+
 Die Graph API bietet jede Menge Monitoring-Reports, die Systemadministratoren Einblicke in ihren Office-365-Tenant geben. Die offizielle Dokumentation dazu findet sich [hier](https://learn.microsoft.com/en-us/graph/api/resources/report?view=graph-rest-1.0). Im heutigen Artikel sehen wir uns einen Report an, der die aggregierte Outlook-Aktivität pro Tag für eine gesamte Organisation auflistet. [Hier](https://learn.microsoft.com/en-us/graph/api/reportroot-getemailactivityusercounts?view=graph-rest-1.0) ist die zugehörige Dokumentation.
 
 Die Grundlagen zur Verwendung der MS Graph API in Peakboard erklärt dieser Artikel: [MS Graph API - Grundlagen und erste Schritte](/de/microsoft-365/graph-api/grundlagen/)

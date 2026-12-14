@@ -1,6 +1,7 @@
 ---
 layout: post
-title: MS Graph API - Access the company's room calendars
+title: "MS Graph API - Access the company's room calendars"
+description: "Room calendars in Peakboard: we list all meeting rooms with the Graph API call findRooms and show the events of the selected room in a Peakboard dashboard."
 date: 2023-10-11 12:00:00 +0200
 tags: msgraph office365
 image: /assets/2023-10-11/title.png
@@ -18,6 +19,8 @@ redirect_from:
   - /MS-Graph-Access-the-companys-room-calendars.html
 permalink: /microsoft-365/calendars/room-calendars/
 ---
+Meeting rooms in Microsoft 365 are resource mailboxes with their own calendar, so Peakboard lists them with the Graph call `findRooms` and reads each room's events from `/users/{room}/events`. In this article, we build a dashboard where the user picks a room from a list and sees its bookings. Today, the [Office 365 calendar data source](/microsoft-365/calendars/office-365-calendar/) is the easier way.
+
 In this article, we will learn how to use Microsoft's Graph API to integrate room calendars into Peakboard.
 
 We will create a dashboard that lets the user select a room, and then displays the events of that room.

@@ -15,6 +15,11 @@ downloads:
     url: /assets/2023-07-11/GraphSendMessageToTeamsGroup.pbmx
 redirect_from:
   - /MS-Graph-Send-messages-to-Teams-group.html
+faq:
+  - q: Which permission does the Graph API need to send a Teams message?
+    a: "For a signed-in user, the delegated permission `ChannelMessage.Send` is enough to post a message to a Teams channel. `ChannelMessage.Send.Group` is a resource-specific consent permission for a Teams app that is installed in one specific team, and the application permission `Teamwork.Migrate.All` is only supported for migrating messages."
+  - q: How is a message sent to a Teams channel with the Graph API?
+    a: "With a POST request to `https://graph.microsoft.com/v1.0/teams/{group-id}/channels/{channel-id}/messages` whose JSON body contains the message text. The group ID comes from the endpoint `/groups` and the channel ID from `/teams/{group-id}/allChannels`, and both can be looked up in Graph Explorer."
 permalink: /microsoft-365/graph-api/send-teams-message/
 ---
 To send a Teams message with the Microsoft Graph API, we post a JSON body to the endpoint `/teams/{group-id}/channels/{channel-id}/messages`, using a delegated user with the `ChannelMessage.Send` permission. In this article, we look up the group and channel IDs in Graph Explorer and send the message from a Peakboard application with the MS Graph extension.
@@ -41,7 +46,7 @@ Here's the response from the Graph Explorer. The ID is the first element of each
 
 ### Channel ID
 
-With the help of the group ID, we can build another call to list the channels of a group. If you want to do this yourself, don't forget to replace the group ID with your own:
+With the help of the group ID, we can build another call to list the channels of a group. To follow along, we replace the group ID with our own:
 
 {% highlight url %}
 https://graph.microsoft.com/v1.0/teams/f2f256ca-7d65-410f-8b57-2fa0499e087a/allChannels
@@ -49,11 +54,17 @@ https://graph.microsoft.com/v1.0/teams/f2f256ca-7d65-410f-8b57-2fa0499e087a/allC
 
 ![image](/assets/2023-07-11/020.png)
 
+## Which permission does sending a Teams message need?
+
+The permission depends on who sends the message. In this article, a signed-in user sends it, and Microsoft documents `ChannelMessage.Send` as the least privileged delegated permission for posting a message to a channel. `Group.ReadWrite.All` also works, but Microsoft supports it only for backward compatibility, so we don't use it.
+
+`ChannelMessage.Send.Group` is a different kind of permission. It is a resource-specific consent (RSC) permission of the type Application that lets a Teams app send messages to the channels of one team. It is not granted tenant-wide in Microsoft Entra ID: the Teams app declares it in the `authorization.permissions.resourceSpecific` section of its app manifest, and the grant applies only to the team in which the app is installed. A Peakboard application that sends as a signed-in user, like the one in this article, doesn't need it. The application permission that Microsoft lists for this endpoint, `Teamwork.Migrate.All`, is only supported for migrating messages, not for everyday sending.
+
 ## Build the call data source
 
 Now let's switch to the Peakboard side and add a _User Function_ data source from the MS Graph extension to the board. We need to provide the Client ID and Tenant ID. We also need to get the authentication for the delegated user ready. Please don't forget to add the `ChannelMessage.Send` permission.
 
-Then, we click on _Add function_ to add a function to this URL. As you can see, we must provide the group ID and channel ID within the URL.
+Then, we click on _Add function_ to add a function to this URL. As the screenshot shows, we must provide the group ID and channel ID within the URL.
 
 {% highlight url %}
 https://graph.microsoft.com/v1.0/teams/f2f256ca-7d65-410f-8b57-2fa0499e087a/channels/19:3f11d999d7674dc78fbad32e242869bc@thread.tacv2/messages
@@ -86,3 +97,7 @@ Here are the Building Blocks behind the button. The Graph function can be found 
 Here's the final result:
 
 ![image](/assets/2023-07-11/060.gif)
+
+## More Graph API use cases
+
+The same pattern works for many other parts of Microsoft 365. Our [MS Graph API](/microsoft-365/graph-api/) folder shows how to [show the online status of users](/microsoft-365/graph-api/user-presence/), [report email usage](/microsoft-365/graph-api/email-usage-reports/) and [turn Microsoft Planner into a Kanban board](/microsoft-365/graph-api/microsoft-planner/), and the [calendars](/microsoft-365/calendars/) folder covers [group calendars](/microsoft-365/calendars/group-calendars/) and [room calendars](/microsoft-365/calendars/room-calendars/). To read and answer Teams messages without any Graph calls, the built-in [Teams data source](/microsoft-365/microsoft-teams/) is the easier way.

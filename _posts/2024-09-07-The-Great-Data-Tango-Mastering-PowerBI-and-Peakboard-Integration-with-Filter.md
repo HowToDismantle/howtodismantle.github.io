@@ -1,6 +1,8 @@
 ---
 layout: post
-title: The Great Data Tango - Mastering PowerBI and Peakboard Integration with Filters
+title: "The Great Data Tango - Mastering PowerBI and Peakboard Integration with Filters"
+seo_title: "Filtering Power BI reports dynamically in Peakboard"
+description: "Power BI reports in Peakboard can be filtered at runtime. We build the JSON filters of the Power BI control and change them dynamically from Peakboard scripts."
 date: 2024-09-07 12:00:00 +0200
 tags: office365 
 image: /assets/2024-09-07/title.png
@@ -20,6 +22,8 @@ redirect_from:
   - /The-Great-Data-Tango-Mastering-PowerBI-and-Peakboard-Integration-with-Filter.html
 permalink: /microsoft-365/power-bi/filters/
 ---
+A Power BI report embedded with the Peakboard Power BI control can be filtered through a JSON array of filters, and since Q3 2024 these filters can be set dynamically at runtime. In this article, we embed a sample sales report, explain the structure of the filter JSON and change the filters from a Peakboard application. More articles are in our [Power BI](/microsoft-365/power-bi/) folder.
+
 A long time ago, we discussed how to use [Power BI maps in Peakboard applications](/microsoft-365/power-bi/maps/). In this article, we will discuss another aspect of Power BI integration: Filters. 
 
 Peakboard users have been able to set dynamic filters since Q3 2024.

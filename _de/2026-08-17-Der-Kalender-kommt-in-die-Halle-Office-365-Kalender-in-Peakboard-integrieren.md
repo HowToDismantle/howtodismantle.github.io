@@ -1,5 +1,6 @@
 ---
-title: Der Kalender kommt in die Halle - Office-365-Kalender in Peakboard integrieren
+title: "Office-365-Kalender in Peakboard einbinden"
+description: "Schichtübergaben, Wartungsfenster und Audits stehen in Outlook. Mit der Kalender-Datenquelle von Peakboard bringen wir Office-365-Termine an die Linie."
 date: 2026-08-17 00:00:00 +0200
 en_url: /microsoft-365/calendars/office-365-calendar/
 tags: msgraph office365
@@ -23,6 +24,8 @@ redirect_from:
   - /de/Der-Kalender-kommt-in-die-Halle-Office-365-Kalender-in-Peakboard-integrieren.html
 permalink: /de/microsoft-365/kalender/office-365-kalender/
 ---
+Die Office-365-Kalender-Datenquelle in Peakboard liest die Termine eines persönlichen, geteilten oder Gruppenkalenders aus Outlook ganz ohne selbst geschriebene Graph-Aufrufe, sodass Schichtübergaben, Wartungsfenster und Audits auf einem Bildschirm an der Linie erscheinen. In diesem Artikel binden wir einen Gruppenkalender an und sehen uns die Spalten an, die die Datenquelle liefert. Unser nächster Artikel bringt sie ins [Kalender-Control](/de/microsoft-365/kalender/kalender-control/).
+
 Ein Kalender wirkt wie das bürotypischste aller Bürowerkzeuge - etwas für Besprechungsräume und HR-Onboarding-Termine, nicht für die Linie. In der Praxis läuft aber auch der Shopfloor nach Terminplänen: Schichtübergabe um sechs, geplante Wartungsfenster am Dienstagmorgen, Lieferantenaudits, die Wochen im Voraus gebucht sind, ein Schulungsraum, um den sich drei Gruppen reißen, ein rollierender Reinigungsplan über alle Maschinen. Nichts davon steht im MES; das meiste steht im Outlook-Kalender von irgendjemandem. Holen wir diese Einträge auf einen Peakboard-Bildschirm neben der Linie, sieht der Werker, was demnächst passiert und wann, ohne per Alt-Tab in Outlook zu wechseln. Ein Hinweis, bevor wir einsteigen: Wir haben [eine Version dieser Geschichte schon vor Jahren geschrieben](/de/microsoft-365/kalender/raumkalender/), als der einzige Weg zum Kalender ein selbstgebauter MS-Graph-Aufruf war, und diesen Artikel würden wir heute nicht mehr als Weg empfehlen. Peakboard bringt inzwischen eine richtige, native Office-365-Kalender-Datenquelle mit, und genau die verwenden wir hier. Falls Peakboard noch nicht mit Office 365 verbunden ist, ist [Erste Schritte mit den neuen Office-365-Datenquellen](/de/microsoft-365/office-365-datenquellen/) die Voraussetzung - der Artikel führt durch die einmalige App-Registrierung und das Consent-Prozedere, danach taucht die Datenquelle, die wir in diesem Artikel verwenden, einfach in der Liste auf.
 
 ## Persönliche Kalender und Gruppenkalender

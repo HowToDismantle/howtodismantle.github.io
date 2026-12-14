@@ -1,6 +1,8 @@
 ---
 layout: post
-title: From Factory Floor to Chat Window - Peakboard Meets Microsoft Teams
+title: "From Factory Floor to Chat Window - Peakboard Meets Microsoft Teams"
+seo_title: "Microsoft Teams chat integrated into a Peakboard app"
+description: "Microsoft Teams on the shop floor: with the Office 365 Teams data source, we build a chat client where factory workers read, send and answer channel messages."
 date: 2025-07-15 00:00:00 +0000
 tags: office365
 image: /assets/2025-07-15/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /From-Factory-Floor-to-Chat-Window-Peakboard-Meets-Microsoft-Teams.html
 permalink: /microsoft-365/microsoft-teams/
 ---
+The Office 365 Teams data source in Peakboard reads the messages of a Teams channel and sends new messages and replies, so factory workers and office staff can talk in the same channel without a PC. In this article, we set up the data source and build a simple chat client in Peakboard. To send messages through the Graph API directly, see [Send Teams messages with the Graph API](/microsoft-365/graph-api/send-teams-message/).
+
 We've published many articles on how to integrate [Office 365 with Peakboard](/microsoft-365/). In this article, we'll take a look at Office 365 again---but this time, we'll explain how to integrate Microsoft Teams into Peakboard.
 
 ## Example use cases

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Peak-a-Boo! Revealing Peakboard Hub List Data in your Power BI Dashboards
+title: "Peak-a-Boo! Revealing Peakboard Hub List Data in Power BI Dashboards"
+seo_title: "Analysing Peakboard Hub list data in Power BI dashboards"
+description: "Peakboard Hub lists in Power BI: we turn an API key into an access token, load the list data via the Hub API and turn the JSON into a Power BI table."
 date: 2025-04-18 03:00:00 +0200
 tags: api peakboardhub peakboardhubapi office365
 image: /assets/2025-04-18/title.png
@@ -20,6 +22,8 @@ redirect_from:
   - /Peak-a-Boo-Revealing-Peakboard-Hub-List-Data-in-your-Power-BI-Dashboards.html
 permalink: /microsoft-365/power-bi/hub-lists/
 ---
+Power BI reads data from Peakboard Hub lists through the Peakboard Hub API: a Power Query script turns the API key into an access token, requests the list data as JSON and converts it into a table. In this article, we build this query step by step and use the result in a Power BI report. The API basics are in our [Peakboard Hub API getting started article](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html).
+
 Peakboard Hub is not only for Box-related administration tasks. It's often used to store data. Whenever data is stored, data analysis is around the corner. That's our topic for today. We will discuss how to use Power BI to consume data that's stored inside Peakboard Hub.
 
 Before reading this article, you need to understand the basics of the Peakboard Hub API, especially the following:

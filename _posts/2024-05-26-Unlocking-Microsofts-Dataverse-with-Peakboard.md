@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Unlocking Microsoft's Dataverse with Peakboard
+title: "Unlocking Microsoft's Dataverse with Peakboard"
+description: "Microsoft Dataverse in Peakboard up to version 4.0: we register an app in Microsoft Entra ID and read Dataverse entities securely with the Dynamics extension."
 date: 2024-05-28 02:00:00 +0200
 tags: bestpractice office365
 image: /assets/2024-05-26/title.png
@@ -18,6 +19,8 @@ redirect_from:
   - /Unlocking-Microsofts-Dataverse-with-Peakboard.html
 permalink: /microsoft-365/dataverse/dynamics-extension/
 ---
+Microsoft Dataverse is the cloud database behind Dynamics 365 and Power Apps, and Peakboard up to version 4.0 reads its entities with the Dynamics extension and an app registered in Microsoft Entra ID instead of a username and password. In this article, we set up the app registration and query Dataverse step by step. From Peakboard 4.1 on, the [Dataverse extension](/microsoft-365/dataverse/dataverse-extension/) replaces it.
+
 The backbone of any Dynamics 365 application is Microsoft Dataverse. This is true for standard D365 apps like CRM or Business Central, but also for any kind of Power App. So, Dataverse can be seen as a kind of cloud-based database. 
 
 This article is a step-by-step guide on how to access Dataverse entities. The tricky part is the authentication process. In general, accessing the Dataverse data with a regular username and password is possible, but definitely not recommended.
