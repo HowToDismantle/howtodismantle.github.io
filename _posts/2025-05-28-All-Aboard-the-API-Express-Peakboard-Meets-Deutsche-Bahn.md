@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: DBDepartures.pbmx
     url: /assets/2025-05-28/DBDepartures.pbmx
+redirect_from:
+  - /All-Aboard-the-API-Express-Peakboard-Meets-Deutsche-Bahn.html
+permalink: /data-integration/rest-api/deutsche-bahn-api/
 ---
 On this blog, we've introduced many different APIs and explained how to use them in Peakboard. Today, we'll be looking at the [DBF API](https://dbf.finalrewind.org). This is an unofficial API that returns the arrival and departure times of trains in Germany. The API's backend is open source, and you can learn more about it by checking out the [GitHub repo](https://github.com/derf/db-fakedisplay).
 

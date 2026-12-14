@@ -1,7 +1,7 @@
 ---
 title: Influx und chillen - Zeitreihendaten mit Peakboard schreiben und abfragen
 date: 2025-08-16 05:00:00 +0300
-en_url: /Influx-and-Chill-Writing-and-Querying-Time-Series-Data-with-Peakboard.html
+en_url: /data-integration/bi/influxdb-tutorial/
 tags: api bi
 image: /assets/2025-08-16/title.png
 image_header: /assets/2025-08-16/title_landscape.png
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: MyInflux.pbmx
     url: /assets/2025-08-16/MyInflux.pbmx
+redirect_from:
+  - /de/Influx-und-chillen-Zeitreihendaten-mit-Peakboard-schreiben-und-abfragen.html
+permalink: /de/datenintegration/bi/influxdb-tutorial/
 ---
 InfluxDB ist eine Zeitreihendatenbank. Anders als Allzweckdatenbanken wie MySQL ist InfluxDB speziell für Daten mit Zeitstempel gebaut - und sie skaliert auch bei großen Datenmengen. Entwickelt wurde sie von InfluxData, einem Unternehmen aus der Bay Area.
 

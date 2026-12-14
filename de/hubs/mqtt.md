@@ -84,7 +84,7 @@ In kleinen Szenarien kann eine Peakboard Box mit der Erweiterung MQTT Server auc
 - **Taster und Alarme:** ein [MQTT-Button mit dem Shelly Button1](/de/mqtt/mqtt-button/) schaltet zwischen drei Alarmstufen um, und der [smart.click Button](/de/hardware/smart-click-button/) wird zum Bestell- und Alarmsystem.
 - **Sensoren:** der [Shelly H&T Gen3](/de/mqtt/shelly-mqtt/) liefert Temperatur und Luftfeuchte, und [LoRaWAN-Sensoren](/de/hardware/lorawan-the-things-network/) kommen über The Things Network.
 - **I/O-Module:** das [ICP DAS ET-2254](/de/hardware/io-module/icp-das-et-2254/) und das [Advantech WISE-4012](/de/hardware/io-module/advantech-wise-4012/) veröffentlichen ihre Eingänge per MQTT.
-- **Workflows:** [n8n](/de/mqtt/n8n-mqtt/) und [Node-RED](/de/Node-RED-und-Peakboard-integrieren-Teil-II-Alarme-an-eine-Peakboard-Anwendung-senden.html) reichen Daten über einen Broker an Peakboard weiter.
+- **Workflows:** [n8n](/de/mqtt/n8n-mqtt/) und [Node-RED](/de/datenintegration/node-red/alarme/) reichen Daten über einen Broker an Peakboard weiter.
 
 ## MQTT im Vergleich mit Modbus und OPC UA
 

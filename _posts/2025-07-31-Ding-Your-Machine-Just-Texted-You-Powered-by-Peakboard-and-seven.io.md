@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: SevenIO_SMS.pbmx
     url: /assets/2025-07-31/SevenIO_SMS.pbmx
+redirect_from:
+  - /Ding-Your-Machine-Just-Texted-You-Powered-by-Peakboard-and-seven.io.html
+permalink: /data-integration/notifications/seven-io-sms/
 ---
 One the most important jobs of a Peakboard application is to communicate with the outside world. In today's article, we'll take a look at the [seven API](https://www.seven.io/en/products/sms-gateway-api/), a business messaging gateway service that makes it easy for businesses to send and receive SMS.
 

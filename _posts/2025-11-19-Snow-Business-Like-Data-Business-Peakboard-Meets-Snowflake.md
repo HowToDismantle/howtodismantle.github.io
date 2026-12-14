@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: Snowflake.pbmx
     url: /assets/2025-11-19/Snowflake.pbmx
+redirect_from:
+  - /Snow-Business-Like-Data-Business-Peakboard-Meets-Snowflake.html
+permalink: /data-integration/bi/snowflake/
 ---
 
 Over the past few years, [Snowflake](https://www.snowflake.com/) has become one

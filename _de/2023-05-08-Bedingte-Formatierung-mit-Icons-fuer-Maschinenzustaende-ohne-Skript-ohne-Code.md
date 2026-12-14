@@ -7,7 +7,7 @@ image: /assets/2023-05-08/title.png
 ---
 
 
-In einem anderen [Artikel](/de/Maschinenzustaende-in-SQL-Server-speichern-und-einen-Data-Historian-aufbauen-Best-Practice.html) haben wir gesehen, wie wir den Zustand eines Objekts (Maschine, Person usw.) mit einer SQL-Server-Datenbank erfassen, speichern und überwachen können. Das eigentliche Ziel ist aber natürlich, dem Endanwender klare und nützliche Informationen über diesen Zustand zu geben. Dieser Artikel erklärt deshalb ein sehr einfaches Best-Practice-Muster, mit dem sich ein Zustand ganz ohne Skripte visualisieren lässt. Dafür verwenden wir die bedingte Formatierung (Conditional Formatting, CF).
+In einem anderen [Artikel](/de/datenintegration/sql-server/maschinenzustaende/) haben wir gesehen, wie wir den Zustand eines Objekts (Maschine, Person usw.) mit einer SQL-Server-Datenbank erfassen, speichern und überwachen können. Das eigentliche Ziel ist aber natürlich, dem Endanwender klare und nützliche Informationen über diesen Zustand zu geben. Dieser Artikel erklärt deshalb ein sehr einfaches Best-Practice-Muster, mit dem sich ein Zustand ganz ohne Skripte visualisieren lässt. Dafür verwenden wir die bedingte Formatierung (Conditional Formatting, CF).
 
 Zur Erinnerung, so sehen die Ausgangsdaten aus: Wir haben eine Zeile pro Maschine und eine Spalte `State`, die den aktuellen Zustand enthält. `State` ist entweder `RUN` oder  `STOP`.
 

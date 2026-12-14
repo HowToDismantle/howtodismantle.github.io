@@ -10,9 +10,9 @@ read_more_links:
   - name: Node-RED main website
     url: https://nodered.org/
   - name: Part I - Real-time calculator
-    url: /Integrating-Node-RED-and-Peakboard-Part-I-Real-time-calculator.html
+    url: /data-integration/node-red/calculator/
   - name: Part II - Sending Alerts to a Peakboard application
-    url: /Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html
+    url: /data-integration/node-red/alerts/
   - name: Questions? Please post in reddit
     url: https://www.reddit.com/r/Peakboard/comments/1bnb7tm/integrating_nodered_and_peakboard/
 downloads:
@@ -20,15 +20,18 @@ downloads:
     url: /assets/2024-03-23/NodeRedCalculator.pbmx
   - name: Node-RED flow used in this article
     url: /assets/2024-03-23/flow.json
+redirect_from:
+  - /Integrating-Node-RED-and-Peakboard-Part-I-Real-time-calculator.html
+permalink: /data-integration/node-red/calculator/
 ---
 In this two-part article series, we discuss some best practices for integrating Peakboard with Node-RED applications.
 
 Most of the time, communication between Node-RED and the outside world happens through MQTT or HTTP. We will use the HTTP option:
 
-[Part I - Real-time calculator](/Integrating-Node-RED-and-Peakboard-Part-I-Real-time-calculator.html) -
+[Part I - Real-time calculator](/data-integration/node-red/calculator/) -
 How to send information from Peakboard to Node-RED, do something with it, and then process the result in real-time.
 
-[Part II - Sending Alerts to a Peakboard application](/Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html) -
+[Part II - Sending Alerts to a Peakboard application](/data-integration/node-red/alerts/) -
 How to send an alert from a Node-RED flow and visualize it in a Peakboard application.
 
 ## Goals for this article

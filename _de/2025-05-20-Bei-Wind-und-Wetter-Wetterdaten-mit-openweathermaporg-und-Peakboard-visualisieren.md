@@ -1,7 +1,7 @@
 ---
 title: Bei Wind und Wetter - Wetterdaten mit openweathermap.org und Peakboard visualisieren
 date: 2025-05-20 01:00:00 +0200
-en_url: /Rain-or-Shine-Visualizing-Weather-Data-with-openweathermap.org-and-Peakboard.html
+en_url: /data-integration/weather/openweathermap/
 tags: api lua
 image: /assets/2025-05-20/title.png
 image_landscape: /assets/2025-05-20/title_landscape.png
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: WeatherForecast.pbmx
     url: /assets/2025-05-20/WeatherForecast.pbmx
+redirect_from:
+  - /de/Bei-Wind-und-Wetter-Wetterdaten-mit-openweathermaporg-und-Peakboard-visualisieren.html
+permalink: /de/datenintegration/wetter/openweathermap/
 ---
 [OpenWeatherMap](https://openweathermap.org) bietet eine einfache, leicht zu nutzende API, die Wetterdaten für jeden Ort der Erde liefert. Diese API läuft im Hintergrund vieler Websites und Anwendungen. Und das Beste daran: Einige der API-Endpunkte sind kostenlos nutzbar, solange ein bestimmtes Kontingent nicht überschritten wird.
 

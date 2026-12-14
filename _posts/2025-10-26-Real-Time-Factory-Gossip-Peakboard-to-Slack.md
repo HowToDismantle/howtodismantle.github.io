@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: SendSlackMessage.pbmx
     url: /assets/2025-10-26/SendSlackMessage.pbmx
+redirect_from:
+  - /Real-Time-Factory-Gossip-Peakboard-to-Slack.html
+permalink: /data-integration/notifications/slack/
 ---
 A lot of Peakboard applications circle around communication with the outside world. In today's article, we will discuss to send Slack messages from your Peakboard application. A typical example would be to be connected to a machine, for example, by OPC UA, and then process this information, and then  generate alerts and send it to Slack. 
 

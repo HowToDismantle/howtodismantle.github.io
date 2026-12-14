@@ -1,7 +1,7 @@
 ---
 title: Zug um Zug durch die API - Peakboard trifft die Deutsche Bahn
 date: 2025-05-28 03:00:00 +0200
-en_url: /All-Aboard-the-API-Express-Peakboard-Meets-Deutsche-Bahn.html
+en_url: /data-integration/rest-api/deutsche-bahn-api/
 tags: api
 image: /assets/2025-05-28/title.png
 image_landscape: /assets/2025-05-28/title_landscape.png
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: DBDepartures.pbmx
     url: /assets/2025-05-28/DBDepartures.pbmx
+redirect_from:
+  - /de/Zug-um-Zug-durch-die-API-Peakboard-trifft-die-Deutsche-Bahn.html
+permalink: /de/datenintegration/rest-api/deutsche-bahn-api/
 ---
 In diesem Blog haben wir schon viele verschiedene APIs vorgestellt und erklärt, wie man sie in Peakboard nutzt. Heute sehen wir uns die [DBF-API](https://dbf.finalrewind.org) an. Das ist eine inoffizielle API, die die Ankunfts- und Abfahrtszeiten von Zügen in Deutschland liefert. Das Backend der API ist Open Source; mehr darüber findet sich im [GitHub-Repository](https://github.com/derf/db-fakedisplay).
 

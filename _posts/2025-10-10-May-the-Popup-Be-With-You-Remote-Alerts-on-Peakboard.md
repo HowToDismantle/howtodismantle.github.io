@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: PopupMessage.pbmx
     url: /assets/2025-10-10/PopupMessage.pbmx
+redirect_from:
+  - /May-the-Popup-Be-With-You-Remote-Alerts-on-Peakboard.html
+permalink: /data-integration/notifications/remote-alerts/
 ---
 In a previous article, we discussed how to use the Peakboard Hub API to [send a notification to a Peakboard Box](/peakboard-hub/hub-api/remote-functions/). This method is very useful when the Peakboard Box (or BYOD instance) is not directly reachable from the caller, or when the IP address is unknown. It works even with remote Boxes, so long as they are connected to Peakboard Hub Online.
 

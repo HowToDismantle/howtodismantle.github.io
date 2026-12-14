@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: ClimateTemperatureChart.pbmx
     url: /assets/2024-05-10/ClimateTemperatureChart.pbmx
+redirect_from:
+  - /Data-Deep-Dive-Techniques-for-Mastering-Complex-JSON-and-understand-that-Global-Warming-is-real.html
+permalink: /data-integration/complex-json/
 ---
 Climate change and global warming are real, and anyone who digs into the numbers and facts is often shocked by how clear and obvious it is. We will discuss this in today's article. We will also learn a nice approach for processing JSON data that seems almost unmanageable at first.
 

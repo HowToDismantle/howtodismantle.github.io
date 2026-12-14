@@ -6,7 +6,7 @@ tags: bi
 image: /assets/2024-07-13/title.png
 read_more_links:
   - name: Brick by Brick - Connecting Databricks and Peakboard
-    url: /Brick-by-Brick-Connecting-Databricks-and-Peakboard.html
+    url: /data-integration/bi/databricks/
   - name: Databricks Extension
     url: https://templates.peakboard.com/extensions/Databricks/en
   - name: Databricks API / REST Documentation
@@ -14,8 +14,11 @@ read_more_links:
 downloads:
   - name: DatabricksDataInsert.pbmx
     url: /assets/2024-07-13/DatabricksDataInsert.pbmx
+redirect_from:
+  - /Brick-by-Brick-Writing-data-back-to-Databricks-from-a-Peakboard-application.html
+permalink: /data-integration/bi/databricks-write-back/
 ---
-A while ago, we discussed how to [query data from Databricks](/Brick-by-Brick-Connecting-Databricks-and-Peakboard.html). Back then, we used the Databricks extension to call and process a RESTful HTTP endpoint for submitting a `SELECT` statement to the database.
+A while ago, we discussed how to [query data from Databricks](/data-integration/bi/databricks/). Back then, we used the Databricks extension to call and process a RESTful HTTP endpoint for submitting a `SELECT` statement to the database.
 
 In this article, we will learn how to insert data into a Databricks table. We'll use the same endpoint for executing this command. But in this case, we won't need any extension. We'll just use the built-in function for calling HTTP endpoints to accomplish this task.
 
@@ -23,7 +26,7 @@ In our example, we will submit sensor data to the Databricks table.
 
 ## The Databricks side
 
-First, we need an access token for the call. We explain how to do this in the [first Databricks article](/Brick-by-Brick-Connecting-Databricks-and-Peakboard.html).
+First, we need an access token for the call. We explain how to do this in the [first Databricks article](/data-integration/bi/databricks/).
 
 We also need a table to store the data. Here's the SQL command for creating the table:
 
@@ -83,7 +86,7 @@ In part 2, we process the HTTP response by using a JPath. The actual response fr
 
 Here's the final result. On the right side, in the log, we can see the Databricks JSON response, as well as the `status.state` string, which is `SUCCEEDED`.
 
-A good exercise would be to implement the error case. Let's assume the `status.state` string is `FAILED`. Then, we can use the same JPath method from before to get the error message from the JSON string. Take a look at this article on [how to use JPath in Peakboard scripts](Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html).
+A good exercise would be to implement the error case. Let's assume the `status.state` string is `FAILED`. Then, we can use the same JPath method from before to get the error message from the JSON string. Take a look at this article on [how to use JPath in Peakboard scripts](/Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html).
 
 ![image](/assets/2024-07-13/040.png)
 

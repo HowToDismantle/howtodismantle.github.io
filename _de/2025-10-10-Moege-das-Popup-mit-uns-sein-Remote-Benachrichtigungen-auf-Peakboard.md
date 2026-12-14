@@ -1,7 +1,7 @@
 ---
 title: Möge das Popup mit uns sein - Remote-Benachrichtigungen auf Peakboard
 date: 2025-10-10 05:00:00 +0300
-en_url: /May-the-Popup-Be-With-You-Remote-Alerts-on-Peakboard.html
+en_url: /data-integration/notifications/remote-alerts/
 tags: api
 image: /assets/2025-10-10/title.png
 image_header: /assets/2025-10-10/title_landscape.png
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: PopupMessage.pbmx
     url: /assets/2025-10-10/PopupMessage.pbmx
+redirect_from:
+  - /de/Moege-das-Popup-mit-uns-sein-Remote-Benachrichtigungen-auf-Peakboard.html
+permalink: /de/datenintegration/benachrichtigungen/alarme-aus-der-ferne/
 ---
 In einem früheren Artikel haben wir gezeigt, wie wir über die Peakboard Hub API [eine Benachrichtigung an eine Peakboard Box senden](/de/peakboard-hub/hub-api/funktionen-aufrufen/). Diese Methode ist sehr nützlich, wenn die Peakboard Box (oder BYOD-Instanz) vom Aufrufer nicht direkt erreichbar ist oder ihre IP-Adresse nicht bekannt ist. Sie funktioniert sogar mit entfernten Boxen, solange diese mit dem Peakboard Hub Online verbunden sind.
 

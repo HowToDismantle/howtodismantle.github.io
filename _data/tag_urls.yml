@@ -80,3 +80,25 @@ hub-lists:
 hub-files:
   en: /peakboard-hub/hub-files/
   de: /de/peakboard-hub/hub-dateien/
+sqlserver:
+  en: /data-integration/sql-server/
+  de: /de/datenintegration/sql-server/
+bi:
+  en: /data-integration/bi/
+  de: /de/datenintegration/bi/
+# data-integration hub and subfolders without a tag of their own
+data-integration:
+  en: /data-integration/
+  de: /de/datenintegration/
+rest-api:
+  en: /data-integration/rest-api/
+  de: /de/datenintegration/rest-api/
+notifications:
+  en: /data-integration/notifications/
+  de: /de/datenintegration/benachrichtigungen/
+weather:
+  en: /data-integration/weather/
+  de: /de/datenintegration/wetter/
+node-red:
+  en: /data-integration/node-red/
+  de: /de/datenintegration/node-red/

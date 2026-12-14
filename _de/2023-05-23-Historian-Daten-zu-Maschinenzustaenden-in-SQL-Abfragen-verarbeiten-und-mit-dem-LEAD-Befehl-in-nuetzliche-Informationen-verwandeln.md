@@ -1,12 +1,15 @@
 ---
 title: Historian-Daten zu Maschinenzuständen in SQL-Abfragen verarbeiten und mit dem LEAD-Befehl in nützliche Informationen verwandeln
 date: 2023-05-23 12:00:00 +0200
-en_url: /How-to-handle-historian-machine-state-data-in-SQL-queries-and-turn-it-into-useful-information-with-LEAD-command.html
+en_url: /data-integration/sql-server/sql-historian/
 tags: basics sqlserver
 image: /assets/2023-05-23/title.png
+redirect_from:
+  - /de/Historian-Daten-zu-Maschinenzustaenden-in-SQL-Abfragen-verarbeiten-und-mit-dem-LEAD-Befehl-in-nuetzliche-Informationen-verwandeln.html
+permalink: /de/datenintegration/sql-server/sql-historian/
 ---
 
-In diesem [Artikel](/de/Maschinenzustaende-in-SQL-Server-speichern-und-einen-Data-Historian-aufbauen-Best-Practice.html) haben wir gelernt, wie sich historische Ereignisse in einer SQL-Server-Datenbank speichern lassen. Bei jedem Zustandswechsel wird eine neue Zeile mit dem Zeitstempel und dem Namen des neuen Zustands angelegt. Wie in den Beispieldaten zu sehen, gibt es zwei Bohrmaschinen, die im Laufe eines normalen Arbeitstags zwischen `RUN` und `STOP` wechseln.
+In diesem [Artikel](/de/datenintegration/sql-server/maschinenzustaende/) haben wir gelernt, wie sich historische Ereignisse in einer SQL-Server-Datenbank speichern lassen. Bei jedem Zustandswechsel wird eine neue Zeile mit dem Zeitstempel und dem Namen des neuen Zustands angelegt. Wie in den Beispieldaten zu sehen, gibt es zwei Bohrmaschinen, die im Laufe eines normalen Arbeitstags zwischen `RUN` und `STOP` wechseln.
 
 ![Beispieldaten mit Zustandswechseln zweier Bohrmaschinen](/assets/2023-05-23/010.png)
 

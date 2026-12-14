@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: TableauInPeakboard.pbmx
     url: /assets/2024-02-05/TableauInPeakboard.pbmx
+redirect_from:
+  - /Mastering-the-Merge-A-Guide-to-Seamless-Tableau-Integration-in-Peakboard-Applications.html
+permalink: /data-integration/bi/tableau/
 ---
 
 

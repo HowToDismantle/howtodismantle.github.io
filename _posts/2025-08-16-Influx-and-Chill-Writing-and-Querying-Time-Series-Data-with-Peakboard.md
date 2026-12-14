@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: MyInflux.pbmx
     url: /assets/2025-08-16/MyInflux.pbmx
+redirect_from:
+  - /Influx-and-Chill-Writing-and-Querying-Time-Series-Data-with-Peakboard.html
+permalink: /data-integration/bi/influxdb-tutorial/
 ---
 InfluxDB is a time-series database. Unlike general-purpose databases like MySQL, InfluxDB is designed specifically to deal with timestamped data---and it can scale to handle large volumes of data. It was created by InfluxData, a company based in the Bay Area.
 

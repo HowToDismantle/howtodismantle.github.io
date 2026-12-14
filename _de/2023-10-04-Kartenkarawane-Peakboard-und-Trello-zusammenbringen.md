@@ -1,7 +1,7 @@
 ---
 title: Kartenkarawane - Peakboard und Trello zusammenbringen
 date: 2023-10-04 12:00:00 +0200
-en_url: /Card-Caravan-Bringing-Peakboard-and-Trello-together.html
+en_url: /data-integration/rest-api/trello/
 tags: api
 image: /assets/2023-10-04/title.png
 read_more_links:
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: trello.pbmx
     url: /assets/2023-10-04/trello.pbmx
+redirect_from:
+  - /de/Kartenkarawane-Peakboard-und-Trello-zusammenbringen.html
+permalink: /de/datenintegration/rest-api/trello/
 ---
 
 [Trello](https://trello.com) ist ein kollaboratives Online-Tool zum Erstellen von Listen. In diesem Artikel sehen wir uns an, wie wir ein Peakboard-Dashboard bauen, das Trello-Listen anzeigen und verändern kann.

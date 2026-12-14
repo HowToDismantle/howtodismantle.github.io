@@ -1,7 +1,7 @@
 ---
 title: Alarm schlagen - Peakboard-Alarme an SIGNL4 senden
 date: 2026-04-27 00:00:00 +0200
-en_url: /Sound-the-Alarm-How-to-Send-Peakboard-Alerts-to-SIGNL4.html
+en_url: /data-integration/notifications/signl4/
 tags: api
 image: /assets/2026-04-27/title.png
 bg_alternative: true
@@ -17,6 +17,9 @@ read_more_links:
 downloads:
   - name: SIGNL4DemoBoard.pbmx
     url: /assets/2026-04-27/SIGNL4DemoBoard.pbmx
+redirect_from:
+  - /de/Alarm-schlagen-Peakboard-Alarme-an-SIGNL4-senden.html
+permalink: /de/datenintegration/benachrichtigungen/signl4/
 ---
 SIGNL4 ist eine mobile Alarmierungsplattform von [Derdack](https://www.derdack.com/), die die Lücke zwischen automatisierten Systemen und den Menschen schließt, die reagieren müssen. Sie stellt kritische Alarme per Push-Benachrichtigung, SMS und Sprachanruf zu. Dabei ist sie aber weit mehr als eine reine Benachrichtigungskanone. SIGNL4 bringt Bereitschaftsplanung, automatische Eskalation, Nachverfolgung von Quittierungen und Zusammenarbeit im Team direkt mit. Wird ein Alarm nicht innerhalb eines festgelegten Zeitfensters quittiert, eskaliert er automatisch an die nächste Person im Dienst - und das ist nur eine von vielen starken Funktionen, die die Plattform mitbringt.
 

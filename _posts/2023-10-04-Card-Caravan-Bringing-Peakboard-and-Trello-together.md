@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: trello.pbmx
     url: /assets/2023-10-04/trello.pbmx
+redirect_from:
+  - /Card-Caravan-Bringing-Peakboard-and-Trello-together.html
+permalink: /data-integration/rest-api/trello/
 ---
 
 [Trello](https://trello.com) is an online, collaborative list-making tool. In this article, we will learn how to create a Peakboard dashboard that can display and modify Trello lists.

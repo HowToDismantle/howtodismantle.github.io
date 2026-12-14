@@ -17,6 +17,9 @@ read_more_links:
 downloads:
   - name: SIGNL4DemoBoard.pbmx
     url: /assets/2026-04-27/SIGNL4DemoBoard.pbmx
+redirect_from:
+  - /Sound-the-Alarm-How-to-Send-Peakboard-Alerts-to-SIGNL4.html
+permalink: /data-integration/notifications/signl4/
 ---
 SIGNL4 is a mobile alerting platform built by [Derdack](https://www.derdack.com/) that bridges the gap between automated systems and the people who need to react. It delivers critical alerts via push notifications, SMS, and voice calls. But it's more than just a notification cannon. SIGNL4 adds on-call scheduling, automatic escalation, acknowledgment tracking, and team collaboration right out of the box. If an alert isn't acknowledged within a defined time window, it automatically escalates to the next person on duty — and that's just one of many powerful features it brings to the table.
 

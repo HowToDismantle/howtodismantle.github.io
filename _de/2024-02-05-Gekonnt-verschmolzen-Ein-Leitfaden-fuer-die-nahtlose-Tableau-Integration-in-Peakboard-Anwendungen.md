@@ -1,7 +1,7 @@
 ---
 title: Gekonnt verschmolzen - Ein Leitfaden für die nahtlose Tableau-Integration in Peakboard-Anwendungen
 date: 2024-02-05 00:00:00 +0200
-en_url: /Mastering-the-Merge-A-Guide-to-Seamless-Tableau-Integration-in-Peakboard-Applications.html
+en_url: /data-integration/bi/tableau/
 tags: tutorial bestpractice api
 image: /assets/2024-02-05/title.png
 read_more_links:
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: TableauInPeakboard.pbmx
     url: /assets/2024-02-05/TableauInPeakboard.pbmx
+redirect_from:
+  - /de/Gekonnt-verschmolzen-Ein-Leitfaden-fuer-die-nahtlose-Tableau-Integration-in-Peakboard-Anwendungen.html
+permalink: /de/datenintegration/bi/tableau/
 ---
 
 

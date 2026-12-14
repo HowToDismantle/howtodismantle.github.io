@@ -1,7 +1,7 @@
 ---
 title: HubSpot API zerlegt - Interaktives Formular zur direkten Übermittlung von Kontaktdaten an HubSpot per REST API
 date: 2024-01-12 12:00:00 +0200
-en_url: /Dismantle-Hubspot-API-Create-an-interactive-form-to-submit-contact-data-directly-to-Hubspot-by-using-REST-API.html
+en_url: /data-integration/rest-api/hubspot-api/
 tags: api
 image: /assets/2024-01-12/title.png
 read_more_links:
@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: HubspotContactGenerator.pbmx
     url: /assets/2024-01-12/HubspotContactGenerator.pbmx
+redirect_from:
+  - /de/HubSpot-API-zerlegt-Interaktives-Formular-zur-direkten-Uebermittlung-von-Kontaktdaten-an-HubSpot-per-REST-API.html
+permalink: /de/datenintegration/rest-api/hubspot-api/
 ---
 In den letzten Jahren hat sich HubSpot zu einem der führenden Tools für Marketing-Automatisierung und Vertrieb entwickelt. Ein typischer Anwendungsfall ist es, alle möglichen Kontakte in HubSpot zu sammeln, die das Unternehmen auf den unterschiedlichsten Wegen gewinnt.
 

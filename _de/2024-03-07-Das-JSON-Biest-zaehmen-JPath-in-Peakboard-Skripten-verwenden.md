@@ -6,7 +6,7 @@ tags: api basics lua
 image: /assets/2024-03-07/title.png
 read_more_links:
   - name: Abgetaucht in die Daten - Komplexes JSON meistern und erkennen, dass die Erderwärmung real ist
-    url: /de/Abgetaucht-in-die-Daten-Komplexes-JSON-meistern-und-erkennen-dass-die-Erderwaermung-real-ist.html
+    url: /de/datenintegration/komplexes-json/
   - name: JPath-Bibliothek auf GitHub (das README enthält interessante Details) (Englisch)
     url: https://github.com/atifaziz/JSONPath
 downloads:

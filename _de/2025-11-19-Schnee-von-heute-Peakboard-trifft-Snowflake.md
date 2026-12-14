@@ -1,7 +1,7 @@
 ---
 title: Schnee von heute - Peakboard trifft Snowflake
 date: 2025-11-19 03:00:00 +0200
-en_url: /Snow-Business-Like-Data-Business-Peakboard-Meets-Snowflake.html
+en_url: /data-integration/bi/snowflake/
 tags: bi 
 image: /assets/2025-11-19/title.png
 image_landscape: /assets/2025-11-19/title_landscape.png
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: Snowflake.pbmx
     url: /assets/2025-11-19/Snowflake.pbmx
+redirect_from:
+  - /de/Schnee-von-heute-Peakboard-trifft-Snowflake.html
+permalink: /de/datenintegration/bi/snowflake/
 ---
 
 In den letzten Jahren hat sich [Snowflake](https://www.snowflake.com/) zu einem der weltweit führenden Anbieter für Cloud-Data-Warehousing und BI-Backends entwickelt. Snowflake vereint Flexibilität, Governance und eine beeindruckende Elastizität in einer einzigen Plattform - und bleibt dabei auch für neue Teams erstaunlich zugänglich.

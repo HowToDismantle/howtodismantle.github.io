@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: WeatherForecast.pbmx
     url: /assets/2025-05-20/WeatherForecast.pbmx
+redirect_from:
+  - /Rain-or-Shine-Visualizing-Weather-Data-with-openweathermap.org-and-Peakboard.html
+permalink: /data-integration/weather/openweathermap/
 ---
 [OpenWeatherMap](https://openweathermap.org) offers a simple, easy-to-use API that provides weather data for anywhere on Earth. This API runs in the backend of many websites and applications. And here's the best part: Some of the API endpoints are free to use, so long as you don't exceed a certain quota.
 

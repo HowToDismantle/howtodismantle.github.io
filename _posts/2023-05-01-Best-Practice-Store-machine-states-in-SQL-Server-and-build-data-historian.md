@@ -4,6 +4,9 @@ title: Store machine states in SQL Server and build a data historian (best pract
 date: 2023-05-01 12:00:00 +0200
 tags: sqlserver bestpractice
 image: /assets/2023-05-01/title.png
+redirect_from:
+  - /Best-Practice-Store-machine-states-in-SQL-Server-and-build-data-historian.html
+permalink: /data-integration/sql-server/machine-states/
 ---
 ## What are machine states and why would I want to build a data historian?
 

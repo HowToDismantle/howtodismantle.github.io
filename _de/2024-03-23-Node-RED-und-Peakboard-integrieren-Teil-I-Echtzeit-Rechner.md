@@ -1,7 +1,7 @@
 ---
 title: Node-RED und Peakboard integrieren - Teil I - Echtzeit-Rechner
 date: 2024-03-23 12:00:00 +0200
-en_url: /Integrating-Node-RED-and-Peakboard-Part-I-Real-time-calculator.html
+en_url: /data-integration/node-red/calculator/
 tags: api mqtt
 image: /assets/2024-03-23/title.png
 read_more_links:
@@ -10,9 +10,9 @@ read_more_links:
   - name: Offizielle Website von Node-RED (Englisch)
     url: https://nodered.org/
   - name: Node-RED und Peakboard integrieren - Teil I - Echtzeit-Rechner
-    url: /de/Node-RED-und-Peakboard-integrieren-Teil-I-Echtzeit-Rechner.html
+    url: /de/datenintegration/node-red/rechner/
   - name: Node-RED und Peakboard integrieren - Teil II - Alarme an eine Peakboard-Anwendung senden
-    url: /de/Node-RED-und-Peakboard-integrieren-Teil-II-Alarme-an-eine-Peakboard-Anwendung-senden.html
+    url: /de/datenintegration/node-red/alarme/
   - name: Fragen und Diskussion auf Reddit (Englisch)
     url: https://www.reddit.com/r/Peakboard/comments/1bnb7tm/integrating_nodered_and_peakboard/
 downloads:
@@ -20,15 +20,18 @@ downloads:
     url: /assets/2024-03-23/NodeRedCalculator.pbmx
   - name: Node-RED flow used in this article
     url: /assets/2024-03-23/flow.json
+redirect_from:
+  - /de/Node-RED-und-Peakboard-integrieren-Teil-I-Echtzeit-Rechner.html
+permalink: /de/datenintegration/node-red/rechner/
 ---
 In dieser zweiteiligen Artikelserie stellen wir einige Best Practices vor, um Peakboard mit Node-RED-Anwendungen zu integrieren.
 
 Meistens läuft die Kommunikation zwischen Node-RED und der Außenwelt über MQTT oder HTTP. Wir nutzen hier HTTP:
 
-[Teil I - Echtzeit-Rechner](/de/Node-RED-und-Peakboard-integrieren-Teil-I-Echtzeit-Rechner.html) -
+[Teil I - Echtzeit-Rechner](/de/datenintegration/node-red/rechner/) -
 Wie wir Informationen von Peakboard an Node-RED senden, dort etwas damit machen und das Ergebnis anschließend in Echtzeit weiterverarbeiten.
 
-[Teil II - Alarme an eine Peakboard-Anwendung senden](/de/Node-RED-und-Peakboard-integrieren-Teil-II-Alarme-an-eine-Peakboard-Anwendung-senden.html) -
+[Teil II - Alarme an eine Peakboard-Anwendung senden](/de/datenintegration/node-red/alarme/) -
 Wie wir aus einem Node-RED-Flow einen Alarm senden und ihn in einer Peakboard-Anwendung visualisieren.
 
 ## Ziele dieses Artikels

@@ -1,7 +1,7 @@
 ---
 title: Die Matomo Reporting API mit XML-Verarbeitung nutzen
 date: 2023-08-29 12:00:00 +0200
-en_url: /Dismantle-Matomo-Reporting-API-with-XML-processing.html
+en_url: /data-integration/rest-api/matomo-reporting-api/
 tags: api basics
 image: /assets/2023-08-29/title.png
 read_more_links:
@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: MatomoBoard.pbmx (API Token is removed)
     url: /assets/2023-08-29/MatomoBoard.pbmx
+redirect_from:
+  - /de/Die-Matomo-Reporting-API-mit-XML-Verarbeitung-nutzen.html
+permalink: /de/datenintegration/rest-api/matomo-reporting-api/
 ---
 Neben Google Analytics ist Matomo der Goldstandard, wenn es darum geht, das Besucherverhalten auf einer Website zu erfassen und auszuwerten. Dieser Artikel gibt eine kurze Einführung in die Matomo Reporting API. Diese API bietet Zugriff auf die Analysedaten in verschiedenen Aggregationsstufen.
 

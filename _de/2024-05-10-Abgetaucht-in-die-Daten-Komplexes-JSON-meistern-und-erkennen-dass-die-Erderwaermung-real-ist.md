@@ -1,7 +1,7 @@
 ---
 title: Abgetaucht in die Daten - Komplexes JSON meistern und erkennen, dass die Erderwärmung real ist
 date: 2024-05-10 00:00:00 +0200
-en_url: /Data-Deep-Dive-Techniques-for-Mastering-Complex-JSON-and-understand-that-Global-Warming-is-real.html
+en_url: /data-integration/complex-json/
 tags: api basics
 image: /assets/2024-05-10/title.png
 read_more_links:
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: ClimateTemperatureChart.pbmx
     url: /assets/2024-05-10/ClimateTemperatureChart.pbmx
+redirect_from:
+  - /de/Abgetaucht-in-die-Daten-Komplexes-JSON-meistern-und-erkennen-dass-die-Erderwaermung-real-ist.html
+permalink: /de/datenintegration/komplexes-json/
 ---
 Klimawandel und Erderwärmung sind real, und wer sich in die Zahlen und Fakten vertieft, ist oft erschrocken, wie klar und eindeutig das Bild ist. Genau darum geht es im heutigen Artikel. Nebenbei lernen wir einen schönen Ansatz kennen, um JSON-Daten zu verarbeiten, die auf den ersten Blick fast unbeherrschbar wirken.
 

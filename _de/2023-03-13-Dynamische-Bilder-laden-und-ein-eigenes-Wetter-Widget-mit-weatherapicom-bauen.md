@@ -1,9 +1,12 @@
 ---
 title: Dynamische Bilder laden und ein eigenes Wetter-Widget mit weatherapi.com bauen
 date: 2023-03-13 12:00:00 +0200
-en_url: /Load-dynamic-images-and-build-your-own-weather-widget-with-weatherapi.com.html
+en_url: /data-integration/weather/weatherapi/
 tags: api basics
 image: /assets/2023-03-13/title.png
+redirect_from:
+  - /de/Dynamische-Bilder-laden-und-ein-eigenes-Wetter-Widget-mit-weatherapicom-bauen.html
+permalink: /de/datenintegration/wetter/weatherapi/
 ---
 Im Internet gibt es unzählige Dienste, die Wetterinformationen liefern, entweder als Widget oder als API. In diesem Artikel sehen wir uns an, wie wir [weatherapi.com](http://weatherapi.com) nutzen. Der Dienst bietet einen kostenlosen Tarif, mit dem sich grundlegende Wetterinformationen für jeden Ort der Welt abrufen lassen. Wer dieses Tutorial Schritt für Schritt nachvollziehen möchte, braucht eine Anmeldung für den kostenlosen Tarif und einen eigenen API-Schlüssel.
 

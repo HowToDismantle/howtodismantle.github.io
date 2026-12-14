@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: HubspotContactGenerator.pbmx
     url: /assets/2024-01-12/HubspotContactGenerator.pbmx
+redirect_from:
+  - /Dismantle-Hubspot-API-Create-an-interactive-form-to-submit-contact-data-directly-to-Hubspot-by-using-REST-API.html
+permalink: /data-integration/rest-api/hubspot-api/
 ---
 Over the past few years, HubSpot has become one of the top tools for marketing automation and sales. A typical use case would be to put all kinds of contacts into HubSpot, which are gathered by the company through various ways.
 

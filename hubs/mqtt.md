@@ -80,7 +80,7 @@ For small setups, a Peakboard Box can also be the broker itself, using the MQTT 
 - **Buttons and alarms:** an [MQTT button with the Shelly Button1](/mqtt/mqtt-button/) switches between three alarm states, and the [smart.click button](/hardware/smart-click-button/) builds an order and alert system.
 - **Sensors:** the [Shelly H&T Gen3](/mqtt/shelly-mqtt/) sends temperature and humidity, and [LoRaWAN sensors](/hardware/lorawan-the-things-network/) arrive via The Things Network.
 - **I/O modules:** the [ICP DAS ET-2254](/hardware/io-modules/icp-das-et-2254/) and the [Advantech WISE-4012](/hardware/io-modules/advantech-wise-4012/) publish their inputs via MQTT.
-- **Workflows:** [n8n](/mqtt/n8n-mqtt/) and [Node-RED](/Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html) pass data to Peakboard through a broker.
+- **Workflows:** [n8n](/mqtt/n8n-mqtt/) and [Node-RED](/data-integration/node-red/alerts/) pass data to Peakboard through a broker.
 
 ## MQTT compared with Modbus and OPC UA
 

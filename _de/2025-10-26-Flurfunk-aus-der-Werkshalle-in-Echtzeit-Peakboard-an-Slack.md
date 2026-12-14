@@ -1,7 +1,7 @@
 ---
 title: Flurfunk aus der Werkshalle in Echtzeit - Peakboard an Slack
 date: 2025-10-26 05:00:00 +0000
-en_url: /Real-Time-Factory-Gossip-Peakboard-to-Slack.html
+en_url: /data-integration/notifications/slack/
 tags: api
 image: /assets/2025-10-26/title.png
 image_header: /assets/2025-10-26/title_landscape.png
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: SendSlackMessage.pbmx
     url: /assets/2025-10-26/SendSlackMessage.pbmx
+redirect_from:
+  - /de/Flurfunk-aus-der-Werkshalle-in-Echtzeit-Peakboard-an-Slack.html
+permalink: /de/datenintegration/benachrichtigungen/slack/
 ---
 Viele Peakboard-Anwendungen drehen sich um die Kommunikation mit der Außenwelt. Im heutigen Artikel geht es darum, wie wir aus einer Peakboard-Anwendung heraus Slack-Nachrichten verschicken. Ein typisches Beispiel: Die Anwendung ist mit einer Maschine verbunden, etwa per OPC UA, verarbeitet deren Informationen, erzeugt daraus Alarme und schickt sie an Slack.
 

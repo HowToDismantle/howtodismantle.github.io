@@ -1,7 +1,7 @@
 ---
 title: Pling! Die Maschine hat gerade eine SMS geschickt - mit Peakboard und seven.io
 date: 2025-07-31 00:00:00 +0000
-en_url: /Ding-Your-Machine-Just-Texted-You-Powered-by-Peakboard-and-seven.io.html
+en_url: /data-integration/notifications/seven-io-sms/
 tags: api
 image: /assets/2025-07-31/title.png
 image_header: /assets/2025-07-31/title_landscape.png
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: SevenIO_SMS.pbmx
     url: /assets/2025-07-31/SevenIO_SMS.pbmx
+redirect_from:
+  - /de/Pling-Die-Maschine-hat-gerade-eine-SMS-geschickt-mit-Peakboard-und-sevenio.html
+permalink: /de/datenintegration/benachrichtigungen/seven-io-sms/
 ---
 Eine der wichtigsten Aufgaben einer Peakboard-Anwendung ist die Kommunikation mit der Außenwelt. Im heutigen Artikel sehen wir uns die [seven-API](https://www.seven.io/en/products/sms-gateway-api/) an, einen Business-Messaging-Gateway-Dienst, mit dem Unternehmen ganz einfach SMS senden und empfangen können.
 

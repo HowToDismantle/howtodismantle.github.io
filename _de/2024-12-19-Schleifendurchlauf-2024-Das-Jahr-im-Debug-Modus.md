@@ -35,7 +35,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [BAPI_PRODORD_GET_DETAIL zerlegt - Details zu Fertigungsaufträgen aus SAP lesen](/de/sap/bapi-prodord-get-detail/)
 
-[HubSpot API zerlegt - Interaktives Formular zur direkten Übermittlung von Kontaktdaten an HubSpot per REST API](/de/HubSpot-API-zerlegt-Interaktives-Formular-zur-direkten-Uebermittlung-von-Kontaktdaten-an-HubSpot-per-REST-API.html)
+[HubSpot API zerlegt - Interaktives Formular zur direkten Übermittlung von Kontaktdaten an HubSpot per REST API](/de/datenintegration/rest-api/hubspot-api/)
 
 [Matroschka-Prinzip - Sicher durch das Labyrinth mehrfach verschachtelter SAP-RFC-Parameter](/de/sap/verschachtelte-rfc-parameter/)
 
@@ -49,11 +49,11 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 ## BI
 
-[Gekonnt verschmolzen - Ein Leitfaden für die nahtlose Tableau-Integration in Peakboard-Anwendungen](/de/Gekonnt-verschmolzen-Ein-Leitfaden-fuer-die-nahtlose-Tableau-Integration-in-Peakboard-Anwendungen.html)
+[Gekonnt verschmolzen - Ein Leitfaden für die nahtlose Tableau-Integration in Peakboard-Anwendungen](/de/datenintegration/bi/tableau/)
 
-[Stein auf Stein - Databricks und Peakboard verbinden](/de/Stein-auf-Stein-Databricks-und-Peakboard-verbinden.html)
+[Stein auf Stein - Databricks und Peakboard verbinden](/de/datenintegration/bi/databricks/)
 
-[Stein auf Stein - Daten aus einer Peakboard-Anwendung zurück nach Databricks schreiben](/de/Stein-auf-Stein-Daten-aus-einer-Peakboard-Anwendung-zurueck-nach-Databricks-schreiben.html)
+[Stein auf Stein - Daten aus einer Peakboard-Anwendung zurück nach Databricks schreiben](/de/datenintegration/bi/databricks-zurueckschreiben/)
 
 [Der große Daten-Tango - Power BI und Peakboard mit Filtern meisterhaft integrieren](/de/microsoft-365/power-bi/filter/)
 
@@ -62,9 +62,9 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [smart.click Button zerlegt - Ein Bestell- und Alarmsystem mit einem Narrowband-IoT-Button bauen](/de/hardware/smart-click-button/)
 
-[Node-RED und Peakboard integrieren - Teil I - Echtzeit-Rechner](/de/Node-RED-und-Peakboard-integrieren-Teil-I-Echtzeit-Rechner.html)
+[Node-RED und Peakboard integrieren - Teil I - Echtzeit-Rechner](/de/datenintegration/node-red/rechner/)
 
-[Node-RED und Peakboard integrieren - Teil II - Alarme an eine Peakboard-Anwendung senden](/de/Node-RED-und-Peakboard-integrieren-Teil-II-Alarme-an-eine-Peakboard-Anwendung-senden.html)
+[Node-RED und Peakboard integrieren - Teil II - Alarme an eine Peakboard-Anwendung senden](/de/datenintegration/node-red/alarme/)
 
 [Modbus-Wahnsinn - Einen Modbus-RTU-Sensor von Grund auf ansprechen](/de/modbus/modbus-rtu/)
 
@@ -114,7 +114,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln](/de/hardware/io-module/icp-das-et-2254/)
 
-[Abgetaucht in die Daten - Komplexes JSON meistern und erkennen, dass die Erderwärmung real ist](/de/Abgetaucht-in-die-Daten-Komplexes-JSON-meistern-und-erkennen-dass-die-Erderwaermung-real-ist.html)
+[Abgetaucht in die Daten - Komplexes JSON meistern und erkennen, dass die Erderwärmung real ist](/de/datenintegration/komplexes-json/)
 
 ## Peakboard Hub API
 

@@ -58,7 +58,7 @@ We released a bunch of articles about Office 365:
 
 We also released two articles aimed at developers:
 * In [Plug-in, Baby - The Basics](https://how-to-dismantle-a-peakboard-box.com/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html), we gave an introduction on how to create custom extensions for Peakboard.
-* In [Writing and Querying Time Series Data with Peakboard](https://how-to-dismantle-a-peakboard-box.com/Influx-and-Chill-Writing-and-Querying-Time-Series-Data-with-Peakboard.html), we shared a clean, reuseable pattern for time-series workloads.
+* In [Writing and Querying Time Series Data with Peakboard](https://how-to-dismantle-a-peakboard-box.com/data-integration/bi/influxdb-tutorial/), we shared a clean, reuseable pattern for time-series workloads.
 
 All of this culminated in the [Peakboard 4.1 release overview](https://how-to-dismantle-a-peakboard-box.com/Peakboard-4.1-Is-Here-And-Its-a-Game-Changer.html), where we went over all the new features in Peakboard 4.1. This includes BACnet, AI helpers, the new drawing tool, improved debugging, and smarter Hub internals.
 

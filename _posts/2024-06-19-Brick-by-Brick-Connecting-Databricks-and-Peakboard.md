@@ -6,7 +6,7 @@ tags: bi
 image: /assets/2024-06-19/title.png
 read_more_links:
   - name: Brick by Brick - Writing data back to Databricks from a Peakboard application
-    url: /Brick-by-Brick-Writing-data-back-to-Databricks-from-a-Peakboard-application.html
+    url: /data-integration/bi/databricks-write-back/
   - name: Databricks Extension
     url: https://templates.peakboard.com/extensions/Databricks/en
   - name: Databricks API / REST Documentation
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: DatabricksProductQuery.pbmx
     url: /assets/2024-06-19/DatabricksProductQuery.pbmx
+redirect_from:
+  - /Brick-by-Brick-Connecting-Databricks-and-Peakboard.html
+permalink: /data-integration/bi/databricks/
 ---
 [Databricks](https://en.wikipedia.org/wiki/Databricks) is a California-based BI company. In this article, you'll learn how to connect Peakboard to Databricks and retrieve some data.
 

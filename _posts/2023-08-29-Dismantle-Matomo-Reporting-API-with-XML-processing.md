@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: MatomoBoard.pbmx (API Token is removed)
     url: /assets/2023-08-29/MatomoBoard.pbmx
+redirect_from:
+  - /Dismantle-Matomo-Reporting-API-with-XML-processing.html
+permalink: /data-integration/rest-api/matomo-reporting-api/
 ---
 Besides Google Analytics, Matomo is the gold standard when it comes to tracking and analyzing visitor behavior on a website. This article provides a short introduction to the Matomo Reporting API. This API provides access to the analytics data through different layers of aggregation.
 

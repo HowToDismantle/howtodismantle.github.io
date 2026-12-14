@@ -1,12 +1,12 @@
 ---
 title: Stein auf Stein - Daten aus einer Peakboard-Anwendung zurück nach Databricks schreiben
 date: 2024-07-13 12:00:00 +0200
-en_url: /Brick-by-Brick-Writing-data-back-to-Databricks-from-a-Peakboard-application.html
+en_url: /data-integration/bi/databricks-write-back/
 tags: bi
 image: /assets/2024-07-13/title.png
 read_more_links:
   - name: Stein auf Stein - Databricks und Peakboard verbinden
-    url: /de/Stein-auf-Stein-Databricks-und-Peakboard-verbinden.html
+    url: /de/datenintegration/bi/databricks/
   - name: Databricks-Extension (Englisch)
     url: https://templates.peakboard.com/extensions/Databricks/en
   - name: Dokumentation der Databricks-API / REST (Englisch)
@@ -14,8 +14,11 @@ read_more_links:
 downloads:
   - name: DatabricksDataInsert.pbmx
     url: /assets/2024-07-13/DatabricksDataInsert.pbmx
+redirect_from:
+  - /de/Stein-auf-Stein-Daten-aus-einer-Peakboard-Anwendung-zurueck-nach-Databricks-schreiben.html
+permalink: /de/datenintegration/bi/databricks-zurueckschreiben/
 ---
-Vor einiger Zeit haben wir gezeigt, wie wir [Daten aus Databricks abfragen](/de/Stein-auf-Stein-Databricks-und-Peakboard-verbinden.html). Damals haben wir die Databricks-Extension verwendet, um einen RESTful-HTTP-Endpunkt aufzurufen und auszuwerten, über den wir ein `SELECT`-Statement an die Datenbank geschickt haben.
+Vor einiger Zeit haben wir gezeigt, wie wir [Daten aus Databricks abfragen](/de/datenintegration/bi/databricks/). Damals haben wir die Databricks-Extension verwendet, um einen RESTful-HTTP-Endpunkt aufzurufen und auszuwerten, über den wir ein `SELECT`-Statement an die Datenbank geschickt haben.
 
 In diesem Artikel lernen wir, wie wir Daten in eine Databricks-Tabelle einfügen. Für diesen Befehl verwenden wir denselben Endpunkt. Diesmal brauchen wir aber keine Extension, sondern nutzen einfach die eingebaute Funktion zum Aufruf von HTTP-Endpunkten.
 
@@ -23,7 +26,7 @@ In unserem Beispiel schreiben wir Sensordaten in die Databricks-Tabelle.
 
 ## Die Databricks-Seite
 
-Zuerst brauchen wir ein Access Token für den Aufruf. Wie das geht, erklären wir im [ersten Databricks-Artikel](/de/Stein-auf-Stein-Databricks-und-Peakboard-verbinden.html).
+Zuerst brauchen wir ein Access Token für den Aufruf. Wie das geht, erklären wir im [ersten Databricks-Artikel](/de/datenintegration/bi/databricks/).
 
 Außerdem brauchen wir eine Tabelle, in der die Daten gespeichert werden. Hier ist der SQL-Befehl zum Anlegen der Tabelle:
 

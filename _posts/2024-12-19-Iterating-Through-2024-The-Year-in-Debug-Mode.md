@@ -35,7 +35,7 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 [Dismantle BAPI_PRODORD_GET_DETAIL - How to get production order details from SAP](/sap/bapi-prodord-get-detail/)
 
-[Dismantle Hubspot API - Create an interactive form to submit contact data directly to Hubspot by using a REST API](/Dismantle-Hubspot-API-Create-an-interactive-form-to-submit-contact-data-directly-to-Hubspot-by-using-REST-API.html)
+[Dismantle Hubspot API - Create an interactive form to submit contact data directly to Hubspot by using a REST API](/data-integration/rest-api/hubspot-api/)
 
 [Matryoshka Dolls - Surviving SAP's Multi-Nested RFC Parameters Maze](/sap/nested-rfc-parameters/)
 
@@ -49,11 +49,11 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 ## BI
 
-[Mastering the Merge - A Guide to Seamless Tableau Integration in Peakboard Applications](/Mastering-the-Merge-A-Guide-to-Seamless-Tableau-Integration-in-Peakboard-Applications.html)
+[Mastering the Merge - A Guide to Seamless Tableau Integration in Peakboard Applications](/data-integration/bi/tableau/)
 
-[Brick by Brick - Connecting Databricks and Peakboard](/Brick-by-Brick-Connecting-Databricks-and-Peakboard.html)
+[Brick by Brick - Connecting Databricks and Peakboard](/data-integration/bi/databricks/)
 
-[Brick by Brick - Writing data back to Databricks from a Peakboard application](/Brick-by-Brick-Writing-data-back-to-Databricks-from-a-Peakboard-application.html)
+[Brick by Brick - Writing data back to Databricks from a Peakboard application](/data-integration/bi/databricks-write-back/)
 
 [The Great Data Tango - Mastering PowerBI and Peakboard Integration with Filter](/microsoft-365/power-bi/filters/)
 
@@ -62,9 +62,9 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 [Dismantle the smart.click Button - How to build an order and alert system with a narrowband IoT button](/hardware/smart-click-button/)
 
-[Integrating Node-RED and Peakboard - Part I - Real-time calculator](/Integrating-Node-RED-and-Peakboard-Part-I-Real-time-calculator.html)
+[Integrating Node-RED and Peakboard - Part I - Real-time calculator](/data-integration/node-red/calculator/)
 
-[Integrating Node-RED and Peakboard - Part II - Sending Alerts to a Peakboard application](/Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html)
+[Integrating Node-RED and Peakboard - Part II - Sending Alerts to a Peakboard application](/data-integration/node-red/alerts/)
 
 [Modbus Madness - How to address a Modbus RTU sensor from scratch](/modbus/modbus-rtu/)
 
@@ -114,7 +114,7 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 [I/O, Let's Go - Unleashing the ICP DAS ET-2254 with MQTT and Peakboard](/hardware/io-modules/icp-das-et-2254/)
 
-[Data Deep Dive - Techniques for Mastering Complex JSON and understand that Global Warming is real](/Data-Deep-Dive-Techniques-for-Mastering-Complex-JSON-and-understand-that-Global-Warming-is-real.html)
+[Data Deep Dive - Techniques for Mastering Complex JSON and understand that Global Warming is real](/data-integration/complex-json/)
 
 ## Peakboard Hub API
 

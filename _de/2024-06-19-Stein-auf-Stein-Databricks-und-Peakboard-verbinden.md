@@ -1,12 +1,12 @@
 ---
 title: Stein auf Stein - Databricks und Peakboard verbinden
 date: 2024-06-19 01:00:00 +0200
-en_url: /Brick-by-Brick-Connecting-Databricks-and-Peakboard.html
+en_url: /data-integration/bi/databricks/
 tags: bi
 image: /assets/2024-06-19/title.png
 read_more_links:
   - name: Stein auf Stein - Daten aus einer Peakboard-Anwendung zurück nach Databricks schreiben
-    url: /de/Stein-auf-Stein-Daten-aus-einer-Peakboard-Anwendung-zurueck-nach-Databricks-schreiben.html
+    url: /de/datenintegration/bi/databricks-zurueckschreiben/
   - name: Databricks-Extension (Englisch)
     url: https://templates.peakboard.com/extensions/Databricks/en
   - name: Dokumentation der Databricks-API / REST (Englisch)
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: DatabricksProductQuery.pbmx
     url: /assets/2024-06-19/DatabricksProductQuery.pbmx
+redirect_from:
+  - /de/Stein-auf-Stein-Databricks-und-Peakboard-verbinden.html
+permalink: /de/datenintegration/bi/databricks/
 ---
 [Databricks](https://en.wikipedia.org/wiki/Databricks) ist ein BI-Unternehmen mit Sitz in Kalifornien. In diesem Artikel sehen wir uns an, wie wir Peakboard mit Databricks verbinden und Daten abrufen.
 
