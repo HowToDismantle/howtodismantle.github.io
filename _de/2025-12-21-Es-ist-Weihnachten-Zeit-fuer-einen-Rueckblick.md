@@ -11,21 +11,21 @@ Liebe Leserinnen und Leser in aller Welt: 2025 ist fast vorbei! Zeit also, einen
 ## Hub Flows betreten die Bühne
 
 Hätte dieser Blog ein Maskottchen für 2025, wäre es wohl ein kleines Hub-Flow-Diagramm, auf eine Serviette gekritzelt. Das mächtige Feature Hub Flows ist Anfang des Jahres erschienen. Und hier im Blog haben wir eine ganze Serie darauf verwendet, Automatisierung im Hintergrund von der "coolen Idee" zu echten, produktionsreifen Mustern zu machen:
-* Mit den Grundlagen der Hub Flows haben wir in [Hub Flows I](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html) begonnen.
-* Danach sind wir in [Hub Flows II](/de/Hub-Flows-II-Nur-Gecachtes-ist-Wahres-Datenverteilung-fuer-SAP-Kapazitaetsdaten.html) direkt in die SAP-Welt eingetaucht.
-* Von dort aus haben wir in [Hub Flows III](/de/Hub-Flows-III-Eine-SPS-sie-alle-zu-versorgen-Siemens-S7-Werte-mit-Peakboard-Flows-teilen-und-verteilen.html) gezeigt, wie eine einzige SPS eine ganze Fabrik versorgen kann.
-* Als Nächstes haben wir uns in [Hub Flows IV](/de/Hub-Flows-IV-Peakboard-Flows-in-der-Produktion-Asynchrone-Verarbeitung-von-SAP-Rueckmeldungen.html) mit asynchronen Warteschlangen für SAP-Rückmeldungen beschäftigt.
-* Und schließlich haben wir in [Hub Flows V](/de/Hub-Flows-V-Verdichten-Archivieren-Optimieren-Voraggregation-und-Archivierung-grosser-Transaktionsdatenmengen-mit-Hub-Flows.html) große Mengen an Telemetriedaten mit Voraggregation und Archivierung bewältigt.
+* Mit den Grundlagen der Hub Flows haben wir in [Hub Flows I](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) begonnen.
+* Danach sind wir in [Hub Flows II](/de/peakboard-hub/hub-flows/sap-kapazitaetsdaten/) direkt in die SAP-Welt eingetaucht.
+* Von dort aus haben wir in [Hub Flows III](/de/peakboard-hub/hub-flows/siemens-s7-werte/) gezeigt, wie eine einzige SPS eine ganze Fabrik versorgen kann.
+* Als Nächstes haben wir uns in [Hub Flows IV](/de/peakboard-hub/hub-flows/sap-rueckmeldungen/) mit asynchronen Warteschlangen für SAP-Rückmeldungen beschäftigt.
+* Und schließlich haben wir in [Hub Flows V](/de/peakboard-hub/hub-flows/transaktionsdaten-archivieren/) große Mengen an Telemetriedaten mit Voraggregation und Archivierung bewältigt.
 
 Mit dieser Serie haben wir einen Werkzeugkasten aus robusten, wiederverwendbaren und produktionsreifen Hub-Flow-Mustern für echte Fabriken aufgebaut.
 
 ## Peakboard Hub API überall
 
 Ein weiteres großes Thema in diesem Jahr war die Peakboard Hub API. Wir haben gezeigt, was möglich ist, wenn man den Hub als vollständig programmierbare Steuerungsebene begreift und nicht nur als Admin-Dashboard:
-* In [Cracking the code - Teil II](/de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html) haben wir über die Hub API Alarme von außerhalb des lokalen Netzwerks an Peakboard Boxen geschickt.
-* Dann wurde es in [Sssschlängelnd durch APIs](/de/Sssschlaengelnd-durch-APIs-Python-entfesselt-fuer-den-Peakboard-Hub.html) richtig pythonisch: Dort haben wir den Hub in einen Spielplatz für Skripte, Tabellen und Ad-hoc-SQL über Listen verwandelt.
-* In [Mit einer Azure Logic App über den Peakboard Hub auf Peakboard Boxen zugreifen](/de/Von-der-Cloud-in-die-Werkshalle-Mit-einer-Azure-Logic-App-ueber-den-Peakboard-Hub-auf-Peakboard-Boxen-zugreifen.html) haben wir die cloudbasierten Workflows von Microsoft mit Peakboard Boxen auf dem Shopfloor verbunden.
-* In [Cracking the code - Teil III](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html) haben wir erklärt, wie sich Hub-Listen wie eine schlanke Datenbank nutzen lassen.
+* In [Cracking the code - Teil II](/de/peakboard-hub/hub-api/funktionen-aufrufen/) haben wir über die Hub API Alarme von außerhalb des lokalen Netzwerks an Peakboard Boxen geschickt.
+* Dann wurde es in [Sssschlängelnd durch APIs](/de/peakboard-hub/hub-api/python/) richtig pythonisch: Dort haben wir den Hub in einen Spielplatz für Skripte, Tabellen und Ad-hoc-SQL über Listen verwandelt.
+* In [Mit einer Azure Logic App über den Peakboard Hub auf Peakboard Boxen zugreifen](/de/peakboard-hub/hub-api/azure-logic-app/) haben wir die cloudbasierten Workflows von Microsoft mit Peakboard Boxen auf dem Shopfloor verbunden.
+* In [Cracking the code - Teil III](/de/peakboard-hub/hub-api/listen/) haben wir erklärt, wie sich Hub-Listen wie eine schlanke Datenbank nutzen lassen.
 * Und in [Peakboard-Hub-Listen in Power-BI-Dashboards sichtbar machen](/de/microsoft-365/power-bi/hub-listen/) haben wir Daten aus Hub-Listen in BI-Dashboards geleitet - womit die Hub API zum zentralen Rückgrat zwischen Cloud-Diensten, Fabrik-Apps und Analytics wird.
 
 ## SAP: von der Inventur bis zur BTP

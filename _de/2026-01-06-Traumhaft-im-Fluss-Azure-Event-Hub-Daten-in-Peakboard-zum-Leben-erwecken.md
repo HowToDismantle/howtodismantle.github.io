@@ -1,7 +1,7 @@
 ---
 title: Traumhaft im Fluss - Azure-Event-Hub-Daten in Peakboard zum Leben erwecken
 date: 2026-01-06 00:00:00 +0200
-en_url: /Stream-Dream-Bringing-Azure-Event-Hub-Data-to-Life-in-Peakboard.html
+en_url: /peakboard-hub/hub-flows/azure-event-hub/
 tags: hubflows 
 image: /assets/2026-01-06/title.png
 image_landscape: /assets/2026-01-06/title.png
@@ -14,6 +14,9 @@ downloads:
     url: /assets/2026-01-06/AzureEventHub.pbmx
   - name: OPCUAToAzureHub.pbfx
     url: /assets/2026-01-06/OPCUAToAzureHub.pbfx
+redirect_from:
+  - /de/Traumhaft-im-Fluss-Azure-Event-Hub-Daten-in-Peakboard-zum-Leben-erwecken.html
+permalink: /de/peakboard-hub/hub-flows/azure-event-hub/
 ---
 Azure Event Hubs ist ein Dienst zur Datenaufnahme in Echtzeit mit hohem Durchsatz. Im Grunde handelt es sich um einen großen, skalierbaren Eingangspunkt für gestreamte Daten (z. B. Telemetrie, Logs, Sensordaten, Clickstreams, IoT-Signale).
 

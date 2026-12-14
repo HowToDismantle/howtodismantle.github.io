@@ -118,7 +118,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 ## Peakboard Hub API
 
-[Cracking the code - Teil I - Erste Schritte mit der Peakboard Hub API](/de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html)
+[Cracking the code - Teil I - Erste Schritte mit der Peakboard Hub API](/de/peakboard-hub/hub-api/erste-schritte/)
 
 ## Sonstiges
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Folders All the Way Down - Building a Safety Instruction Browser with the Hierarchy Control
-date: 2023-03-01 00:00:00 +0200
+date: 2026-12-14 00:00:00 +0000
 tags: ui peakboardhub dataflows
 image: /assets/2026-12-14/title.jpg
 image_header: /assets/2026-12-14/title.jpg
@@ -20,6 +20,9 @@ downloads:
     url: /assets/2026-12-14/HubSafetyInstructions.pbmx
   - name: SafetyInstructions.zip (the sample PDFs)
     url: /assets/2026-12-14/SafetyInstructions.zip
+redirect_from:
+  - /Folders-All-the-Way-Down-Building-a-Safety-Instruction-Browser-with-the-Hierarchy-Control.html
+permalink: /peakboard-hub/hub-files/hierarchy-control/
 ---
 Every plant has them: safety instructions for the press, the welding station, the forklift, the acid cabinet. They are usually PDFs, and they usually live in a folder structure that somebody built years ago and that grows with every new machine. The people on the shop floor need them right next to the machine, and the people who write them want to drop a new PDF into a folder and be done with it.
 

@@ -1,7 +1,7 @@
 ---
 title: Vom Ordner ins Rampenlicht - Wie Hub-Dateien zum dynamischen Schwarzen Brett wurden
 date: 2025-11-27 00:00:00 +0000
-en_url: /From-Folder-to-Fame-How-Hub-Files-Became-a-Dynamic-Infoboard.html
+en_url: /peakboard-hub/hub-files/bulletin-board/
 tags: peakboardhub usecase
 image: /assets/2025-11-27/title.png
 image_header: /assets/2025-11-27/title.png
@@ -9,6 +9,9 @@ bg_alternative: true
 read_more_links:
   - name: Vorlage für die Schwarzes-Brett-Anwendung (Englisch)
     url: https://templates.peakboard.com/Company_Information_PDF/en
+redirect_from:
+  - /de/Vom-Ordner-ins-Rampenlicht-Wie-Hub-Dateien-zum-dynamischen-Schwarzen-Brett-wurden.html
+permalink: /de/peakboard-hub/hub-dateien/aushaenge/
 ---
 Viele nutzen den Peakboard Hub schon länger als Dateiablage. Mit [Peakboard Version 4.1](/de/Peakboard-4.1-ist-da-und-veraendert-alles.html) lassen sich Hub-Dateien jetzt auch direkt in Peakboard-Anwendungen verwenden, und zwar über die neue *Hub-Files-Datenquelle*. Das eröffnet eine ganze Reihe spannender Möglichkeiten.
 

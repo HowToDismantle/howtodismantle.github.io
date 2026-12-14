@@ -1,19 +1,22 @@
 ---
 title: Hub Flows II - Nur Gecachtes ist Wahres - Datenverteilung für SAP-Kapazitätsdaten
 date: 2025-08-08 00:00:00 +0000
-en_url: /Hub-Flows-II-Cache-Me-If-You-Can-Data-Distribution-for-SAP-Capacity-Data.html
+en_url: /peakboard-hub/hub-flows/sap-capacity-data/
 tags: hubflows sap
 image: /assets/2025-08-08/title.png
 image_header: /assets/2025-08-08/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Hub Flows (Englisch)
-    url: /category/hubflows
+  - name: Artikel rund um Hub Flows
+    url: /de/peakboard-hub/hub-flows/
 downloads:
   - name: SAPWorkplaceCapacityUpload.pbfx
     url: /assets/2025-08-08/SAPWorkplaceCapacityUpload.pbfx
+redirect_from:
+  - /de/Hub-Flows-II-Nur-Gecachtes-ist-Wahres-Datenverteilung-fuer-SAP-Kapazitaetsdaten.html
+permalink: /de/peakboard-hub/hub-flows/sap-kapazitaetsdaten/
 ---
-Vor Kurzem haben wir eine [Einführung in Peakboard Hub Flows](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html) gegeben. Dort haben wir die Grundlagen erklärt: wie Peakboard Hub Flows gebaut, deployt und überwacht werden. In diesem Artikel gehen wir einen Schritt weiter und zeigen ein Praxisszenario, in dem Hub Flows sehr hilfreich sind.
+Vor Kurzem haben wir eine [Einführung in Peakboard Hub Flows](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) gegeben. Dort haben wir die Grundlagen erklärt: wie Peakboard Hub Flows gebaut, deployt und überwacht werden. In diesem Artikel gehen wir einen Schritt weiter und zeigen ein Praxisszenario, in dem Hub Flows sehr hilfreich sind.
 
 ## Das Szenario
 
@@ -71,7 +74,7 @@ Jetzt bauen wir den Hub Flow. Ziel ist es, alle Datenbausteine in der richtigen 
 1. Die Datenquelle für die Kapazitätswerte ausführen.
 1. Die Datenquelle für die verständlichen Bezeichnungen ausführen.
 1. Den Dataflow ausführen, der die Daten verknüpft.
-1. Die Ausgabe des vorherigen Schritts in eine automatisch angelegte Hub-Liste schreiben. (Wie das funktioniert, haben wir in unserem [vorherigen Artikel](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html) erklärt.)
+1. Die Ausgabe des vorherigen Schritts in eine automatisch angelegte Hub-Liste schreiben. (Wie das funktioniert, haben wir in unserem [vorherigen Artikel](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) erklärt.)
 
 ![Hub Flow mit periodischem Trigger und den Schritten zum Laden und Speichern der Daten](/assets/2025-08-08/070.png)
 

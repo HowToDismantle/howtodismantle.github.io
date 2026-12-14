@@ -8,12 +8,15 @@ read_more_links:
   - name: Peakboard Hub API Swagger portal
     url: https://api.peakboard.com/public-api/index.html
   - name: Cracking the code - Part I - Getting started with Peakboard Hub API
-    url: /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/getting-started/
   - name: Cracking the code - Part II - Calling functions remotely
-    url: /Cracking-the-code-Part-II-Calling-functions-remotely.html
+    url: /peakboard-hub/hub-api/remote-functions/
+redirect_from:
+  - /Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html
+permalink: /peakboard-hub/hub-api/lists/
 ---
 
-Welcome to the third part of our Peakboard Hub API series. To learn the basics, like how to get an API key and access token, see our [getting started](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html) article.
+Welcome to the third part of our Peakboard Hub API series. To learn the basics, like how to get an API key and access token, see our [getting started](/peakboard-hub/hub-api/getting-started/) article.
 
 A common use case for Peakboard Hub is using the Hub for data storage. That's why the Hub API has endpoints for reading and writing data to a Hub list. We will discuss these endpoints in this article.
 

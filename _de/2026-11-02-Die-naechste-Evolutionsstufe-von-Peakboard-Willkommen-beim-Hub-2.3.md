@@ -1,7 +1,7 @@
 ---
 title: Die nächste Evolutionsstufe von Peakboard - Willkommen beim Hub 2.3
 date: 2026-11-02 00:00:00 +0100
-en_url: /The-Next-Evolution-of-Peakboard-Welcome-to-Hub-2.3.html
+en_url: /peakboard-hub/hub-2-3/
 tags: peakboardhub administration
 image: /assets/2026-11-02/title.png
 image_header: /assets/2026-11-02/title.png
@@ -12,11 +12,14 @@ read_more_links:
   - name: Migration des Hub von IIS auf einen Windows-Dienst (Englisch)
     url: https://help.peakboard.com/hub/Peakboard_Hub_on_premise/en-hub_migration-iis-to-windows-service.html
   - name: Blick durchs Schlüsselloch - Peakboard LINK kennenlernen
-    url: /de/Blick-durchs-Schluesselloch-Peakboard-LINK-kennenlernen.html
+    url: /de/peakboard-hub/peakboard-link/
   - name: Von v1 auf v2 - Die Peakboard Hub API bekommt ein Upgrade
-    url: /de/Von-v1-auf-v2-Die-Peakboard-Hub-API-bekommt-ein-Upgrade.html
-  - name: Artikel rund um den Peakboard Hub (Englisch)
-    url: /category/peakboardhub
+    url: /de/peakboard-hub/hub-api/v2/
+  - name: Artikel rund um den Peakboard Hub
+    url: /de/peakboard-hub/
+redirect_from:
+  - /de/Die-naechste-Evolutionsstufe-von-Peakboard-Willkommen-beim-Hub-2.3.html
+permalink: /de/peakboard-hub/hub-2-3/
 ---
 Hin und wieder kommt ein Release, bei dem es weniger um die Liste neuer Buttons geht als darum, wohin sich ein Produkt entwickelt. [Peakboard Hub 2.3](https://help.peakboard.com/hub/Peakboard_Hub_on_premise/en-hub_version-history.html) ist so eines. An der Oberfläche bringt es den üblichen Stapel an Verbesserungen: Listen, die ihre Zellen gegen eine andere Liste validieren können, einen überarbeiteten Dateimanager, eine Variablenseite, die sich endlich wie eine richtige Tabelle verhält, Importe im Hintergrund, die die Oberfläche nicht mehr blockieren, und einen Hub, der weiterläuft und sich von selbst erholt, wenn die Datenbank kurz verschwindet. Alles willkommen, nichts davon revolutionär.
 
@@ -32,7 +35,7 @@ Jede pbmx-Datei im Dateispeicher des Hub lässt sich in eine LINK-Instanz verwan
 
 Die Lizenzierung folgt derselben Idee: LINK-Geräte- und Benutzerlizenzen werden direkt im Hub zugewiesen, und die Kopfzeile zeigt, wie viele noch frei sind. Und weil der Hub weiß, aus welcher Datei eine Instanz stammt, bemerkt er, wenn eine neuere Version dieser pbmx hochgeladen wird, und bietet an, das laufende Board zu aktualisieren.
 
-Wir haben LINK letzte Woche in [Blick durchs Schlüsselloch - Peakboard LINK kennenlernen](/de/Blick-durchs-Schluesselloch-Peakboard-LINK-kennenlernen.html) ausführlich auseinandergenommen, vom Ablegen der Anwendung im Hub bis zum Verteilen des Links. Die Lektüre lohnt sich, denn das Bemerkenswerteste ist das, was fehlt: Es gibt keine spezielle Web-Variante einer Peakboard-Anwendung. Dieselbe pbmx läuft auf einer Box, auf BYOD oder im Browser, ohne dass ein einziges Skript oder eine einzige Datenquelle angefasst werden muss.
+Wir haben LINK letzte Woche in [Blick durchs Schlüsselloch - Peakboard LINK kennenlernen](/de/peakboard-hub/peakboard-link/) ausführlich auseinandergenommen, vom Ablegen der Anwendung im Hub bis zum Verteilen des Links. Die Lektüre lohnt sich, denn das Bemerkenswerteste ist das, was fehlt: Es gibt keine spezielle Web-Variante einer Peakboard-Anwendung. Dieselbe pbmx läuft auf einer Box, auf BYOD oder im Browser, ohne dass ein einziges Skript oder eine einzige Datenquelle angefasst werden muss.
 
 ## Auf Wiedersehen, IIS
 

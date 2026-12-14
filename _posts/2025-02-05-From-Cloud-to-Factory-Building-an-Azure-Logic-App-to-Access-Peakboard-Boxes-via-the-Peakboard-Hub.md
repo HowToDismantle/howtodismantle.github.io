@@ -7,10 +7,13 @@ image: /assets/2025-02-05/title.png
 image_header: /assets/2025-02-05/title_landscape.png
 read_more_links:
   - name: Cracking the code - Part I - Getting started with Peakboard Hub API
-    url: /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/getting-started/
 downloads:
   - name: AlarmScreen.pbmx
     url: /assets/2025-01-04/AlarmScreen.pbmx 
+redirect_from:
+  - /From-Cloud-to-Factory-Building-an-Azure-Logic-App-to-Access-Peakboard-Boxes-via-the-Peakboard-Hub.html
+permalink: /peakboard-hub/hub-api/azure-logic-app/
 ---
 With Peakboard Hub Online, it's easy to connect cloud apps and services to applications that run in a worker's workplace in a factory. That's one of the main benefits of connecting Peakboard Boxes to the Hub. In this article, we'll explain how to use an Azure logic app to build a simple workflow that calls functions in a Peakboard app. The possibilities of this technique are endless.
 
@@ -18,7 +21,7 @@ The Azure logic app uses the standard Hub API to communicate with the Hub. And t
 
 ## The Peakboard app and other requirements
 
-For our Peakboard app, we'll use the Alarm app that we built in our article about [calling functions with the Peakboard Hub API](/Cracking-the-code-Part-II-Calling-functions-remotely.html). The app exposes a function called `SubmitAlarm`. This function displays a message on screen for a number of seconds. The message and number of seconds are the parameters of the function
+For our Peakboard app, we'll use the Alarm app that we built in our article about [calling functions with the Peakboard Hub API](/peakboard-hub/hub-api/remote-functions/). The app exposes a function called `SubmitAlarm`. This function displays a message on screen for a number of seconds. The message and number of seconds are the parameters of the function
 
 We want to use the logic app to trigger this function on the Box. The logic of the function is simple:
 

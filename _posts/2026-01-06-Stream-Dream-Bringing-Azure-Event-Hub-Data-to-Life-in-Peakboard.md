@@ -14,6 +14,9 @@ downloads:
     url: /assets/2026-01-06/AzureEventHub.pbmx
   - name: OPCUAToAzureHub.pbfx
     url: /assets/2026-01-06/OPCUAToAzureHub.pbfx
+redirect_from:
+  - /Stream-Dream-Bringing-Azure-Event-Hub-Data-to-Life-in-Peakboard.html
+permalink: /peakboard-hub/hub-flows/azure-event-hub/
 ---
 Azure Event Hubs is a high-throughput, real-time data ingestion service. You can think of it as a large, scalable entry-point for streamed data (e.g. telemetry, logs, sensor data, clickstreams, IoT signals).
 

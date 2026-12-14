@@ -1,19 +1,22 @@
 ---
 title: Cracking the code - Teil III - Listen mit der Peakboard Hub API lesen und schreiben
 date: 2025-03-09 03:00:00 +0200
-en_url: /Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html
+en_url: /peakboard-hub/hub-api/lists/
 tags: api peakboardhub peakboardhubapi
 image: /assets/2025-03-09/title.png
 read_more_links:
   - name: Swagger-Portal der Peakboard Hub API (Englisch)
     url: https://api.peakboard.com/public-api/index.html
   - name: Cracking the code - Teil I - Erste Schritte mit der Peakboard Hub API
-    url: /de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html
+    url: /de/peakboard-hub/hub-api/erste-schritte/
   - name: Cracking the code - Teil II - Funktionen per Peakboard Hub API aus der Ferne aufrufen
-    url: /de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html
+    url: /de/peakboard-hub/hub-api/funktionen-aufrufen/
+redirect_from:
+  - /de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html
+permalink: /de/peakboard-hub/hub-api/listen/
 ---
 
-Willkommen zum dritten Teil unserer Serie über die Peakboard Hub API. Die Grundlagen, etwa wie wir einen API-Key und ein Access Token bekommen, behandeln wir in unserem [Einstiegsartikel](/de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html).
+Willkommen zum dritten Teil unserer Serie über die Peakboard Hub API. Die Grundlagen, etwa wie wir einen API-Key und ein Access Token bekommen, behandeln wir in unserem [Einstiegsartikel](/de/peakboard-hub/hub-api/erste-schritte/).
 
 Ein häufiger Anwendungsfall für den Peakboard Hub ist seine Nutzung als Datenspeicher. Deshalb bietet die Hub API Endpunkte, mit denen sich Daten in einer Hub-Liste lesen und schreiben lassen. Um genau diese Endpunkte geht es in diesem Artikel.
 

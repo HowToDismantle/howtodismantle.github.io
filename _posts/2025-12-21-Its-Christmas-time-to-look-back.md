@@ -11,10 +11,10 @@ Dear readers, wherever you are in the world: 2025 is almost over! So, let's take
 ## Hub Flows enter the scene
 
 If this blog had a mascot for 2025, it would probably be a little Hub Flow diagram scribbled on a napkin. The powerful Hub Flows feature came out earlier this year. And on this blog, we spent an entire series turning background automation from "cool idea" into actual production-ready patterns:
-* We started with the basics of Hub Flows in [Hub Flows I](https://how-to-dismantle-a-peakboard-box.com/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html).
-* Then, we immediately dived into the SAP world in [Hub Flows II](https://how-to-dismantle-a-peakboard-box.com/Hub-Flows-II-Cache-Me-If-You-Can-Data-Distribution-for-SAP-Capacity-Data.html).
-* From there, we showed how one PLC can feed an entire factory, in [Hub Flows III](https://how-to-dismantle-a-peakboard-box.com/Hub-Flows-III-One-PLC-to-Feed-Them-All-Using-Peakboard-Flows-to-Share-and-distribute-Siemens-S7-Values.html).
-* Next, we worked on asynchronous SAP confirmation queues in [Hub Flows IV](https://how-to-dismantle-a-peakboard-box.com/Hub-Flows-IV-Peakboard-Flows-in-Production-Asynchronous-SAP-Confirmation-Processing.html).
+* We started with the basics of Hub Flows in [Hub Flows I](https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-flows/historize-mqtt-messages/).
+* Then, we immediately dived into the SAP world in [Hub Flows II](https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-flows/sap-capacity-data/).
+* From there, we showed how one PLC can feed an entire factory, in [Hub Flows III](https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-flows/siemens-s7-values/).
+* Next, we worked on asynchronous SAP confirmation queues in [Hub Flows IV](https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-flows/sap-confirmation-processing/).
 * And finally, we tackled high-volume telemetry with pre-aggregation and archiving in [Hub Flows V](https://how-to-dismantle-a-peakboard-box.com/Hub-Flows-V-Condense%2C-Archive-Optimize-Use-Hub-Flows-to-Pre-Aggregate-and-Archive-High-Volume-Transaction-Data.html).
 
 With this series, we built a toolbox of robust, reusable, and production-ready Hub Flow patterns for real-world factories.
@@ -22,10 +22,10 @@ With this series, we built a toolbox of robust, reusable, and production-ready H
 ## Peakboard Hub API everywhere
 
 Another big topic that we covered this year is the Peakboard Hub API. We showed what is possible when you treat your Hub like a fully-programmable control plane, and not just an admin dashboard:
-* In [Cracking the code - Part II](https://how-to-dismantle-a-peakboard-box.com/Cracking-the-code-Part-II-Calling-functions-remotely.html), we used the Hub API to send alarms to Peakboard Boxes from outside the local network.
-* Then, we went full Python in [Sssslithering Through APIs](https://how-to-dismantle-a-peakboard-box.com/Sssslithering-Through-APIs-Python-Unleashed-for-Peakboard-Hub.html), where we turned the Hub into a playground for scripts, tables, and ad-hoc SQL over lists.
-* In [Building an Azure Logic App to Access Peakboard Boxes](https://how-to-dismantle-a-peakboard-box.com/From-Cloud-to-Factory-Building-an-Azure-Logic-App-to-Access-Peakboard-Boxes-via-the-Peakboard-Hub.html), we bridged Microsoft's cloud-based workflows with shop-floor Peakboard Boxes.
-* And in [Cracking the code - Part III](https://how-to-dismantle-a-peakboard-box.com/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html), we explained how to treat Hub lists like a lightweight database.
+* In [Cracking the code - Part II](https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-api/remote-functions/), we used the Hub API to send alarms to Peakboard Boxes from outside the local network.
+* Then, we went full Python in [Sssslithering Through APIs](https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-api/python/), where we turned the Hub into a playground for scripts, tables, and ad-hoc SQL over lists.
+* In [Building an Azure Logic App to Access Peakboard Boxes](https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-api/azure-logic-app/), we bridged Microsoft's cloud-based workflows with shop-floor Peakboard Boxes.
+* And in [Cracking the code - Part III](https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-api/lists/), we explained how to treat Hub lists like a lightweight database.
 * Finally, in [Revealing Peakboard Hub List Data in your Power BI Dashboards](https://how-to-dismantle-a-peakboard-box.com/microsoft-365/power-bi/hub-lists/), we piped Hub list data into BI dashboards---turning the Hub API into the central backbone between cloud services, factory apps, and analytics.
 
 ## SAP: from inventory to BTP

@@ -69,15 +69,15 @@ Thematic groupings of related posts:
 - Dataflows: https://how-to-dismantle-a-peakboard-box.com/category/dataflows.html
 - Dev: https://how-to-dismantle-a-peakboard-box.com/category/dev.html
 - Hardware: https://how-to-dismantle-a-peakboard-box.com/hardware/
-- Hub Flows: https://how-to-dismantle-a-peakboard-box.com/category/hubflows.html
+- Hub Flows: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-flows/
 - Image: https://how-to-dismantle-a-peakboard-box.com/category/image.html
 - Lua: https://how-to-dismantle-a-peakboard-box.com/category/lua.html
 - MQTT: https://how-to-dismantle-a-peakboard-box.com/mqtt/
 - MS Graph: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/graph-api/
 - Office 365: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/
 - OPC UA: https://how-to-dismantle-a-peakboard-box.com/opc-ua/
-- Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/category/peakboardhub.html
-- Peakboard Hub API: https://how-to-dismantle-a-peakboard-box.com/category/peakboardhubapi.html
+- Peakboard Hub: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/
+- Peakboard Hub API: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-api/
 - Printing: https://how-to-dismantle-a-peakboard-box.com/hardware/printing/
 - SAP: https://how-to-dismantle-a-peakboard-box.com/sap/
 - SQL Server: https://how-to-dismantle-a-peakboard-box.com/category/sqlserver.html

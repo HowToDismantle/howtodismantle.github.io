@@ -6,12 +6,15 @@ tags: peakboardhub hardware
 image: /assets/2023-09-20/title.png
 read_more_links:
   - name: Learn the basics of Peakboard Hub Online
-    url: /Peakboard-Hub-Online-An-introduction-for-complete-beginners.html
+    url: /peakboard-hub/peakboard-hub-online/
   - name: Learn the basics of reading from an OPC UA server in Peakboard
     url: /OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html
 downloads:
   - name: AirConditionerList.pbmx
     url: /assets/2023-09-20/AirConditionerList.pbmx
+redirect_from:
+  - /Peakboard-Hub-Online-Using-lists-to-store-sensor-data.html
+permalink: /peakboard-hub/hub-lists/sensor-data/
 ---
 
 In this article, we will learn how to use lists in Peakboard Hub Online (PBHO). We will learn how to write data to a list, how to read data from a list, and how to aggregate data from a list. The data we will use is sensor data from an air conditioner.
@@ -25,7 +28,7 @@ Here is an overview of the steps we will take:
 5. **Create a data source that performs data aggregation on our PBHO list, using a SQL query.** We will use a SQL query to get the maximum, minimum, and average temperature from our list.
 6. **Add table controls for all three of our data sources to visualize the result.**
 
-See [this article](/Peakboard-Hub-Online-An-introduction-for-complete-beginners.html) to learn the basics of PBHO.
+See [this article](/peakboard-hub/peakboard-hub-online/) to learn the basics of PBHO.
 
 You can also download [the completed dashboard](/assets/2023-09-20/AirConditionerList.pbmx).
 

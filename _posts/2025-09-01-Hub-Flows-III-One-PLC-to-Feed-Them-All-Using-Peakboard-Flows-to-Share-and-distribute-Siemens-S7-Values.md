@@ -8,14 +8,17 @@ image_header: /assets/2025-09-01/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All articles about Hub Flows
-    url: /category/hubflows
+    url: /peakboard-hub/hub-flows/
 downloads:
   - name: SiemensS7Distribution.pbfx
     url: /assets/2025-09-01/SiemensS7Distribution.pbfx
   - name: SiemensS7Consumer.pbmx
     url: /assets/2025-09-01/SiemensS7Consumer.pbmx
+redirect_from:
+  - /Hub-Flows-III-One-PLC-to-Feed-Them-All-Using-Peakboard-Flows-to-Share-and-distribute-Siemens-S7-Values.html
+permalink: /peakboard-hub/hub-flows/siemens-s7-values/
 ---
-Hub Flows let you run automated tasks the background, without any user interaction. We covered the basics of Hub Flows in [Part I](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html) and [Part II](/Hub-Flows-II-Cache-Me-If-You-Can-Data-Distribution-for-SAP-Capacity-Data.html) of our Hub Flows series. In this article, we'll take a look at another typical use case with Hub Flows.
+Hub Flows let you run automated tasks the background, without any user interaction. We covered the basics of Hub Flows in [Part I](/peakboard-hub/hub-flows/historize-mqtt-messages/) and [Part II](/peakboard-hub/hub-flows/sap-capacity-data/) of our Hub Flows series. In this article, we'll take a look at another typical use case with Hub Flows.
 
 ## The scenario
 
@@ -131,4 +134,4 @@ This video shows what our app looks like when the S7 detects an error:
 
 We showed how you can decouple a PLC from the Peakboard apps that need its data. By using Hub Flows and Hub Variables, you can build a highly scalable architecture---even when direct connectivity to the PLC is very limited, like with the S7.
 
-Unlike our previous example with the [SAP caching](/Hub-Flows-II-Cache-Me-If-You-Can-Data-Distribution-for-SAP-Capacity-Data.html), in this example, the data transfer (of the variables) happens in real-time. This means that the Peakboard apps don't have to query the data on a regular basis.
+Unlike our previous example with the [SAP caching](/peakboard-hub/hub-flows/sap-capacity-data/), in this example, the data transfer (of the variables) happens in real-time. This means that the Peakboard apps don't have to query the data on a regular basis.

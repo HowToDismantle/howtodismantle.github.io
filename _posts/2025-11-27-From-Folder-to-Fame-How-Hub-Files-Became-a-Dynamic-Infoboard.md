@@ -9,6 +9,9 @@ bg_alternative: true
 read_more_links:
   - name: Bulletin board app template
     url: https://templates.peakboard.com/Company_Information_PDF/en
+redirect_from:
+  - /From-Folder-to-Fame-How-Hub-Files-Became-a-Dynamic-Infoboard.html
+permalink: /peakboard-hub/hub-files/bulletin-board/
 ---
 Many people have been using Peakboard Hub as a file management system. And with [Peakboard version 4.1](/Peakboard-4.1-Is-Here-And-Its-a-Game-Changer.html), you can now use Hub files directly in your Peakboard applications, with the new *Hub files data source*. This opens the door to a wide array of exciting possibilities!
 

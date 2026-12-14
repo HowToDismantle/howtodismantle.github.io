@@ -1,20 +1,20 @@
 ---
 title: Von v1 auf v2 - Die Peakboard Hub API bekommt ein Upgrade
 date: 2026-07-20 00:00:00 +0200
-en_url: /From-v1-to-v2-The-Peakboard-Hub-API-Just-Got-an-Upgrade.html
+en_url: /peakboard-hub/hub-api/v2/
 tags: peakboardhubapi peakboardhub
 image: /assets/2026-07-20/title.png
 image_header: /assets/2026-07-20/title.png
 bg_alternative: true
 read_more_links:
   - name: Cracking the code - Teil I - Erste Schritte mit der Peakboard Hub API
-    url: /de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html
+    url: /de/peakboard-hub/hub-api/erste-schritte/
   - name: Cracking the code - Teil II - Funktionen per Peakboard Hub API aus der Ferne aufrufen
-    url: /de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html
+    url: /de/peakboard-hub/hub-api/funktionen-aufrufen/
   - name: Cracking the code - Teil III - Listen mit der Peakboard Hub API lesen und schreiben
-    url: /de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html
-  - name: Artikel rund um die Peakboard Hub API (Englisch)
-    url: /category/peakboardhubapi
+    url: /de/peakboard-hub/hub-api/listen/
+  - name: Artikel rund um die Peakboard Hub API
+    url: /de/peakboard-hub/hub-api/
   - name: Swagger der Peakboard Hub Public API (Englisch)
     url: https://api.peakboard.com/public-api/index.html
 downloads:
@@ -22,8 +22,11 @@ downloads:
     url: /assets/2026-07-20/hub-screenshot.py
   - name: HubFiles.cs
     url: /assets/2026-07-20/HubFiles.cs
+redirect_from:
+  - /de/Von-v1-auf-v2-Die-Peakboard-Hub-API-bekommt-ein-Upgrade.html
+permalink: /de/peakboard-hub/hub-api/v2/
 ---
-Die Peakboard Hub Public API ist die Fernsteuerungsschicht des Hub. Mit ihr können wir Listen lesen und schreiben, Alerts senden, Variablen setzen, Building-Block-Funktionen auf einer Box auslösen und einiges mehr, alles von außen und alles über schlichtes HTTPS. Die Grundlagen haben wir in diesem Blog schon behandelt: wie wir an einen API-Key und ein JWT kommen in [Cracking the code - Teil I](/de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html), wie wir Funktionen aus der Ferne aufrufen in [Teil II](/de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html) und wie wir Hub-Listen lesen und schreiben in [Teil III](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html). Die Anbindung an Power BI und die Anleitung zu Azure Logic Apps sind von dort nur einen Schritt entfernt.
+Die Peakboard Hub Public API ist die Fernsteuerungsschicht des Hub. Mit ihr können wir Listen lesen und schreiben, Alerts senden, Variablen setzen, Building-Block-Funktionen auf einer Box auslösen und einiges mehr, alles von außen und alles über schlichtes HTTPS. Die Grundlagen haben wir in diesem Blog schon behandelt: wie wir an einen API-Key und ein JWT kommen in [Cracking the code - Teil I](/de/peakboard-hub/hub-api/erste-schritte/), wie wir Funktionen aus der Ferne aufrufen in [Teil II](/de/peakboard-hub/hub-api/funktionen-aufrufen/) und wie wir Hub-Listen lesen und schreiben in [Teil III](/de/peakboard-hub/hub-api/listen/). Die Anbindung an Power BI und die Anleitung zu Azure Logic Apps sind von dort nur einen Schritt entfernt.
 
 Seit Juni gibt es ein neues Release der Hub API, und zwei der Neuerungen sind groß genug für eine eigene Anleitung: ein brandneuer Endpunkt, der einen Live-Screenshot einer laufenden Box liefert, und ein kompletter Bereich FileManagement, über den wir Dateien im Hub hochladen, versionieren, herunterladen und löschen können. Die vollständige Swagger-Oberfläche liegt unter [api.peakboard.com/public-api](https://api.peakboard.com/public-api/index.html). Über die Versionsauswahl oben rechts auf der Seite lässt sich zwischen der V1- und der V2-Spezifikation umschalten.
 

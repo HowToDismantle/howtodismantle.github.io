@@ -8,12 +8,15 @@ image_header: /assets/2025-10-18/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All articles about Hub Flows
-    url: /category/hubflows
+    url: /peakboard-hub/hub-flows/
 downloads:
   - name: ArchiveAndAggregate.pbfx
     url: /assets/2025-10-18/ArchiveAndAggregate.pbfx
+redirect_from:
+  - /Hub-Flows-V-Condense,-Archive-Optimize-Use-Hub-Flows-to-Pre-Aggregate-and-Archive-High-Volume-Transaction-Data.html
+permalink: /peakboard-hub/hub-flows/archive-transaction-data/
 ---
-This article is part 5 of our [Hub Flows series](/category/hubflows). Today, we'll discuss how to handle high-volume transaction data. Before continuing, make sure you understand the [basics of the Hub Flows](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html).
+This article is part 5 of our [Hub Flows series](/peakboard-hub/hub-flows/). Today, we'll discuss how to handle high-volume transaction data. Before continuing, make sure you understand the [basics of the Hub Flows](/peakboard-hub/hub-flows/historize-mqtt-messages/).
 
 ## Introduction
 
@@ -37,7 +40,7 @@ So, our second goal is to build a Hub Flow that deletes and archives any data ol
 
 ### Temperature sensor
 
-For our example Hub Flows, we will use [data from a temperature sensor](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html).
+For our example Hub Flows, we will use [data from a temperature sensor](/peakboard-hub/hub-flows/historize-mqtt-messages/).
 
 The raw temperature data is stored in a Hub list called `TemperatureActual`. Every 6 minutes, the sensor adds a new row to the table, with the timestamp in the `TS` column, and the current temperature in the `Temperature` column.
 
@@ -52,7 +55,7 @@ Now, let's build the Hub Flow that aggregates the data. Here's an overview of ho
 
 ### Create the aggregate data Hub list
 
-First, we create the [Peakboard Hub list](/Peakboard-Hub-Online-Using-lists-to-store-sensor-data.html) that will store the aggregated data. We name it `TemperatureDaily`. We add the following columns:
+First, we create the [Peakboard Hub list](/peakboard-hub/hub-lists/sensor-data/) that will store the aggregated data. We name it `TemperatureDaily`. We add the following columns:
 * The date
 * The minimum temperature
 * The maximum temperature

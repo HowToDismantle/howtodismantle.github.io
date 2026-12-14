@@ -1,22 +1,25 @@
 ---
 title: Cracking the code - Teil II - Funktionen per Peakboard Hub API aus der Ferne aufrufen
 date: 2025-01-04 00:00:00 +0200
-en_url: /Cracking-the-code-Part-II-Calling-functions-remotely.html
+en_url: /peakboard-hub/hub-api/remote-functions/
 tags: api peakboardhub peakboardhubapi
 image: /assets/2025-01-04/title.png
 image_header: /assets/2025-01-04/title_landscape.png
 read_more_links:
   - name: Cracking the code - Teil I - Erste Schritte mit der Peakboard Hub API
-    url: /de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html
+    url: /de/peakboard-hub/hub-api/erste-schritte/
   - name: Cracking the code - Teil III - Listen mit der Peakboard Hub API lesen und schreiben
-    url: /de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html
+    url: /de/peakboard-hub/hub-api/listen/
 downloads:
   - name: PeakboardHubAPIFunctions.py
     url: /assets/2025-01-04/PeakboardHubAPIFunctions.py
   - name: AlarmScreen.pbmx
     url: /assets/2025-01-04/AlarmScreen.pbmx 
+redirect_from:
+  - /de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html
+permalink: /de/peakboard-hub/hub-api/funktionen-aufrufen/
 ---
-In unserem [ersten Artikel](/de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html) über die Peakboard Hub API haben wir gezeigt, wie wir einen API-Key bekommen, eine Verbindung zum Hub aufbauen und Informationen über die Boxen abrufen, die mit dem Hub verbunden sind.
+In unserem [ersten Artikel](/de/peakboard-hub/hub-api/erste-schritte/) über die Peakboard Hub API haben wir gezeigt, wie wir einen API-Key bekommen, eine Verbindung zum Hub aufbauen und Informationen über die Boxen abrufen, die mit dem Hub verbunden sind.
 Im heutigen Artikel geht es darum, wie wir freigegebene, öffentliche Funktionen auf einer Box von außen aufrufen.
 
 Angenommen, wir betreiben eine Drittanwendung und müssen Leute in unserer Fabrik über etwas informieren. In diesem Fall können wir die Peakboard Hub API aufrufen und den Hub eine Funktion auf einer Peakboard Box ausführen lassen.

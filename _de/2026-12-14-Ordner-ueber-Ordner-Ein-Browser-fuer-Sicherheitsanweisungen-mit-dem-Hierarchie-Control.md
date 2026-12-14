@@ -1,7 +1,7 @@
 ---
 title: Ordner über Ordner - Ein Browser für Sicherheitsanweisungen mit dem Hierarchie-Control
-date: 2023-03-01 00:00:00 +0200
-en_url: /Folders-All-the-Way-Down-Building-a-Safety-Instruction-Browser-with-the-Hierarchy-Control.html
+date: 2026-12-14 00:00:00 +0000
+en_url: /peakboard-hub/hub-files/hierarchy-control/
 tags: ui peakboardhub dataflows
 image: /assets/2026-12-14/title.jpg
 image_header: /assets/2026-12-14/title.jpg
@@ -20,6 +20,9 @@ downloads:
     url: /assets/2026-12-14/HubSafetyInstructions.pbmx
   - name: SafetyInstructions.zip (the sample PDFs)
     url: /assets/2026-12-14/SafetyInstructions.zip
+redirect_from:
+  - /de/Ordner-ueber-Ordner-Ein-Browser-fuer-Sicherheitsanweisungen-mit-dem-Hierarchie-Control.html
+permalink: /de/peakboard-hub/hub-dateien/hierarchie-control/
 ---
 Jedes Werk hat sie: Sicherheitsanweisungen für die Presse, den Schweißplatz, den Gabelstapler, den Säureschrank. Meist sind es PDFs, und meist liegen sie in einer Ordnerstruktur, die irgendjemand vor Jahren angelegt hat und die mit jeder neuen Maschine weiterwächst. Die Leute in der Fertigung brauchen sie direkt an der Maschine, und die Leute, die sie schreiben, wollen ein neues PDF in einen Ordner legen und damit fertig sein.
 

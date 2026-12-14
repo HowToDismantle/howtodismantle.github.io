@@ -71,7 +71,7 @@ Zur Anzeige der Werte verwenden wir Kacheln, binden sie an die Quelle und sorgen
 
 ## Historische Auswertung
 
-Um die Werte für spätere Auswertungen zu speichern, legen wir eine Liste im [Peakboard Hub](/de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html) an. Wir fügen eine Spalte für den Zeitstempel und zwei Integer-Spalten für Temperatur und Luftfeuchtigkeit hinzu.
+Um die Werte für spätere Auswertungen zu speichern, legen wir eine Liste im [Peakboard Hub](/de/peakboard-hub/peakboard-hub-online/) an. Wir fügen eine Spalte für den Zeitstempel und zwei Integer-Spalten für Temperatur und Luftfeuchtigkeit hinzu.
 
 ![Bild](/assets/2025-04-02/070.png)
 

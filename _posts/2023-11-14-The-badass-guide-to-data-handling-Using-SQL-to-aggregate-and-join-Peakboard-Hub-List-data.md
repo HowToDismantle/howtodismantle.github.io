@@ -10,10 +10,13 @@ read_more_links:
   - name: Min and Max functions
     url: https://www.w3schools.com/sql/sql_min_max.asp
   - name: Learn the basics of Peakboard Hub Online
-    url: /Peakboard-Hub-Online-An-introduction-for-complete-beginners.html
+    url: /peakboard-hub/peakboard-hub-online/
 downloads:
   - name: HUBSQLHacks.pbmx
     url: /assets/2023-11-14/HUBSQLHacks.pbmx
+redirect_from:
+  - /The-badass-guide-to-data-handling-Using-SQL-to-aggregate-and-join-Peakboard-Hub-List-data.html
+permalink: /peakboard-hub/hub-lists/sql/
 ---
 
 In today's article, we will learn how to use SQL statements with functions for aggregation and table join, in order to extract data from Peakboard Hub tables. 

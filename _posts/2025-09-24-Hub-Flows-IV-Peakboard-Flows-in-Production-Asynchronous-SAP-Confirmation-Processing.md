@@ -8,12 +8,15 @@ image_header: /assets/2025-09-24/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All articles about Hub Flows
-    url: /category/hubflows
+    url: /peakboard-hub/hub-flows/
 downloads:
   - name: SAPProdOrderConfQueueing.pbfx
     url: /assets/2025-09-24/SAPProdOrderConfQueueing.pbfx
+redirect_from:
+  - /Hub-Flows-IV-Peakboard-Flows-in-Production-Asynchronous-SAP-Confirmation-Processing.html
+permalink: /peakboard-hub/hub-flows/sap-confirmation-processing/
 ---
-In this part of our [Hub Flows series](/category/hubflows), we'll look at another common design pattern: A message queue that sends messages asynchronously. Before continuing, make sure you understand the [basics of Hub Flows](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html).
+In this part of our [Hub Flows series](/peakboard-hub/hub-flows/), we'll look at another common design pattern: A message queue that sends messages asynchronously. Before continuing, make sure you understand the [basics of Hub Flows](/peakboard-hub/hub-flows/historize-mqtt-messages/).
 
 ## What is a message queue?
 

@@ -73,7 +73,7 @@ The **MQTT data source** in Peakboard connects to a broker with its address, por
 
 Sending works the other way round: a building block or a script publishes a message to a topic on the same connection. Our [ProGlove scanner feedback](/hardware/proglove/scanner-feedback/) article sends a JSON string to a scanner this way.
 
-For small setups, a Peakboard Box can also be the broker itself, using the MQTT Server extension described in [MQTT broker explained](/mqtt/mqtt-broker/). Incoming messages can be stored for later analysis, as shown in [Hub Flows I](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html).
+For small setups, a Peakboard Box can also be the broker itself, using the MQTT Server extension described in [MQTT broker explained](/mqtt/mqtt-broker/). Incoming messages can be stored for later analysis, as shown in [Hub Flows I](/peakboard-hub/hub-flows/historize-mqtt-messages/).
 
 ## Examples from this blog
 

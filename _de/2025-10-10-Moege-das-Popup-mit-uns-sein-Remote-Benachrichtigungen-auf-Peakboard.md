@@ -8,12 +8,12 @@ image_header: /assets/2025-10-10/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Cracking the code - Teil II - Funktionen per Peakboard Hub API aus der Ferne aufrufen
-    url: /de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html
+    url: /de/peakboard-hub/hub-api/funktionen-aufrufen/
 downloads:
   - name: PopupMessage.pbmx
     url: /assets/2025-10-10/PopupMessage.pbmx
 ---
-In einem früheren Artikel haben wir gezeigt, wie wir über die Peakboard Hub API [eine Benachrichtigung an eine Peakboard Box senden](/de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html). Diese Methode ist sehr nützlich, wenn die Peakboard Box (oder BYOD-Instanz) vom Aufrufer nicht direkt erreichbar ist oder ihre IP-Adresse nicht bekannt ist. Sie funktioniert sogar mit entfernten Boxen, solange diese mit dem Peakboard Hub Online verbunden sind.
+In einem früheren Artikel haben wir gezeigt, wie wir über die Peakboard Hub API [eine Benachrichtigung an eine Peakboard Box senden](/de/peakboard-hub/hub-api/funktionen-aufrufen/). Diese Methode ist sehr nützlich, wenn die Peakboard Box (oder BYOD-Instanz) vom Aufrufer nicht direkt erreichbar ist oder ihre IP-Adresse nicht bekannt ist. Sie funktioniert sogar mit entfernten Boxen, solange diese mit dem Peakboard Hub Online verbunden sind.
 
 Was aber, wenn sich alles in einem einzigen Standort befindet und wir die Box direkt erreichen können? Dann brauchen wir die Hub API überhaupt nicht. Wir können die Benachrichtigung einfach direkt an die Box schicken. Wie das geht, zeigen wir im heutigen Artikel.
 

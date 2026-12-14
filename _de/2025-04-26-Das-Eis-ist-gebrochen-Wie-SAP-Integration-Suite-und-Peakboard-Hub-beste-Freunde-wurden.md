@@ -11,7 +11,7 @@ read_more_links:
   - name: Swagger-Portal der Peakboard Hub API (Englisch)
     url: https://api.peakboard.com/public-api/index.html
   - name: Cracking the code - Teil I - Erste Schritte mit der Peakboard Hub API
-    url: /de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html
+    url: /de/peakboard-hub/hub-api/erste-schritte/
 downloads:
   - name: Iflow TransferOrderToPeakboardHub.zip
     url: /assets/2025-04-26/TransferOrderToPeakboardHub.zip
@@ -34,7 +34,7 @@ Zuerst legen wir im Peakboard Hub eine einfache Tabelle an, in der wir unsere Tr
 
 ![Bild](/assets/2025-04-26/010.png)
 
-Als Nächstes besorgen wir uns einen API-Key. Wie das geht, steht in unserem Artikel [Erste Schritte mit der Peakboard Hub API](/de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html). Außerdem brauchen wir einen gültigen SAP-BTP-Account. Und schließlich legen wir ein neues Package und einen neuen Integration Flow an.
+Als Nächstes besorgen wir uns einen API-Key. Wie das geht, steht in unserem Artikel [Erste Schritte mit der Peakboard Hub API](/de/peakboard-hub/hub-api/erste-schritte/). Außerdem brauchen wir einen gültigen SAP-BTP-Account. Und schließlich legen wir ein neues Package und einen neuen Integration Flow an.
 
 ## Den Integration Flow bauen
 

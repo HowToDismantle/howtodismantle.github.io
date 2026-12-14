@@ -10,11 +10,14 @@ read_more_links:
   - name: AI-related articles
     url: /category/ai
   - name: Peakboard Hub API-related articles
-    url: /category/peakboardhubapi
+    url: /peakboard-hub/hub-api/
   - name: Peakboard Hub-related articles
-    url: /category/peakboardhub
+    url: /peakboard-hub/
   - name: The Model Context Protocol specification
     url: https://modelcontextprotocol.io
+redirect_from:
+  - /Open-the-Pod-Bay-Doors-Peakboard-Hub-Learns-to-Speak-MCP.html
+permalink: /peakboard-hub/hub-api/mcp/
 ---
 An AI assistant on its own is a very well read colleague who has never been to the plant. It can explain what a Kanban loop is, but it has no idea whether the box in hall 2 is online, which line stopped this morning, or what is currently in the shared variable list that feeds the shift board. Everything it knows about our world is whatever we paste into the chat window.
 

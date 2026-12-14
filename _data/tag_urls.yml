@@ -64,3 +64,19 @@ calendars:
 dataverse:
   en: /microsoft-365/dataverse/
   de: /de/microsoft-365/dataverse/
+peakboardhub:
+  en: /peakboard-hub/
+  de: /de/peakboard-hub/
+peakboardhubapi:
+  en: /peakboard-hub/hub-api/
+  de: /de/peakboard-hub/hub-api/
+hubflows:
+  en: /peakboard-hub/hub-flows/
+  de: /de/peakboard-hub/hub-flows/
+# peakboard-hub subfolders without a tag of their own
+hub-lists:
+  en: /peakboard-hub/hub-lists/
+  de: /de/peakboard-hub/hub-listen/
+hub-files:
+  en: /peakboard-hub/hub-files/
+  de: /de/peakboard-hub/hub-dateien/

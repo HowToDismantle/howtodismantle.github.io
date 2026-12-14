@@ -6,7 +6,7 @@ learning:
       url: "/learning/hub-flows"
     secondary_links:
       - key: hub_api
-        url: "/category/peakboardhubapi"
+        url: "/peakboard-hub/hub-api/"
       - key: use_cases
         url: "/category/usecase"
       - key: tutorials

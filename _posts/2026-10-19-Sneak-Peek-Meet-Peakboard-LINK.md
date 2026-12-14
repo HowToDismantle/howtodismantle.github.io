@@ -10,9 +10,12 @@ read_more_links:
   - name: Peakboard LINK-related articles
     url: /category/link
   - name: Peakboard Hub-related articles
-    url: /category/peakboardhub
+    url: /peakboard-hub/
   - name: Official Peakboard LINK documentation
     url: https://help.peakboard.com/hub/en-hub_peakboard-link.html
+redirect_from:
+  - /Sneak-Peek-Meet-Peakboard-LINK.html
+permalink: /peakboard-hub/peakboard-link/
 ---
 Until now, every Peakboard application needed a place to run: a physical Peakboard Box mounted next to a screen, or a BYOD instance installed on a Windows machine. With Peakboard LINK, this changes. LINK is a new part of Peakboard Hub that hosts and executes a Peakboard application completely in the web. The application no longer runs on a box; it runs on the Peakboard Hub server, and clients simply connect with any browser to use it. And this is not just a passive view: users can interact with the application just like they would on a touch screen in front of a box.
 

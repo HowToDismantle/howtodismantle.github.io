@@ -1,18 +1,21 @@
 ---
 title: Cracking the code - Teil I - Erste Schritte mit der Peakboard Hub API
 date: 2024-11-17 12:00:00 +0200
-en_url: /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
+en_url: /peakboard-hub/hub-api/getting-started/
 tags: api peakboardhub peakboardhubapi
 image: /assets/2024-11-17/title.png
 image_header: /assets/2024-11-17/title_landscape.png
 read_more_links:
   - name: Cracking the code - Teil II - Funktionen per Peakboard Hub API aus der Ferne aufrufen
-    url: /de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html
+    url: /de/peakboard-hub/hub-api/funktionen-aufrufen/
   - name: Cracking the code - Teil III - Listen mit der Peakboard Hub API lesen und schreiben
-    url: /de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html
+    url: /de/peakboard-hub/hub-api/listen/
 downloads:
   - name: PeakboardHubAPIPart1.cs
     url: /assets/2024-11-17/PeakboardHubAPIPart1.cs
+redirect_from:
+  - /de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html
+permalink: /de/peakboard-hub/hub-api/erste-schritte/
 ---
 
 Seit seinem offiziellen Release im Jahr 2022 wird der Peakboard Hub bei Kunden immer beliebter. Ursprünglich war er nur als Administrationsoberfläche für Umgebungen mit mehr als 20 Boxen gedacht. Inzwischen sind viele weitere Funktionen dazugekommen, und es gibt auch ein SaaS-Angebot für Kunden, die ihren Hub nicht selbst on premises betreiben möchten.
@@ -124,8 +127,8 @@ Hier eine Liste der Endpunkte, die in Version 1 der Peakboard Hub API derzeit ve
 | `/v1/auth/token`    | `GET`         | Den API-Key in ein Access Token umwandeln.         | Siehe diesen Artikel.                                                                                              |
 | -------------       | ------------- | -------------                                      | -------------                                                                                                      |
 | `/v1/box`           | `GET`         | Alle Boxen der Gruppe auflisten.                   | Siehe diesen Artikel.                                                                                              |
-| `/v1/box/functions` | `GET`         | Alle Shared Functions einer Box auflisten.         | [Funktionen aus der Ferne aufrufen](/de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html)                    |
-| `/v1/box/function`  | `POST`        | Eine Shared Function auf einer Box ausführen.      | [Funktionen aus der Ferne aufrufen](/de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html)                    |
+| `/v1/box/functions` | `GET`         | Alle Shared Functions einer Box auflisten.         | [Funktionen aus der Ferne aufrufen](/de/peakboard-hub/hub-api/funktionen-aufrufen/)                    |
+| `/v1/box/function`  | `POST`        | Eine Shared Function auf einer Box ausführen.      | [Funktionen aus der Ferne aufrufen](/de/peakboard-hub/hub-api/funktionen-aufrufen/)                    |
 | -------------       | ------------- | -------------                                      | -------------                                                                                                      |
 | `/v1/box/lists`     | `GET`         | Alle Listen einer Box auflisten.                   |                                                                                                                    |
 | `/v1/box/lists`     | `PUT`         | Daten in einer Liste auf einer Box ändern.         |                                                                                                                    |
@@ -135,9 +138,9 @@ Hier eine Liste der Endpunkte, die in Version 1 der Peakboard Hub API derzeit ve
 | `/v1/box/variables` | `GET`         | Alle Variablen einer Box auflisten.                |                                                                                                                    |
 | `/v1/box/variables` | `PUT`         | Den Wert einer Variable auf einer Box ändern.      |                                                                                                                    |
 | -------------       | ------------- | -------------                                      | -------------                                                                                                      |
-| `/v1/lists`         | `GET`         | Alle Listen im Hub auflisten.                      | [Hub-Listen lesen und schreiben](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html) |
-| `/v1/lists/list`    | `POST`        | Daten einer Hub-Liste über SQL zurückliefern.      | [Hub-Listen lesen und schreiben](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html) |
+| `/v1/lists`         | `GET`         | Alle Listen im Hub auflisten.                      | [Hub-Listen lesen und schreiben](/de/peakboard-hub/hub-api/listen/) |
+| `/v1/lists/list`    | `POST`        | Daten einer Hub-Liste über SQL zurückliefern.      | [Hub-Listen lesen und schreiben](/de/peakboard-hub/hub-api/listen/) |
 | `/v1/lists/list`    | `GET`         | Daten einer Hub-Liste zurückliefern.               |                                                                                                                    |
-| `/v1/lists/items`   | `POST`        | Einer Hub-Liste einen neuen Datensatz hinzufügen.  | [Hub-Listen lesen und schreiben](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html) |
-| `/v1/lists/items`   | `PUT`         | Die Daten eines Datensatzes in einer Hub-Liste ändern. | [Hub-Listen lesen und schreiben](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html) |
-| `/v1/lists/items`   | `DELETE`      | Einen Datensatz aus einer Hub-Liste löschen.       | [Hub-Listen lesen und schreiben](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html) |
+| `/v1/lists/items`   | `POST`        | Einer Hub-Liste einen neuen Datensatz hinzufügen.  | [Hub-Listen lesen und schreiben](/de/peakboard-hub/hub-api/listen/) |
+| `/v1/lists/items`   | `PUT`         | Die Daten eines Datensatzes in einer Hub-Liste ändern. | [Hub-Listen lesen und schreiben](/de/peakboard-hub/hub-api/listen/) |
+| `/v1/lists/items`   | `DELETE`      | Einen Datensatz aus einer Hub-Liste löschen.       | [Hub-Listen lesen und schreiben](/de/peakboard-hub/hub-api/listen/) |

@@ -8,7 +8,7 @@ image_header: /assets/2027-01-04/title.jpg
 bg_alternative: true
 read_more_links:
   - name: Blick durchs Schlüsselloch - Peakboard LINK kennenlernen
-    url: /de/Blick-durchs-Schluesselloch-Peakboard-LINK-kennenlernen.html
+    url: /de/peakboard-hub/peakboard-link/
   - name: Artikel rund um Peakboard LINK
     url: /de/category/link
   - name: Artikel rund um Hardware
@@ -21,7 +21,7 @@ downloads:
   - name: RPIThinClient.zip (Build-Skripte, um das Image selbst zu bauen)
     url: /assets/2027-01-04/RPIThinClient.zip
 ---
-Im [ersten Blick auf Peakboard LINK](/de/Blick-durchs-Schluesselloch-Peakboard-LINK-kennenlernen.html) haben wir gesehen, dass eine LINK-Anwendung auf dem Peakboard-Hub-Server läuft und der Bildschirm vor dem Werker nur noch einen Browser braucht. Damit kommen sehr günstige Anzeigegeräte ins Spiel. Ein Raspberry Pi kostet einen Bruchteil eines normalen Industrie-PCs, er ist klein genug, um ihn hinten an jeden Monitor zu kleben, und er lässt ein aktuelles Chromium problemlos laufen.
+Im [ersten Blick auf Peakboard LINK](/de/peakboard-hub/peakboard-link/) haben wir gesehen, dass eine LINK-Anwendung auf dem Peakboard-Hub-Server läuft und der Bildschirm vor dem Werker nur noch einen Browser braucht. Damit kommen sehr günstige Anzeigegeräte ins Spiel. Ein Raspberry Pi kostet einen Bruchteil eines normalen Industrie-PCs, er ist klein genug, um ihn hinten an jeden Monitor zu kleben, und er lässt ein aktuelles Chromium problemlos laufen.
 
 Ein Raspberry Pi frisch aus der Packung ist aber noch kein Anzeigegerät. Er startet in einen Desktop, fragt beim ersten Start nach einem Benutzernamen, und irgendjemand muss den Browser öffnen, die URL eintippen und F11 drücken. In diesem Artikel bauen wir ein SD-Karten-Image, das all das überspringt: Der Pi startet direkt in einen Vollbild-Browser, der genau eine Peakboard-LINK-Anwendung zeigt. Kein Desktop, keine Anmeldung, keine Adressleiste. Alle Einstellungen, von der LINK-URL bis zum WLAN-Passwort, stehen in einer einzigen Textdatei auf der SD-Karte, die wir an jedem Windows-PC bearbeiten können.
 
@@ -88,7 +88,7 @@ Nach dem Schreiben zeigt Windows ein neues Laufwerk namens **bootfs**. Das ist d
 
 Das Format ist einfach: ein `SCHLÜSSEL=Wert` pro Zeile, und Zeilen, die mit `#` beginnen, sind Kommentare. Für den ersten Start zählen diese Einstellungen:
 
-**URL** ist die Adresse unserer LINK-Anwendung. Wir finden sie im Bereich **Peakboard LINK** des Hubs neben der Instanz, wie im [ersten Blick auf LINK](/de/Blick-durchs-Schluesselloch-Peakboard-LINK-kennenlernen.html) beschrieben. Jeder Pi sollte seine eigene LINK-Instanz bekommen, denn alle Clients einer Instanz teilen sich denselben Bildschirm und Zustand.
+**URL** ist die Adresse unserer LINK-Anwendung. Wir finden sie im Bereich **Peakboard LINK** des Hubs neben der Instanz, wie im [ersten Blick auf LINK](/de/peakboard-hub/peakboard-link/) beschrieben. Jeder Pi sollte seine eigene LINK-Instanz bekommen, denn alle Clients einer Instanz teilen sich denselben Bildschirm und Zustand.
 
 ![Bereich Peakboard LINK im Hub mit der URL der Instanz](/assets/2026-10-19/peakboard-link-instance-url-qr-code.png)
 
@@ -108,7 +108,7 @@ Als Erstes sehen wir auf dem Bildschirm eine kleine Startseite. Sie zeigt die UR
 
 Diese Startseite ist mehr als Kosmetik. Ohne sie würde Chromium seine eigene Fehlerseite zeigen, wenn der Pi schneller startet, als sich das WLAN verbindet, und er bliebe für immer auf dieser Fehlerseite stehen. Das passiert öfter, als man denkt, zum Beispiel nach einem Stromausfall, wenn alle Geräte gleichzeitig starten und der Hub-Server noch nicht bereit ist.
 
-Wenn die LINK-Anwendung zum ersten Mal lädt, zeigt sie den Bildschirm **nicht lizenziert** mit einem Screen Code. Wie im [ersten Blick auf LINK](/de/Blick-durchs-Schluesselloch-Peakboard-LINK-kennenlernen.html) gehen wir in den Bereich Peakboard LINK des Hubs, öffnen die Gerätelizenzen, finden das Gerät anhand seines Screen Codes und schalten seine Lizenz ein. Der Pi wechselt von selbst zur Anwendung.
+Wenn die LINK-Anwendung zum ersten Mal lädt, zeigt sie den Bildschirm **nicht lizenziert** mit einem Screen Code. Wie im [ersten Blick auf LINK](/de/peakboard-hub/peakboard-link/) gehen wir in den Bereich Peakboard LINK des Hubs, öffnen die Gerätelizenzen, finden das Gerät anhand seines Screen Codes und schalten seine Lizenz ein. Der Pi wechselt von selbst zur Anwendung.
 
 ![Dialog der Peakboard-LINK-Geräte mit dem Gerätecode und der eingeschalteten Lizenz-Checkbox](/assets/2026-10-19/peakboard-link-device-license-assignment.png)
 

@@ -1,12 +1,15 @@
 ---
 title: Peakboard Hub Online - Peakboard Boxen in die Cloud bringen
 date: 2023-09-27 12:00:00 +0200
-en_url: /Peakboard-Hub-Online-Bring-your-boxes-into-the-cloud.html
+en_url: /peakboard-hub/peakboard-hub-online-boxes/
 tags: peakboardhub
 image: /assets/2023-09-27/title.png
 read_more_links:
   - name: Peakboard Hub Online - Eine Einführung für absolute Einsteiger
-    url: /de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html
+    url: /de/peakboard-hub/peakboard-hub-online/
+redirect_from:
+  - /de/Peakboard-Hub-Online-Peakboard-Boxen-in-die-Cloud-bringen.html
+permalink: /de/peakboard-hub/peakboard-hub-online-boxen/
 ---
 
 In diesem Artikel sehen wir uns an, wie wir eine Peakboard Box zu Peakboard Hub Online (PBHO) hinzufügen. So können wir die Box in PBHO verwalten und überwachen.
@@ -16,7 +19,7 @@ Hier ein Überblick über die einzelnen Schritte:
 1. **Die Box mit der Cloud verbinden.** Damit kann sich PBHO mit der Box verbinden.
 1. **Die Box zu PBHO hinzufügen.**
 
-Die Grundlagen von PBHO erklärt [dieser Artikel](/de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html).
+Die Grundlagen von PBHO erklärt [dieser Artikel](/de/peakboard-hub/peakboard-hub-online/).
 
 
 ## Die Box mit der Cloud verbinden

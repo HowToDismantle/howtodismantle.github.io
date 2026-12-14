@@ -1,7 +1,7 @@
 ---
 title: Der knallharte Leitfaden zum Datenhandling - Peakboard-Hub-Listen per SQL aggregieren und verknüpfen
 date: 2023-11-14 12:00:00 +0200
-en_url: /The-badass-guide-to-data-handling-Using-SQL-to-aggregate-and-join-Peakboard-Hub-List-data.html
+en_url: /peakboard-hub/hub-lists/sql/
 tags: sqlserver peakboardhub
 image: /assets/2023-11-14/title.png
 read_more_links:
@@ -10,10 +10,13 @@ read_more_links:
   - name: Die Funktionen Min und Max (Englisch)
     url: https://www.w3schools.com/sql/sql_min_max.asp
   - name: Peakboard Hub Online - Eine Einführung für absolute Einsteiger
-    url: /de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html
+    url: /de/peakboard-hub/peakboard-hub-online/
 downloads:
   - name: HUBSQLHacks.pbmx
     url: /assets/2023-11-14/HUBSQLHacks.pbmx
+redirect_from:
+  - /de/Der-knallharte-Leitfaden-zum-Datenhandling-Peakboard-Hub-Listen-per-SQL-aggregieren-und-verknuepfen.html
+permalink: /de/peakboard-hub/hub-listen/sql/
 ---
 
 In diesem Artikel sehen wir uns an, wie wir SQL-Anweisungen mit Aggregatfunktionen und Tabellen-Joins nutzen, um Daten aus Peakboard-Hub-Tabellen abzufragen.

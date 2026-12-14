@@ -7,16 +7,19 @@ image: /assets/2025-01-04/title.png
 image_header: /assets/2025-01-04/title_landscape.png
 read_more_links:
   - name: Cracking the code - Part I - Getting started with Peakboard Hub API
-    url: /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/getting-started/
   - name: Cracking the code - Part III - Reading and writing lists with Peakboard Hub API
-    url: /Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/lists/
 downloads:
   - name: PeakboardHubAPIFunctions.py
     url: /assets/2025-01-04/PeakboardHubAPIFunctions.py
   - name: AlarmScreen.pbmx
     url: /assets/2025-01-04/AlarmScreen.pbmx 
+redirect_from:
+  - /Cracking-the-code-Part-II-Calling-functions-remotely.html
+permalink: /peakboard-hub/hub-api/remote-functions/
 ---
-In our [first article](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html) about the Peakboard Hub API, we discussed how to get an API key, establish a connection to the Hub, and get information about the boxes that are connected to the hub.
+In our [first article](/peakboard-hub/hub-api/getting-started/) about the Peakboard Hub API, we discussed how to get an API key, establish a connection to the Hub, and get information about the boxes that are connected to the hub.
 In today's article, we will discuss how to call shared, public functions on a box from the outside.
 
 Let's assume we're running a third party application, and we need to notify people inside our factory about something. In this case, we can call the Peakboard Hub API to have the Hub run a function on a Peakboard Box.

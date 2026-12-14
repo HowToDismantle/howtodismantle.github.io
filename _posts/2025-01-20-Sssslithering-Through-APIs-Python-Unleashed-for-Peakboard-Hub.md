@@ -7,14 +7,17 @@ image: /assets/2025-01-20/title.png
 image_header: /assets/2025-01-20/title_landscape.png
 read_more_links:
   - name: Cracking the code - Part I - Getting started with Peakboard Hub API
-    url: /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/getting-started/
   - name: Cracking the code - Part II - Calling functions remotely
-    url: /Cracking-the-code-Part-II-Calling-functions-remotely.html
+    url: /peakboard-hub/hub-api/remote-functions/
 downloads:
   - name: PeakboardHubAPIPlayground.py
     url: /assets/2025-01-20/PeakboardHubAPIPlayground.py
+redirect_from:
+  - /Sssslithering-Through-APIs-Python-Unleashed-for-Peakboard-Hub.html
+permalink: /peakboard-hub/hub-api/python/
 ---
-A couple of weeks ago, we gave an [introduction to the Peakboard Hub API](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html). We also have a guide for using the API to [manage lists in Peakboard Hub](/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html). This article is all about using the Peakboard Hub API in Python. Let's get started.
+A couple of weeks ago, we gave an [introduction to the Peakboard Hub API](/peakboard-hub/hub-api/getting-started/). We also have a guide for using the API to [manage lists in Peakboard Hub](/peakboard-hub/hub-api/lists/). This article is all about using the Peakboard Hub API in Python. Let's get started.
 
 ![image](/assets/2025-01-20/005.png)
 
@@ -47,7 +50,7 @@ We use the following imports:
 * `pandas`, for table formatting
 * `sys`, for program termination
 
-The Peakboard Hub API's base URL changes based on the Peakboard Hub instance we're addressing. In our script, we're using the standard Hub Online. See our [introductory article](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html) to learn more about base URLs and authentication.
+The Peakboard Hub API's base URL changes based on the Peakboard Hub instance we're addressing. In our script, we're using the standard Hub Online. See our [introductory article](/peakboard-hub/hub-api/getting-started/) to learn more about base URLs and authentication.
 
 We submit our API key in the header of a request to the `/public-api/v1/auth/token` endpoint. Then, we extract the access token from the response body and build a session instance with it. For all future calls, we won't need to worry about authentication, so long as we use the session instance. 
 

@@ -68,7 +68,7 @@ Im folgenden Screenshot konfigurieren wir die Berechtigungen für den Ordner `Mi
 
 ## Deployment
 
-Eine Anwendung lässt sich direkt aus dem Peakboard Hub auf eine Peakboard Box deployen. Dazu klicken wir mit der rechten Maustaste auf die PBMX-Datei und wählen *Upload to box*. Voraussetzung ist, dass die Ziel-Box [mit dem Peakboard Hub verbunden](/de/Peakboard-Hub-Online-Peakboard-Boxen-in-die-Cloud-bringen.html) ist.
+Eine Anwendung lässt sich direkt aus dem Peakboard Hub auf eine Peakboard Box deployen. Dazu klicken wir mit der rechten Maustaste auf die PBMX-Datei und wählen *Upload to box*. Voraussetzung ist, dass die Ziel-Box [mit dem Peakboard Hub verbunden](/de/peakboard-hub/peakboard-hub-online-boxen/) ist.
 
 ![Kontextmenü einer PBMX-Datei mit dem Eintrag Upload to box](/assets/2025-09-09/060.png)
 

@@ -11,6 +11,9 @@ read_more_links:
     url: https://peakboard.com/en/product/peakboard-hub/
   - name: Peakboard Hub on-premises documentation (some parts may not apply to PBHO)
     url: https://help.peakboard.com/hub/en-hub_connectpbdesigner.html
+redirect_from:
+  - /Peakboard-Hub-Online-An-introduction-for-complete-beginners.html
+permalink: /peakboard-hub/peakboard-hub-online/
 ---
 
 Peakboard recently launched [Peakboard Hub Online](https://hub.peakboard.com), a SaaS version of Peakboard Hub. Peakboard Hub used to be only available as an on-premises product. But with the launch of Peakboard Hub Online, you can now choose which version you want to use.
@@ -58,7 +61,7 @@ With a connected Peakboard Box, you can do things like change its network settin
 
 ![image](/assets/2023-09-05/024.png)
 
-Check out [this article](/Peakboard-Hub-Online-Bring-your-boxes-into-the-cloud.html) to learn how to add a Box to Peakboard Hub Online.
+Check out [this article](/peakboard-hub/peakboard-hub-online-boxes/) to learn how to add a Box to Peakboard Hub Online.
 
 
 ## Connections
@@ -86,7 +89,7 @@ Here's what a list looks like in Peakboard Hub Online:
 
 ![image](/assets/2023-09-05/025.png)
 
-Check out [this article](Peakboard-Hub-Online-Using-lists-to-store-sensor-data.html) for a more in-depth look at lists in Peakboard Hub Online.
+Check out [this article](/peakboard-hub/hub-lists/sensor-data/) for a more in-depth look at lists in Peakboard Hub Online.
 
 
 ## Alerts

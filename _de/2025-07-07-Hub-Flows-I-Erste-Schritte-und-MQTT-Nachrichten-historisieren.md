@@ -1,19 +1,22 @@
 ---
 title: Hub Flows I - Erste Schritte und MQTT-Nachrichten historisieren
 date: 2025-07-07 00:00:00 +0000
-en_url: /Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html
+en_url: /peakboard-hub/hub-flows/historize-mqtt-messages/
 tags: hubflows
 image: /assets/2025-07-07/title.png
 image_header: /assets/2025-07-07/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Hub Flows (Englisch)
-    url: /category/hubflows
+  - name: Artikel rund um Hub Flows
+    url: /de/peakboard-hub/hub-flows/
   - name: Hub Flows auf YouTube (Englisch)
     url: https://youtu.be/sFPEHCre3QE
 downloads:
   - name: TemperatureFlow.pbfx
     url: /assets/2025-07-07/TemperatureFlow.pbfx
+redirect_from:
+  - /de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html
+permalink: /de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/
 ---
 Peakboard hat sich schon immer auf UI-zentrierte, lokale Anwendungen konzentriert - anders als Systeme wie Tulip oder Mendix. Bei Peakboard läuft die gesamte Verarbeitung auf einem lokalen Gerät (einer Box oder einer BYOD-Instanz), es braucht also weder einen zentralen Server noch eine Cloud, um die Anwendungen zu hosten. Das ist ein großer Vorteil gegenüber den Alternativen und einer der Hauptgründe, warum sich so viele Unternehmen und Entwickler für Peakboard entscheiden.
 
@@ -23,11 +26,11 @@ Dieser Artikel ist der erste einer Serie, die zeigt, wie Hub Flows eingesetzt we
 
 Ein Überblick über die Themen dieser Serie:
 
-1. [Erste Schritte und MQTT-Nachrichten historisieren](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html)
-2. [Nur Gecachtes ist Wahres - Datenverteilung für SAP-Kapazitätsdaten](/de/Hub-Flows-II-Nur-Gecachtes-ist-Wahres-Datenverteilung-fuer-SAP-Kapazitaetsdaten.html)
-3. [Eine SPS, sie alle zu versorgen - Siemens-S7-Werte mit Peakboard Flows teilen und verteilen](/de/Hub-Flows-III-Eine-SPS-sie-alle-zu-versorgen-Siemens-S7-Werte-mit-Peakboard-Flows-teilen-und-verteilen.html)
-4. [Peakboard Flows in der Produktion - Asynchrone Verarbeitung von SAP-Rückmeldungen](/de/Hub-Flows-IV-Peakboard-Flows-in-der-Produktion-Asynchrone-Verarbeitung-von-SAP-Rueckmeldungen.html)
-5. [Verdichten, Archivieren, Optimieren - Voraggregation und Archivierung großer Transaktionsdatenmengen mit Hub Flows](/de/Hub-Flows-V-Verdichten-Archivieren-Optimieren-Voraggregation-und-Archivierung-grosser-Transaktionsdatenmengen-mit-Hub-Flows.html)
+1. [Erste Schritte und MQTT-Nachrichten historisieren](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/)
+2. [Nur Gecachtes ist Wahres - Datenverteilung für SAP-Kapazitätsdaten](/de/peakboard-hub/hub-flows/sap-kapazitaetsdaten/)
+3. [Eine SPS, sie alle zu versorgen - Siemens-S7-Werte mit Peakboard Flows teilen und verteilen](/de/peakboard-hub/hub-flows/siemens-s7-werte/)
+4. [Peakboard Flows in der Produktion - Asynchrone Verarbeitung von SAP-Rückmeldungen](/de/peakboard-hub/hub-flows/sap-rueckmeldungen/)
+5. [Verdichten, Archivieren, Optimieren - Voraggregation und Archivierung großer Transaktionsdatenmengen mit Hub Flows](/de/peakboard-hub/hub-flows/transaktionsdaten-archivieren/)
 
 ## Die Idee hinter Hub Flows
 

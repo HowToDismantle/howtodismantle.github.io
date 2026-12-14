@@ -8,12 +8,15 @@ image_header: /assets/2025-07-07/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All articles about Hub Flows
-    url: /category/hubflows
+    url: /peakboard-hub/hub-flows/
   - name: Hub Flows on Youtube
     url: https://youtu.be/sFPEHCre3QE
 downloads:
   - name: TemperatureFlow.pbfx
     url: /assets/2025-07-07/TemperatureFlow.pbfx
+redirect_from:
+  - /Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html
+permalink: /peakboard-hub/hub-flows/historize-mqtt-messages/
 ---
 Peakboard has always focused on UI-centric, local applications---unlike other systems like Tulip or Mendix. With Peakboard, all the processing happens on a local device (a Box or a BYOD instance), so you don't need to have a central server or a cloud to host your applications. This is a big advantage over the alternative solutions, and it's one of the main reasons why so many companies and developers choose Peakboard.
 
@@ -23,11 +26,11 @@ This article is the first in a series of articles that explain how to use Hub Fl
 
 Here's an overview of the topics we'll cover in this series:
 
-1. [Getting started and learning how to historize MQTT messages](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html)
-2. [Cache Me If You Can - Data Distribution and caching for SAP Capacity Data](/Hub-Flows-II-Cache-Me-If-You-Can-Data-Distribution-for-SAP-Capacity-Data.html)
-3. [One PLC to Feed Them All: Using Peakboard Flows to Share and Distribute Siemens S7 Values](/Hub-Flows-III-One-PLC-to-Feed-Them-All-Using-Peakboard-Flows-to-Share-and-distribute-Siemens-S7-Values.html)
-4. [Peakboard Flows in Production: Asynchronous SAP Confirmation Processing](/Hub-Flows-IV-Peakboard-Flows-in-Production-Asynchronous-SAP-Confirmation-Processing.html)
-5. [Condense, Archive, Optimize: Use Hub Flows to Pre-Aggregate and Archive High-Volume Transaction Data](/Hub-Flows-V-Condense,-Archive-Optimize-Use-Hub-Flows-to-Pre-Aggregate-and-Archive-High-Volume-Transaction-Data.html)
+1. [Getting started and learning how to historize MQTT messages](/peakboard-hub/hub-flows/historize-mqtt-messages/)
+2. [Cache Me If You Can - Data Distribution and caching for SAP Capacity Data](/peakboard-hub/hub-flows/sap-capacity-data/)
+3. [One PLC to Feed Them All: Using Peakboard Flows to Share and Distribute Siemens S7 Values](/peakboard-hub/hub-flows/siemens-s7-values/)
+4. [Peakboard Flows in Production: Asynchronous SAP Confirmation Processing](/peakboard-hub/hub-flows/sap-confirmation-processing/)
+5. [Condense, Archive, Optimize: Use Hub Flows to Pre-Aggregate and Archive High-Volume Transaction Data](/peakboard-hub/hub-flows/archive-transaction-data/)
 
 ## Understand the idea of Hub Flows
 

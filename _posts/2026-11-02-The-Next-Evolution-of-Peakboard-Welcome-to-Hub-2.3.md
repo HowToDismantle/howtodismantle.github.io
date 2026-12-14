@@ -12,11 +12,14 @@ read_more_links:
   - name: Migrating the Hub from IIS to a Windows Service
     url: https://help.peakboard.com/hub/Peakboard_Hub_on_premise/en-hub_migration-iis-to-windows-service.html
   - name: Sneak Peek - Meet Peakboard LINK
-    url: /Sneak-Peek-Meet-Peakboard-LINK.html
+    url: /peakboard-hub/peakboard-link/
   - name: From v1 to v2 - The Peakboard Hub API Just Got an Upgrade
-    url: /From-v1-to-v2-The-Peakboard-Hub-API-Just-Got-an-Upgrade.html
+    url: /peakboard-hub/hub-api/v2/
   - name: Peakboard Hub articles
-    url: /category/peakboardhub
+    url: /peakboard-hub/
+redirect_from:
+  - /The-Next-Evolution-of-Peakboard-Welcome-to-Hub-2.3.html
+permalink: /peakboard-hub/hub-2-3/
 ---
 Every now and then a release comes along that is less about the list of new buttons and more about where a product is heading. [Peakboard Hub 2.3](https://help.peakboard.com/hub/Peakboard_Hub_on_premise/en-hub_version-history.html) is one of those. On the surface it brings the usual pile of improvements: lists that can validate their cells against another list, a reworked file manager, a variables page that finally behaves like a proper table, background imports that no longer block the UI, and a Hub that keeps running and recovers by itself when the database disappears for a moment. All welcome, none of it revolutionary.
 
@@ -32,7 +35,7 @@ Every pbmx file in the Hub file storage can be turned into a LINK instance, and 
 
 Licensing follows the same idea: LINK device and user licenses are assigned directly in the Hub, and the header tells us how many are still free. And because the Hub knows which file an instance came from, it notices when a newer version of that pbmx is uploaded and offers to update the running board.
 
-We took LINK apart in detail last week in [Sneak Peek - Meet Peakboard LINK](/Sneak-Peek-Meet-Peakboard-LINK.html), from putting the application into the Hub to handing out the link. Worth a read, because the most remarkable part is what is missing: there is no special web flavour of a Peakboard application. The same pbmx runs on a box, on BYOD, or in a browser, without touching a single script or data source.
+We took LINK apart in detail last week in [Sneak Peek - Meet Peakboard LINK](/peakboard-hub/peakboard-link/), from putting the application into the Hub to handing out the link. Worth a read, because the most remarkable part is what is missing: there is no special web flavour of a Peakboard application. The same pbmx runs on a box, on BYOD, or in a browser, without touching a single script or data source.
 
 ## Goodbye IIS
 

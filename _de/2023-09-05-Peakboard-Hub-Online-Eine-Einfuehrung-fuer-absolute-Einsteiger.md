@@ -1,7 +1,7 @@
 ---
 title: Peakboard Hub Online - Eine Einführung für absolute Einsteiger
 date: 2023-09-05 02:00:00 +0200
-en_url: /Peakboard-Hub-Online-An-introduction-for-complete-beginners.html
+en_url: /peakboard-hub/peakboard-hub-online/
 tags: peakboardhub
 image: /assets/2023-09-05/title.png
 read_more_links:
@@ -11,6 +11,9 @@ read_more_links:
     url: https://peakboard.com/en/product/peakboard-hub/
   - name: Dokumentation zu Peakboard Hub On-Premises (manche Teile gelten nicht für PBHO) (Englisch)
     url: https://help.peakboard.com/hub/en-hub_connectpbdesigner.html
+redirect_from:
+  - /de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html
+permalink: /de/peakboard-hub/peakboard-hub-online/
 ---
 
 Peakboard hat vor Kurzem [Peakboard Hub Online](https://hub.peakboard.com) veröffentlicht, eine SaaS-Version von Peakboard Hub. Bisher gab es Peakboard Hub nur als On-Premises-Produkt. Mit Peakboard Hub Online lässt sich jetzt frei wählen, welche Version zum Einsatz kommt.
@@ -58,7 +61,7 @@ Bei einer verbundenen Peakboard Box können wir zum Beispiel die Netzwerkeinstel
 
 ![Verbundene Peakboard Box in Peakboard Hub Online](/assets/2023-09-05/024.png)
 
-Wie sich eine Box zu Peakboard Hub Online hinzufügen lässt, zeigt [dieser Artikel](/de/Peakboard-Hub-Online-Peakboard-Boxen-in-die-Cloud-bringen.html).
+Wie sich eine Box zu Peakboard Hub Online hinzufügen lässt, zeigt [dieser Artikel](/de/peakboard-hub/peakboard-hub-online-boxen/).
 
 
 ## Connections
@@ -86,7 +89,7 @@ So sieht eine Liste in Peakboard Hub Online aus:
 
 ![Liste in Peakboard Hub Online](/assets/2023-09-05/025.png)
 
-Einen ausführlicheren Blick auf Listen in Peakboard Hub Online wirft [dieser Artikel](/de/Peakboard-Hub-Online-Sensordaten-in-Listen-speichern.html).
+Einen ausführlicheren Blick auf Listen in Peakboard Hub Online wirft [dieser Artikel](/de/peakboard-hub/hub-listen/sensordaten/).
 
 
 ## Alerts

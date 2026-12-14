@@ -8,13 +8,13 @@ image_header: /assets/2026-07-20/title.png
 bg_alternative: true
 read_more_links:
   - name: Cracking the code - Part I - Getting started with Peakboard Hub API
-    url: /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/getting-started/
   - name: Cracking the code - Part II - Calling functions remotely by using Peakboard Hub API
-    url: /Cracking-the-code-Part-II-Calling-functions-remotely.html
+    url: /peakboard-hub/hub-api/remote-functions/
   - name: Cracking the code - Part III - Reading and writing lists with Peakboard Hub API
-    url: /Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/lists/
   - name: More articles around Peakboard Hub API topics
-    url: /category/peakboardhubapi
+    url: /peakboard-hub/hub-api/
   - name: Peakboard Hub Public API Swagger
     url: https://api.peakboard.com/public-api/index.html
 downloads:
@@ -22,8 +22,11 @@ downloads:
     url: /assets/2026-07-20/hub-screenshot.py
   - name: HubFiles.cs
     url: /assets/2026-07-20/HubFiles.cs
+redirect_from:
+  - /From-v1-to-v2-The-Peakboard-Hub-API-Just-Got-an-Upgrade.html
+permalink: /peakboard-hub/hub-api/v2/
 ---
-The Peakboard Hub Public API is the remote-control layer of the Hub. It lets us read and write lists, send alerts, push variables, trigger Building Block functions on a Box, and more, all from the outside, all over plain HTTPS. We have already covered the basics in this blog: how to get an API key and a JWT in [Cracking the code - Part I](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html), how to invoke remote functions in [Part II](/Cracking-the-code-Part-II-Calling-functions-remotely.html), and how to read and write Hub lists in [Part III](/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html). Power BI integration and the Azure Logic Apps walkthrough live one step away from those.
+The Peakboard Hub Public API is the remote-control layer of the Hub. It lets us read and write lists, send alerts, push variables, trigger Building Block functions on a Box, and more, all from the outside, all over plain HTTPS. We have already covered the basics in this blog: how to get an API key and a JWT in [Cracking the code - Part I](/peakboard-hub/hub-api/getting-started/), how to invoke remote functions in [Part II](/peakboard-hub/hub-api/remote-functions/), and how to read and write Hub lists in [Part III](/peakboard-hub/hub-api/lists/). Power BI integration and the Azure Logic Apps walkthrough live one step away from those.
 
 Since June there is a fresh release of the Hub API, and two of the additions are big enough to warrant their own walkthroughs: a brand new endpoint that returns a live screenshot of a running Box, and a complete FileManagement area that lets us upload, version, download and delete files on the Hub. The full Swagger UI lives at [api.peakboard.com/public-api](https://api.peakboard.com/public-api/index.html). The version selector in the top right of the page lets us switch between the V1 and V2 spec documents.
 

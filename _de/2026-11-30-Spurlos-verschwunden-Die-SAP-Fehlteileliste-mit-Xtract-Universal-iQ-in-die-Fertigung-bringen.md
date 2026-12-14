@@ -13,7 +13,7 @@ read_more_links:
   - name: Das SAP-System fit für die Ausführung von Reports machen
     url: /de/sap/reports-ausfuehren/
   - name: Die Schleusentore öffnen sich - Peakboard Hub lernt, MCP zu sprechen
-    url: /de/Die-Schleusentore-oeffnen-sich-Peakboard-Hub-lernt-MCP-zu-sprechen.html
+    url: /de/peakboard-hub/hub-api/mcp/
 downloads:
   - name: SAPMissingParts.pbmx
     url: /assets/2026-11-30/SAPMissingParts.pbmx
@@ -69,7 +69,7 @@ Nach dem Speichern kann jeder HTTP-Client den Service aufrufen. Unser XIQ-Server
 GET http://comicbookguy:8080/api/v1/services/MissingParts/run
 ```
 
-Übrigens veröffentlicht die Checkbox **Enable MCP Access** in den Service-Details denselben Service auch als Tool für KI-Agenten. Mehr zu MCP in der Peakboard-Welt steht in unserem [MCP-Artikel](/de/Die-Schleusentore-oeffnen-sich-Peakboard-Hub-lernt-MCP-zu-sprechen.html).
+Übrigens veröffentlicht die Checkbox **Enable MCP Access** in den Service-Details denselben Service auch als Tool für KI-Agenten. Mehr zu MCP in der Peakboard-Welt steht in unserem [MCP-Artikel](/de/peakboard-hub/hub-api/mcp/).
 
 ## Das Peakboard-Board bauen
 

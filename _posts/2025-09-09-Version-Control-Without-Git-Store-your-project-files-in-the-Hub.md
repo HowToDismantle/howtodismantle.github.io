@@ -68,7 +68,7 @@ In the following screenshot, we configure the permissions for the `Misc Projects
 
 ## Deployment
 
-You can deploy an application directly from Peakboard Hub to a Peakboard Box. Right click on the PBMX file and select *Upload to box*. Note that the target Box must be [connected to Peakboard Hub](/Peakboard-Hub-Online-Bring-your-boxes-into-the-cloud.html).
+You can deploy an application directly from Peakboard Hub to a Peakboard Box. Right click on the PBMX file and select *Upload to box*. Note that the target Box must be [connected to Peakboard Hub](/peakboard-hub/peakboard-hub-online-boxes/).
 
 ![image](/assets/2025-09-09/060.png)
 

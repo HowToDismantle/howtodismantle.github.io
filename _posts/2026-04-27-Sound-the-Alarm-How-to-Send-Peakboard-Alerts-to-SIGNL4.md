@@ -95,7 +95,7 @@ And here's the result: the image shows up in the mobile app notification along w
 ## One more next level: Acknowledgment and Feedback
 
 For this final level, we need to discuss the way back — how information flows from SIGNL4 back to Peakboard. SIGNL4 supports multiple ways of handling, acknowledging, or escalating a message. All these options can be found in the SIGNL4 documentation along with plenty of samples. What we want to focus on here is a way to send the acknowledgment back to the Peakboard box and/or the end user who created the initial alert.
-The best approach for building this is to let the Peakboard Hub expose a publish function and then have SIGNL4 call this endpoint as a webhook. This principle was already explained in detail in an article where we built an Azure Logic App that called a function on a box: [Cloud to Factory - Building an Azure Logic App to Access Peakboard Boxes with Peakboard Hub](/From-Cloud-to-Factory-Building-an-Azure-Logic-App-to-Access-Peakboard-Boxes-via-the-Peakboard-Hub.html).
+The best approach for building this is to let the Peakboard Hub expose a publish function and then have SIGNL4 call this endpoint as a webhook. This principle was already explained in detail in an article where we built an Azure Logic App that called a function on a box: [Cloud to Factory - Building an Azure Logic App to Access Peakboard Boxes with Peakboard Hub](/peakboard-hub/hub-api/azure-logic-app/).
 
 The same pattern can be applied from SIGNL4 by using its "remote actions" feature. We simply call the exposed endpoint and can even parameterize the call to pass along additional context, such as who acknowledged the alert and when.
 

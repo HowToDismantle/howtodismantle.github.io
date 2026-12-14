@@ -1,21 +1,24 @@
 ---
 title: Hub Flows III - Eine SPS, sie alle zu versorgen - Siemens-S7-Werte mit Peakboard Flows teilen und verteilen
 date: 2025-09-01 00:00:00 +0000
-en_url: /Hub-Flows-III-One-PLC-to-Feed-Them-All-Using-Peakboard-Flows-to-Share-and-distribute-Siemens-S7-Values.html
+en_url: /peakboard-hub/hub-flows/siemens-s7-values/
 tags: hubflows
 image: /assets/2025-09-01/title.png
 image_header: /assets/2025-09-01/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Hub Flows (Englisch)
-    url: /category/hubflows
+  - name: Artikel rund um Hub Flows
+    url: /de/peakboard-hub/hub-flows/
 downloads:
   - name: SiemensS7Distribution.pbfx
     url: /assets/2025-09-01/SiemensS7Distribution.pbfx
   - name: SiemensS7Consumer.pbmx
     url: /assets/2025-09-01/SiemensS7Consumer.pbmx
+redirect_from:
+  - /de/Hub-Flows-III-Eine-SPS-sie-alle-zu-versorgen-Siemens-S7-Werte-mit-Peakboard-Flows-teilen-und-verteilen.html
+permalink: /de/peakboard-hub/hub-flows/siemens-s7-werte/
 ---
-Mit Hub Flows lassen sich automatisierte Aufgaben im Hintergrund ausführen, ganz ohne Benutzerinteraktion. Die Grundlagen der Hub Flows haben wir in [Teil I](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html) und [Teil II](/de/Hub-Flows-II-Nur-Gecachtes-ist-Wahres-Datenverteilung-fuer-SAP-Kapazitaetsdaten.html) unserer Hub-Flows-Serie behandelt. In diesem Artikel sehen wir uns einen weiteren typischen Anwendungsfall für Hub Flows an.
+Mit Hub Flows lassen sich automatisierte Aufgaben im Hintergrund ausführen, ganz ohne Benutzerinteraktion. Die Grundlagen der Hub Flows haben wir in [Teil I](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) und [Teil II](/de/peakboard-hub/hub-flows/sap-kapazitaetsdaten/) unserer Hub-Flows-Serie behandelt. In diesem Artikel sehen wir uns einen weiteren typischen Anwendungsfall für Hub Flows an.
 
 ## Das Szenario
 
@@ -131,4 +134,4 @@ Das Video zeigt, wie unsere App aussieht, wenn die S7 einen Fehler erkennt:
 
 Wir haben gezeigt, wie sich eine SPS von den Peakboard-Apps entkoppeln lässt, die ihre Daten brauchen. Mit Hub Flows und Hub-Variablen entsteht eine hoch skalierbare Architektur - selbst dann, wenn die direkte Anbindung an die SPS stark eingeschränkt ist, wie bei der S7.
 
-Anders als in unserem vorherigen Beispiel mit dem [SAP-Caching](/de/Hub-Flows-II-Nur-Gecachtes-ist-Wahres-Datenverteilung-fuer-SAP-Kapazitaetsdaten.html) findet die Datenübertragung (der Variablen) hier in Echtzeit statt. Die Peakboard-Apps müssen die Daten also nicht regelmäßig abfragen.
+Anders als in unserem vorherigen Beispiel mit dem [SAP-Caching](/de/peakboard-hub/hub-flows/sap-kapazitaetsdaten/) findet die Datenübertragung (der Variablen) hier in Echtzeit statt. Die Peakboard-Apps müssen die Daten also nicht regelmäßig abfragen.

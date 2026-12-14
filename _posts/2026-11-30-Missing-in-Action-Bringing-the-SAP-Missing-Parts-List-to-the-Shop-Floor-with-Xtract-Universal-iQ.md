@@ -13,7 +13,7 @@ read_more_links:
   - name: How to make the SAP system fit for report execution
     url: /sap/report-execution/
   - name: Open the Pod Bay Doors - Peakboard Hub Learns to Speak MCP
-    url: /Open-the-Pod-Bay-Doors-Peakboard-Hub-Learns-to-Speak-MCP.html
+    url: /peakboard-hub/hub-api/mcp/
 downloads:
   - name: SAPMissingParts.pbmx
     url: /assets/2026-11-30/SAPMissingParts.pbmx
@@ -69,7 +69,7 @@ After saving, the service can be called by any HTTP client. Our XIQ server runs 
 GET http://comicbookguy:8080/api/v1/services/MissingParts/run
 ```
 
-By the way, the **Enable MCP Access** checkbox in the service details publishes the same service as a tool for AI agents. More about MCP in the Peakboard world can be found in our [MCP article](/Open-the-Pod-Bay-Doors-Peakboard-Hub-Learns-to-Speak-MCP.html).
+By the way, the **Enable MCP Access** checkbox in the service details publishes the same service as a tool for AI agents. More about MCP in the Peakboard world can be found in our [MCP article](/peakboard-hub/hub-api/mcp/).
 
 ## Building the Peakboard board
 

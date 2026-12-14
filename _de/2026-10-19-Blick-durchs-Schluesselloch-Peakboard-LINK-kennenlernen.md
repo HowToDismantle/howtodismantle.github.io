@@ -1,7 +1,7 @@
 ---
 title: Blick durchs Schlüsselloch - Peakboard LINK kennenlernen
 date: 2026-10-19 00:00:00 +0200
-en_url: /Sneak-Peek-Meet-Peakboard-LINK.html
+en_url: /peakboard-hub/peakboard-link/
 tags: link peakboardhub
 image: /assets/2026-10-19/title.png
 image_header: /assets/2026-10-19/title.png
@@ -9,10 +9,13 @@ bg_alternative: true
 read_more_links:
   - name: Artikel rund um Peakboard LINK (Englisch)
     url: /category/link
-  - name: Artikel rund um Peakboard Hub (Englisch)
-    url: /category/peakboardhub
+  - name: Artikel rund um Peakboard Hub
+    url: /de/peakboard-hub/
   - name: Offizielle Dokumentation zu Peakboard LINK (Englisch)
     url: https://help.peakboard.com/hub/en-hub_peakboard-link.html
+redirect_from:
+  - /de/Blick-durchs-Schluesselloch-Peakboard-LINK-kennenlernen.html
+permalink: /de/peakboard-hub/peakboard-link/
 ---
 Bisher brauchte jede Peakboard-Anwendung einen Ort, an dem sie läuft: eine physische Peakboard Box, die neben einem Bildschirm montiert ist, oder eine BYOD-Instanz, die auf einem Windows-Rechner installiert ist. Mit Peakboard LINK ändert sich das. LINK ist ein neuer Bestandteil von Peakboard Hub, der eine Peakboard-Anwendung komplett im Web hostet und ausführt. Die Anwendung läuft nicht mehr auf einer Box, sondern auf dem Peakboard-Hub-Server, und die Clients verbinden sich einfach mit einem beliebigen Browser, um sie zu nutzen. Und das ist keine reine Ansicht: Die Benutzer können mit der Anwendung genauso interagieren, wie sie es an einem Touchscreen vor einer Box tun würden.
 

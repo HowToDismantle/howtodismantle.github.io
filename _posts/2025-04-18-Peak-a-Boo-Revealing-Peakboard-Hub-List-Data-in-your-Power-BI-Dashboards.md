@@ -14,7 +14,7 @@ read_more_links:
   - name: YouTube - Getting Started With M Language in Power Query | Basic to Advanced
     url: https://www.youtube.com/watch?v=N8qYRSqRz84&ab_channel=DhruvinShah
   - name: Cracking the code - Part II - Calling functions remotely
-    url: /Cracking-the-code-Part-II-Calling-functions-remotely.html
+    url: /peakboard-hub/hub-api/remote-functions/
 downloads:
   - name: StockInfoPowerBI.pbix
     url: /assets/2025-04-18/StockInfoPowerBI.pbix
@@ -22,7 +22,7 @@ redirect_from:
   - /Peak-a-Boo-Revealing-Peakboard-Hub-List-Data-in-your-Power-BI-Dashboards.html
 permalink: /microsoft-365/power-bi/hub-lists/
 ---
-Power BI reads data from Peakboard Hub lists through the Peakboard Hub API: a Power Query script turns the API key into an access token, requests the list data as JSON and converts it into a table. In this article, we build this query step by step and use the result in a Power BI report. The API basics are in our [Peakboard Hub API getting started article](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html).
+Power BI reads data from Peakboard Hub lists through the Peakboard Hub API: a Power Query script turns the API key into an access token, requests the list data as JSON and converts it into a table. In this article, we build this query step by step and use the result in a Power BI report. The API basics are in our [Peakboard Hub API getting started article](/peakboard-hub/hub-api/getting-started/).
 
 Peakboard Hub is not only for Box-related administration tasks. It's often used to store data. Whenever data is stored, data analysis is around the corner. That's our topic for today. We will discuss how to use Power BI to consume data that's stored inside Peakboard Hub.
 
@@ -32,7 +32,7 @@ Before reading this article, you need to understand the basics of the Peakboard 
 * How to receive an access token.
 * How to make the actual API call.
 
-These basics are explained in our [Peakboard Hub getting started article](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html). 
+These basics are explained in our [Peakboard Hub getting started article](/peakboard-hub/hub-api/getting-started/). 
 
 The example list we'll use in today's article is called StockInfo, as shown in the following screenshot. It contains three useful columns: `MaterialNo`, `Quantity`, and `Locked`.
 

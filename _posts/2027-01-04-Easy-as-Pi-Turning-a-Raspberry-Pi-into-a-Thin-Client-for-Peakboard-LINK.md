@@ -8,7 +8,7 @@ image_header: /assets/2027-01-04/title.jpg
 bg_alternative: true
 read_more_links:
   - name: Sneak Peek - Meet Peakboard LINK
-    url: /Sneak-Peek-Meet-Peakboard-LINK.html
+    url: /peakboard-hub/peakboard-link/
   - name: Peakboard LINK-related articles
     url: /category/link
   - name: Hardware-related articles
@@ -21,7 +21,7 @@ downloads:
   - name: RPIThinClient.zip (build scripts to create the image ourselves)
     url: /assets/2027-01-04/RPIThinClient.zip
 ---
-In the [sneak peek of Peakboard LINK](/Sneak-Peek-Meet-Peakboard-LINK.html) we saw that a LINK application runs on the Peakboard Hub server, and the screen in front of the operator only needs a browser. That opens the door for very cheap display devices. A Raspberry Pi costs a fraction of a regular industrial PC, it is small enough to be glued to the back of any monitor, and it runs a modern Chromium without problems.
+In the [sneak peek of Peakboard LINK](/peakboard-hub/peakboard-link/) we saw that a LINK application runs on the Peakboard Hub server, and the screen in front of the operator only needs a browser. That opens the door for very cheap display devices. A Raspberry Pi costs a fraction of a regular industrial PC, it is small enough to be glued to the back of any monitor, and it runs a modern Chromium without problems.
 
 But a Raspberry Pi out of the box is not a display device. It boots into a desktop, it asks for a user name on the first start, and someone has to open the browser, type the URL and press F11. In this article we build an SD card image that skips all of that: the Pi boots straight into a full-screen browser that shows exactly one Peakboard LINK application. No desktop, no login, no browser bar. Every setting, from the LINK URL to the Wi-Fi password, lives in one text file on the SD card that we can edit on any Windows PC.
 
@@ -88,7 +88,7 @@ After writing, Windows shows a new drive called **bootfs**. This is the boot par
 
 The format is simple: one `KEY=value` per line, and lines that start with `#` are comments. These are the settings that matter for a first start:
 
-**URL** is the address of our LINK application. We find it in the **Peakboard LINK** section of the Hub, next to the instance, as described in the [LINK sneak peek](/Sneak-Peek-Meet-Peakboard-LINK.html). Every Pi should get its own LINK instance, because all clients of one instance share the same screen and state.
+**URL** is the address of our LINK application. We find it in the **Peakboard LINK** section of the Hub, next to the instance, as described in the [LINK sneak peek](/peakboard-hub/peakboard-link/). Every Pi should get its own LINK instance, because all clients of one instance share the same screen and state.
 
 ![Peakboard LINK section of the Hub with the instance URL](/assets/2026-10-19/peakboard-link-instance-url-qr-code.png)
 
@@ -108,7 +108,7 @@ The first thing we see on the screen is a small start page. It shows the URL it 
 
 This start page is more than a cosmetic detail. Without it, Chromium would show its own error page if the Pi boots faster than the Wi-Fi connects, and it would stay on that error page forever. This happens more often than we would think, for example after a power failure, when all devices start at the same time and the Hub server is not ready yet.
 
-When the LINK application loads for the first time, it shows the **not licensed** screen with a screen code. Just like in the [LINK sneak peek](/Sneak-Peek-Meet-Peakboard-LINK.html), we go to the Peakboard LINK section of the Hub, open the device licenses, find the device by its screen code and switch its license on. The Pi switches to the application by itself.
+When the LINK application loads for the first time, it shows the **not licensed** screen with a screen code. Just like in the [LINK sneak peek](/peakboard-hub/peakboard-link/), we go to the Peakboard LINK section of the Hub, open the device licenses, find the device by its screen code and switch its license on. The Pi switches to the application by itself.
 
 ![Peakboard LINK devices dialog with the device code and the license checkbox switched on](/assets/2026-10-19/peakboard-link-device-license-assignment.png)
 

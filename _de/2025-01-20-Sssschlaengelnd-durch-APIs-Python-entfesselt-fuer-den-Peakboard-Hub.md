@@ -1,20 +1,23 @@
 ---
 title: Sssschlängelnd durch APIs - Python entfesselt für den Peakboard Hub
 date: 2025-01-20 01:00:00 +0200
-en_url: /Sssslithering-Through-APIs-Python-Unleashed-for-Peakboard-Hub.html
+en_url: /peakboard-hub/hub-api/python/
 tags: api peakboardhub peakboardhubapi
 image: /assets/2025-01-20/title.png
 image_header: /assets/2025-01-20/title_landscape.png
 read_more_links:
   - name: Cracking the code - Teil I - Erste Schritte mit der Peakboard Hub API
-    url: /de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html
+    url: /de/peakboard-hub/hub-api/erste-schritte/
   - name: Cracking the code - Teil II - Funktionen per Peakboard Hub API aus der Ferne aufrufen
-    url: /de/Cracking-the-code-Teil-II-Funktionen-per-Peakboard-Hub-API-aus-der-Ferne-aufrufen.html
+    url: /de/peakboard-hub/hub-api/funktionen-aufrufen/
 downloads:
   - name: PeakboardHubAPIPlayground.py
     url: /assets/2025-01-20/PeakboardHubAPIPlayground.py
+redirect_from:
+  - /de/Sssschlaengelnd-durch-APIs-Python-entfesselt-fuer-den-Peakboard-Hub.html
+permalink: /de/peakboard-hub/hub-api/python/
 ---
-Vor ein paar Wochen haben wir eine [Einführung in die Peakboard Hub API](/de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html) gegeben. Außerdem gibt es eine Anleitung, wie wir mit der API [Listen im Peakboard Hub verwalten](/de/Cracking-the-code-Teil-III-Listen-mit-der-Peakboard-Hub-API-lesen-und-schreiben.html). In diesem Artikel dreht sich alles um die Nutzung der Peakboard Hub API mit Python. Legen wir los.
+Vor ein paar Wochen haben wir eine [Einführung in die Peakboard Hub API](/de/peakboard-hub/hub-api/erste-schritte/) gegeben. Außerdem gibt es eine Anleitung, wie wir mit der API [Listen im Peakboard Hub verwalten](/de/peakboard-hub/hub-api/listen/). In diesem Artikel dreht sich alles um die Nutzung der Peakboard Hub API mit Python. Legen wir los.
 
 ![Bild](/assets/2025-01-20/005.png)
 
@@ -47,7 +50,7 @@ Wir verwenden die folgenden Imports:
 * `pandas` für die Tabellenformatierung
 * `sys` zum Beenden des Programms
 
-Die Basis-URL der Peakboard Hub API hängt von der Peakboard-Hub-Instanz ab, die wir ansprechen. In unserem Skript verwenden wir den Standard-Hub-Online. Mehr zu Basis-URLs und Authentifizierung steht in unserem [Einführungsartikel](/de/Cracking-the-code-Teil-I-Erste-Schritte-mit-der-Peakboard-Hub-API.html).
+Die Basis-URL der Peakboard Hub API hängt von der Peakboard-Hub-Instanz ab, die wir ansprechen. In unserem Skript verwenden wir den Standard-Hub-Online. Mehr zu Basis-URLs und Authentifizierung steht in unserem [Einführungsartikel](/de/peakboard-hub/hub-api/erste-schritte/).
 
 Wir übergeben unseren API-Key im Header einer Anfrage an den Endpunkt `/public-api/v1/auth/token`. Anschließend holen wir das Access Token aus dem Response-Body und bauen damit eine Session-Instanz. Solange wir diese Session-Instanz verwenden, müssen wir uns bei allen weiteren Aufrufen nicht mehr um die Authentifizierung kümmern.
 

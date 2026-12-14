@@ -1,17 +1,20 @@
 ---
 title: Peakboard Hub Online - Sensordaten in Listen speichern
 date: 2023-09-20 01:00:00 +0200
-en_url: /Peakboard-Hub-Online-Using-lists-to-store-sensor-data.html
+en_url: /peakboard-hub/hub-lists/sensor-data/
 tags: peakboardhub hardware
 image: /assets/2023-09-20/title.png
 read_more_links:
   - name: Peakboard Hub Online - Eine Einführung für absolute Einsteiger
-    url: /de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html
+    url: /de/peakboard-hub/peakboard-hub-online/
   - name: OPC-UA-Grundlagen - Erste Schritte mit einem öffentlichen OPC-UA-Server
     url: /de/OPC-UA-Grundlagen-Erste-Schritte-mit-einem-oeffentlichen-OPC-UA-Server.html
 downloads:
   - name: AirConditionerList.pbmx
     url: /assets/2023-09-20/AirConditionerList.pbmx
+redirect_from:
+  - /de/Peakboard-Hub-Online-Sensordaten-in-Listen-speichern.html
+permalink: /de/peakboard-hub/hub-listen/sensordaten/
 ---
 
 In diesem Artikel sehen wir uns an, wie wir Listen in Peakboard Hub Online (PBHO) nutzen. Wir schreiben Daten in eine Liste, lesen Daten aus einer Liste und aggregieren Daten aus einer Liste. Als Daten verwenden wir Sensordaten einer Klimaanlage.
@@ -25,7 +28,7 @@ Hier ein Überblick über die einzelnen Schritte:
 5. **Eine Datenquelle anlegen, die die Daten unserer PBHO-Liste per SQL-Abfrage aggregiert.** Mit einer SQL-Abfrage ermitteln wir die höchste, die niedrigste und die durchschnittliche Temperatur aus unserer Liste.
 6. **Tabellen-Controls für alle drei Datenquellen hinzufügen, um das Ergebnis zu visualisieren.**
 
-Die Grundlagen von PBHO erklärt [dieser Artikel](/de/Peakboard-Hub-Online-Eine-Einfuehrung-fuer-absolute-Einsteiger.html).
+Die Grundlagen von PBHO erklärt [dieser Artikel](/de/peakboard-hub/peakboard-hub-online/).
 
 Das [fertige Dashboard](/assets/2023-09-20/AirConditionerList.pbmx) steht auch zum Download bereit.
 

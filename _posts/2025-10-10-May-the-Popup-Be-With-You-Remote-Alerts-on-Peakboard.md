@@ -8,12 +8,12 @@ image_header: /assets/2025-10-10/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Cracking the code - Part II - Calling functions remotely by using Peakboard Hub API
-    url: /Cracking-the-code-Part-II-Calling-functions-remotely.html
+    url: /peakboard-hub/hub-api/remote-functions/
 downloads:
   - name: PopupMessage.pbmx
     url: /assets/2025-10-10/PopupMessage.pbmx
 ---
-In a previous article, we discussed how to use the Peakboard Hub API to [send a notification to a Peakboard Box](/Cracking-the-code-Part-II-Calling-functions-remotely.html). This method is very useful when the Peakboard Box (or BYOD instance) is not directly reachable from the caller, or when the IP address is unknown. It works even with remote Boxes, so long as they are connected to Peakboard Hub Online.
+In a previous article, we discussed how to use the Peakboard Hub API to [send a notification to a Peakboard Box](/peakboard-hub/hub-api/remote-functions/). This method is very useful when the Peakboard Box (or BYOD instance) is not directly reachable from the caller, or when the IP address is unknown. It works even with remote Boxes, so long as they are connected to Peakboard Hub Online.
 
 But what if everything is in a single facility, and we can access the Box directly? In that case, we don't need to use the Hub API at all. We can just send our notification directly to the Box. And in today's article, we'll explain how to do this.
 

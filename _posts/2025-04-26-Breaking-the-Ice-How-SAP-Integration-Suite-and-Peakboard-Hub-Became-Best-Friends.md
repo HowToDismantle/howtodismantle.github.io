@@ -11,7 +11,7 @@ read_more_links:
   - name: Peakboard Hub API Swagger portal
     url: https://api.peakboard.com/public-api/index.html
   - name: Peakboard Hub API getting started
-    url: /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/getting-started/
 downloads:
   - name: Iflow TransferOrderToPeakboardHub.zip
     url: /assets/2025-04-26/TransferOrderToPeakboardHub.zip
@@ -34,7 +34,7 @@ First, we create a simple table in Peakboard Hub to store our transfer orders:
 
 ![image](/assets/2025-04-26/010.png)
 
-Next, we get an API key. You can learn how to do this in our [Peakboard Hub API getting started](/Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html) article. We also need a valid SAP BTP account.  And finally, we create a new package and a new integration flow. 
+Next, we get an API key. You can learn how to do this in our [Peakboard Hub API getting started](/peakboard-hub/hub-api/getting-started/) article. We also need a valid SAP BTP account.  And finally, we create a new package and a new integration flow. 
 
 ## Build the integration flow
 

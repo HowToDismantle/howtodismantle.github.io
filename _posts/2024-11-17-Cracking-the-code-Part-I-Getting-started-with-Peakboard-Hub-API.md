@@ -7,12 +7,15 @@ image: /assets/2024-11-17/title.png
 image_header: /assets/2024-11-17/title_landscape.png
 read_more_links:
   - name: Cracking the code - Part II - Calling functions remotely
-    url: /Cracking-the-code-Part-II-Calling-functions-remotely.html
+    url: /peakboard-hub/hub-api/remote-functions/
   - name: Cracking the code - Part III - Reading and writing lists with Peakboard Hub API
-    url: /Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html
+    url: /peakboard-hub/hub-api/lists/
 downloads:
   - name: PeakboardHubAPIPart1.cs
     url: /assets/2024-11-17/PeakboardHubAPIPart1.cs
+redirect_from:
+  - /Cracking-the-code-Part-I-Getting-started-with-Peakboard-Hub-API.html
+permalink: /peakboard-hub/hub-api/getting-started/
 ---
 
 Since its official release in 2022, Peakboard Hub has become more and more popular among customers. Initially, it was only designed to be an administration interface for environments with 20+ boxes. Since then, many more functions have been added, and there's also a SaaS offering for customers who don't want to host their Hub on premises.
@@ -124,8 +127,8 @@ Here's a list of endpoints that are currently available in version 1 of the Peak
 | `/v1/auth/token`    | `GET`         | Turn the API key into an access token.     | See this current article.                                                                                          |
 | -------------       | ------------- | -------------                              | -------------                                                                                                      |
 | `/v1/box`           | `GET`         | List all Boxes within the group.           | See this current article.                                                                                          |
-| `/v1/box/functions` | `GET`         | List all shared functions of a Box.        | [Calling functions remotely](/Cracking-the-code-Part-II-Calling-functions-remotely.html)                            |
-| `/v1/box/function`  | `POST`        | Execute a shared function on a Box.        | [Calling functions remotely](/Cracking-the-code-Part-II-Calling-functions-remotely.html)                            |
+| `/v1/box/functions` | `GET`         | List all shared functions of a Box.        | [Calling functions remotely](/peakboard-hub/hub-api/remote-functions/)                            |
+| `/v1/box/function`  | `POST`        | Execute a shared function on a Box.        | [Calling functions remotely](/peakboard-hub/hub-api/remote-functions/)                            |
 | -------------       | ------------- | -------------                              | -------------                                                                                                      |
 | `/v1/box/lists`     | `GET`         | List all lists of a Box.                   |                                                                                                                    |
 | `/v1/box/lists`     | `PUT`         | Change data in a list on a Box.            |                                                                                                                    |
@@ -135,9 +138,9 @@ Here's a list of endpoints that are currently available in version 1 of the Peak
 | `/v1/box/variables` | `GET`         | List all variables of a Box.               |                                                                                                                    |
 | `/v1/box/variables` | `PUT`         | Change a variable value on a Box.          |                                                                                                                    |
 | -------------       | ------------- | -------------                              | -------------                                                                                                      |
-| `/v1/lists`         | `GET`         | List all lists on the Hub                  | [Reading and writing Hub lists](/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html) |
-| `/v1/lists/list`    | `POST`        | Return Hub list data by using SQL          | [Reading and writing Hub lists](/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html) |
+| `/v1/lists`         | `GET`         | List all lists on the Hub                  | [Reading and writing Hub lists](/peakboard-hub/hub-api/lists/) |
+| `/v1/lists/list`    | `POST`        | Return Hub list data by using SQL          | [Reading and writing Hub lists](/peakboard-hub/hub-api/lists/) |
 | `/v1/lists/list`    | `GET`         | Return Hub list data.                      |                                                                                                                    |
-| `/v1/lists/items`   | `POST`        | Add a new record to a Hub list.            | [Reading and writing Hub lists](/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html) |
-| `/v1/lists/items`   | `PUT`         | Change the data of a record in a Hub list. | [Reading and writing Hub lists](/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html) |
-| `/v1/lists/items`   | `DELETE`      | Delete a record from a Hub list.           | [Reading and writing Hub lists](/Cracking-the-code-Part-III-Reading-and-writing-lists-with-Peakboard-Hub-API.html) |
+| `/v1/lists/items`   | `POST`        | Add a new record to a Hub list.            | [Reading and writing Hub lists](/peakboard-hub/hub-api/lists/) |
+| `/v1/lists/items`   | `PUT`         | Change the data of a record in a Hub list. | [Reading and writing Hub lists](/peakboard-hub/hub-api/lists/) |
+| `/v1/lists/items`   | `DELETE`      | Delete a record from a Hub list.           | [Reading and writing Hub lists](/peakboard-hub/hub-api/lists/) |

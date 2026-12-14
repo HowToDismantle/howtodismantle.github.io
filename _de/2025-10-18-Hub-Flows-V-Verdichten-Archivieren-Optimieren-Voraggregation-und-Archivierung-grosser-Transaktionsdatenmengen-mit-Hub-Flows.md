@@ -1,19 +1,22 @@
 ---
 title: Hub Flows V - Verdichten, Archivieren, Optimieren - Voraggregation und Archivierung großer Transaktionsdatenmengen mit Hub Flows
 date: 2025-10-18 00:00:00 +0000
-en_url: /Hub-Flows-V-Condense,-Archive-Optimize-Use-Hub-Flows-to-Pre-Aggregate-and-Archive-High-Volume-Transaction-Data.html
+en_url: /peakboard-hub/hub-flows/archive-transaction-data/
 tags: hubflows
 image: /assets/2025-10-18/title.png
 image_header: /assets/2025-10-18/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Hub Flows (Englisch)
-    url: /category/hubflows
+  - name: Artikel rund um Hub Flows
+    url: /peakboard-hub/hub-flows/
 downloads:
   - name: ArchiveAndAggregate.pbfx
     url: /assets/2025-10-18/ArchiveAndAggregate.pbfx
+redirect_from:
+  - /de/Hub-Flows-V-Verdichten-Archivieren-Optimieren-Voraggregation-und-Archivierung-grosser-Transaktionsdatenmengen-mit-Hub-Flows.html
+permalink: /de/peakboard-hub/hub-flows/transaktionsdaten-archivieren/
 ---
-Dieser Artikel ist Teil 5 unserer [Hub-Flows-Serie](/category/hubflows). Heute geht es darum, wie wir mit Transaktionsdaten in großen Mengen umgehen. Als Voraussetzung sollten die [Grundlagen der Hub Flows](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html) bekannt sein.
+Dieser Artikel ist Teil 5 unserer [Hub-Flows-Serie](/peakboard-hub/hub-flows/). Heute geht es darum, wie wir mit Transaktionsdaten in großen Mengen umgehen. Als Voraussetzung sollten die [Grundlagen der Hub Flows](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) bekannt sein.
 
 ## Einführung
 
@@ -37,7 +40,7 @@ Unser zweites Ziel ist also ein Hub Flow, der alle Daten, die älter als 7 Tage 
 
 ### Temperatursensor
 
-Für unsere Beispiel-Hub-Flows verwenden wir [Daten eines Temperatursensors](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html).
+Für unsere Beispiel-Hub-Flows verwenden wir [Daten eines Temperatursensors](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/).
 
 Die rohen Temperaturdaten liegen in einer Hub-Liste namens `TemperatureActual`. Alle 6 Minuten fügt der Sensor der Tabelle eine neue Zeile hinzu, mit dem Zeitstempel in der Spalte `TS` und der aktuellen Temperatur in der Spalte `Temperature`.
 
@@ -52,7 +55,7 @@ Jetzt bauen wir den Hub Flow, der die Daten aggregiert. Hier ein Überblick dar�
 
 ### Die Hub-Liste für die aggregierten Daten anlegen
 
-Zuerst legen wir die [Peakboard-Hub-Liste](/de/Peakboard-Hub-Online-Sensordaten-in-Listen-speichern.html) an, in der die aggregierten Daten gespeichert werden. Wir nennen sie `TemperatureDaily` und fügen die folgenden Spalten hinzu:
+Zuerst legen wir die [Peakboard-Hub-Liste](/de/peakboard-hub/hub-listen/sensordaten/) an, in der die aggregierten Daten gespeichert werden. Wir nennen sie `TemperatureDaily` und fügen die folgenden Spalten hinzu:
 * Das Datum
 * Die Tiefsttemperatur
 * Die Höchsttemperatur

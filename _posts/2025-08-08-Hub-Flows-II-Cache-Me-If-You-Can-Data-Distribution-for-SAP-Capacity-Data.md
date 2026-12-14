@@ -8,12 +8,15 @@ image_header: /assets/2025-08-08/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All articles about Hub Flows
-    url: /category/hubflows
+    url: /peakboard-hub/hub-flows/
 downloads:
   - name: SAPWorkplaceCapacityUpload.pbfx
     url: /assets/2025-08-08/SAPWorkplaceCapacityUpload.pbfx
+redirect_from:
+  - /Hub-Flows-II-Cache-Me-If-You-Can-Data-Distribution-for-SAP-Capacity-Data.html
+permalink: /peakboard-hub/hub-flows/sap-capacity-data/
 ---
-We recently gave an [introduction of Peakboard Hub Flows](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html). In that article, we explained the basics of how to build, deploy, and monitor Peakboard Hub Flows. In this article, we take Hub Flows one step further and showcase a real-world scenario where Hub Flows are very helpful.
+We recently gave an [introduction of Peakboard Hub Flows](/peakboard-hub/hub-flows/historize-mqtt-messages/). In that article, we explained the basics of how to build, deploy, and monitor Peakboard Hub Flows. In this article, we take Hub Flows one step further and showcase a real-world scenario where Hub Flows are very helpful.
 
 ## The scenario
 
@@ -71,7 +74,7 @@ Now, we build the Hub Flow. The goal is to put all the data artifacts together, 
 1. Execute the data source for the capacity value.
 1. Execute the data source for the user-friendly descriptions.
 1. Execute the data flow that joins the data.
-1. Add the output of the previous step to an automatically created Hub list. (We explained how this works in our [previous article](/Hub-FLows-I-Getting-started-and-learn-how-to-historize-MQTT-messages.html).)
+1. Add the output of the previous step to an automatically created Hub list. (We explained how this works in our [previous article](/peakboard-hub/hub-flows/historize-mqtt-messages/).)
 
 ![image](/assets/2025-08-08/070.png)
 

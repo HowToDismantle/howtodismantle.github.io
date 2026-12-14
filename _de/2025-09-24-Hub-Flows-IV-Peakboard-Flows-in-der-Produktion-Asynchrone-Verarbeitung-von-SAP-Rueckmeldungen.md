@@ -1,19 +1,22 @@
 ---
 title: Hub Flows IV - Peakboard Flows in der Produktion - Asynchrone Verarbeitung von SAP-Rückmeldungen
 date: 2025-09-24 00:00:00 +0000
-en_url: /Hub-Flows-IV-Peakboard-Flows-in-Production-Asynchronous-SAP-Confirmation-Processing.html
+en_url: /peakboard-hub/hub-flows/sap-confirmation-processing/
 tags: hubflows sap
 image: /assets/2025-09-24/title.png
 image_header: /assets/2025-09-24/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Hub Flows (Englisch)
-    url: /category/hubflows
+  - name: Artikel rund um Hub Flows
+    url: /de/peakboard-hub/hub-flows/
 downloads:
   - name: SAPProdOrderConfQueueing.pbfx
     url: /assets/2025-09-24/SAPProdOrderConfQueueing.pbfx
+redirect_from:
+  - /de/Hub-Flows-IV-Peakboard-Flows-in-der-Produktion-Asynchrone-Verarbeitung-von-SAP-Rueckmeldungen.html
+permalink: /de/peakboard-hub/hub-flows/sap-rueckmeldungen/
 ---
-In diesem Teil unserer [Hub-Flows-Serie](/category/hubflows) sehen wir uns ein weiteres gängiges Entwurfsmuster an: eine Message Queue, die Nachrichten asynchron versendet. Als Voraussetzung sollten die [Grundlagen der Hub Flows](/de/Hub-Flows-I-Erste-Schritte-und-MQTT-Nachrichten-historisieren.html) bekannt sein.
+In diesem Teil unserer [Hub-Flows-Serie](/de/peakboard-hub/hub-flows/) sehen wir uns ein weiteres gängiges Entwurfsmuster an: eine Message Queue, die Nachrichten asynchron versendet. Als Voraussetzung sollten die [Grundlagen der Hub Flows](/de/peakboard-hub/hub-flows/mqtt-nachrichten-historisieren/) bekannt sein.
 
 ## Was ist eine Message Queue?
 

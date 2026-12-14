@@ -72,7 +72,7 @@ To display the values to the user, we use tiles, bind it to the source, and make
 
 ## Historical analysis
 
-To store the values for future analysis, we create a list in [Peakboard Hub](/Peakboard-Hub-Online-An-introduction-for-complete-beginners.html). We add a timestamp column and two integer columns for the temperature and humidity.
+To store the values for future analysis, we create a list in [Peakboard Hub](/peakboard-hub/peakboard-hub-online/). We add a timestamp column and two integer columns for the temperature and humidity.
 
 ![image](/assets/2025-04-02/070.png)
 

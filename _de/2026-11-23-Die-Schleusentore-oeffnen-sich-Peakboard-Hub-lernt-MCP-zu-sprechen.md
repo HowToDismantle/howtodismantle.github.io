@@ -1,7 +1,7 @@
 ---
 title: Die Schleusentore öffnen sich - Peakboard Hub lernt, MCP zu sprechen
 date: 2026-11-23 00:00:00 +0000
-en_url: /Open-the-Pod-Bay-Doors-Peakboard-Hub-Learns-to-Speak-MCP.html
+en_url: /peakboard-hub/hub-api/mcp/
 tags: ai peakboardhubapi peakboardhub
 image: /assets/2026-11-23/title.jpg
 image_header: /assets/2026-11-23/title.jpg
@@ -9,12 +9,15 @@ bg_alternative: true
 read_more_links:
   - name: Artikel rund um KI (Englisch)
     url: /category/ai
-  - name: Artikel rund um die Peakboard Hub API (Englisch)
-    url: /category/peakboardhubapi
-  - name: Artikel rund um den Peakboard Hub (Englisch)
-    url: /category/peakboardhub
+  - name: Artikel rund um die Peakboard Hub API
+    url: /de/peakboard-hub/hub-api/
+  - name: Artikel rund um den Peakboard Hub
+    url: /de/peakboard-hub/
   - name: Die Spezifikation des Model Context Protocol (Englisch)
     url: https://modelcontextprotocol.io
+redirect_from:
+  - /de/Die-Schleusentore-oeffnen-sich-Peakboard-Hub-lernt-MCP-zu-sprechen.html
+permalink: /de/peakboard-hub/hub-api/mcp/
 ---
 Ein KI-Assistent für sich allein ist ein sehr belesener Kollege, der noch nie im Werk war. Er kann erklären, was ein Kanban-Regelkreis ist, hat aber keine Ahnung, ob die Box in Halle 2 online ist, welche Linie heute Morgen stand oder was gerade in der Shared Variable List steht, aus der das Schichtboard gespeist wird. Alles, was er über unsere Welt weiß, ist das, was wir ins Chatfenster kopieren.
 
