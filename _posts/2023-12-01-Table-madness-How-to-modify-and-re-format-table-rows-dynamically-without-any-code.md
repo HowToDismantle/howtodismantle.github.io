@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Table madness - How to modify and reformat rows in a table control dynamically without any code
+title: "Table madness - How to modify and reformat rows in a table control dynamically without any code"
+seo_title: "Formatting table rows dynamically in Peakboard, no code"
+description: "Peakboard table controls can format rows on the fly. In the Datarow loaded event, we color rows by priority and add icons to cells with Building Blocks."
 date: 2023-12-01 12:00:00 +0200
 tags: bestpractice
 image: /assets/2023-12-01/title.png
@@ -14,6 +16,7 @@ redirect_from:
   - /Table-madness-How-to-modify-and-re-format-table-rows-dynamically-without-any-code.html
 permalink: /basics/table-rows-formatting/
 ---
+A Peakboard table control fires the Datarow loaded event for every row it paints, and Building Blocks in this event can change the row's colors and the displayed cell content without writing code, for example a red background for high-priority deliveries. In this article, we prepare a list of outbound deliveries, set up the table control and add an icon to heavy deliveries. More basics are in our [basics](/basics/) folder.
 
 Table controls are the most commonly used controls for displaying table data. However, we often see that designers do not use them to their full potential.
 

@@ -1,5 +1,6 @@
 ---
-title: Bedingte Formatierung mit Icons für Maschinenzustände - ohne Skript, ohne Code
+title: "Bedingte Formatierung mit Icons für Maschinenzustände"
+description: "Bedingte Formatierung zeigt Maschinenzustände in Peakboard ohne Skript. Wir wechseln Icon und Farbe eines Icon-Controls anhand einer Spalte mit RUN oder STOP."
 date: 2023-05-08 12:00:00 +0200
 en_url: /basics/conditional-formatting/
 tags: basics
@@ -8,7 +9,7 @@ redirect_from:
   - /de/Bedingte-Formatierung-mit-Icons-fuer-Maschinenzustaende-ohne-Skript-ohne-Code.html
 permalink: /de/grundlagen/bedingte-formatierung/
 ---
-
+Bedingte Formatierung ändert das Aussehen eines Controls abhängig von Daten, sodass ein Icon-Control in Peakboard den Zustand RUN oder STOP einer Maschine mit passendem Icon und passender Farbe zeigt, ohne eine Zeile Skript. In diesem Artikel richten wir eine solche Regel auf einer Zustandsspalte ein. Wie die Zustände erfasst und gespeichert werden, zeigt unser Artikel zu [Maschinenzuständen in SQL Server](/de/datenintegration/sql-server/maschinenzustaende/).
 
 In einem anderen [Artikel](/de/datenintegration/sql-server/maschinenzustaende/) haben wir gesehen, wie wir den Zustand eines Objekts (Maschine, Person usw.) mit einer SQL-Server-Datenbank erfassen, speichern und überwachen können. Das eigentliche Ziel ist aber natürlich, dem Endanwender klare und nützliche Informationen über diesen Zustand zu geben. Dieser Artikel erklärt deshalb ein sehr einfaches Best-Practice-Muster, mit dem sich ein Zustand ganz ohne Skripte visualisieren lässt. Dafür verwenden wir die bedingte Formatierung (Conditional Formatting, CF).
 

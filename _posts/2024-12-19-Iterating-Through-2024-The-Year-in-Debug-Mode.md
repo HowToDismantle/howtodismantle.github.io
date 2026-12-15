@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Iterating Through 2024 - The Year in Debug Mode
+title: "Iterating Through 2024 - The Year in Debug Mode"
+description: "Our 2024 year in review: more than 50 articles, sorted by topic, from SAP, BI, hardware, IoT and robots to Office 365, APIs and the Peakboard Hub API."
 date: 2024-12-19 12:00:00 +0200
 tags: basics
 image: /assets/2024-12-19/title.png
@@ -9,6 +10,8 @@ redirect_from:
   - /Iterating-Through-2024-The-Year-in-Debug-Mode.html
 permalink: /basics/year-in-review/2024/
 ---
+In 2024, more than 50 articles were published on this blog, most of them inspired by questions and suggestions from readers. In this year in review, we look back at them sorted by topic: SAP, BI, hardware and IoT, robots, Office 365, APIs and the Peakboard Hub API. The review of the following year is [2025](/basics/year-in-review/2025/).
+
 The year is almost over, and it’s time to take a step back and reflect. In 2024, more than 50 articles were published on this beautiful blog site—most of them inspired by readers who continue to ask questions and suggest new topics.
 
 I want to express my heartfelt thanks for all your kind feedback and thoughtful suggestions.

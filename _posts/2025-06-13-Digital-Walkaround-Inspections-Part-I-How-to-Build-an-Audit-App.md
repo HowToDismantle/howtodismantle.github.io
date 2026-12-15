@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Digital Walk-Around Inspections Part I - How to Build an Auditing App
+title: "Digital Walk-Around Inspections Part I - How to Build an Auditing App"
+seo_title: "Building an audit app with Peakboard, part 1: architecture"
+description: "Part 1 of building an audit app with Peakboard: we explain how a digital walk-around works and design the tables for audit definitions and audit results."
 date: 2025-06-13 03:00:00 +0200
 tags: bestpractice usecase
 image: /assets/2025-06-13/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /Digital-Walkaround-Inspections-Part-I-How-to-Build-an-Audit-App.html
 permalink: /basics/audit-app/part-1/
 ---
+An audit app replaces paper checklists for walk-around inspections: templates define the steps of an audit, and each run stores its results step by step. In this first part of our series, we explain how such an audit works with a CNC machine example and design the tables for audit definitions and audit data. In [part 2](/basics/audit-app/part-2/), we build the app itself.
+
 This article is the first part of our two-part series on how to build an auditing app with Peakboard. In this article, we explain the architecture of an auditing app, including how the audit definition and audit data tables work.
 
 In [the second part](/basics/audit-app/part-2/) of this series, we discuss how to build and operate an auditing app.

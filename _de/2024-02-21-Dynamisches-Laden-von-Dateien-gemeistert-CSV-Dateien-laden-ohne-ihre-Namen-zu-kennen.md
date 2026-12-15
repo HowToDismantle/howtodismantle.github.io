@@ -1,5 +1,6 @@
 ---
-title: Dynamisches Laden von Dateien gemeistert - CSV-Dateien laden, ohne ihre Namen zu kennen
+title: "CSV-Dateien dynamisch laden ohne festen Dateinamen"
+description: "CSV-Dateien mit wechselnden Namen lassen sich in Peakboard dynamisch laden. Wir listen die Dateien, laden sie, verbinden die Daten und sichern die Reihenfolge."
 date: 2024-02-21 12:00:00 +0200
 en_url: /basics/dynamic-csv-loading/
 tags: tutorial basics
@@ -14,6 +15,7 @@ redirect_from:
   - /de/Dynamisches-Laden-von-Dateien-gemeistert-CSV-Dateien-laden-ohne-ihre-Namen-zu-kennen.html
 permalink: /de/grundlagen/csv-dynamisch-laden/
 ---
+Wenn ein Gerät jede Stunde eine neue CSV-Datei mit Datum und Uhrzeit im Namen schreibt, kann Peakboard die Daten trotzdem laden: Es listet zuerst die Dateien im Ordner auf, lädt dann jede einzelne und verbindet sie zu einer Tabelle. In diesem Artikel bauen wir das für die Logs einer Klimaanlage und sorgen mit einem Dataflow zum Neuladen für die richtige Reihenfolge. Weitere Grundlagen liegen in unserem Ordner [Grundlagen](/de/grundlagen/).
 
 Eine CSV-Datei mit Peakboard zu laden, ist einfach - dafür braucht es keinen eigenen Artikel. Was aber, wenn wir nicht genau wissen, welche Dateien geladen werden sollen, oder wenn die gesuchten Daten über mehrere Dateien verteilt sind? Genau dieses Problem lösen wir heute.
 

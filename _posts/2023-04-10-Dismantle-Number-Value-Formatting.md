@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Dismantle Number Value Formatting
+title: "Dismantle Number Value Formatting"
+description: "Number formatting in Peakboard beyond the format combo box: we build custom format patterns with # and 0, set the locale and add units such as degrees."
 date: 2023-04-10 12:00:00 +0200
 tags: bestpractice basics
 image: /assets/2023-04-10/title.png
@@ -9,6 +10,8 @@ redirect_from:
   - /Dismantle-Number-Value-Formatting.html
 permalink: /basics/number-formatting/
 ---
+When the format combo box in Peakboard does not offer the needed number format, a custom format pattern does: characters such as # and 0 define the digits, the locale sets the decimal separator, and units such as a degree sign can be part of the pattern. In this article, we build such patterns step by step. Note that it describes the March 2023 version of Peakboard. More basics are in our [basics](/basics/) folder.
+
 **Please note, that the content of this article might not be aligned with the latest version of Pakboard designer or runtime but applies to an older version**
 
 Displaying numbers in the correct format is one of the fundamental tasks of building a board. The basic features of number formatting in Peakboard are quite easy and well documented. Please check out the [documentation](https://help.peakboard.com/misc/en-formating-values.html), if you're not familiar with the formatting combo box that can be found everywhere.

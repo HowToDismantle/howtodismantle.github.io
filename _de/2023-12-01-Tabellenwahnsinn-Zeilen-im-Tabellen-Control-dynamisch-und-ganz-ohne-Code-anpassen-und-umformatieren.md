@@ -1,5 +1,6 @@
 ---
-title: Tabellenwahnsinn - Zeilen im Tabellen-Control dynamisch und ganz ohne Code anpassen und umformatieren
+title: "Tabellenzeilen in Peakboard dynamisch formatieren"
+description: "Tabellen-Controls in Peakboard formatieren Zeilen zur Laufzeit. Im Event Datarow loaded färben wir Zeilen nach Priorität und ergänzen Icons per Bausteinen."
 date: 2023-12-01 12:00:00 +0200
 en_url: /basics/table-rows-formatting/
 tags: bestpractice
@@ -14,6 +15,7 @@ redirect_from:
   - /de/Tabellenwahnsinn-Zeilen-im-Tabellen-Control-dynamisch-und-ganz-ohne-Code-anpassen-und-umformatieren.html
 permalink: /de/grundlagen/tabellenzeilen-formatieren/
 ---
+Ein Tabellen-Control in Peakboard löst für jede gezeichnete Zeile das Event Datarow loaded aus, und Bausteine in diesem Event können Farben der Zeile und angezeigten Zellinhalt ändern, ohne Code zu schreiben, etwa einen roten Hintergrund für Auslieferungen mit hoher Priorität. In diesem Artikel bereiten wir eine Liste von Auslieferungen vor, richten das Tabellen-Control ein und versehen schwere Auslieferungen mit einem Icon. Weitere Grundlagen liegen in unserem Ordner [Grundlagen](/de/grundlagen/).
 
 Tabellen-Controls sind die am häufigsten verwendeten Controls, um tabellarische Daten anzuzeigen. Trotzdem sehen wir oft, dass Designer ihr Potenzial nicht voll ausschöpfen.
 

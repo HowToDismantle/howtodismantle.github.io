@@ -1,5 +1,6 @@
 ---
-title: Zahlenformatierung zerlegt
+title: "Zahlen in Peakboard richtig formatieren"
+description: "Zahlenformate in Peakboard jenseits der Auswahlliste: Wir bauen eigene Formatmuster mit # und 0, setzen das Gebietsschema und ergänzen Einheiten wie Grad."
 date: 2023-04-10 12:00:00 +0200
 en_url: /basics/number-formatting/
 tags: bestpractice basics
@@ -9,6 +10,8 @@ redirect_from:
   - /de/Zahlenformatierung-zerlegt.html
 permalink: /de/grundlagen/zahlenformat/
 ---
+Wenn die Format-Auswahlliste in Peakboard das gewünschte Zahlenformat nicht bietet, hilft ein eigenes Formatmuster: Zeichen wie # und 0 legen die Stellen fest, das Gebietsschema bestimmt das Dezimaltrennzeichen, und Einheiten wie ein Gradzeichen können Teil des Musters sein. In diesem Artikel bauen wir solche Muster Schritt für Schritt. Der Artikel beschreibt den Stand von Peakboard im März 2023. Weitere Grundlagen liegen in unserem Ordner [Grundlagen](/de/grundlagen/).
+
 **Hinweis: Der Inhalt dieses Artikels entspricht möglicherweise nicht mehr der aktuellen Version von Peakboard Designer oder Runtime, sondern bezieht sich auf eine ältere Version.**
 
 Zahlen im richtigen Format anzuzeigen, gehört zu den grundlegenden Aufgaben beim Bau eines Boards. Die Grundfunktionen der Zahlenformatierung in Peakboard sind recht einfach und gut dokumentiert. Wer das Formatierungs-Kombinationsfeld, das überall auftaucht, noch nicht kennt, findet alles Nötige in der [Dokumentation](https://help.peakboard.com/misc/en-formating-values.html).

@@ -1,5 +1,6 @@
 ---
-title: Digitale Kontrollrundgänge Teil II - Eine Audit-App bauen
+title: "Audit-App mit Peakboard bauen, Teil 2"
+description: "Teil 2 zur Audit-App mit Peakboard: Wir bauen die Screens, um ein Audit aus einer Vorlage zu starten, ein vorhandenes zu laden und Schritte abzuhaken."
 date: 2025-06-21 03:00:00 +0200
 en_url: /basics/audit-app/part-2/
 tags: bestpractice usecase
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Digitale-Kontrollrundgaenge-Teil-II-Eine-Audit-App-bauen.html
 permalink: /de/grundlagen/audit-app/teil-2/
 ---
+Mit den Tabellen aus [Teil 1](/de/grundlagen/audit-app/teil-1/) braucht die Audit-App noch Screens, um ein neues Audit aus einer Vorlage zu starten, ein vorhandenes zu laden und seine Schritte abzuarbeiten. In diesem zweiten Teil bauen wir den Hauptscreen, bereiten Datenquellen und Variablen vor und ergänzen die Screens und Buttons, mit denen jeder Audit-Schritt als erledigt markiert wird. Wie sich das Ergebnis auf dem Touchscreen unterschreiben lässt, zeigt unser Artikel zur [Zeichenfläche](/de/ui-design/zeichenflaeche/).
+
 In [unserem letzten Artikel](/de/grundlagen/audit-app/teil-1/) haben wir erklärt, was eine Audit-App ist und wie die zugrunde liegenden Tabellen funktionieren. Die Audit-Definitionen liegen in den Tabellen `AuditTemplateHeader` und `AuditTemplateItem`, die Daten der Audit-Durchläufe in den Tabellen `AuditHeader` und `AuditItem`. Außerdem haben wir die Beispieldaten besprochen, die für einen Kontrollrundgang an einer CNC-Maschine nötig sind.
 
 In diesem zweiten Teil unserer kleinen Serie zur Audit-App zeigen wir, wie wir die Audit-App in Peakboard bauen, und zwar auf Basis der Architektur aus dem letzten Artikel.

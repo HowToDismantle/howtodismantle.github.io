@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Use Conditional Formatting with icons for machine states - no scripts, no code
+title: "Use Conditional Formatting with icons for machine states - no scripts, no code"
+seo_title: "Conditional formatting with icons for machine states"
+description: "Conditional formatting shows machine states in Peakboard without scripts. We switch the icon and color of an icon control based on a RUN or STOP state column."
 date: 2023-05-08 12:00:00 +0200
 tags: basics
 image: /assets/2023-05-08/title.png
@@ -8,7 +10,7 @@ redirect_from:
   - /Use-Conditional-Formatting-with-icons-for-machine-states-no-script-no-code.html
 permalink: /basics/conditional-formatting/
 ---
-
+Conditional formatting changes how a control looks based on data, so a Peakboard icon control can show a machine's RUN or STOP state with a matching icon and color without a single line of script. In this article, we set up such a rule on a state column. Collecting and storing the states is shown in our article on [machine states in SQL Server](/data-integration/sql-server/machine-states/).
 
 We saw in another [article]({% post_url 2023-05-01-Best-Practice-Store-machine-states-in-SQL-Server-and-build-data-historian %}) how we can collect, store, and monitor the state of an artefact (machine, person, etc.) with a SQL Server database. But of course, the goal is to give the end user clear and useful information about that state. So, this article explains a very simple, yet best practice pattern, for how to visualize a state without the use of any scripts. We do this with Conditional Formatting (CF).
 

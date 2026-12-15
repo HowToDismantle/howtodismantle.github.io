@@ -1,5 +1,6 @@
 ---
-title: Es ist Weihnachten - Zeit für einen Rückblick
+title: "Jahresrückblick 2025"
+description: "Unser Jahresrückblick 2025: Hub Flows von den ersten Schritten bis zu Produktionsmustern, die Peakboard Hub API, SAP bis BTP, Hardware und Peakboard 4.1."
 date: 2025-12-21 01:00:00 +0200
 en_url: /basics/year-in-review/2025/
 tags: basics
@@ -9,6 +10,8 @@ redirect_from:
   - /de/Es-ist-Weihnachten-Zeit-fuer-einen-Rueckblick.html
 permalink: /de/grundlagen/jahresrueckblick/2025/
 ---
+2025 war das bisher beste Jahr für Peakboard, und in diesem Jahresrückblick schauen wir auf die Artikel in diesem Blog zurück: die Serie zu Hub Flows von den ersten Schritten bis zu produktionsreifen Mustern, die Peakboard Hub API, SAP von der Bestandsführung bis BTP, Hardware und Sensoren, Office 365, Extensions und den Sprung auf Peakboard 4.1. Der vorige Rückblick ist [2024](/de/grundlagen/jahresrueckblick/2024/).
+
 Liebe Leserinnen und Leser in aller Welt: 2025 ist fast vorbei! Zeit also, einen Schritt zurückzutreten und auf all die Artikel zu blicken, die wir dieses Jahr veröffentlicht haben. So viele Themen und so viele neue Ideen. Das war das beste Jahr für Peakboard (zumindest bisher)!
 
 ## Hub Flows betreten die Bühne

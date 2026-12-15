@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Mastering dynamic file loading - How to load CSV files without knowing their names
+title: "Mastering dynamic file loading - How to load CSV files without knowing their names"
+seo_title: "Loading CSV files dynamically without knowing their names"
+description: "CSV files with changing names can be loaded dynamically in Peakboard. We list the files in a folder, load and join them and keep the order with a data flow."
 date: 2024-02-21 12:00:00 +0200
 tags: tutorial basics
 image: /assets/2024-02-21/title.png
@@ -14,6 +16,7 @@ redirect_from:
   - /Mastering-dynamic-file-loading-How-to-load-CSV-files-without-knowing-their-name.html
 permalink: /basics/dynamic-csv-loading/
 ---
+When a device writes a new CSV file every hour with the date and time in its name, Peakboard can still load the data: it first lists the files in the folder, then loads each one and joins them into one table. In this article, we build this for the logs of an air conditioner and use a reload data flow to keep the steps in the right order. More basics are in our [basics](/basics/) folder.
 
 Loading a CSV file with Peakboard is straightforward---no need to write an article about that. But what about when you don't know exactly which files to load, or if the data you're looking for is spread out across multiple files? This is exactly the problem we will be solving today.
 

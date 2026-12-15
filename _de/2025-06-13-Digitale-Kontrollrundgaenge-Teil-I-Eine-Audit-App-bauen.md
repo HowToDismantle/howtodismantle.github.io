@@ -1,5 +1,6 @@
 ---
-title: Digitale Kontrollrundgänge Teil I - Eine Audit-App bauen
+title: "Audit-App mit Peakboard bauen, Teil 1"
+description: "Teil 1 zur Audit-App mit Peakboard: Wir erklären, wie ein digitaler Rundgang abläuft, und entwerfen Tabellen für Audit-Definitionen und Audit-Ergebnisse."
 date: 2025-06-13 03:00:00 +0200
 en_url: /basics/audit-app/part-1/
 tags: bestpractice usecase
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Digitale-Kontrollrundgaenge-Teil-I-Eine-Audit-App-bauen.html
 permalink: /de/grundlagen/audit-app/teil-1/
 ---
+Eine Audit-App ersetzt Papier-Checklisten bei Kontrollrundgängen: Vorlagen legen die Schritte eines Audits fest, und jeder Durchlauf speichert seine Ergebnisse Schritt für Schritt. In diesem ersten Teil unserer Serie erklären wir an einer CNC-Maschine, wie ein solches Audit funktioniert, und entwerfen die Tabellen für Audit-Definitionen und Audit-Daten. In [Teil 2](/de/grundlagen/audit-app/teil-2/) bauen wir die App selbst.
+
 Dieser Artikel ist der erste Teil unserer zweiteiligen Serie darüber, wie wir mit Peakboard eine Audit-App bauen. In diesem Artikel erklären wir die Architektur einer Audit-App, insbesondere wie die Tabellen für die Audit-Definitionen und die Audit-Daten funktionieren.
 
 Im [zweiten Teil](/de/grundlagen/audit-app/teil-2/) der Serie geht es darum, wie die Audit-App gebaut und betrieben wird.

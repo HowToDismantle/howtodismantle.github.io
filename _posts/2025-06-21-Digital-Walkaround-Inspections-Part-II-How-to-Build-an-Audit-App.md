@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Digital Walkaround Inspections Part II - How to Build an Auditing App
+title: "Digital Walk-Around Inspections Part II - How to Build an Auditing App"
+seo_title: "Building an audit app with Peakboard, part 2: the screens"
+description: "Part 2 of building an audit app with Peakboard: we build the screens to start a new audit from a template, load an existing one and mark each step as done."
 date: 2025-06-21 03:00:00 +0200
 tags: bestpractice usecase
 image: /assets/2025-06-21/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /Digital-Walkaround-Inspections-Part-II-How-to-Build-an-Audit-App.html
 permalink: /basics/audit-app/part-2/
 ---
+With the tables from [part 1](/basics/audit-app/part-1/) in place, the audit app needs screens to start a new audit from a template, load an existing one and work through its steps. In this second part, we build the main screen, prepare the data sources and variables and add the screens and buttons to mark each audit step as done. Signing the result on a touchscreen is shown in our [drawing area](/ui-design/drawing-area/) article.
+
 In [our last article](/basics/audit-app/part-1/), we explained what an auditing app is and how the underlying tables work. The audit definitions are stored in the `AuditTemplateHeader` and `AuditTemplateItem` tables. And the audit run data is stored in the `AuditHeader` and `AuditItem` tables. We also discussed the sample data that is necessary to conduct a CNC machine walkthrough.
 
 In this second part of our auditing app mini-series, we explain how to build an auditing app in Peakboard, using the architecture that we discussed in our last article.
