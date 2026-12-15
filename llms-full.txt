@@ -98,7 +98,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 
 <!-- AUTOGEN:START — content between the AUTOGEN markers is regenerated from sitemap.xml; do not edit by hand -->
 
-### All blog posts (176)
+### All blog posts (178)
 
 - 2026-12-14 — Folders All the Way Down - Building a Safety Instruction Browser with the Hierarchy Control: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-files/hierarchy-control/
 - 2026-12-07 — Read SAP CATS time entries in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-cats-read/
@@ -262,7 +262,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2023-06-23 — RFC function module built for use in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/rfc-function-module/
 - 2023-06-09 — MS Graph API - Understand the basics and get started: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/graph-api/basics/
 - 2023-05-23 — Historian machine states analyzed in SQL with LEAD: https://how-to-dismantle-a-peakboard-box.com/data-integration/sql-server/sql-historian/
-- 2023-05-15 — OPC UA Basics - Getting started with a public OPC UA server: https://how-to-dismantle-a-peakboard-box.com/opc-ua/public-opc-ua-server/
+- 2023-05-15 — OPC UA Basics - Getting started with a public OPC UA server: https://how-to-dismantle-a-peakboard-box.com/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html
 - 2023-05-08 — Use Conditional Formatting with icons for machine states - no scripts, no code: https://how-to-dismantle-a-peakboard-box.com/basics/conditional-formatting/
 - 2023-05-01 — Store machine states in SQL Server and build a data historian (best practice): https://how-to-dismantle-a-peakboard-box.com/data-integration/sql-server/machine-states/
 - 2023-04-24 — Best Practice - Use Power BI for integrating maps: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/power-bi/maps/
@@ -270,6 +270,8 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2023-03-27 — Fun with n8n.io - Catch a Zendesk ticket and use complex MQTT to process it in Peakboard: https://how-to-dismantle-a-peakboard-box.com/mqtt/n8n-mqtt/
 - 2023-03-13 — Weather widget built with weatherapi.com and dynamic images: https://how-to-dismantle-a-peakboard-box.com/data-integration/weather/weatherapi/
 - 2023-03-01 — Easy as Pi - Turning a Raspberry Pi into a Thin Client for Peakboard LINK: https://how-to-dismantle-a-peakboard-box.com/Easy-as-Pi-Turning-a-Raspberry-Pi-into-a-Thin-Client-for-Peakboard-LINK.html
+- 2023-03-01 — MQTT QoS levels 0, 1 and 2 explained: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-qos/
+- 2023-03-01 — MQTT topics and wildcards explained: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-topics/
 - 2023-02-27 — MQTT button with the Shelly Button1 and Peakboard: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-button/
 - 2023-02-09 — Fun with Shelly Plug S - Switching Power on and off: https://how-to-dismantle-a-peakboard-box.com/hardware/shelly/plug-s/
 - 2023-01-28 — How to manage and organise team access for Peakboard boxes in large organisations: https://how-to-dismantle-a-peakboard-box.com/administration/team-access/
