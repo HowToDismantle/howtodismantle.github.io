@@ -14,9 +14,9 @@ read_more_links:
   - name: Getting started with the new Office 365 Data Sources
     url: /microsoft-365/office-365-data-sources/
   - name: Stop Repeating Yourself - How Custom Components Save Hours of Design
-    url: /Stop-Repeating-Yourself-How-Custom-Components-Save-Hours-of-Design.html
+    url: /ui-design/custom-components/
   - name: More articles around UI topics
-    url: /category/ui
+    url: /ui-design/
   - name: More articles around Office 365 topics
     url: /microsoft-365/
 downloads:
@@ -48,7 +48,7 @@ Suddenly the schedule reads more like the wall planner the foreman used to keep 
 
 ## A pop-up for the details
 
-The blocks on the grid carry the title and the time, which is fine for an at-a-glance view but rarely the whole story. Most of the time the operator wants to know more: who organised it, where it is, what the briefing actually says. We can wire that up with a small custom pop-up dialog that opens when an event is clicked. The general recipe is the one we walked through in [Peakboard UI Hacks - Next-Level Custom Dialogs](/Peakboard-UI-Hacks-Next-Level-Custom-Dialogs.html): group the dialog's controls together in the Explorer, keep them invisible at design time, and flip their visibility from a Lua script when the dialog needs to come up.
+The blocks on the grid carry the title and the time, which is fine for an at-a-glance view but rarely the whole story. Most of the time the operator wants to know more: who organised it, where it is, what the briefing actually says. We can wire that up with a small custom pop-up dialog that opens when an event is clicked. The general recipe is the one we walked through in [Peakboard UI Hacks - Next-Level Custom Dialogs](/ui-design/custom-dialogs/): group the dialog's controls together in the Explorer, keep them invisible at design time, and flip their visibility from a Lua script when the dialog needs to come up.
 
 The group we add this time lives under a folder named `DetailPopUp` and holds four controls: a rectangle as the background, a Text control for the headline (`txtPopUpHeadline`), an HTML Code control (`MyHTMLControl`) where the body of the event is rendered, and a Close button that hides the whole thing again.
 

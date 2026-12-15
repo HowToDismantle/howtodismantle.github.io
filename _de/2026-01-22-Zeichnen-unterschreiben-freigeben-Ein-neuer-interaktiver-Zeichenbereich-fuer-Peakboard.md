@@ -1,7 +1,7 @@
 ---
 title: Zeichnen, unterschreiben, freigeben - Ein neuer interaktiver Zeichenbereich für Peakboard
 date: 2026-01-22 00:00:00 +0000
-en_url: /Draw-Sign-Approve-A-New-Interactive-Drawing-Area-for-Peakboard.html
+en_url: /ui-design/drawing-area/
 tags: peakboardhub image
 image: /assets/2026-01-22/title.jpg
 image_header: /assets/2026-01-22/title.jpg
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: SignBoard.pbmx
     url: /assets/2026-01-22/SignBoard.pbmx
+redirect_from:
+  - /de/Zeichnen-unterschreiben-freigeben-Ein-neuer-interaktiver-Zeichenbereich-fuer-Peakboard.html
+permalink: /de/ui-design/zeichenflaeche/
 ---
 Mit der neuen Version 4.1, die Ende 2025 erschienen ist, hat das Peakboard-Team ein neues visuelles Control eingeführt: die Drawing Area. Mit diesem Control können Endanwender auf einem Touchscreen zeichnen, je nach Gerät mit dem Finger oder mit einem Stift. Es eignet sich zum Unterschreiben von Dokumenten, zum Anfertigen von Skizzen oder für ähnliche Aufgaben. Die Unterschrift dürfte dabei der häufigste Anwendungsfall sein. Manche Leser erinnern sich vielleicht an den [Audit-Anwendungsfall](/de/Digitale-Kontrollrundgaenge-Teil-I-Eine-Audit-App-bauen.html), der perfekt dazu passen würde: Mit dem Zeichenbereich könnten die Benutzer dort die Endergebnisse des Audits unterschreiben.
 

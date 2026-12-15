@@ -45,7 +45,7 @@ learning:
       url: "/learning/ui-design"
     secondary_links:
       - key: ui
-        url: "/category/ui"
+        url: "/ui-design/"
       - key: tutorials
         url: "/category/tutorial"
       - key: use_cases

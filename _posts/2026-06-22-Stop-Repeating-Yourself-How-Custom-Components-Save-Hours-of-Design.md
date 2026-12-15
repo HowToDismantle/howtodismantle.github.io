@@ -10,16 +10,19 @@ read_more_links:
   - name: Peakboard 4.3 - Optimized, Refined, and Ready for Scale
     url: /administration/releases/peakboard-4-3/
   - name: Peakboard UI Hacks - Next Level Custom Dialogs
-    url: /Peakboard-UI-Hacks-Next-Level-Custom-Dialogs.html
+    url: /ui-design/custom-dialogs/
   - name: Infinite Precision - Engineering High-End UI with Parameterized Data Flows and Nested Styled Lists
-    url: /Infinite-Precision-Engineering-High-End-UI-with-Parameterized-Data-Flows-and-Nested-Styled-Lists.html
+    url: /ui-design/nested-styled-lists/
   - name: More articles around UI topics
-    url: /category/ui
+    url: /ui-design/
 downloads:
   - name: MyReuseableComponents.pbmx
     url: /assets/2026-06-22/MyReuseableComponents.pbmx
   - name: ReuseableMenuComponent.pbmx
     url: /assets/2026-06-22/ReuseableMenuComponent.pbmx
+redirect_from:
+  - /Stop-Repeating-Yourself-How-Custom-Components-Save-Hours-of-Design.html
+permalink: /ui-design/custom-components/
 ---
 Every Peakboard developer has lived through this scene. We build a clean KPI tile, polish the typography, get the border radius just right, then copy and paste it onto four more screens. A week later somebody asks for a 2px tighter shadow, and we are back in the Designer at midnight, hunting down all the copies one by one. Software engineers have had a name for this anti-pattern for thirty years - DRY, "Don't Repeat Yourself" - and the Peakboard answer is [Custom Components](https://help.peakboard.com/controls/Basics/en-components.html): one master, many instances, one place to edit. Let's build one.
 

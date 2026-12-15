@@ -10,13 +10,13 @@ image_header: /assets/2026-12-14/title.jpg
 bg_alternative: true
 read_more_links:
   - name: UI-related articles
-    url: /category/ui
+    url: /ui-design/
   - name: Version Control Without Git - Store our project files in the Hub
     url: /administration/version-control/
   - name: Dismantle SharePoint - How to use a document library to store technical drawings and download them in Peakboard dynamically
     url: /microsoft-365/sharepoint/document-library/
   - name: Infinite Precision - Engineering High-End UI with Parameterized Data Flows and Nested Styled Lists
-    url: /Infinite-Precision-Engineering-High-End-UI-with-Parameterized-Data-Flows-and-Nested-Styled-Lists.html
+    url: /ui-design/nested-styled-lists/
 downloads:
   - name: HubSafetyInstructions.pbmx
     url: /assets/2026-12-14/HubSafetyInstructions.pbmx

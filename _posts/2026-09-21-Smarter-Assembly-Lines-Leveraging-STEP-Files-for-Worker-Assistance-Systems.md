@@ -16,6 +16,9 @@ downloads:
     url: /assets/2026-09-21/AssemblyAssistant.pbmx
   - name: BearingUnit.step
     url: /assets/2026-09-21/BearingUnit.step
+redirect_from:
+  - /Smarter-Assembly-Lines-Leveraging-STEP-Files-for-Worker-Assistance-Systems.html
+permalink: /ui-design/step-files-worker-assistance/
 ---
 Every manufacturing company has the same treasure lying around unused: a CAD system full of 3D models that describe every single part in the plant down to the last chamfer. And every manufacturing company has the same problem at the assembly station: the worker gets a printed sheet with a grainy screenshot of that model, taken from whatever angle the technical writer happened to pick two years ago.
 

@@ -1,18 +1,18 @@
 ---
 title: Schienen, Stationen und Kartenkacheln - Die Chicagoer L auf einer Peakboard-Karte
 date: 2026-11-16 00:00:00 +0000
-en_url: /Trains-Tracks-and-Tiles-Putting-the-Chicago-L-on-a-Peakboard-Map.html
+en_url: /ui-design/map-control/
 tags: maps api ui
 image: /assets/2026-11-16/title.jpg
 image_header: /assets/2026-11-16/title.jpg
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um Karten (Englisch)
-    url: /category/maps
+    url: /de/ui-design/karten-control/
   - name: Artikel rund um APIs (Englisch)
     url: /category/api
   - name: Artikel rund um UI (Englisch)
-    url: /category/ui
+    url: /de/ui-design/
 downloads:
   - name: CTABlueLineMap.pbmx
     url: /assets/2026-11-16/CTABlueLineMap.pbmx
@@ -20,6 +20,9 @@ downloads:
     url: /assets/2026-11-16/chicago_blue_line.geojson
   - name: blue_line_stations.geojson
     url: /assets/2026-11-16/blue_line_stations.geojson
+redirect_from:
+  - /de/Schienen-Stationen-und-Kartenkacheln-Die-Chicagoer-L-auf-einer-Peakboard-Karte.html
+permalink: /de/ui-design/karten-control/
 ---
 Das meiste, was wir auf ein Dashboard bringen, beantwortet die Frage *wie viel* oder *wie lange*. Eine Karte beantwortet eine andere Frage, und zwar eine, bei der Tabellen furchtbar schlecht sind: *wo*. Wo ist der Stapler, wo ist der Lkw, wo ist der Techniker, wo ist die Sendung gerade. Sobald die Antwort eine Position statt einer Zahl ist, ist eine Liste von Koordinaten in einer Tabelle nahezu nutzlos, während ein Punkt auf einer Karte in einer halben Sekunde verstanden wird.
 

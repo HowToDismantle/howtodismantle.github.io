@@ -8,7 +8,7 @@ image_header: /assets/2026-03-19/infinite-precision-header-landscape.png
 bg_alternative: true
 read_more_links:
   - name: Other crazy UI stuff
-    url: /category/ui
+    url: /ui-design/
   - name: Learn more about data flows
     url: /category/dataflows
   - name: What's new in version 4.2?
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: ParameterFlows.pbmx
     url: /assets/2026-03-19/ParameterFlows.pbmx
+redirect_from:
+  - /Infinite-Precision-Engineering-High-End-UI-with-Parameterized-Data-Flows-and-Nested-Styled-Lists.html
+permalink: /ui-design/nested-styled-lists/
 ---
 In this article, we will discuss two features introduced in early 2026 with Peakboard version 4.2: parameterized data flows and nested styled lists. We are covering them in the same article because they are often used together, although it is not always necessary to do so.
 

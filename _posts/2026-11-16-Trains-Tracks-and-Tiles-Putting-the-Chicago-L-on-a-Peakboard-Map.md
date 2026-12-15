@@ -8,11 +8,11 @@ image_header: /assets/2026-11-16/title.jpg
 bg_alternative: true
 read_more_links:
   - name: Map-related articles
-    url: /category/maps
+    url: /ui-design/map-control/
   - name: API-related articles
     url: /category/api
   - name: UI-related articles
-    url: /category/ui
+    url: /ui-design/
 downloads:
   - name: CTABlueLineMap.pbmx
     url: /assets/2026-11-16/CTABlueLineMap.pbmx
@@ -20,6 +20,9 @@ downloads:
     url: /assets/2026-11-16/chicago_blue_line.geojson
   - name: blue_line_stations.geojson
     url: /assets/2026-11-16/blue_line_stations.geojson
+redirect_from:
+  - /Trains-Tracks-and-Tiles-Putting-the-Chicago-L-on-a-Peakboard-Map.html
+permalink: /ui-design/map-control/
 ---
 Most of what we put on a dashboard answers *how much* or *how long*. A map answers a different question, and it is one that tables are terrible at: *where*. Where is the forklift, where is the truck, where is the technician, where is the shipment right now. The moment the answer is a position rather than a number, a list of coordinates in a table is close to useless, and a dot on a map is understood in half a second.
 

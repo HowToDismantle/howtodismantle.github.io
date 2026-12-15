@@ -1,7 +1,7 @@
 ---
 title: Einmal gebaut, überall genutzt - Wie Custom Components Stunden an Designarbeit sparen
 date: 2026-06-22 00:00:00 +0200
-en_url: /Stop-Repeating-Yourself-How-Custom-Components-Save-Hours-of-Design.html
+en_url: /ui-design/custom-components/
 tags: ui
 image: /assets/2026-06-22/title.png
 image_header: /assets/2026-06-22/title.png
@@ -10,16 +10,19 @@ read_more_links:
   - name: Peakboard 4.3 - Optimiert, verfeinert und bereit zum Skalieren
     url: /de/administration/releases/peakboard-4-3/
   - name: Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level
-    url: /de/Peakboard-UI-Hacks-Eigene-Dialoge-auf-dem-naechsten-Level.html
+    url: /de/ui-design/eigene-dialoge/
   - name: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists
-    url: /de/Unendliche-Praezision-Hochwertige-UIs-mit-parametrisierten-Dataflows-und-verschachtelten-Styled-Lists.html
+    url: /de/ui-design/verschachtelte-listen/
   - name: Artikel rund um UI (Englisch)
-    url: /category/ui
+    url: /de/ui-design/
 downloads:
   - name: MyReuseableComponents.pbmx
     url: /assets/2026-06-22/MyReuseableComponents.pbmx
   - name: ReuseableMenuComponent.pbmx
     url: /assets/2026-06-22/ReuseableMenuComponent.pbmx
+redirect_from:
+  - /de/Einmal-gebaut-ueberall-genutzt-Wie-Custom-Components-Stunden-an-Designarbeit-sparen.html
+permalink: /de/ui-design/eigene-komponenten/
 ---
 Jeder Peakboard-Entwickler kennt diese Szene. Wir bauen eine saubere KPI-Kachel, feilen an der Typografie, treffen den Eckenradius genau richtig und kopieren das Ganze dann auf vier weitere Bildschirme. Eine Woche später wünscht sich jemand einen um 2px knapperen Schatten, und wir sitzen um Mitternacht wieder im Designer und suchen alle Kopien einzeln zusammen. Softwareentwickler haben für dieses Antipattern seit dreißig Jahren einen Namen - DRY, "Don't Repeat Yourself" - und die Antwort von Peakboard darauf sind [Custom Components](https://help.peakboard.com/controls/Basics/en-components.html): ein Master, viele Instanzen, eine Stelle zum Bearbeiten. Bauen wir eine.
 

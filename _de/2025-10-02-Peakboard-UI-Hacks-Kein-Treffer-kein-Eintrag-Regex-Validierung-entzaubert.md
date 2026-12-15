@@ -1,17 +1,20 @@
 ---
 title: Peakboard UI Hacks - Kein Treffer, kein Eintrag - Regex-Validierung entzaubert
 date: 2025-10-02 05:00:00 +0300
-en_url: /Peakboard-UI-Hacks-No-Match-No-Entry-Regex-Validation-Demystified.html
+en_url: /ui-design/regex-validation/
 tags: ui bestpractice
 image: /assets/2025-10-02/title.png
 image_header: /assets/2025-10-02/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um UI (Englisch)
-    url: /category/ui
+    url: /de/ui-design/
 downloads:
   - name: TextInputCheck.pbmx
     url: /assets/2025-10-02/TextInputCheck.pbmx
+redirect_from:
+  - /de/Peakboard-UI-Hacks-Kein-Treffer-kein-Eintrag-Regex-Validierung-entzaubert.html
+permalink: /de/ui-design/regex-validierung/
 ---
 Viele Peakboard-Anwendungen haben Textboxen, über die der Benutzer Text eingeben kann. Texteingaben anzunehmen ist allerdings nicht damit erledigt, ein Textbox-Control auf den Screen zu ziehen und Feierabend zu machen. Wir müssen damit rechnen, dass Benutzer gelegentlich fehlerhafte Eingaben machen - also Text, der nicht dem Format entspricht, das die Anwendung erwartet.
 

@@ -10,13 +10,13 @@ image_header: /assets/2026-12-14/title.jpg
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um UI (Englisch)
-    url: /category/ui
+    url: /de/ui-design/
   - name: Versionskontrolle ohne Git - Ablage der Projektdateien im Hub
     url: /de/administration/versionskontrolle/
   - name: SharePoint zerlegt - Technische Zeichnungen in einer Dokumentbibliothek ablegen und dynamisch in Peakboard laden
     url: /de/microsoft-365/sharepoint/dokumentbibliothek/
   - name: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists
-    url: /de/Unendliche-Praezision-Hochwertige-UIs-mit-parametrisierten-Dataflows-und-verschachtelten-Styled-Lists.html
+    url: /de/ui-design/verschachtelte-listen/
 downloads:
   - name: HubSafetyInstructions.pbmx
     url: /assets/2026-12-14/HubSafetyInstructions.pbmx

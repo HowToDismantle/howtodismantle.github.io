@@ -8,10 +8,13 @@ image_header: /assets/2025-08-24/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: UI - User Interface
-    url: /category/ui
+    url: /ui-design/
 downloads:
   - name: CustomDialogs.pbmx
     url: /assets/2025-08-24/CustomDialogs.pbmx
+redirect_from:
+  - /Peakboard-UI-Hacks-Next-Level-Custom-Dialogs.html
+permalink: /ui-design/custom-dialogs/
 ---
 Every Peakboard application is built around one or more screens. These screens are like the windows in a traditional desktop application. However, we sometimes want to have a [modal window](https://en.wikipedia.org/wiki/Modal_window) that forces the user to interact with it, before they can do anything else.
 

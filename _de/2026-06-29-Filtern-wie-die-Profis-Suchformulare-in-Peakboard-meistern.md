@@ -1,23 +1,26 @@
 ---
 title: Filtern wie die Profis - Suchformulare in Peakboard meistern
 date: 2026-06-29 00:00:00 +0200
-en_url: /Filter-Like-a-Pro-Mastering-Search-Forms-in-Peakboard.html
+en_url: /ui-design/search-forms/
 tags: ui
 image: /assets/2026-06-29/title.png
 image_header: /assets/2026-06-29/title.png
 bg_alternative: true
 read_more_links:
   - name: Einmal gebaut, überall genutzt - Wie Custom Components Stunden an Designarbeit sparen
-    url: /de/Einmal-gebaut-ueberall-genutzt-Wie-Custom-Components-Stunden-an-Designarbeit-sparen.html
+    url: /de/ui-design/eigene-komponenten/
   - name: Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level
-    url: /de/Peakboard-UI-Hacks-Eigene-Dialoge-auf-dem-naechsten-Level.html
+    url: /de/ui-design/eigene-dialoge/
   - name: Artikel rund um UI (Englisch)
-    url: /category/ui
+    url: /de/ui-design/
 downloads:
   - name: SearchFormLocalData.pbmx
     url: /assets/2026-06-29/SearchFormLocalData.pbmx
   - name: SearchFormRemoteData.pbmx
     url: /assets/2026-06-29/SearchFormRemoteData.pbmx
+redirect_from:
+  - /de/Filtern-wie-die-Profis-Suchformulare-in-Peakboard-meistern.html
+permalink: /de/ui-design/suchformulare/
 ---
 Fast jede Peakboard-Anwendung, die tabellarische Daten anzeigt, braucht früher oder später eine Möglichkeit, diese zu filtern. Ein Shopfloor-Terminal mit offenen Arbeitsaufträgen, ein Lager-Dashboard mit ausstehenden Lieferungen, eine Service-Desk-Ansicht mit offenen Tickets - irgendwann fragt jemand: "Können wir das nach Datum, Status, Linie oder Kunde eingrenzen?", und schon sind wir dabei, ein Suchformular zu bauen. In diesem Artikel sehen wir uns zwei grundlegend verschiedene Wege an, genau das umzusetzen, und die Entscheidung zwischen ihnen ist wichtiger, als es auf den ersten Blick scheint.
 

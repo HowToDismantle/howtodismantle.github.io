@@ -1,14 +1,14 @@
 ---
 title: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists
 date: 2026-03-19 00:00:00 +0000
-en_url: /Infinite-Precision-Engineering-High-End-UI-with-Parameterized-Data-Flows-and-Nested-Styled-Lists.html
+en_url: /ui-design/nested-styled-lists/
 tags: ui dataflows
 image: /assets/2026-03-19/title.png
 image_header: /assets/2026-03-19/infinite-precision-header-landscape.png
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um UI (Englisch)
-    url: /category/ui
+    url: /de/ui-design/
   - name: Artikel rund um Dataflows (Englisch)
     url: /category/dataflows
   - name: Das Leben, das Universum und der ganze Low-Code - Peakboard 4.2 ausgepackt
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: ParameterFlows.pbmx
     url: /assets/2026-03-19/ParameterFlows.pbmx
+redirect_from:
+  - /de/Unendliche-Praezision-Hochwertige-UIs-mit-parametrisierten-Dataflows-und-verschachtelten-Styled-Lists.html
+permalink: /de/ui-design/verschachtelte-listen/
 ---
 In diesem Artikel geht es um zwei Features, die Anfang 2026 mit Peakboard Version 4.2 eingeführt wurden: parametrisierte Dataflows und verschachtelte Styled Lists. Wir behandeln beide im selben Artikel, weil sie häufig zusammen eingesetzt werden, auch wenn das nicht immer nötig ist.
 

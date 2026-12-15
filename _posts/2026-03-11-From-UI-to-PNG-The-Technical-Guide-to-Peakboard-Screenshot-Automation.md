@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: ScreenshotDemo.pbmx
     url: /assets/2026-03-11/ScreenshotDemo.pbmx
+redirect_from:
+  - /From-UI-to-PNG-The-Technical-Guide-to-Peakboard-Screenshot-Automation.html
+permalink: /ui-design/screenshot-automation/
 ---
 Peakboard is designed for applications to run entirely on one physical screen, preferably a touchscreen. This is how a typical Peakboard-backed industrial application operates. However, there may be times when you need to capture or share the screen — or parts of it — beyond the current display. Common use cases include notifying someone via email or archiving the current status of a chart for review the next day, such as in shop floor management processes. In this article, we will explore how to generate a screenshot from your current visualization and perform actions with it—whether storing, sending, or pushing it to an API endpoint.
 

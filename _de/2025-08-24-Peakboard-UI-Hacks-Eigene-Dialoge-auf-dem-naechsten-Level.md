@@ -1,17 +1,20 @@
 ---
 title: Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level
 date: 2025-08-24 05:00:00 +0300
-en_url: /Peakboard-UI-Hacks-Next-Level-Custom-Dialogs.html
+en_url: /ui-design/custom-dialogs/
 tags: ui bestpractice
 image: /assets/2025-08-24/title.png
 image_header: /assets/2025-08-24/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um UI (Englisch)
-    url: /category/ui
+    url: /de/ui-design/
 downloads:
   - name: CustomDialogs.pbmx
     url: /assets/2025-08-24/CustomDialogs.pbmx
+redirect_from:
+  - /de/Peakboard-UI-Hacks-Eigene-Dialoge-auf-dem-naechsten-Level.html
+permalink: /de/ui-design/eigene-dialoge/
 ---
 Jede Peakboard-Anwendung besteht aus einem oder mehreren Screens. Diese Screens entsprechen den Fenstern einer klassischen Desktop-Anwendung. Manchmal brauchen wir aber ein [modales Fenster](https://en.wikipedia.org/wiki/Modal_window), mit dem der Benutzer zuerst interagieren muss, bevor er irgendetwas anderes tun kann.
 

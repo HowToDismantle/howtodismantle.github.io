@@ -83,7 +83,7 @@ Thematic groupings of related posts:
 - SQL Server: https://how-to-dismantle-a-peakboard-box.com/data-integration/sql-server/
 - Tutorial: https://how-to-dismantle-a-peakboard-box.com/category/tutorial.html
 - Twincat: https://how-to-dismantle-a-peakboard-box.com/hardware/twincat/
-- UI: https://how-to-dismantle-a-peakboard-box.com/category/ui.html
+- UI: https://how-to-dismantle-a-peakboard-box.com/ui-design/
 - Use Case: https://how-to-dismantle-a-peakboard-box.com/category/usecase.html
 
 ## Full post archive

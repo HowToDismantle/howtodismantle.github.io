@@ -8,10 +8,13 @@ image_header: /assets/2025-10-02/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: UI - User Interface
-    url: /category/ui
+    url: /ui-design/
 downloads:
   - name: TextInputCheck.pbmx
     url: /assets/2025-10-02/TextInputCheck.pbmx
+redirect_from:
+  - /Peakboard-UI-Hacks-No-Match-No-Entry-Regex-Validation-Demystified.html
+permalink: /ui-design/regex-validation/
 ---
 Many Peakboard apps have text boxes that let the user submit some text. However, accepting text input isn't as simple as adding a text box control and calling it a day. You should expect users to occasionally give bad inputs---text that doesn't match the format that your app expects.
 

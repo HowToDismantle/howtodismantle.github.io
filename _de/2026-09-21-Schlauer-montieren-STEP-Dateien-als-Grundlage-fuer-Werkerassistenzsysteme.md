@@ -1,7 +1,7 @@
 ---
 title: Schlauer montieren - STEP-Dateien als Grundlage für Werkerassistenzsysteme
 date: 2026-09-21 00:00:00 +0000
-en_url: /Smarter-Assembly-Lines-Leveraging-STEP-Files-for-Worker-Assistance-Systems.html
+en_url: /ui-design/step-files-worker-assistance/
 tags: usecase ui
 image: /assets/2026-09-21/title.png
 image_header: /assets/2026-09-21/title.png
@@ -16,6 +16,9 @@ downloads:
     url: /assets/2026-09-21/AssemblyAssistant.pbmx
   - name: BearingUnit.step
     url: /assets/2026-09-21/BearingUnit.step
+redirect_from:
+  - /de/Schlauer-montieren-STEP-Dateien-als-Grundlage-fuer-Werkerassistenzsysteme.html
+permalink: /de/ui-design/step-dateien-werkerassistenz/
 ---
 Jedes Fertigungsunternehmen hat denselben Schatz ungenutzt herumliegen: ein CAD-System voller 3D-Modelle, die jedes einzelne Teil im Werk bis zur letzten Fase beschreiben. Und jedes Fertigungsunternehmen hat am Montagearbeitsplatz dasselbe Problem: Der Werker bekommt ein ausgedrucktes Blatt mit einem körnigen Screenshot dieses Modells, aufgenommen aus genau dem Blickwinkel, den der technische Redakteur vor zwei Jahren zufällig gewählt hat.
 

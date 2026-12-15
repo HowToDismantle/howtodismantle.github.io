@@ -13,9 +13,9 @@ read_more_links:
   - name: Erste Schritte mit den neuen Office-365-Datenquellen
     url: /de/microsoft-365/office-365-datenquellen/
   - name: Einmal gebaut, überall genutzt - Wie Custom Components Stunden an Designarbeit sparen
-    url: /de/Einmal-gebaut-ueberall-genutzt-Wie-Custom-Components-Stunden-an-Designarbeit-sparen.html
+    url: /de/ui-design/eigene-komponenten/
   - name: Artikel rund um UI (Englisch)
-    url: /category/ui
+    url: /de/ui-design/
   - name: Artikel rund um Office 365
     url: /de/microsoft-365/
 downloads:
@@ -47,7 +47,7 @@ Plötzlich liest sich der Terminplan eher wie der Wandplaner, den der Vorarbeite
 
 ## Ein Pop-up für die Details
 
-Die Blöcke im Raster zeigen Titel und Uhrzeit, was für den schnellen Überblick reicht, aber selten die ganze Geschichte ist. Meistens will der Werker mehr wissen: wer den Termin angesetzt hat, wo er stattfindet, was im Briefing eigentlich steht. Dafür bauen wir einen kleinen eigenen Pop-up-Dialog, der sich öffnet, wenn ein Termin angeklickt wird. Das grundsätzliche Rezept haben wir in [Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level](/de/Peakboard-UI-Hacks-Eigene-Dialoge-auf-dem-naechsten-Level.html) beschrieben: Die Controls des Dialogs werden im Explorer gruppiert, zur Designzeit unsichtbar gehalten und per Lua-Skript sichtbar geschaltet, wenn der Dialog erscheinen soll.
+Die Blöcke im Raster zeigen Titel und Uhrzeit, was für den schnellen Überblick reicht, aber selten die ganze Geschichte ist. Meistens will der Werker mehr wissen: wer den Termin angesetzt hat, wo er stattfindet, was im Briefing eigentlich steht. Dafür bauen wir einen kleinen eigenen Pop-up-Dialog, der sich öffnet, wenn ein Termin angeklickt wird. Das grundsätzliche Rezept haben wir in [Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level](/de/ui-design/eigene-dialoge/) beschrieben: Die Controls des Dialogs werden im Explorer gruppiert, zur Designzeit unsichtbar gehalten und per Lua-Skript sichtbar geschaltet, wenn der Dialog erscheinen soll.
 
 Die Gruppe, die wir diesmal anlegen, liegt in einem Ordner namens `DetailPopUp` und enthält vier Controls: ein Rechteck als Hintergrund, ein Text-Control für die Überschrift (`txtPopUpHeadline`), ein HTML-Code-Control (`MyHTMLControl`), in dem der Body des Termins dargestellt wird, und einen Close-Button, der das Ganze wieder ausblendet.
 

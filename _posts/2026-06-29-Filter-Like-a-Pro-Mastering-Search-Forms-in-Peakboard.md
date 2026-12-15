@@ -8,16 +8,19 @@ image_header: /assets/2026-06-29/title.png
 bg_alternative: true
 read_more_links:
   - name: Stop Repeating Yourself - How Custom Components Save Hours of Design
-    url: /Stop-Repeating-Yourself-How-Custom-Components-Save-Hours-of-Design.html
+    url: /ui-design/custom-components/
   - name: Peakboard UI Hacks - Next Level Custom Dialogs
-    url: /Peakboard-UI-Hacks-Next-Level-Custom-Dialogs.html
+    url: /ui-design/custom-dialogs/
   - name: More articles around UI topics
-    url: /category/ui
+    url: /ui-design/
 downloads:
   - name: SearchFormLocalData.pbmx
     url: /assets/2026-06-29/SearchFormLocalData.pbmx
   - name: SearchFormRemoteData.pbmx
     url: /assets/2026-06-29/SearchFormRemoteData.pbmx
+redirect_from:
+  - /Filter-Like-a-Pro-Mastering-Search-Forms-in-Peakboard.html
+permalink: /ui-design/search-forms/
 ---
 Almost every Peakboard application that shows tabular data eventually needs a way to filter it. A shop floor terminal that lists open work orders, a warehouse dashboard that shows pending shipments, a service desk view that lists open tickets - sooner or later somebody asks "can we narrow this down by date, by status, by line, by customer?" and we are in the business of building a search form. In this article we look at two fundamentally different ways of doing exactly that, and the choice between them matters more than it might seem at first.
 

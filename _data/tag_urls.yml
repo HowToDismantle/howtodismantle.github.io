@@ -115,3 +115,9 @@ byod:
 remote-management:
   en: /administration/remote-management/
   de: /de/administration/fernwartung/
+ui:
+  en: /ui-design/
+  de: /de/ui-design/
+maps:
+  en: /ui-design/map-control/
+  de: /de/ui-design/karten-control/

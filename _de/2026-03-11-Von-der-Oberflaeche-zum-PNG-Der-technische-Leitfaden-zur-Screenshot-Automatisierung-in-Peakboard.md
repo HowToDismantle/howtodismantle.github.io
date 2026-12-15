@@ -1,7 +1,7 @@
 ---
 title: Von der Oberfläche zum PNG - Der technische Leitfaden zur Screenshot-Automatisierung in Peakboard
 date: 2026-03-11 00:00:00 +0000
-en_url: /From-UI-to-PNG-The-Technical-Guide-to-Peakboard-Screenshot-Automation.html
+en_url: /ui-design/screenshot-automation/
 tags: peakboardhub image
 image: /assets/2026-03-11/title.png
 image_header: /assets/2026-03-11/title.png
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: ScreenshotDemo.pbmx
     url: /assets/2026-03-11/ScreenshotDemo.pbmx
+redirect_from:
+  - /de/Von-der-Oberflaeche-zum-PNG-Der-technische-Leitfaden-zur-Screenshot-Automatisierung-in-Peakboard.html
+permalink: /de/ui-design/screenshots-automatisieren/
 ---
 Peakboard ist dafür gemacht, dass Anwendungen vollständig auf einem physischen Bildschirm laufen, am besten auf einem Touchscreen. So arbeitet eine typische industrielle Anwendung auf Basis von Peakboard. Es kann aber Situationen geben, in denen der Bildschirm oder Teile davon über die aktuelle Anzeige hinaus festgehalten oder geteilt werden sollen. Typische Anwendungsfälle sind, jemanden per E-Mail zu benachrichtigen oder den aktuellen Stand eines Diagramms zu archivieren, um ihn am nächsten Tag zu besprechen, etwa in Shopfloor-Management-Prozessen. In diesem Artikel sehen wir uns an, wie wir aus der aktuellen Visualisierung einen Screenshot erzeugen und etwas damit anfangen - ihn speichern, versenden oder an einen API-Endpunkt schicken.
 
