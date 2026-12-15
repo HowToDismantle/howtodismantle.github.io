@@ -8,7 +8,7 @@ tags: api basics
 image: /assets/2024-05-10/title.png
 read_more_links:
   - name: Taming JSON - How to use JPath in Peakboard scripts
-    url: /Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html
+    url: /development/lua/jpath/
   - name: Climate Reanalyzer
     url: https://climatereanalyzer.org
 downloads:

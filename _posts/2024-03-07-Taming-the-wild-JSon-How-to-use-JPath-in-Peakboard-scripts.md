@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: JSonJPathExamples.pbmx
     url: /assets/2024-03-07/JSonJPathExamples.pbmx
+redirect_from:
+  - /Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html
+permalink: /development/lua/jpath/
 ---
 
 JSON is the most popular data format for modern web and cloud environments. Peakboard applications often use JSON. For example, when calling an API and processing the response.

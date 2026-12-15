@@ -114,9 +114,9 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 ## APIs und Nerd-Kram
 
-[Das JSON-Biest zähmen - JPath in Peakboard-Skripten verwenden](/de/Das-JSON-Biest-zaehmen-JPath-in-Peakboard-Skripten-verwenden.html)
+[Das JSON-Biest zähmen - JPath in Peakboard-Skripten verwenden](/de/entwicklung/lua/jpath/)
 
-[Erwischt! - Der ultimative Leitfaden zur Behandlung von Exceptions in Lua](/de/Erwischt-Der-ultimative-Leitfaden-zur-Behandlung-von-Exceptions-in-Lua.html)
+[Erwischt! - Der ultimative Leitfaden zur Behandlung von Exceptions in Lua](/de/entwicklung/lua/try-catch/)
 
 [I/O, los geht's - Den ICP DAS ET-2254 mit MQTT und Peakboard entfesseln](/de/hardware/io-module/icp-das-et-2254/)
 

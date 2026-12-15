@@ -8,28 +8,31 @@ image_header: /assets/2026-01-14/title.png
 bg_alternative: true
 read_more_links:
   - name: Developer stuff
-    url: /category/dev
+    url: /development/
 downloads:
   - name: Source code for this article
     url: https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-01-14/MeowExtension
   - name: ExtensionCalls.pbmx
     url: /assets/2026-01-14/ExtensionCalls.pbmx
+redirect_from:
+  - /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html
+permalink: /development/extensions/functions/
 ---
 This article is part three of our custom Peakboard extensions series:
-* [Part I - The Basics](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html)
-* [Part II - Parameters and User Input](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html)
-* [Part III - Custom-made Functions](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html)
-* [Part IV - Event-triggered data sources](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Event-triggered-data-sources.html)
+* [Part I - The Basics](/development/extensions/basics/)
+* [Part II - Parameters and User Input](/development/extensions/parameters/)
+* [Part III - Custom-made Functions](/development/extensions/functions/)
+* [Part IV - Event-triggered data sources](/development/extensions/event-triggered-data-sources/)
 
-In the [first part of this series](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html), we explained the basics of custom Peakboard extensions. We built a simple Peakboard extension called `MeowExtension`, by creating two classes in .NET:
+In the [first part of this series](/development/extensions/basics/), we explained the basics of custom Peakboard extensions. We built a simple Peakboard extension called `MeowExtension`, by creating two classes in .NET:
 * One for specifying the extension metadata.
 * One for defining the *Cat List* data source.
 
-In the [second part of this series](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html), we explained how to add configuration options to a custom data source. We added options like *IsItARealCat* and *Age* to our Cat List data source.
+In the [second part of this series](/development/extensions/parameters/), we explained how to add configuration options to a custom data source. We added options like *IsItARealCat* and *Age* to our Cat List data source.
 
 In today's article, we'll explain how to create **functions** for a custom data source.
 
-Before continuing, make sure that you have read [part one](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html) and [part two](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html) of this series. This article won't make sense otherwise. You can also take a look at the [final code for this article](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-01-14/MeowExtension), on GitHub.
+Before continuing, make sure that you have read [part one](/development/extensions/basics/) and [part two](/development/extensions/parameters/) of this series. This article won't make sense otherwise. You can also take a look at the [final code for this article](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-01-14/MeowExtension), on GitHub.
 
 ## Custom data source functions
 

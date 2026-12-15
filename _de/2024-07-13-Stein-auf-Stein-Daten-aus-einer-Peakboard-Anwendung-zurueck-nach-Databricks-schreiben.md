@@ -89,7 +89,7 @@ In Teil 2 verarbeiten wir die HTTP-Antwort mit einem JPath. Die tatsächliche An
 
 Hier ist das Endergebnis. Rechts im Log sehen wir die JSON-Antwort von Databricks sowie den String `status.state` mit dem Wert `SUCCEEDED`.
 
-Eine gute Übung wäre es, den Fehlerfall umzusetzen. Angenommen, der String `status.state` lautet `FAILED`. Dann können wir mit derselben JPath-Methode wie zuvor die Fehlermeldung aus dem JSON-String auslesen. Wie das geht, zeigt dieser Artikel darüber, [wie JPath in Peakboard-Skripten verwendet wird](/de/Das-JSON-Biest-zaehmen-JPath-in-Peakboard-Skripten-verwenden.html).
+Eine gute Übung wäre es, den Fehlerfall umzusetzen. Angenommen, der String `status.state` lautet `FAILED`. Dann können wir mit derselben JPath-Methode wie zuvor die Fehlermeldung aus dem JSON-String auslesen. Wie das geht, zeigt dieser Artikel darüber, [wie JPath in Peakboard-Skripten verwendet wird](/de/entwicklung/lua/jpath/).
 
 ![Bild](/assets/2024-07-13/040.png)
 

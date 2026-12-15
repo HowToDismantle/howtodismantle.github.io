@@ -1,7 +1,7 @@
 ---
 title: Das JSON-Biest zähmen - JPath in Peakboard-Skripten verwenden
 date: 2024-03-07 02:00:00 +0200
-en_url: /Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html
+en_url: /development/lua/jpath/
 tags: api basics lua
 image: /assets/2024-03-07/title.png
 read_more_links:
@@ -12,6 +12,9 @@ read_more_links:
 downloads:
   - name: JSonJPathExamples.pbmx
     url: /assets/2024-03-07/JSonJPathExamples.pbmx
+redirect_from:
+  - /de/Das-JSON-Biest-zaehmen-JPath-in-Peakboard-Skripten-verwenden.html
+permalink: /de/entwicklung/lua/jpath/
 ---
 
 JSON ist das beliebteste Datenformat in modernen Web- und Cloud-Umgebungen. Auch Peakboard-Anwendungen arbeiten oft mit JSON, zum Beispiel wenn sie eine API aufrufen und die Antwort verarbeiten.

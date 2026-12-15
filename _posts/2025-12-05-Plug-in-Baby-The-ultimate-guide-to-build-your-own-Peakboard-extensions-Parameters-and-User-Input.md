@@ -8,27 +8,30 @@ image_header: /assets/2025-12-05/title.png
 bg_alternative: true
 read_more_links:
   - name: Developer stuff
-    url: /category/dev
+    url: /development/
   - name: Extension template for Visual Studio
     url: https://marketplace.visualstudio.com/items?itemName=Peakboard.PBEKTEMP
 downloads:
   - name: Source code for this article
     url: https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2025-12-05/MeowExtension
+redirect_from:
+  - /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html
+permalink: /development/extensions/parameters/
 ---
 This article is part two of our custom Peakboard extensions series:
 
-* [Part I - The Basics](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html)
-* [Part II - Parameters and User Input](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html)
-* [Part III - Custom-made Functions](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html)
-* [Part IV - Event-triggered data sources](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Event-triggered-data-sources.html)
+* [Part I - The Basics](/development/extensions/basics/)
+* [Part II - Parameters and User Input](/development/extensions/parameters/)
+* [Part III - Custom-made Functions](/development/extensions/functions/)
+* [Part IV - Event-triggered data sources](/development/extensions/event-triggered-data-sources/)
 
-In the [first part of this series](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html), we explained how to build a simple Peakboard extension called `MeowExtension`. We created two classes in .NET:
+In the [first part of this series](/development/extensions/basics/), we explained how to build a simple Peakboard extension called `MeowExtension`. We created two classes in .NET:
 * One for specifying the extension metadata.
 * One for defining the *Cat List* data source.
 
 In today's article, we're going to take things one step further: We'll add some configuration options to our Cat List data source. These are the options that the user sees when they add a new Cat List data source. (Just like how the JSON data source has configuration options for the source URL, authentication type, path, etc.)
 
-Make sure that you have read the [first part of this series](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html). This article won't make sense otherwise. You can also take a look at the [final code for this article](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2025-12-05/MeowExtension).
+Make sure that you have read the [first part of this series](/development/extensions/basics/). This article won't make sense otherwise. You can also take a look at the [final code for this article](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2025-12-05/MeowExtension).
 
 ## Add a text parameter
 
@@ -154,4 +157,4 @@ Here's what it looks like in Peakboard Designer:
 
 Defining the parameters of a data source is essential to creating a good user experience. The data types you choose and the parameter validation you do can really affect how easy your data source (and extension, in general) is to work with.
 
-In the next part of this series, we'll explain how to build functions that can be used in both LUA scripts and Building Blocks: [Part III - Custom-made Functions](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html).
+In the next part of this series, we'll explain how to build functions that can be used in both LUA scripts and Building Blocks: [Part III - Custom-made Functions](/development/extensions/functions/).

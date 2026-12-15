@@ -1,35 +1,38 @@
 ---
 title: Plug-in, Baby - Der ultimative Leitfaden für eigene Peakboard-Extensions - Spaß mit Funktionen
 date: 2026-01-14 00:00:00 +0000
-en_url: /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html
+en_url: /development/extensions/functions/
 tags: dev
 image: /assets/2026-01-14/title.png
 image_header: /assets/2026-01-14/title.png
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um Entwicklung (Englisch)
-    url: /category/dev
+    url: /de/entwicklung/
 downloads:
   - name: Source code for this article
     url: https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-01-14/MeowExtension
   - name: ExtensionCalls.pbmx
     url: /assets/2026-01-14/ExtensionCalls.pbmx
+redirect_from:
+  - /de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Spass-mit-Funktionen.html
+permalink: /de/entwicklung/extensions/funktionen/
 ---
 Dieser Artikel ist der dritte Teil unserer Serie über eigene Peakboard-Extensions:
-* [Teil I - Die Grundlagen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html)
-* [Teil II - Parameter und Benutzereingaben](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html)
-* [Teil III - Eigene Funktionen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Spass-mit-Funktionen.html)
-* [Teil IV - Ereignisgesteuerte Datenquellen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Ereignisgesteuerte-Datenquellen.html)
+* [Teil I - Die Grundlagen](/de/entwicklung/extensions/grundlagen/)
+* [Teil II - Parameter und Benutzereingaben](/de/entwicklung/extensions/parameter/)
+* [Teil III - Eigene Funktionen](/de/entwicklung/extensions/funktionen/)
+* [Teil IV - Ereignisgesteuerte Datenquellen](/de/entwicklung/extensions/ereignisgesteuerte-datenquellen/)
 
-Im [ersten Teil dieser Serie](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html) haben wir die Grundlagen eigener Peakboard-Extensions erklärt. Wir haben eine einfache Peakboard-Extension namens `MeowExtension` gebaut, indem wir zwei Klassen in .NET angelegt haben:
+Im [ersten Teil dieser Serie](/de/entwicklung/extensions/grundlagen/) haben wir die Grundlagen eigener Peakboard-Extensions erklärt. Wir haben eine einfache Peakboard-Extension namens `MeowExtension` gebaut, indem wir zwei Klassen in .NET angelegt haben:
 * Eine, die die Metadaten der Extension festlegt.
 * Eine, die die Datenquelle *Cat List* definiert.
 
-Im [zweiten Teil dieser Serie](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html) haben wir gezeigt, wie sich eine eigene Datenquelle um Konfigurationsoptionen erweitern lässt. Wir haben unserer Cat-List-Datenquelle Optionen wie *IsItARealCat* und *Age* hinzugefügt.
+Im [zweiten Teil dieser Serie](/de/entwicklung/extensions/parameter/) haben wir gezeigt, wie sich eine eigene Datenquelle um Konfigurationsoptionen erweitern lässt. Wir haben unserer Cat-List-Datenquelle Optionen wie *IsItARealCat* und *Age* hinzugefügt.
 
 Im heutigen Artikel geht es darum, **Funktionen** für eine eigene Datenquelle anzulegen.
 
-Voraussetzung sind [Teil eins](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html) und [Teil zwei](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html) dieser Serie, ohne sie ergibt dieser Artikel wenig Sinn. Der [fertige Code zu diesem Artikel](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-01-14/MeowExtension) liegt außerdem auf GitHub.
+Voraussetzung sind [Teil eins](/de/entwicklung/extensions/grundlagen/) und [Teil zwei](/de/entwicklung/extensions/parameter/) dieser Serie, ohne sie ergibt dieser Artikel wenig Sinn. Der [fertige Code zu diesem Artikel](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-01-14/MeowExtension) liegt außerdem auf GitHub.
 
 ## Funktionen eigener Datenquellen
 

@@ -1,28 +1,31 @@
 ---
 title: Plug-in, Baby - Der ultimative Leitfaden für eigene Peakboard-Extensions - Ereignisgesteuerte Datenquellen
 date: 2026-02-15 00:00:00 +0000
-en_url: /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Event-triggered-data-sources.html
+en_url: /development/extensions/event-triggered-data-sources/
 tags: dev
 image: /assets/2026-02-15/title.png
 image_header: /assets/2026-02-15/title.png
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um Entwicklung (Englisch)
-    url: /category/dev
+    url: /de/entwicklung/
 downloads:
   - name: Source code for this article
     url: https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-02-15/PushExtension/
+redirect_from:
+  - /de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Ereignisgesteuerte-Datenquellen.html
+permalink: /de/entwicklung/extensions/ereignisgesteuerte-datenquellen/
 ---
 Dieser Artikel ist der vierte Teil unserer Serie über eigene Peakboard-Extensions:
 
-* [Teil I - Die Grundlagen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html)
-* [Teil II - Parameter und Benutzereingaben](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html)
-* [Teil III - Eigene Funktionen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Spass-mit-Funktionen.html)
-* [Teil IV - Ereignisgesteuerte Datenquellen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Ereignisgesteuerte-Datenquellen.html)
+* [Teil I - Die Grundlagen](/de/entwicklung/extensions/grundlagen/)
+* [Teil II - Parameter und Benutzereingaben](/de/entwicklung/extensions/parameter/)
+* [Teil III - Eigene Funktionen](/de/entwicklung/extensions/funktionen/)
+* [Teil IV - Ereignisgesteuerte Datenquellen](/de/entwicklung/extensions/ereignisgesteuerte-datenquellen/)
 
 In Teil eins dieser Serie haben wir die Grundlagen eigener Peakboard-Extensions erklärt. In Teil zwei haben wir gezeigt, wie sich eine eigene Datenquelle um Konfigurationsoptionen erweitern lässt. In Teil drei ging es darum, Funktionen für eine eigene Datenquelle anzulegen.
 
-Im heutigen Artikel zeigen wir, wie eine **ereignisgesteuerte Datenquelle** entsteht. Voraussetzung sind [Teil eins](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html) und [Teil zwei](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html) dieser Serie.
+Im heutigen Artikel zeigen wir, wie eine **ereignisgesteuerte Datenquelle** entsteht. Voraussetzung sind [Teil eins](/de/entwicklung/extensions/grundlagen/) und [Teil zwei](/de/entwicklung/extensions/parameter/) dieser Serie.
 
 ## Begriffe
 
@@ -55,7 +58,7 @@ Ein Beispiel für eine ereignisgesteuerte Datenquelle ist die MQTT-Datenquelle. 
 
 Jetzt legen wir eine einfache ereignisgesteuerte Datenquelle an, die Nachrichten entgegennimmt.
 
-Zuerst folgen wir den [üblichen Schritten zum Anlegen einer eigenen Datenquelle](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html). Der einzige Unterschied: Wir setzen das Attribut `SupportsPushOnly` auf `true`. Damit weiß der Peakboard Designer, dass es sich um eine ereignisgesteuerte Datenquelle handelt.
+Zuerst folgen wir den [üblichen Schritten zum Anlegen einer eigenen Datenquelle](/de/entwicklung/extensions/grundlagen/). Der einzige Unterschied: Wir setzen das Attribut `SupportsPushOnly` auf `true`. Damit weiß der Peakboard Designer, dass es sich um eine ereignisgesteuerte Datenquelle handelt.
 
 Außerdem fügen wir einen mehrzeiligen Textparameter namens `MyMessages` hinzu. Er legt fest, welche Nachrichten die tatsächliche Quelle an unsere Datenquelle senden kann.
 

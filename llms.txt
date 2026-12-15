@@ -67,11 +67,11 @@ Thematic groupings of related posts:
 - Best Practice: https://how-to-dismantle-a-peakboard-box.com/category/bestpractice.html
 - BI: https://how-to-dismantle-a-peakboard-box.com/data-integration/bi/
 - Dataflows: https://how-to-dismantle-a-peakboard-box.com/category/dataflows.html
-- Dev: https://how-to-dismantle-a-peakboard-box.com/category/dev.html
+- Dev: https://how-to-dismantle-a-peakboard-box.com/development/
 - Hardware: https://how-to-dismantle-a-peakboard-box.com/hardware/
 - Hub Flows: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-flows/
 - Image: https://how-to-dismantle-a-peakboard-box.com/category/image.html
-- Lua: https://how-to-dismantle-a-peakboard-box.com/category/lua.html
+- Lua: https://how-to-dismantle-a-peakboard-box.com/development/lua/
 - MQTT: https://how-to-dismantle-a-peakboard-box.com/mqtt/
 - MS Graph: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/graph-api/
 - Office 365: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/

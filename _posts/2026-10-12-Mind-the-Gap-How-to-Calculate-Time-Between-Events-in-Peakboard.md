@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: DataflowDuration.pbmx
     url: /assets/2026-10-12/DataflowDuration.pbmx
+redirect_from:
+  - /Mind-the-Gap-How-to-Calculate-Time-Between-Events-in-Peakboard.html
+permalink: /development/time-between-events/
 ---
 Machines are talkative these days. Whether we collect their signals over OPC UA, subscribe to an MQTT topic, or let a PLC write into a database table, the result usually looks the same: a long list of events, each with a timestamp, the machine it came from, and a few attributes describing what happened. "CNC Mill 02 went to Running at 08:05." "Press 01 reported Breakdown at 08:40."
 

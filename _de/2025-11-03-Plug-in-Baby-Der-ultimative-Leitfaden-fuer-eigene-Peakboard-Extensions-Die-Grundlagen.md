@@ -1,14 +1,14 @@
 ---
 title: Plug-in, Baby - Der ultimative Leitfaden für eigene Peakboard-Extensions - Die Grundlagen
 date: 2025-11-03 02:00:00 +0000
-en_url: /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html
+en_url: /development/extensions/basics/
 tags: dev
 image: /assets/2025-11-03/title.png
 image_header: /assets/2025-11-03/title.png
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um Entwicklung (Englisch)
-    url: /category/dev
+    url: /de/entwicklung/
   - name: Peakboard Extension Kit (Englisch)
     url: https://www.nuget.org/packages/Peakboard.ExtensionKit/
   - name: Extension-Vorlage für Visual Studio (Englisch)
@@ -16,15 +16,18 @@ read_more_links:
 downloads:
   - name: Source code for this article
     url: https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2025-12-05/MeowExtension
+redirect_from:
+  - /de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html
+permalink: /de/entwicklung/extensions/grundlagen/
 ---
 Peakboard bringt eine große Zahl eingebauter Datenquellen für nahezu jede Art moderner IT-Schnittstelle mit. Selbst bei sehr exotischen Anforderungen lassen sich viele Anbindungsfragen mit generischen Datenquellen lösen, etwa mit ODBC für Datenbanken oder mit JSON für die unterschiedlichsten REST-Services. All diese Optionen haben wir in diesem Blog schon mehrfach behandelt, die entsprechenden Artikel lassen sich also jederzeit zur Auffrischung nachlesen.
 
 Neben diesen generischen Optionen bietet Peakboard auch ein sehr einfach zu nutzendes Plug-in-Konzept. Wir können in unserer bevorzugten .NET-IDE mit nur wenigen Zeilen Code eine DLL bauen und sie einfach in unsere Peakboard-Anwendung einstecken, um sie fast wie eine normale Datenquelle zu verwenden. Dieses Konzept heißt Peakboard-Extensions, und es öffnet die Tür für maßgeschneiderte Integrationen. In unserer aktuellen Serie sehen wir uns an, wie solche Extensions gebaut werden, von einer minimalen Version bis zu ausgefeilteren Varianten mit komplexen Parametern und ereignisgesteuerten Datenquellen. Das sind die Teile:
 
-* [Teil I - Die Grundlagen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html)
-* [Teil II - Parameter und Benutzereingaben](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html)
-* [Teil III - Eigene Funktionen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Spass-mit-Funktionen.html)
-* [Teil IV - Ereignisgesteuerte Datenquellen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Ereignisgesteuerte-Datenquellen.html)
+* [Teil I - Die Grundlagen](/de/entwicklung/extensions/grundlagen/)
+* [Teil II - Parameter und Benutzereingaben](/de/entwicklung/extensions/parameter/)
+* [Teil III - Eigene Funktionen](/de/entwicklung/extensions/funktionen/)
+* [Teil IV - Ereignisgesteuerte Datenquellen](/de/entwicklung/extensions/ereignisgesteuerte-datenquellen/)
 
 Das Extension-Projekt benötigt ein NuGet-Paket namens `Peakboard.ExtensionKit`, das [hier](https://www.nuget.org/packages/Peakboard.ExtensionKit/) zu finden ist.
 
@@ -192,6 +195,6 @@ Nach einem Neustart des Designers können wir unsere eigene Liste als Datenquell
 
 ![Auswahl der eigenen Liste im Peakboard Designer](/assets/2025-11-03/peakboard-designer-custom-list-selection.png)
 
-Der letzte Screenshot zeigt die Vorschau der Datenquelle auf Basis unserer Beispiel-Extension nach einem Klick auf den Refresh-Button. Bisher bietet die Extension dem Benutzer noch keine Parameter an. Genau darum geht es im [nächsten Artikel der Serie](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html), in dem wir das Fundament um interaktive Optionen erweitern.
+Der letzte Screenshot zeigt die Vorschau der Datenquelle auf Basis unserer Beispiel-Extension nach einem Klick auf den Refresh-Button. Bisher bietet die Extension dem Benutzer noch keine Parameter an. Genau darum geht es im [nächsten Artikel der Serie](/de/entwicklung/extensions/parameter/), in dem wir das Fundament um interaktive Optionen erweitern.
 
 ![Datenvorschau der Extension-Datenquelle im Peakboard Designer](/assets/2025-11-03/peakboard-designer-data-preview.png)

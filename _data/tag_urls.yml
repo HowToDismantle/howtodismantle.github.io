@@ -131,3 +131,13 @@ audit-app:
 year-in-review:
   en: /basics/year-in-review/
   de: /de/grundlagen/jahresrueckblick/
+dev:
+  en: /development/
+  de: /de/entwicklung/
+lua:
+  en: /development/lua/
+  de: /de/entwicklung/lua/
+# development subfolder without a tag of its own
+extensions:
+  en: /development/extensions/
+  de: /de/entwicklung/extensions/

@@ -8,7 +8,7 @@ tags: lua
 image: /assets/2024-06-11/title.png
 read_more_links:
   - name: More fancy Lua articles
-    url: https://how-to-dismantle-a-peakboard-box.com/category/lua
+    url: https://how-to-dismantle-a-peakboard-box.com/development/lua/
   - name: Expect the unexpected - How to handle SAP exceptions in Lua scripting
     url: /sap/exception-handling-lua/
   - name: Lua Documentation - Error Handling and Exceptions
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: ExceptionHandling.pbmx
     url: /assets/2024-06-11/ExceptionHandling.pbmx
+redirect_from:
+  - /Catch-Me-If-You-Can-The-ultimate-Guide-on-how-to-handle-Exceptions-in-LUA.html
+permalink: /development/lua/try-catch/
 ---
 Lua has no built-in try catch statement: standard Lua catches errors with `pcall`, and Peakboard adds its own `trycatch` function that runs the monitored code and returns a success flag plus a result object with the error message and type. In this article, we use Lua try catch in Peakboard scripts and in Building Blocks, with examples for a Lua error and a failed SQL Server connection.
 

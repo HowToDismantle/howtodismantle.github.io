@@ -114,9 +114,9 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 ## API and Nerd stuff
 
-[Taming JSON - How to use JPath in Peakboard scripts](/Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html)
+[Taming JSON - How to use JPath in Peakboard scripts](/development/lua/jpath/)
 
-[Catch Me If You Can - The ultimate Guide on how to handle Exceptions in Lua](/Catch-Me-If-You-Can-The-ultimate-Guide-on-how-to-handle-Exceptions-in-LUA.html)
+[Catch Me If You Can - The ultimate Guide on how to handle Exceptions in Lua](/development/lua/try-catch/)
 
 [I/O, Let's Go - Unleashing the ICP DAS ET-2254 with MQTT and Peakboard](/hardware/io-modules/icp-das-et-2254/)
 

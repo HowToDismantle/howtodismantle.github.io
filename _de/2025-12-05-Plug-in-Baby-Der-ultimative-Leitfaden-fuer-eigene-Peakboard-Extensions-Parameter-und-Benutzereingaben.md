@@ -1,34 +1,37 @@
 ---
 title: Plug-in, Baby - Der ultimative Leitfaden für eigene Peakboard-Extensions - Parameter und Benutzereingaben
 date: 2025-12-05 00:00:00 +0000
-en_url: /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html
+en_url: /development/extensions/parameters/
 tags: dev
 image: /assets/2025-12-05/title.png
 image_header: /assets/2025-12-05/title.png
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um Entwicklung (Englisch)
-    url: /category/dev
+    url: /de/entwicklung/
   - name: Extension-Vorlage für Visual Studio (Englisch)
     url: https://marketplace.visualstudio.com/items?itemName=Peakboard.PBEKTEMP
 downloads:
   - name: Source code for this article
     url: https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2025-12-05/MeowExtension
+redirect_from:
+  - /de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html
+permalink: /de/entwicklung/extensions/parameter/
 ---
 Dieser Artikel ist der zweite Teil unserer Serie über eigene Peakboard-Extensions:
 
-* [Teil I - Die Grundlagen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html)
-* [Teil II - Parameter und Benutzereingaben](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html)
-* [Teil III - Eigene Funktionen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Spass-mit-Funktionen.html)
-* [Teil IV - Ereignisgesteuerte Datenquellen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Ereignisgesteuerte-Datenquellen.html)
+* [Teil I - Die Grundlagen](/de/entwicklung/extensions/grundlagen/)
+* [Teil II - Parameter und Benutzereingaben](/de/entwicklung/extensions/parameter/)
+* [Teil III - Eigene Funktionen](/de/entwicklung/extensions/funktionen/)
+* [Teil IV - Ereignisgesteuerte Datenquellen](/de/entwicklung/extensions/ereignisgesteuerte-datenquellen/)
 
-Im [ersten Teil dieser Serie](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html) haben wir gezeigt, wie eine einfache Peakboard-Extension namens `MeowExtension` entsteht. Dazu haben wir zwei Klassen in .NET angelegt:
+Im [ersten Teil dieser Serie](/de/entwicklung/extensions/grundlagen/) haben wir gezeigt, wie eine einfache Peakboard-Extension namens `MeowExtension` entsteht. Dazu haben wir zwei Klassen in .NET angelegt:
 * Eine, die die Metadaten der Extension festlegt.
 * Eine, die die Datenquelle *Cat List* definiert.
 
 Im heutigen Artikel gehen wir einen Schritt weiter: Wir ergänzen unsere Cat-List-Datenquelle um einige Konfigurationsoptionen. Das sind die Optionen, die der Benutzer sieht, wenn er eine neue Cat-List-Datenquelle hinzufügt. (Genau so, wie die JSON-Datenquelle Konfigurationsoptionen für die Quell-URL, die Authentifizierungsart, den Pfad usw. hat.)
 
-Voraussetzung ist der [erste Teil dieser Serie](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html), ohne ihn ergibt dieser Artikel wenig Sinn. Der [fertige Code zu diesem Artikel](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2025-12-05/MeowExtension) steht ebenfalls zur Verfügung.
+Voraussetzung ist der [erste Teil dieser Serie](/de/entwicklung/extensions/grundlagen/), ohne ihn ergibt dieser Artikel wenig Sinn. Der [fertige Code zu diesem Artikel](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2025-12-05/MeowExtension) steht ebenfalls zur Verfügung.
 
 ## Einen Textparameter hinzufügen
 
@@ -154,4 +157,4 @@ So sieht das im Peakboard Designer aus:
 
 Die Parameter einer Datenquelle sauber zu definieren, ist entscheidend für eine gute Benutzererfahrung. Die gewählten Datentypen und die Validierung der Parameter haben großen Einfluss darauf, wie angenehm sich mit der Datenquelle (und mit der Extension insgesamt) arbeiten lässt.
 
-Im nächsten Teil dieser Serie zeigen wir, wie sich Funktionen bauen lassen, die sowohl in LUA-Skripten als auch in Building Blocks nutzbar sind: [Teil III - Eigene Funktionen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Spass-mit-Funktionen.html).
+Im nächsten Teil dieser Serie zeigen wir, wie sich Funktionen bauen lassen, die sowohl in LUA-Skripten als auch in Building Blocks nutzbar sind: [Teil III - Eigene Funktionen](/de/entwicklung/extensions/funktionen/).

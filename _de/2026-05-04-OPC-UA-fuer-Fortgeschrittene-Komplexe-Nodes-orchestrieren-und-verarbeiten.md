@@ -87,4 +87,4 @@ Derselbe Ansatz, den wir für das eindimensionale Array verwendet haben, funktio
 
 ## Fazit
 
-Anhand dieser zwei Beispiele haben wir gesehen, wie sich komplexe OPC UA Nodes mühelos mit Dataflows und dem eingebauten Schritt `Parse JSON` verarbeiten lassen. Mit diesem Muster lassen sich vermutlich 90 % aller Anforderungen lösen. Für die restlichen 10 % bietet sich eine Building-Block-Funktion im Refreshed-Event der Datenquelle an. Dort kann der JPath Building Block zum Einsatz kommen, wie im Artikel [Das JSON-Biest zähmen - JPath in Peakboard-Skripten verwenden](/de/Das-JSON-Biest-zaehmen-JPath-in-Peakboard-Skripten-verwenden.html) erklärt.
+Anhand dieser zwei Beispiele haben wir gesehen, wie sich komplexe OPC UA Nodes mühelos mit Dataflows und dem eingebauten Schritt `Parse JSON` verarbeiten lassen. Mit diesem Muster lassen sich vermutlich 90 % aller Anforderungen lösen. Für die restlichen 10 % bietet sich eine Building-Block-Funktion im Refreshed-Event der Datenquelle an. Dort kann der JPath Building Block zum Einsatz kommen, wie im Artikel [Das JSON-Biest zähmen - JPath in Peakboard-Skripten verwenden](/de/entwicklung/lua/jpath/) erklärt.

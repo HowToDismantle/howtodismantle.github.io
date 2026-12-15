@@ -3,12 +3,12 @@ title: "Lua try catch mit pcall und Fehlerbehandlung in Peakboard - Erwischt!"
 seo_title: "Lua try catch mit pcall und Fehlerbehandlung in Peakboard"
 description: "Lua kennt kein try catch, aber pcall und die Peakboard-Funktion trycatch fangen Fehler in Skripten und Building Blocks ab. Mit Codebeispielen und Download."
 date: 2024-06-11 12:00:00 +0200
-en_url: /Catch-Me-If-You-Can-The-ultimate-Guide-on-how-to-handle-Exceptions-in-LUA.html
+en_url: /development/lua/try-catch/
 tags: lua
 image: /assets/2024-06-11/title.png
 read_more_links:
   - name: Artikel rund um Lua (Englisch)
-    url: https://how-to-dismantle-a-peakboard-box.com/category/lua
+    url: https://how-to-dismantle-a-peakboard-box.com/de/entwicklung/lua/
   - name: Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln
     url: /de/sap/fehlerbehandlung-lua/
   - name: Lua-Dokumentation - Fehlerbehandlung und Exceptions (Englisch)
@@ -16,6 +16,9 @@ read_more_links:
 downloads:
   - name: ExceptionHandling.pbmx
     url: /assets/2024-06-11/ExceptionHandling.pbmx
+redirect_from:
+  - /de/Erwischt-Der-ultimative-Leitfaden-zur-Behandlung-von-Exceptions-in-Lua.html
+permalink: /de/entwicklung/lua/try-catch/
 ---
 Lua hat keine eingebaute try-catch-Anweisung: Standard-Lua fängt Fehler mit `pcall` ab, und Peakboard ergänzt eine eigene Funktion `trycatch`, die den überwachten Code ausführt und ein Erfolgskennzeichen sowie ein Ergebnisobjekt mit Fehlermeldung und Fehlertyp zurückgibt. In diesem Artikel nutzen wir Lua try catch in Peakboard-Skripten und in Building Blocks, mit Beispielen für einen Lua-Fehler und eine fehlgeschlagene SQL-Server-Verbindung.
 

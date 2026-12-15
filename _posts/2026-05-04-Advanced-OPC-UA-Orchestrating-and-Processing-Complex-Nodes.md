@@ -87,4 +87,4 @@ The same approach we used for the one-dimensional array works for the second, mu
 
 ## Conclusion
 
-Through these two examples, we have learned how to process complex OPC UA nodes effortlessly by using data flows and the built-in `Parse JSON` step. This pattern can solve probably 90% of all requirements. For the remaining 10%, you can use a Building Block function within the data source's refreshed event. Here, the JPath building block can be used, as explained in the article [Taming JSON - How to use JPath in Peakboard scripts](/Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html).
+Through these two examples, we have learned how to process complex OPC UA nodes effortlessly by using data flows and the built-in `Parse JSON` step. This pattern can solve probably 90% of all requirements. For the remaining 10%, you can use a Building Block function within the data source's refreshed event. Here, the JPath building block can be used, as explained in the article [Taming JSON - How to use JPath in Peakboard scripts](/development/lua/jpath/).

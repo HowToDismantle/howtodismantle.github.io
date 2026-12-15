@@ -7,7 +7,7 @@ tags: api basics
 image: /assets/2024-05-10/title.png
 read_more_links:
   - name: Das JSON-Biest zähmen - JPath in Peakboard-Skripten verwenden
-    url: /de/Das-JSON-Biest-zaehmen-JPath-in-Peakboard-Skripten-verwenden.html
+    url: /de/entwicklung/lua/jpath/
   - name: Climate Reanalyzer (Englisch)
     url: https://climatereanalyzer.org
 downloads:

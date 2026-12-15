@@ -63,7 +63,7 @@ Wir haben eine ganze Reihe von Artikeln zu Office 365 veröffentlicht:
 * In [Ein Continuous-Improvement-Board der nächsten Generation](/de/microsoft-365/microsoft-to-do/) haben wir eine stärker prozessgetriebene Perspektive eingenommen.
 
 Außerdem gab es zwei Artikel speziell für Entwickler:
-* In [Plug-in, Baby - Die Grundlagen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html) haben wir eine Einführung gegeben, wie sich eigene Extensions für Peakboard erstellen lassen.
+* In [Plug-in, Baby - Die Grundlagen](/de/entwicklung/extensions/grundlagen/) haben wir eine Einführung gegeben, wie sich eigene Extensions für Peakboard erstellen lassen.
 * In [Zeitreihendaten mit Peakboard schreiben und abfragen](/de/datenintegration/bi/influxdb-tutorial/) haben wir ein sauberes, wiederverwendbares Muster für Zeitreihen-Workloads vorgestellt.
 
 All das gipfelte im [Überblick über das Release von Peakboard 4.1](/de/administration/releases/peakboard-4-1/), in dem wir alle neuen Features von Peakboard 4.1 durchgegangen sind. Dazu gehören BACnet, KI-Helfer, das neue Zeichenwerkzeug, verbessertes Debugging und intelligentere Hub-Interna.

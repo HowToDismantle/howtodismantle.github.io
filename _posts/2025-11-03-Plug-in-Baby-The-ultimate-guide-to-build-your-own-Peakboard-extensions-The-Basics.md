@@ -8,7 +8,7 @@ image_header: /assets/2025-11-03/title.png
 bg_alternative: true
 read_more_links:
   - name: Developer stuff
-    url: /category/dev
+    url: /development/
   - name: Peakboard Extension Kit
     url: https://www.nuget.org/packages/Peakboard.ExtensionKit/
   - name: Extension template for Visual Studio
@@ -16,15 +16,18 @@ read_more_links:
 downloads:
   - name: Source code for this article
     url: https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2025-12-05/MeowExtension
+redirect_from:
+  - /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html
+permalink: /development/extensions/basics/
 ---
 Peakboard offers a lot of built-in data sources for almost every kind of modern IT interface. Even when it comes to very exotic requirements, a lot of connectivity challenges can be solved with generic data sources, like ODBC for databases or JSON for lots of different kinds of REST services. We have discussed all these options already multiple times in this blog, so you can easily revisit them whenever you need a refresher.
 
 Besides these generic options Peakboard also offers a very easy-to-use plug-in concept. We can build a DLL in our preferred .NET IDE with only very few lines of code and just plug it into our Peakboard application to use it almost like a regular data source. This concept is called Peakboard extensions, and it opens the door to tailor-made integrations. In our current series we will have a look at how to build these extensions, from a minimal version to more sophisticated options with complex parameters and event-triggered sources. Here are the parts:
 
-* [Part I - The Basics](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html)
-* [Part II - Parameters and User Input](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html)
-* [Part III - Custom-made Functions](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html)
-* [Part IV - Event-triggered data sources](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Event-triggered-data-sources.html)
+* [Part I - The Basics](/development/extensions/basics/)
+* [Part II - Parameters and User Input](/development/extensions/parameters/)
+* [Part III - Custom-made Functions](/development/extensions/functions/)
+* [Part IV - Event-triggered data sources](/development/extensions/event-triggered-data-sources/)
 
 The extension project needs a NuGet package called `Peakboard.ExtensionKit` that can be found [here](https://www.nuget.org/packages/Peakboard.ExtensionKit/).
 
@@ -192,7 +195,7 @@ After restarting the Designer we can add our custom list as data source. All ava
 
 ![image](/assets/2025-11-03/peakboard-designer-custom-list-selection.png)
 
-The last screenshot shows the preview mode of the data source based on our example extension after hitting the refresh button. So far the extension doesn't offer any parameters for the user. This is what we will discuss in the [next article of the series](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html), where we will extend the foundation with interactive options.
+The last screenshot shows the preview mode of the data source based on our example extension after hitting the refresh button. So far the extension doesn't offer any parameters for the user. This is what we will discuss in the [next article of the series](/development/extensions/parameters/), where we will extend the foundation with interactive options.
 
 ![image](/assets/2025-11-03/peakboard-designer-data-preview.png)
 

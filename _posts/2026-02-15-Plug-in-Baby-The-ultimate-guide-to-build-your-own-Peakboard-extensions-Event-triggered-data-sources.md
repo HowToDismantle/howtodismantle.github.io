@@ -8,21 +8,24 @@ image_header: /assets/2026-02-15/title.png
 bg_alternative: true
 read_more_links:
   - name: Developer stuff
-    url: /category/dev
+    url: /development/
 downloads:
   - name: Source code for this article
     url: https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-02-15/PushExtension/
+redirect_from:
+  - /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Event-triggered-data-sources.html
+permalink: /development/extensions/event-triggered-data-sources/
 ---
 This article is part four of our custom Peakboard extensions series:
 
-* [Part I - The Basics](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html)
-* [Part II - Parameters and User Input](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html)
-* [Part III - Custom-made Functions](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html)
-* [Part IV - Event-triggered data sources](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Event-triggered-data-sources.html)
+* [Part I - The Basics](/development/extensions/basics/)
+* [Part II - Parameters and User Input](/development/extensions/parameters/)
+* [Part III - Custom-made Functions](/development/extensions/functions/)
+* [Part IV - Event-triggered data sources](/development/extensions/event-triggered-data-sources/)
 
 In part one of this series, we explained the basics of custom Peakboard extensions. In part two, we explained how to add configuration options to a custom data source. In part three, we explained how to create functions for a custom data source.
 
-In today's article, we're going to explain how to create an **event-triggered data source.** Before you continue, make sure that you have read [part one](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html) and [part two](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html) of this series.
+In today's article, we're going to explain how to create an **event-triggered data source.** Before you continue, make sure that you have read [part one](/development/extensions/basics/) and [part two](/development/extensions/parameters/) of this series.
 
 ## Definitions
 
@@ -55,7 +58,7 @@ An example of an event-triggered data source is the MQTT data source. The MQTT d
 
 Now, let's create a simple event-triggered data source that accepts messages.
 
-First, we follow the [standard steps for creating a custom data source](/Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html). The only difference here is that we set the `SupportsPushOnly` attribute to `true`. This lets Peakboard Designer know that our data source is an event-triggered data source.
+First, we follow the [standard steps for creating a custom data source](/development/extensions/basics/). The only difference here is that we set the `SupportsPushOnly` attribute to `true`. This lets Peakboard Designer know that our data source is an event-triggered data source.
 
 We also add a multi-line text parameter called `MyMessages`. This parameter determines the messages that the actual source can send to our data source.
 

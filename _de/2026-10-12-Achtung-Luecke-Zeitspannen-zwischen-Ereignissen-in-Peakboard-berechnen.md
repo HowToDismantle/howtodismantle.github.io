@@ -1,7 +1,7 @@
 ---
 title: Achtung, Lücke - Zeitspannen zwischen Ereignissen in Peakboard berechnen
 date: 2026-10-12 00:00:00 +0200
-en_url: /Mind-the-Gap-How-to-Calculate-Time-Between-Events-in-Peakboard.html
+en_url: /development/time-between-events/
 tags: dataflows lua
 image: /assets/2026-10-12/title.png
 image_header: /assets/2026-10-12/title.png
@@ -14,6 +14,9 @@ read_more_links:
 downloads:
   - name: DataflowDuration.pbmx
     url: /assets/2026-10-12/DataflowDuration.pbmx
+redirect_from:
+  - /de/Achtung-Luecke-Zeitspannen-zwischen-Ereignissen-in-Peakboard-berechnen.html
+permalink: /de/entwicklung/zeit-zwischen-ereignissen/
 ---
 Maschinen sind heutzutage gesprächig. Ob wir ihre Signale über OPC UA einsammeln, ein MQTT-Topic abonnieren oder eine SPS in eine Datenbanktabelle schreiben lassen, das Ergebnis sieht meistens gleich aus: eine lange Liste von Ereignissen, jedes mit einem Zeitstempel, der Maschine, von der es stammt, und ein paar Attributen, die beschreiben, was passiert ist. "CNC Mill 02 ging um 08:05 auf Running." "Press 01 meldete um 08:40 Breakdown."
 

@@ -90,7 +90,7 @@ In part 2, we process the HTTP response by using a JPath. The actual response fr
 
 Here's the final result. On the right side, in the log, we can see the Databricks JSON response, as well as the `status.state` string, which is `SUCCEEDED`.
 
-A good exercise would be to implement the error case. Let's assume the `status.state` string is `FAILED`. Then, we can use the same JPath method from before to get the error message from the JSON string. Take a look at this article on [how to use JPath in Peakboard scripts](/Taming-the-wild-JSon-How-to-use-JPath-in-Peakboard-scripts.html).
+A good exercise would be to implement the error case. Let's assume the `status.state` string is `FAILED`. Then, we can use the same JPath method from before to get the error message from the JSON string. Take a look at this article on [how to use JPath in Peakboard scripts](/development/lua/jpath/).
 
 ![image](/assets/2024-07-13/040.png)
 
