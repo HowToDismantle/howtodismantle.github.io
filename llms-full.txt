@@ -262,7 +262,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2023-06-23 — RFC function module built for use in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/rfc-function-module/
 - 2023-06-09 — MS Graph API - Understand the basics and get started: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/graph-api/basics/
 - 2023-05-23 — Historian machine states analyzed in SQL with LEAD: https://how-to-dismantle-a-peakboard-box.com/data-integration/sql-server/sql-historian/
-- 2023-05-15 — OPC UA Basics - Getting started with a public OPC UA server: https://how-to-dismantle-a-peakboard-box.com/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html
+- 2023-05-15 — Public OPC UA server for testing with Peakboard: https://how-to-dismantle-a-peakboard-box.com/opc-ua/public-opc-ua-server/
 - 2023-05-08 — Use Conditional Formatting with icons for machine states - no scripts, no code: https://how-to-dismantle-a-peakboard-box.com/basics/conditional-formatting/
 - 2023-05-01 — Store machine states in SQL Server and build a data historian (best practice): https://how-to-dismantle-a-peakboard-box.com/data-integration/sql-server/machine-states/
 - 2023-04-24 — Best Practice - Use Power BI for integrating maps: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/power-bi/maps/
