@@ -120,13 +120,13 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2026-08-16 — Bring the Schedule to the Shop Floor - Integrating Office 365 Calendar with Peakboard: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/calendars/office-365-calendar/
 - 2026-08-09 — Zero Blind Spots, Zero Latency - Bringing GVision 360° AI Cameras into Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/cameras/gvision-360-camera/
 - 2026-08-02 — Data Sovereignty Dismantled - Where Peakboard Fits: https://how-to-dismantle-a-peakboard-box.com/administration/data-sovereignty/
-- 2026-07-26 — Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App: https://how-to-dismantle-a-peakboard-box.com/ai/vibe-coding-factory-floor/
+- 2026-07-26 — Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App: https://how-to-dismantle-a-peakboard-box.com/Vibe-Coding-for-the-Factory-Floor-Why-Peakboard-Beats-a-Generic-AI-Web-App.html
 - 2026-07-19 — From v1 to v2 - The Peakboard Hub API Just Got an Upgrade: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-api/v2/
 - 2026-07-12 — From Sensor to Screen - Hooking up LoRaWAN to Peakboard via The Things Network: https://how-to-dismantle-a-peakboard-box.com/hardware/lorawan-the-things-network/
 - 2026-07-05 — Leveling Up the Kanban - Turning Microsoft Planner into a Peakboard Power-Up: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/graph-api/microsoft-planner/
 - 2026-06-28 — Filter Like a Pro - Mastering Search Forms in Peakboard: https://how-to-dismantle-a-peakboard-box.com/ui-design/search-forms/
 - 2026-06-21 — Stop Repeating Yourself - How Custom Components Save Hours of Design: https://how-to-dismantle-a-peakboard-box.com/ui-design/custom-components/
-- 2026-06-14 — The Industrial Vibe Coding Tutorial - Peakboard's New Paradigm in Action: https://how-to-dismantle-a-peakboard-box.com/ai/industrial-vibe-coding-tutorial/
+- 2026-06-14 — The Industrial Vibe Coding Tutorial - Peakboard's New Paradigm in Action: https://how-to-dismantle-a-peakboard-box.com/The-Industrial-Vibe-Coding-Tutorial-Peakboards-New-Paradigm-in-Action.html
 - 2026-06-07 — Peakboard 4.3 - Optimized, Refined, and Ready for Scale: https://how-to-dismantle-a-peakboard-box.com/administration/releases/peakboard-4-3/
 - 2026-05-31 — Holy Guacamole - Web-Enabling Peakboard Applications: https://how-to-dismantle-a-peakboard-box.com/administration/apache-guacamole/
 - 2026-05-24 — Look Ma, No GUI! Automating Peakboard Installs from the Command Line: https://how-to-dismantle-a-peakboard-box.com/administration/command-line-install/
@@ -142,19 +142,19 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2026-03-11 — From UI to PNG - The Technical Guide to Peakboard Screenshot Automation: https://how-to-dismantle-a-peakboard-box.com/ui-design/screenshot-automation/
 - 2026-03-03 — Peakboard Pocket Edition - Turning a Rugged Handheld SCORPION 6X V2 into a Mobile Mission Control: https://how-to-dismantle-a-peakboard-box.com/hardware/scorpion-6x-handheld/
 - 2026-02-22 — Life, the Universe, and Low-Code - Unpacking Peakboard 4.2: https://how-to-dismantle-a-peakboard-box.com/administration/releases/peakboard-4-2/
-- 2026-02-15 — Plug-in, Baby - The Ultimate Guide to Building Your Own Peakboard Extensions - Event-triggered data sources: https://how-to-dismantle-a-peakboard-box.com/development/extensions/event-triggered-data-sources/
+- 2026-02-15 — Plug-in, Baby - The Ultimate Guide to Building Custom Peakboard Extensions - Event-triggered data sources: https://how-to-dismantle-a-peakboard-box.com/development/extensions/event-triggered-data-sources/
 - 2026-02-07 — The Log Files Strike Back - A Nerd's Guide to Peakboard Debugging: https://how-to-dismantle-a-peakboard-box.com/administration/log-files-debugging/
 - 2026-01-30 — CAS PDN scales connected to Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/cas-pdn/
 - 2026-01-22 — Draw, Sign, Approve - A New Interactive Drawing Area for Peakboard: https://how-to-dismantle-a-peakboard-box.com/ui-design/drawing-area/
-- 2026-01-14 — Plug-in, Baby - The Ultimate Guide to Building Your Own Peakboard Extensions - Fun with Functions: https://how-to-dismantle-a-peakboard-box.com/development/extensions/functions/
+- 2026-01-14 — Plug-in, Baby - The Ultimate Guide to Building Custom Peakboard Extensions - Fun with Functions: https://how-to-dismantle-a-peakboard-box.com/development/extensions/functions/
 - 2026-01-05 — Stream Dream - Bringing Azure Event Hub Data to Life in Peakboard: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-flows/azure-event-hub/
 - 2025-12-20 — It's Christmas - time to look back: https://how-to-dismantle-a-peakboard-box.com/basics/year-in-review/2025/
 - 2025-12-13 — Peakboard Meets BACnet - First Steps in Building Automation: https://how-to-dismantle-a-peakboard-box.com/hardware/bacnet/
-- 2025-12-05 — Plug-in, Baby - The ultimate guide to build your own Peakboard extensions - Parameters and User Input: https://how-to-dismantle-a-peakboard-box.com/development/extensions/parameters/
+- 2025-12-05 — Plug-in, Baby - The Ultimate Guide to Building Custom Peakboard Extensions - Parameters and User Input: https://how-to-dismantle-a-peakboard-box.com/development/extensions/parameters/
 - 2025-11-27 — From Folder to Fame - How Hub Files Became a Dynamic Bulletin Board: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-files/bulletin-board/
 - 2025-11-19 — Snow Business Like Data Business - Peakboard Meets Snowflake: https://how-to-dismantle-a-peakboard-box.com/data-integration/bi/snowflake/
 - 2025-11-10 — Peakboard 4.1 Is Here - And It's a Game Changer: https://how-to-dismantle-a-peakboard-box.com/administration/releases/peakboard-4-1/
-- 2025-11-03 — Plug-in, Baby - The ultimate guide to build your own Peakboard extensions - The Basics: https://how-to-dismantle-a-peakboard-box.com/development/extensions/basics/
+- 2025-11-03 — Plug-in, Baby - The Ultimate Guide to Building Custom Peakboard Extensions - The Basics: https://how-to-dismantle-a-peakboard-box.com/development/extensions/basics/
 - 2025-10-26 — Real-Time Factory Gossip - Peakboard to Slack: https://how-to-dismantle-a-peakboard-box.com/data-integration/notifications/slack/
 - 2025-10-18 — Hub Flows V - Condense, Archive, Optimize - Use Hub Flows to Pre-Aggregate and Archive High-Volume Transaction Data: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-flows/archive-transaction-data/
 - 2025-10-10 — May the Popup Be With Us - Remote Alerts on Peakboard: https://how-to-dismantle-a-peakboard-box.com/data-integration/notifications/remote-alerts/
@@ -229,7 +229,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2024-03-31 — SAP calls from Lua scripts in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/lua-scripting/
 - 2024-03-23 — Integrating Node-RED and Peakboard - Part I - Real-time calculator: https://how-to-dismantle-a-peakboard-box.com/data-integration/node-red/calculator/
 - 2024-03-15 — BAPI return tables handled in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/bapi-return/
-- 2024-03-07 — Taming JSON - How to use JPath in Peakboard scripts: https://how-to-dismantle-a-peakboard-box.com/development/lua/jpath/
+- 2024-03-07 — Taming JSON - Using JPath in Peakboard Scripts: https://how-to-dismantle-a-peakboard-box.com/development/lua/jpath/
 - 2024-02-29 — BAPI_PRODORD_GET_DETAIL explained with an example in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/bapi-prodord-get-detail/
 - 2024-02-21 — Mastering dynamic file loading - How to load CSV files without knowing their names: https://how-to-dismantle-a-peakboard-box.com/basics/dynamic-csv-loading/
 - 2024-02-13 — Dismantle the smart.click Button - How to build an order and alert system with a narrowband IoT button: https://how-to-dismantle-a-peakboard-box.com/hardware/smart-click-button/
@@ -238,7 +238,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2024-01-20 — Reading and writing SharePoint lists with Graph extension: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/sharepoint/lists-graph-extension/
 - 2024-01-12 — Dismantle HubSpot API - Create an interactive form to submit contact data directly to HubSpot by using a REST API: https://how-to-dismantle-a-peakboard-box.com/data-integration/rest-api/hubspot-api/
 - 2024-01-02 — COOIS in SAP explained and shown in a Peakboard application: https://how-to-dismantle-a-peakboard-box.com/sap/coois/
-- 2023-12-15 — Christmas Special - Michelle's unique Christmas moment generator machine with crazy AI: https://how-to-dismantle-a-peakboard-box.com/ai/openai-image-generator/
+- 2023-12-15 — Christmas Special - Michelle's unique Christmas moment generator machine with crazy AI: https://how-to-dismantle-a-peakboard-box.com/Christmas-Special-Michelles-unique-Christmas-moment-generator-machine-with-crazy-AI.html
 - 2023-12-09 — SAP work center capacity read with Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/work-center-capacity/
 - 2023-12-01 — Table madness - How to modify and reformat rows in a table control dynamically without any code: https://how-to-dismantle-a-peakboard-box.com/basics/table-rows-formatting/
 - 2023-11-24 — Dismantle SharePoint - How to use a document library to store technical drawings and download them in Peakboard dynamically: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/sharepoint/document-library/
