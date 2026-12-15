@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: ReadMultipleFilesFromUNCPath.pbmx
     url: /assets/2024-02-21/ReadMultipleFilesFromUNCPath.pbmx
+redirect_from:
+  - /Mastering-dynamic-file-loading-How-to-load-CSV-files-without-knowing-their-name.html
+permalink: /basics/dynamic-csv-loading/
 ---
 
 Loading a CSV file with Peakboard is straightforward---no need to write an article about that. But what about when you don't know exactly which files to load, or if the data you're looking for is spread out across multiple files? This is exactly the problem we will be solving today.

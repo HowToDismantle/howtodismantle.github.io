@@ -6,10 +6,13 @@ tags: bestpractice
 image: /assets/2023-12-01/title.png
 read_more_links:
   - name: Dismantle Number Value Formatting
-    url: /Dismantle-Number-Value-Formatting.html
+    url: /basics/number-formatting/
 downloads:
   - name: TableRowFormatting.pbmx
     url: /assets/2023-12-01/TableRowFormatting.pbmx
+redirect_from:
+  - /Table-madness-How-to-modify-and-re-format-table-rows-dynamically-without-any-code.html
+permalink: /basics/table-rows-formatting/
 ---
 
 Table controls are the most commonly used controls for displaying table data. However, we often see that designers do not use them to their full potential.

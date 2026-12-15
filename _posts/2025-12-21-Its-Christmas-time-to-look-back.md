@@ -5,6 +5,9 @@ date: 2025-12-21 01:00:00 +0200
 tags: basics
 image: /assets/2025-12-21/title.png
 image_header: /assets/2025-12-21/title_landscape.png
+redirect_from:
+  - /Its-Christmas-time-to-look-back.html
+permalink: /basics/year-in-review/2025/
 ---
 Dear readers, wherever you are in the world: 2025 is almost over! So, let's take a step back and reflect on all the articles that we published this year. So many topics and so many new ideas. This has been the best year for Peakboard (at least so far)!
 

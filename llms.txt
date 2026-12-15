@@ -63,7 +63,7 @@ Thematic groupings of related posts:
 - Administration: https://how-to-dismantle-a-peakboard-box.com/administration/
 - AI: https://how-to-dismantle-a-peakboard-box.com/category/ai.html
 - API: https://how-to-dismantle-a-peakboard-box.com/category/api.html
-- Basics: https://how-to-dismantle-a-peakboard-box.com/category/basics.html
+- Basics: https://how-to-dismantle-a-peakboard-box.com/basics/
 - Best Practice: https://how-to-dismantle-a-peakboard-box.com/category/bestpractice.html
 - BI: https://how-to-dismantle-a-peakboard-box.com/data-integration/bi/
 - Dataflows: https://how-to-dismantle-a-peakboard-box.com/category/dataflows.html

@@ -1,10 +1,13 @@
 ---
 title: Zahlenformatierung zerlegt
 date: 2023-04-10 12:00:00 +0200
-en_url: /Dismantle-Number-Value-Formatting.html
+en_url: /basics/number-formatting/
 tags: bestpractice basics
 image: /assets/2023-04-10/title.png
 outdated: true
+redirect_from:
+  - /de/Zahlenformatierung-zerlegt.html
+permalink: /de/grundlagen/zahlenformat/
 ---
 **Hinweis: Der Inhalt dieses Artikels entspricht möglicherweise nicht mehr der aktuellen Version von Peakboard Designer oder Runtime, sondern bezieht sich auf eine ältere Version.**
 

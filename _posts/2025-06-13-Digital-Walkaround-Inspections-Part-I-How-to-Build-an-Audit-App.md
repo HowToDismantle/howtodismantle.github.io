@@ -8,14 +8,17 @@ image_landscape: /assets/2025-06-13/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Digital Walkaround Inspections Part II - How to Build an Auditing App
-    url: /Digital-Walkaround-Inspections-Part-II-How-to-Build-an-Audit-App.html
+    url: /basics/audit-app/part-2/
 downloads:
   - name: MyAudit.pbmx
     url: /assets/2025-06-13/MyAudit.pbmx
+redirect_from:
+  - /Digital-Walkaround-Inspections-Part-I-How-to-Build-an-Audit-App.html
+permalink: /basics/audit-app/part-1/
 ---
 This article is the first part of our two-part series on how to build an auditing app with Peakboard. In this article, we explain the architecture of an auditing app, including how the audit definition and audit data tables work.
 
-In [the second part](/Digital-Walkaround-Inspections-Part-II-How-to-Build-an-Audit-App.html) of this series, we discuss how to build and operate an auditing app.
+In [the second part](/basics/audit-app/part-2/) of this series, we discuss how to build and operate an auditing app.
 
 Note that the examples we use in these articles are simple and may not satisfy all the requirements of a real-world audit and visual walk-around. But the basic process is the same, and you can easily customize the auditing app to suit your needs.
 
@@ -147,4 +150,4 @@ Here's an overview of the columns:
 
 ## Conclusion
 
-To build an audit application, you need to understand the architecture of the underlying data structure: both the audit definition and audit data tables. That's what we discussed in this article. In [the second part](/Digital-Walkaround-Inspections-Part-II-How-to-Build-an-Audit-App.html) of this two-part series, we will explain how to build the actual application and run the audit.
+To build an audit application, you need to understand the architecture of the underlying data structure: both the audit definition and audit data tables. That's what we discussed in this article. In [the second part](/basics/audit-app/part-2/) of this two-part series, we will explain how to build the actual application and run the audit.

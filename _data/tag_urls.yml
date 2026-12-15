@@ -121,3 +121,13 @@ ui:
 maps:
   en: /ui-design/map-control/
   de: /de/ui-design/karten-control/
+basics:
+  en: /basics/
+  de: /de/grundlagen/
+# basics subfolders without a tag of their own
+audit-app:
+  en: /basics/audit-app/
+  de: /de/grundlagen/audit-app/
+year-in-review:
+  en: /basics/year-in-review/
+  de: /de/grundlagen/jahresrueckblick/

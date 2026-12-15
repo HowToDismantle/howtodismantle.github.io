@@ -1,15 +1,18 @@
 ---
 title: Tabellenwahnsinn - Zeilen im Tabellen-Control dynamisch und ganz ohne Code anpassen und umformatieren
 date: 2023-12-01 12:00:00 +0200
-en_url: /Table-madness-How-to-modify-and-re-format-table-rows-dynamically-without-any-code.html
+en_url: /basics/table-rows-formatting/
 tags: bestpractice
 image: /assets/2023-12-01/title.png
 read_more_links:
   - name: Zahlenformatierung zerlegt
-    url: /de/Zahlenformatierung-zerlegt.html
+    url: /de/grundlagen/zahlenformat/
 downloads:
   - name: TableRowFormatting.pbmx
     url: /assets/2023-12-01/TableRowFormatting.pbmx
+redirect_from:
+  - /de/Tabellenwahnsinn-Zeilen-im-Tabellen-Control-dynamisch-und-ganz-ohne-Code-anpassen-und-umformatieren.html
+permalink: /de/grundlagen/tabellenzeilen-formatieren/
 ---
 
 Tabellen-Controls sind die am häufigsten verwendeten Controls, um tabellarische Daten anzuzeigen. Trotzdem sehen wir oft, dass Designer ihr Potenzial nicht voll ausschöpfen.

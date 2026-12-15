@@ -1,21 +1,24 @@
 ---
 title: Digitale Kontrollrundgänge Teil I - Eine Audit-App bauen
 date: 2025-06-13 03:00:00 +0200
-en_url: /Digital-Walkaround-Inspections-Part-I-How-to-Build-an-Audit-App.html
+en_url: /basics/audit-app/part-1/
 tags: bestpractice usecase
 image: /assets/2025-06-13/title.png
 image_landscape: /assets/2025-06-13/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Digitale Kontrollrundgänge Teil II - Eine Audit-App bauen
-    url: /de/Digitale-Kontrollrundgaenge-Teil-II-Eine-Audit-App-bauen.html
+    url: /de/grundlagen/audit-app/teil-2/
 downloads:
   - name: MyAudit.pbmx
     url: /assets/2025-06-13/MyAudit.pbmx
+redirect_from:
+  - /de/Digitale-Kontrollrundgaenge-Teil-I-Eine-Audit-App-bauen.html
+permalink: /de/grundlagen/audit-app/teil-1/
 ---
 Dieser Artikel ist der erste Teil unserer zweiteiligen Serie darüber, wie wir mit Peakboard eine Audit-App bauen. In diesem Artikel erklären wir die Architektur einer Audit-App, insbesondere wie die Tabellen für die Audit-Definitionen und die Audit-Daten funktionieren.
 
-Im [zweiten Teil](/de/Digitale-Kontrollrundgaenge-Teil-II-Eine-Audit-App-bauen.html) der Serie geht es darum, wie die Audit-App gebaut und betrieben wird.
+Im [zweiten Teil](/de/grundlagen/audit-app/teil-2/) der Serie geht es darum, wie die Audit-App gebaut und betrieben wird.
 
 Die Beispiele in diesen Artikeln sind bewusst einfach gehalten und erfüllen nicht unbedingt alle Anforderungen eines echten Audits oder Kontrollrundgangs. Der grundlegende Ablauf ist aber derselbe, und die Audit-App lässt sich leicht an die eigenen Anforderungen anpassen.
 
@@ -147,4 +150,4 @@ Ein Überblick über die Spalten:
 
 ## Fazit
 
-Um eine Audit-Anwendung zu bauen, müssen wir die Architektur der zugrunde liegenden Datenstruktur verstehen: sowohl die Tabellen der Audit-Definition als auch die der Audit-Daten. Genau darum ging es in diesem Artikel. Im [zweiten Teil](/de/Digitale-Kontrollrundgaenge-Teil-II-Eine-Audit-App-bauen.html) dieser zweiteiligen Serie erklären wir, wie die eigentliche Anwendung gebaut und das Audit durchgeführt wird.
+Um eine Audit-Anwendung zu bauen, müssen wir die Architektur der zugrunde liegenden Datenstruktur verstehen: sowohl die Tabellen der Audit-Definition als auch die der Audit-Daten. Genau darum ging es in diesem Artikel. Im [zweiten Teil](/de/grundlagen/audit-app/teil-2/) dieser zweiteiligen Serie erklären wir, wie die eigentliche Anwendung gebaut und das Audit durchgeführt wird.

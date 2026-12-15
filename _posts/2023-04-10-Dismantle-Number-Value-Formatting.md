@@ -5,6 +5,9 @@ date: 2023-04-10 12:00:00 +0200
 tags: bestpractice basics
 image: /assets/2023-04-10/title.png
 outdated: true
+redirect_from:
+  - /Dismantle-Number-Value-Formatting.html
+permalink: /basics/number-formatting/
 ---
 **Please note, that the content of this article might not be aligned with the latest version of Pakboard designer or runtime but applies to an older version**
 

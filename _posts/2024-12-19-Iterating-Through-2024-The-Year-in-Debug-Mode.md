@@ -5,6 +5,9 @@ date: 2024-12-19 12:00:00 +0200
 tags: basics
 image: /assets/2024-12-19/title.png
 image_header: /assets/2024-12-19/title_landscape.png
+redirect_from:
+  - /Iterating-Through-2024-The-Year-in-Debug-Mode.html
+permalink: /basics/year-in-review/2024/
 ---
 The year is almost over, and it’s time to take a step back and reflect. In 2024, more than 50 articles were published on this beautiful blog site—most of them inspired by readers who continue to ask questions and suggest new topics.
 
@@ -102,7 +105,7 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 [Reading and writing Sharepoint lists with Graph extension](/microsoft-365/sharepoint/lists-graph-extension/)
 
-[Mastering dynamic file loading - How to load CSV files without knowing their names](/Mastering-dynamic-file-loading-How-to-load-CSV-files-without-knowing-their-name.html)
+[Mastering dynamic file loading - How to load CSV files without knowing their names](/basics/dynamic-csv-loading/)
 
 [Unlocking Microsoft's Dataverse with Peakboard](/microsoft-365/dataverse/dynamics-extension/)
 

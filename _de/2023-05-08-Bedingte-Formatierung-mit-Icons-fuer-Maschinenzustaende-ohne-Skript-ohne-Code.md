@@ -1,9 +1,12 @@
 ---
 title: Bedingte Formatierung mit Icons für Maschinenzustände - ohne Skript, ohne Code
 date: 2023-05-08 12:00:00 +0200
-en_url: /Use-Conditional-Formatting-with-icons-for-machine-states-no-script-no-code.html
+en_url: /basics/conditional-formatting/
 tags: basics
 image: /assets/2023-05-08/title.png
+redirect_from:
+  - /de/Bedingte-Formatierung-mit-Icons-fuer-Maschinenzustaende-ohne-Skript-ohne-Code.html
+permalink: /de/grundlagen/bedingte-formatierung/
 ---
 
 

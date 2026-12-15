@@ -1,10 +1,13 @@
 ---
 title: Es ist Weihnachten - Zeit für einen Rückblick
 date: 2025-12-21 01:00:00 +0200
-en_url: /Its-Christmas-time-to-look-back.html
+en_url: /basics/year-in-review/2025/
 tags: basics
 image: /assets/2025-12-21/title.png
 image_header: /assets/2025-12-21/title_landscape.png
+redirect_from:
+  - /de/Es-ist-Weihnachten-Zeit-fuer-einen-Rueckblick.html
+permalink: /de/grundlagen/jahresrueckblick/2025/
 ---
 Liebe Leserinnen und Leser in aller Welt: 2025 ist fast vorbei! Zeit also, einen Schritt zurückzutreten und auf all die Artikel zu blicken, die wir dieses Jahr veröffentlicht haben. So viele Themen und so viele neue Ideen. Das war das beste Jahr für Peakboard (zumindest bisher)!
 

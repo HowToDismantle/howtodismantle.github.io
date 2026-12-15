@@ -12,7 +12,7 @@ read_more_links:
   - name: More image processing
     url: /category/image
   - name: How to build an auditing app
-    url: /Digital-Walkaround-Inspections-Part-I-How-to-Build-an-Audit-App.html
+    url: /basics/audit-app/part-1/
 downloads:
   - name: SignBoard.pbmx
     url: /assets/2026-01-22/SignBoard.pbmx
@@ -22,7 +22,7 @@ permalink: /ui-design/drawing-area/
 ---
 The drawing area control, introduced in [Peakboard 4.1](/administration/releases/peakboard-4-1/), lets users draw on a touchscreen with a finger or pen, most often to sign a document such as an audit result. In this article, we look at the control's settings, prepare a screen with it and process the drawing so it can be saved as an image. More controls are in our [UI design](/ui-design/) folder.
 
-With the new version 4.1, released in late 2025, the Peakboard team introduced a new visual control: the Drawing Area. This control allows end users to draw on a touchscreen using their fingers or a pen, depending on the device. It can be used for signing documents, scribbling sketches, or similar tasks. The signature use case is likely the most common. Some readers may remember the [audit use case](/Digital-Walkaround-Inspections-Part-I-How-to-Build-an-Audit-App.html), which would be a perfect fit for using the drawing area to let users sign the final results of the audit.
+With the new version 4.1, released in late 2025, the Peakboard team introduced a new visual control: the Drawing Area. This control allows end users to draw on a touchscreen using their fingers or a pen, depending on the device. It can be used for signing documents, scribbling sketches, or similar tasks. The signature use case is likely the most common. Some readers may remember the [audit use case](/basics/audit-app/part-1/), which would be a perfect fit for using the drawing area to let users sign the final results of the audit.
 
 ## The Drawing Area Control
 

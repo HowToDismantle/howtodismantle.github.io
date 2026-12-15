@@ -8,12 +8,15 @@ image_landscape: /assets/2025-06-21/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Digital Walkaround Inspections Part I - How to Build an Auditing App
-    url: /Digital-Walkaround-Inspections-Part-I-How-to-Build-an-Audit-App.html
+    url: /basics/audit-app/part-1/
 downloads:
   - name: MyAudit.pbmx
     url: /assets/2025-06-13/MyAudit.pbmx
+redirect_from:
+  - /Digital-Walkaround-Inspections-Part-II-How-to-Build-an-Audit-App.html
+permalink: /basics/audit-app/part-2/
 ---
-In [our last article](/Digital-Walkaround-Inspections-Part-I-How-to-Build-an-Audit-App.html), we explained what an auditing app is and how the underlying tables work. The audit definitions are stored in the `AuditTemplateHeader` and `AuditTemplateItem` tables. And the audit run data is stored in the `AuditHeader` and `AuditItem` tables. We also discussed the sample data that is necessary to conduct a CNC machine walkthrough.
+In [our last article](/basics/audit-app/part-1/), we explained what an auditing app is and how the underlying tables work. The audit definitions are stored in the `AuditTemplateHeader` and `AuditTemplateItem` tables. And the audit run data is stored in the `AuditHeader` and `AuditItem` tables. We also discussed the sample data that is necessary to conduct a CNC machine walkthrough.
 
 In this second part of our auditing app mini-series, we explain how to build an auditing app in Peakboard, using the architecture that we discussed in our last article.
 

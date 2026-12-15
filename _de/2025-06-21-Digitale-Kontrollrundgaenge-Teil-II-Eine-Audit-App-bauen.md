@@ -1,19 +1,22 @@
 ---
 title: Digitale Kontrollrundgänge Teil II - Eine Audit-App bauen
 date: 2025-06-21 03:00:00 +0200
-en_url: /Digital-Walkaround-Inspections-Part-II-How-to-Build-an-Audit-App.html
+en_url: /basics/audit-app/part-2/
 tags: bestpractice usecase
 image: /assets/2025-06-21/title.png
 image_landscape: /assets/2025-06-21/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Digitale Kontrollrundgänge Teil I - Eine Audit-App bauen
-    url: /de/Digitale-Kontrollrundgaenge-Teil-I-Eine-Audit-App-bauen.html
+    url: /de/grundlagen/audit-app/teil-1/
 downloads:
   - name: MyAudit.pbmx
     url: /assets/2025-06-13/MyAudit.pbmx
+redirect_from:
+  - /de/Digitale-Kontrollrundgaenge-Teil-II-Eine-Audit-App-bauen.html
+permalink: /de/grundlagen/audit-app/teil-2/
 ---
-In [unserem letzten Artikel](/de/Digitale-Kontrollrundgaenge-Teil-I-Eine-Audit-App-bauen.html) haben wir erklärt, was eine Audit-App ist und wie die zugrunde liegenden Tabellen funktionieren. Die Audit-Definitionen liegen in den Tabellen `AuditTemplateHeader` und `AuditTemplateItem`, die Daten der Audit-Durchläufe in den Tabellen `AuditHeader` und `AuditItem`. Außerdem haben wir die Beispieldaten besprochen, die für einen Kontrollrundgang an einer CNC-Maschine nötig sind.
+In [unserem letzten Artikel](/de/grundlagen/audit-app/teil-1/) haben wir erklärt, was eine Audit-App ist und wie die zugrunde liegenden Tabellen funktionieren. Die Audit-Definitionen liegen in den Tabellen `AuditTemplateHeader` und `AuditTemplateItem`, die Daten der Audit-Durchläufe in den Tabellen `AuditHeader` und `AuditItem`. Außerdem haben wir die Beispieldaten besprochen, die für einen Kontrollrundgang an einer CNC-Maschine nötig sind.
 
 In diesem zweiten Teil unserer kleinen Serie zur Audit-App zeigen wir, wie wir die Audit-App in Peakboard bauen, und zwar auf Basis der Architektur aus dem letzten Artikel.
 

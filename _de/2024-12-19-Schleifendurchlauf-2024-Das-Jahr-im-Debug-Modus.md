@@ -1,10 +1,13 @@
 ---
 title: Schleifendurchlauf 2024 - Das Jahr im Debug-Modus
 date: 2024-12-19 12:00:00 +0200
-en_url: /Iterating-Through-2024-The-Year-in-Debug-Mode.html
+en_url: /basics/year-in-review/2024/
 tags: basics
 image: /assets/2024-12-19/title.png
 image_header: /assets/2024-12-19/title_landscape.png
+redirect_from:
+  - /de/Schleifendurchlauf-2024-Das-Jahr-im-Debug-Modus.html
+permalink: /de/grundlagen/jahresrueckblick/2024/
 ---
 Das Jahr ist fast vorbei, und es ist Zeit, einen Schritt zurückzutreten und zurückzublicken. 2024 sind auf diesem schönen Blog mehr als 50 Artikel erschienen - die meisten davon angeregt von Leserinnen und Lesern, die uns immer wieder Fragen stellen und neue Themen vorschlagen.
 
@@ -102,7 +105,7 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 [SharePoint-Listen mit der Graph-Extension lesen und schreiben](/de/microsoft-365/sharepoint/listen-graph-extension/)
 
-[Dynamisches Laden von Dateien gemeistert - CSV-Dateien laden, ohne ihre Namen zu kennen](/de/Dynamisches-Laden-von-Dateien-gemeistert-CSV-Dateien-laden-ohne-ihre-Namen-zu-kennen.html)
+[Dynamisches Laden von Dateien gemeistert - CSV-Dateien laden, ohne ihre Namen zu kennen](/de/grundlagen/csv-dynamisch-laden/)
 
 [Microsoft Dataverse mit Peakboard erschließen](/de/microsoft-365/dataverse/dynamics-extension/)
 

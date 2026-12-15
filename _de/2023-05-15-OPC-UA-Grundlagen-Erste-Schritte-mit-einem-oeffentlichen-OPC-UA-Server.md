@@ -35,7 +35,7 @@ Jetzt können wir versuchen, echte Werte vom Server zu bekommen. Ein Klick auf "
 ![Live-Werte vom OPC-UA-Server](/assets/2023-05-15/050.gif)
 
 Nun können wir die Daten tatsächlich nutzen. Die Details des Dashboards lassen sich in der PBMX-Datei zum Download nachvollziehen. Es verwendet einige Kacheln, um die Daten darzustellen. Das Dashboard enthält außerdem eine zweite Klimaanlage (gleiches Muster, nur andere Nodes) und ein Icon-Control, das mithilfe von bedingter Formatierung seine Farbe ändert (ohne Skript).
-In [diesem Artikel](/de/Bedingte-Formatierung-mit-Icons-fuer-Maschinenzustaende-ohne-Skript-ohne-Code.html) gibt es mehr zur bedingten Formatierung.
+In [diesem Artikel](/de/grundlagen/bedingte-formatierung/) gibt es mehr zur bedingten Formatierung.
 Jedes Mal, wenn der Stromverbrauch steigt (die Anlage kühlt tatsächlich), leuchtet die Schneeflocke in einer kräftigen Farbe auf.
 
 ![Das Dashboard mit Kacheln und Schneeflocken-Icon](/assets/2023-05-15/060.png)

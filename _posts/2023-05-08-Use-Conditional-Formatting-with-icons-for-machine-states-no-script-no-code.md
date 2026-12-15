@@ -4,6 +4,9 @@ title: Use Conditional Formatting with icons for machine states - no scripts, no
 date: 2023-05-08 12:00:00 +0200
 tags: basics
 image: /assets/2023-05-08/title.png
+redirect_from:
+  - /Use-Conditional-Formatting-with-icons-for-machine-states-no-script-no-code.html
+permalink: /basics/conditional-formatting/
 ---
 
 

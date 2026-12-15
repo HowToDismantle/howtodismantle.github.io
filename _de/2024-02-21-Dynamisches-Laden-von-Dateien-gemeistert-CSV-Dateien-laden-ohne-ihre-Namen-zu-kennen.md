@@ -1,7 +1,7 @@
 ---
 title: Dynamisches Laden von Dateien gemeistert - CSV-Dateien laden, ohne ihre Namen zu kennen
 date: 2024-02-21 12:00:00 +0200
-en_url: /Mastering-dynamic-file-loading-How-to-load-CSV-files-without-knowing-their-name.html
+en_url: /basics/dynamic-csv-loading/
 tags: tutorial basics
 image: /assets/2024-02-21/title.png
 read_more_links:
@@ -10,6 +10,9 @@ read_more_links:
 downloads:
   - name: ReadMultipleFilesFromUNCPath.pbmx
     url: /assets/2024-02-21/ReadMultipleFilesFromUNCPath.pbmx
+redirect_from:
+  - /de/Dynamisches-Laden-von-Dateien-gemeistert-CSV-Dateien-laden-ohne-ihre-Namen-zu-kennen.html
+permalink: /de/grundlagen/csv-dynamisch-laden/
 ---
 
 Eine CSV-Datei mit Peakboard zu laden, ist einfach - dafür braucht es keinen eigenen Artikel. Was aber, wenn wir nicht genau wissen, welche Dateien geladen werden sollen, oder wenn die gesuchten Daten über mehrere Dateien verteilt sind? Genau dieses Problem lösen wir heute.
