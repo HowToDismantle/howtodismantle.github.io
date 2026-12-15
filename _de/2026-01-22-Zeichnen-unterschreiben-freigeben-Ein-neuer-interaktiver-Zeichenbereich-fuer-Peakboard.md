@@ -1,5 +1,6 @@
 ---
-title: Zeichnen, unterschreiben, freigeben - Ein neuer interaktiver Zeichenbereich für Peakboard
+title: "Zeichenfläche für Unterschriften in Peakboard nutzen"
+description: "Das Control Drawing Area aus Peakboard 4.1 lässt auf dem Touchscreen zeichnen oder unterschreiben. Wir bauen den Screen und speichern die Zeichnung als Bild."
 date: 2026-01-22 00:00:00 +0000
 en_url: /ui-design/drawing-area/
 tags: peakboardhub image
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Zeichnen-unterschreiben-freigeben-Ein-neuer-interaktiver-Zeichenbereich-fuer-Peakboard.html
 permalink: /de/ui-design/zeichenflaeche/
 ---
+Das Control Drawing Area, eingeführt mit [Peakboard 4.1](/de/administration/releases/peakboard-4-1/), lässt Anwender mit Finger oder Stift auf dem Touchscreen zeichnen, meist um ein Dokument wie ein Audit-Ergebnis zu unterschreiben. In diesem Artikel sehen wir uns die Einstellungen des Controls an, bauen einen Screen damit und verarbeiten die Zeichnung, sodass sie als Bild gespeichert werden kann. Weitere Controls liegen in unserem Ordner [UI-Design](/de/ui-design/).
+
 Mit der neuen Version 4.1, die Ende 2025 erschienen ist, hat das Peakboard-Team ein neues visuelles Control eingeführt: die Drawing Area. Mit diesem Control können Endanwender auf einem Touchscreen zeichnen, je nach Gerät mit dem Finger oder mit einem Stift. Es eignet sich zum Unterschreiben von Dokumenten, zum Anfertigen von Skizzen oder für ähnliche Aufgaben. Die Unterschrift dürfte dabei der häufigste Anwendungsfall sein. Manche Leser erinnern sich vielleicht an den [Audit-Anwendungsfall](/de/Digitale-Kontrollrundgaenge-Teil-I-Eine-Audit-App-bauen.html), der perfekt dazu passen würde: Mit dem Zeichenbereich könnten die Benutzer dort die Endergebnisse des Audits unterschreiben.
 
 ## Das Drawing-Area-Control

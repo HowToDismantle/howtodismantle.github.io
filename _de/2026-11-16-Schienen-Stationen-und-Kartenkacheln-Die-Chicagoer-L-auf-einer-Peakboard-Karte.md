@@ -1,5 +1,6 @@
 ---
-title: Schienen, Stationen und Kartenkacheln - Die Chicagoer L auf einer Peakboard-Karte
+title: "Karten-Control in Peakboard am Beispiel der Chicago L nutzen"
+description: "Das Karten-Control von Peakboard zeigt Positionen, Routen und Flächen. Wir bauen eine Live-Karte der Chicagoer Blue Line mit der CTA-API und GeoJSON-Ebenen."
 date: 2026-11-16 00:00:00 +0000
 en_url: /ui-design/map-control/
 tags: maps api ui
@@ -24,6 +25,8 @@ redirect_from:
   - /de/Schienen-Stationen-und-Kartenkacheln-Die-Chicagoer-L-auf-einer-Peakboard-Karte.html
 permalink: /de/ui-design/karten-control/
 ---
+Das Karten-Control von Peakboard zeigt, wo sich etwas befindet, etwa Fahrzeuge, Techniker oder Sendungen, als Markierungen, Routen und Flächen auf einer Karte. In diesem Artikel stellen wir seine Funktionen vor und bauen eine Live-Karte der Chicagoer Blue Line: Zugpositionen aus der CTA-API, aufbereitet in einem Dataflow, dazu zwei GeoJSON-Ebenen für Strecke und Stationen. Weitere Controls liegen in unserem Ordner [UI-Design](/de/ui-design/).
+
 Das meiste, was wir auf ein Dashboard bringen, beantwortet die Frage *wie viel* oder *wie lange*. Eine Karte beantwortet eine andere Frage, und zwar eine, bei der Tabellen furchtbar schlecht sind: *wo*. Wo ist der Stapler, wo ist der Lkw, wo ist der Techniker, wo ist die Sendung gerade. Sobald die Antwort eine Position statt einer Zahl ist, ist eine Liste von Koordinaten in einer Tabelle nahezu nutzlos, während ein Punkt auf einer Karte in einer halben Sekunde verstanden wird.
 
 Peakboard hat genau dafür ein Karten-Control, und es kann deutlich mehr, als Pins auf eine Weltkarte zu setzen. In diesem Artikel machen wir einen Rundgang durch seine Möglichkeiten und bauen dann etwas, das das meiste davon auf einmal zeigt: eine Live-Karte der Chicagoer Blue Line, mit der Strecke und allen Stationen darunter und den echten Zügen, die sich darüber bewegen, gespeist aus der öffentlichen API der Chicago Transit Authority.

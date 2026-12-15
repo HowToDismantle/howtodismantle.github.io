@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Trains, Tracks and Tiles - Putting the Chicago L on a Peakboard Map
+title: "Trains, Tracks and Tiles - Putting the Chicago L on a Peakboard Map"
+seo_title: "Peakboard map control with live Chicago L train data"
+description: "The Peakboard map control shows positions, routes and areas. We build a live map of the Chicago Blue Line with the CTA API, a dataflow and GeoJSON layers."
 date: 2026-11-16 00:00:00 +0000
 tags: maps api ui
 image: /assets/2026-11-16/title.jpg
@@ -24,6 +26,8 @@ redirect_from:
   - /Trains-Tracks-and-Tiles-Putting-the-Chicago-L-on-a-Peakboard-Map.html
 permalink: /ui-design/map-control/
 ---
+The Peakboard map control shows where things are, such as vehicles, technicians or shipments, as markers, routes and areas on a map. In this article, we tour its features and build a live map of the Chicago Blue Line: train positions from the CTA API, prepared in a dataflow, plus two GeoJSON layers for the track and its stations. More controls are in our [UI design](/ui-design/) folder.
+
 Most of what we put on a dashboard answers *how much* or *how long*. A map answers a different question, and it is one that tables are terrible at: *where*. Where is the forklift, where is the truck, where is the technician, where is the shipment right now. The moment the answer is a position rather than a number, a list of coordinates in a table is close to useless, and a dot on a map is understood in half a second.
 
 Peakboard has a map control for exactly that, and it does rather more than drop pins on a world map. In this article we take a tour of what it can do, and then we build something that shows most of it at once: a live map of the Chicago Blue Line, with the track and all its stations drawn underneath and the actual trains moving across it, fed by the public API of the Chicago Transit Authority.

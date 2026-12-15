@@ -1,5 +1,6 @@
 ---
-title: Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level
+title: "Eigene Dialoge in Peakboard bauen"
+description: "Eigene Dialoge in Peakboard sind modale Fenster, die Anwender erst beantworten müssen. Wir fügen die Controls und die Bausteine zum Öffnen und Schließen hinzu."
 date: 2025-08-24 05:00:00 +0300
 en_url: /ui-design/custom-dialogs/
 tags: ui bestpractice
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Peakboard-UI-Hacks-Eigene-Dialoge-auf-dem-naechsten-Level.html
 permalink: /de/ui-design/eigene-dialoge/
 ---
+Ein eigener Dialog in Peakboard ist ein modales Fenster: Er öffnet sich über dem aktuellen Screen und muss beantwortet werden, etwa durch das Bestätigen einer Warnung, bevor der Anwender weiterarbeiten kann. In diesem Artikel bauen wir einen solchen Dialog, fügen seine Controls und die Bausteine zum Öffnen und Schließen hinzu und gehen Best Practices durch. Weitere Artikel liegen in unserem Ordner [UI-Design](/de/ui-design/).
+
 Jede Peakboard-Anwendung besteht aus einem oder mehreren Screens. Diese Screens entsprechen den Fenstern einer klassischen Desktop-Anwendung. Manchmal brauchen wir aber ein [modales Fenster](https://en.wikipedia.org/wiki/Modal_window), mit dem der Benutzer zuerst interagieren muss, bevor er irgendetwas anderes tun kann.
 
 Ein Beispiel wäre ein modales Fenster, das den Benutzer zwingt, eine Warnung zu lesen und zu bestätigen, dass er sie gelesen hat - bevor es weitergeht.

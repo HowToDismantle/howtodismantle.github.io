@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Infinite Precision - Engineering High-End UI with Parameterized Data Flows and Nested Styled Lists
+title: "Infinite Precision - Engineering High-End UI with Parameterized Data Flows and Nested Styled Lists"
+seo_title: "Parameterized data flows and nested styled lists explained"
+description: "Peakboard 4.2 brings parameterized data flows and nested styled lists. We combine both to build a compact, detailed list UI from one reusable data flow."
 date: 2026-03-19 00:00:00 +0000
 tags: ui dataflows
 image: /assets/2026-03-19/title.png
@@ -20,6 +22,8 @@ redirect_from:
   - /Infinite-Precision-Engineering-High-End-UI-with-Parameterized-Data-Flows-and-Nested-Styled-Lists.html
 permalink: /ui-design/nested-styled-lists/
 ---
+Parameterized data flows and nested styled lists, both introduced in [Peakboard 4.2](/administration/releases/peakboard-4-2/), work well together: one data flow takes a parameter instead of being copied for each variant, and each entry of a styled list holds its own inner styled list. In this article, we prepare the data and build a compact list UI that shows details per entry. More articles are in our [UI design](/ui-design/) folder.
+
 In this article, we will discuss two features introduced in early 2026 with Peakboard version 4.2: parameterized data flows and nested styled lists. We are covering them in the same article because they are often used together, although it is not always necessary to do so.
 
 For parameterized data flows, the main idea is simple: Give a data flow a parameter that can be set dynamically. This prevents the need to build multiple data flows that differ only in minor aspects. We can reuse the same data flow and make it dynamic by using a parameter.

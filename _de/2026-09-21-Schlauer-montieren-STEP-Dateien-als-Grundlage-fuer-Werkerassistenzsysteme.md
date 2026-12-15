@@ -1,5 +1,6 @@
 ---
-title: Schlauer montieren - STEP-Dateien als Grundlage für Werkerassistenzsysteme
+title: "STEP-Dateien für Werkerassistenz in Peakboard nutzen"
+description: "Das STEP-Control aus Peakboard 4.4 zeigt 3D-CAD-Modelle in der Fertigung. Wir laden eine STEP-Datei, lesen die Stückliste und steuern das Modell."
 date: 2026-09-21 00:00:00 +0000
 en_url: /ui-design/step-files-worker-assistance/
 tags: usecase ui
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Schlauer-montieren-STEP-Dateien-als-Grundlage-fuer-Werkerassistenzsysteme.html
 permalink: /de/ui-design/step-dateien-werkerassistenz/
 ---
+Das STEP-Control, eingeführt mit [Peakboard 4.4](/de/administration/releases/peakboard-4-4/), zeigt ein 3D-CAD-Modell aus einer STEP-Datei auf dem Bildschirm in der Fertigung, drehbar, zoombar und per Skript steuerbar, und ist damit eine Grundlage für Werkerassistenz am Montageplatz. In diesem Artikel laden wir ein Modell, machen aus seiner Stückliste Daten und heben jedes Teil Schritt für Schritt nach einem Arbeitsplan hervor. Weitere Artikel liegen in unserem Ordner [UI-Design](/de/ui-design/).
+
 Jedes Fertigungsunternehmen hat denselben Schatz ungenutzt herumliegen: ein CAD-System voller 3D-Modelle, die jedes einzelne Teil im Werk bis zur letzten Fase beschreiben. Und jedes Fertigungsunternehmen hat am Montagearbeitsplatz dasselbe Problem: Der Werker bekommt ein ausgedrucktes Blatt mit einem körnigen Screenshot dieses Modells, aufgenommen aus genau dem Blickwinkel, den der technische Redakteur vor zwei Jahren zufällig gewählt hat.
 
 Mit dem Step-Control, das mit [Peakboard 4.4](/de/administration/releases/peakboard-4-4/) eingeführt wurde, fällt dieser Umweg weg. Wir legen die echte STEP-Datei in eine Peakboard-Anwendung, und das Modell erscheint auf dem Bildschirm in der Fertigung, drehbar, zoombar und vor allem per Skript ansprechbar. In diesem Artikel bauen wir darum herum ein komplettes Werkerassistenzsystem: eine Montageanleitung in fünf Schritten, bei der jeder Arbeitsschritt genau die Teile zeigt, die bereits montiert sind, und das Teil hervorhebt, das als Nächstes drankommt.

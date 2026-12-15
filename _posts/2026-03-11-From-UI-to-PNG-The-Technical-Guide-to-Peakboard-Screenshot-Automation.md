@@ -1,6 +1,8 @@
 ---
 layout: post
-title: From UI to PNG - The Technical Guide to Peakboard Screenshot Automation
+title: "From UI to PNG - The Technical Guide to Peakboard Screenshot Automation"
+seo_title: "Screenshot automation in Peakboard: from UI to PNG"
+description: "Peakboard can capture a screen or a single control as a PNG. We take screenshots from a script and store, send or push them to an API for reports."
 date: 2026-03-11 00:00:00 +0000
 tags: peakboardhub image
 image: /assets/2026-03-11/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /From-UI-to-PNG-The-Technical-Guide-to-Peakboard-Screenshot-Automation.html
 permalink: /ui-design/screenshot-automation/
 ---
+A Peakboard application can take a screenshot of the whole screen or of a single control from a script and turn it into a PNG, for example to email the current state of a chart or archive it for the next shift meeting. In this article, we prepare the UI elements, capture them and store, send or push the image to an API endpoint. More articles are in our [UI design](/ui-design/) folder.
+
 Peakboard is designed for applications to run entirely on one physical screen, preferably a touchscreen. This is how a typical Peakboard-backed industrial application operates. However, there may be times when you need to capture or share the screen — or parts of it — beyond the current display. Common use cases include notifying someone via email or archiving the current status of a chart for review the next day, such as in shop floor management processes. In this article, we will explore how to generate a screenshot from your current visualization and perform actions with it—whether storing, sending, or pushing it to an API endpoint.
 
 ## Preparing the UI Elements

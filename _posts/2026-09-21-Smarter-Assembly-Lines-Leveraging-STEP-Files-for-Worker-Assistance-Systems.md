@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Smarter Assembly Lines - Leveraging STEP Files for Worker Assistance Systems
+title: "Smarter Assembly Lines - Leveraging STEP Files for Worker Assistance Systems"
+seo_title: "STEP files for worker assistance systems in Peakboard"
+description: "The STEP control of Peakboard 4.4 shows 3D CAD models on the shop floor. We load a STEP file, read its parts list and drive the model from a work plan."
 date: 2026-09-21 00:00:00 +0000
 tags: usecase ui
 image: /assets/2026-09-21/title.png
@@ -20,6 +22,8 @@ redirect_from:
   - /Smarter-Assembly-Lines-Leveraging-STEP-Files-for-Worker-Assistance-Systems.html
 permalink: /ui-design/step-files-worker-assistance/
 ---
+The STEP control, introduced in [Peakboard 4.4](/administration/releases/peakboard-4-4/), shows a 3D CAD model from a STEP file on the shop floor screen, rotatable, zoomable and controllable from a script, which makes it a basis for worker assistance at the assembly station. In this article, we load a model, turn its parts list into data and highlight each part step by step from a work plan. More articles are in our [UI design](/ui-design/) folder.
+
 Every manufacturing company has the same treasure lying around unused: a CAD system full of 3D models that describe every single part in the plant down to the last chamfer. And every manufacturing company has the same problem at the assembly station: the worker gets a printed sheet with a grainy screenshot of that model, taken from whatever angle the technical writer happened to pick two years ago.
 
 With the Step control introduced in [Peakboard 4.4](/administration/releases/peakboard-4-4/), that detour disappears. We drop the actual STEP file into a Peakboard application, and the model appears on the shop floor screen, rotatable, zoomable, and, most importantly, addressable from a script. In this article we build a complete worker assistance system around it: a five step assembly instruction where each work step shows exactly the parts that are already mounted and highlights the one that has to go on next.

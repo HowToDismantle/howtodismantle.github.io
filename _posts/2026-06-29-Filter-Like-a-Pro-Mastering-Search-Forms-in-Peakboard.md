@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Filter Like a Pro - Mastering Search Forms in Peakboard
+title: "Filter Like a Pro - Mastering Search Forms in Peakboard"
+description: "Search forms in Peakboard filter table data by date, status or line. We compare filtering data already loaded in the app with filtering on the source system."
 date: 2026-06-29 00:00:00 +0200
 tags: ui
 image: /assets/2026-06-29/title.png
@@ -22,6 +23,8 @@ redirect_from:
   - /Filter-Like-a-Pro-Mastering-Search-Forms-in-Peakboard.html
 permalink: /ui-design/search-forms/
 ---
+A search form in Peakboard can filter in two ways: on data already loaded into the application, which is fast for small result sets, or on the source system by passing the filter values into the query, which scales to large tables. In this article, we build both and explain when each one fits. Checking the inputs of such a form is shown in our [regex validation](/ui-design/regex-validation/) article.
+
 Almost every Peakboard application that shows tabular data eventually needs a way to filter it. A shop floor terminal that lists open work orders, a warehouse dashboard that shows pending shipments, a service desk view that lists open tickets - sooner or later somebody asks "can we narrow this down by date, by status, by line, by customer?" and we are in the business of building a search form. In this article we look at two fundamentally different ways of doing exactly that, and the choice between them matters more than it might seem at first.
 
 The first approach is to filter data that is already loaded into the application. The full result set lives in a list inside the Peakboard project, and once the user fills in the search form and clicks the filter button, we only change which rows we display. No round-trip to a database or API is involved. The second approach is to push the filter all the way through to the source system, so pressing the filter button triggers a new query against SQL Server, an API, or whatever backend we are using, and the application only sees the rows that match the filter. The rule of thumb is simple: the first approach works well for a limited and reasonably small number of records that we can comfortably hold in memory on the Box, while the second approach scales to an essentially unlimited number of records, because the heavy lifting stays on the source system. Both have their place, and we will build a small demo for each so we can see them side by side.

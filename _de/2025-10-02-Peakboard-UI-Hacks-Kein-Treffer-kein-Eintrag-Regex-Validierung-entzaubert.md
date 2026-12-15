@@ -1,5 +1,6 @@
 ---
-title: Peakboard UI Hacks - Kein Treffer, kein Eintrag - Regex-Validierung entzaubert
+title: "Eingaben in Peakboard mit Regex prüfen"
+description: "Regex-Prüfungen verhindern falsche Eingaben in Peakboard-Textfeldern. Wir erklären reguläre Ausdrücke, wie sie entstehen und wie eine App Eingaben prüft."
 date: 2025-10-02 05:00:00 +0300
 en_url: /ui-design/regex-validation/
 tags: ui bestpractice
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Peakboard-UI-Hacks-Kein-Treffer-kein-Eintrag-Regex-Validierung-entzaubert.html
 permalink: /de/ui-design/regex-validierung/
 ---
+Reguläre Ausdrücke (Regex) prüfen, ob ein Text einem Muster entspricht, sodass eine Peakboard-Anwendung eine Eingabe wie eine falsch formatierte Auftragsnummer ablehnt, bevor sie abgeschickt wird. In diesem Artikel erklären wir, wie Regex funktioniert, zeigen Werkzeuge, die das Schreiben von Mustern erleichtern, und prüfen eine Textfeld-Eingabe in Peakboard. Wie darauf Suchformulare aufbauen, zeigt unser [Artikel zu Suchformularen](/de/ui-design/suchformulare/).
+
 Viele Peakboard-Anwendungen haben Textboxen, über die der Benutzer Text eingeben kann. Texteingaben anzunehmen ist allerdings nicht damit erledigt, ein Textbox-Control auf den Screen zu ziehen und Feierabend zu machen. Wir müssen damit rechnen, dass Benutzer gelegentlich fehlerhafte Eingaben machen - also Text, der nicht dem Format entspricht, das die Anwendung erwartet.
 
 Deshalb ist es wichtig, die Benutzereingabe zu validieren. Ein einfacher Weg dafür sind [*reguläre Ausdrücke*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions), auch *Regex* genannt. Regex bietet eine einfache, effiziente und standardisierte Möglichkeit zu prüfen, ob ein Text einem bestimmten Muster entspricht. In diesem Artikel erklären wir, wie Regex funktioniert und wie wir es in Peakboard einsetzen, um Benutzereingaben zu validieren.

@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Peakboard UI Hacks - Next-Level Custom Dialogs
+title: "Peakboard UI Hacks - Next-Level Custom Dialogs"
+description: "Custom dialogs in Peakboard work like modal windows that users must answer before going on. We add the controls and Building Blocks to open and close them."
 date: 2025-08-24 05:00:00 +0300
 tags: ui bestpractice
 image: /assets/2025-08-24/title.png
@@ -16,6 +17,8 @@ redirect_from:
   - /Peakboard-UI-Hacks-Next-Level-Custom-Dialogs.html
 permalink: /ui-design/custom-dialogs/
 ---
+A custom dialog in Peakboard is a modal window: it opens on top of the current screen and has to be answered, for example by confirming a warning, before the user can do anything else. In this article, we build such a dialog, add its controls and the Building Blocks that open and close it, and go through best practices. More articles are in our [UI design](/ui-design/) folder.
+
 Every Peakboard application is built around one or more screens. These screens are like the windows in a traditional desktop application. However, we sometimes want to have a [modal window](https://en.wikipedia.org/wiki/Modal_window) that forces the user to interact with it, before they can do anything else.
 
 For example, we might want a modal window that forces the user read a warning and acknowledge that they have read it---before proceeding.

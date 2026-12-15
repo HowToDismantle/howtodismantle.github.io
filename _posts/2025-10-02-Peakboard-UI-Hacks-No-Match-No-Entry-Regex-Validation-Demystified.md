@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Peakboard UI Hacks - No Match, No Entry - Regex Validation Demystified
+title: "Peakboard UI Hacks - No Match, No Entry - Regex Validation Demystified"
+seo_title: "Regex validation for text inputs in Peakboard apps"
+description: "Regex validation stops bad input in Peakboard text boxes. We explain how regular expressions work, how to create them and how to check inputs in an app."
 date: 2025-10-02 05:00:00 +0300
 tags: ui bestpractice
 image: /assets/2025-10-02/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /Peakboard-UI-Hacks-No-Match-No-Entry-Regex-Validation-Demystified.html
 permalink: /ui-design/regex-validation/
 ---
+Regular expressions (regex) check whether a text matches a pattern, so a Peakboard application can reject an input such as a malformed order number before it is submitted. In this article, we explain how regex works, show tools that make writing patterns easier and validate a text box input in Peakboard. Building search forms on top of such inputs is shown in our [search forms article](/ui-design/search-forms/).
+
 Many Peakboard apps have text boxes that let the user submit some text. However, accepting text input isn't as simple as adding a text box control and calling it a day. You should expect users to occasionally give bad inputs---text that doesn't match the format that your app expects.
 
 So, it's important to validate the user input. An easy way to do this is by using [*regular expressions*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions), also known as *regex*. Regex provides a simple, efficient, and standardized way for checking if some text matches a specified pattern. In this article, we'll explain how regex works, and how to use it in Peakboard, to validate user input.

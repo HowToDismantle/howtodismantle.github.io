@@ -1,5 +1,6 @@
 ---
-title: Filtern wie die Profis - Suchformulare in Peakboard meistern
+title: "Suchformulare und Filter in Peakboard bauen"
+description: "Suchformulare in Peakboard filtern Tabellendaten nach Datum, Status oder Linie. Wir vergleichen das Filtern geladener Daten mit dem Filtern im Quellsystem."
 date: 2026-06-29 00:00:00 +0200
 en_url: /ui-design/search-forms/
 tags: ui
@@ -22,6 +23,8 @@ redirect_from:
   - /de/Filtern-wie-die-Profis-Suchformulare-in-Peakboard-meistern.html
 permalink: /de/ui-design/suchformulare/
 ---
+Ein Suchformular in Peakboard kann auf zwei Arten filtern: auf Daten, die schon in der Anwendung geladen sind, was bei kleinen Ergebnismengen schnell ist, oder im Quellsystem, indem die Filterwerte in die Abfrage wandern, was auch bei großen Tabellen trägt. In diesem Artikel bauen wir beide und erklären, wann welcher Weg passt. Wie sich die Eingaben eines solchen Formulars prüfen lassen, zeigt unser Artikel zur [Regex-Prüfung](/de/ui-design/regex-validierung/).
+
 Fast jede Peakboard-Anwendung, die tabellarische Daten anzeigt, braucht früher oder später eine Möglichkeit, diese zu filtern. Ein Shopfloor-Terminal mit offenen Arbeitsaufträgen, ein Lager-Dashboard mit ausstehenden Lieferungen, eine Service-Desk-Ansicht mit offenen Tickets - irgendwann fragt jemand: "Können wir das nach Datum, Status, Linie oder Kunde eingrenzen?", und schon sind wir dabei, ein Suchformular zu bauen. In diesem Artikel sehen wir uns zwei grundlegend verschiedene Wege an, genau das umzusetzen, und die Entscheidung zwischen ihnen ist wichtiger, als es auf den ersten Blick scheint.
 
 Der erste Ansatz filtert Daten, die bereits in der Anwendung geladen sind. Die vollständige Ergebnismenge liegt in einer Liste innerhalb des Peakboard-Projekts, und sobald der Benutzer das Suchformular ausgefüllt und auf den Filter-Button geklickt hat, ändern wir nur, welche Zeilen angezeigt werden. Es gibt keinen Round-Trip zu einer Datenbank oder API. Der zweite Ansatz reicht den Filter bis zum Quellsystem durch: Ein Klick auf den Filter-Button löst eine neue Abfrage gegen SQL Server, eine API oder welches Backend auch immer wir nutzen aus, und die Anwendung bekommt nur die Zeilen zu sehen, die zum Filter passen. Die Faustregel ist einfach: Der erste Ansatz funktioniert gut für eine begrenzte und überschaubare Anzahl von Datensätzen, die wir bequem im Speicher der Box halten können, während der zweite Ansatz auf eine praktisch unbegrenzte Anzahl von Datensätzen skaliert, weil die eigentliche Arbeit beim Quellsystem bleibt. Beide haben ihre Berechtigung, und wir bauen für jeden eine kleine Demo, damit wir sie direkt nebeneinander sehen.

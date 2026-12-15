@@ -1,5 +1,6 @@
 ---
-title: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists
+title: "Parametrisierte Dataflows und verschachtelte Styled Lists"
+description: "Peakboard 4.2 bringt parametrisierte Dataflows und verschachtelte Styled Lists. Wir kombinieren beide zu einer kompakten Liste mit Details aus einem Dataflow."
 date: 2026-03-19 00:00:00 +0000
 en_url: /ui-design/nested-styled-lists/
 tags: ui dataflows
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Unendliche-Praezision-Hochwertige-UIs-mit-parametrisierten-Dataflows-und-verschachtelten-Styled-Lists.html
 permalink: /de/ui-design/verschachtelte-listen/
 ---
+Parametrisierte Dataflows und verschachtelte Styled Lists, beide eingeführt mit [Peakboard 4.2](/de/administration/releases/peakboard-4-2/), ergänzen sich gut: Ein Dataflow erhält einen Parameter, statt für jede Variante kopiert zu werden, und jeder Eintrag einer Styled List enthält eine eigene innere Styled List. In diesem Artikel bereiten wir die Daten vor und bauen eine kompakte Liste, die Details pro Eintrag zeigt. Weitere Artikel liegen in unserem Ordner [UI-Design](/de/ui-design/).
+
 In diesem Artikel geht es um zwei Features, die Anfang 2026 mit Peakboard Version 4.2 eingeführt wurden: parametrisierte Dataflows und verschachtelte Styled Lists. Wir behandeln beide im selben Artikel, weil sie häufig zusammen eingesetzt werden, auch wenn das nicht immer nötig ist.
 
 Bei parametrisierten Dataflows ist die Grundidee einfach: Ein Dataflow bekommt einen Parameter, der sich dynamisch setzen lässt. So müssen wir nicht mehrere Dataflows bauen, die sich nur in Kleinigkeiten unterscheiden. Stattdessen verwenden wir denselben Dataflow wieder und machen ihn über einen Parameter dynamisch.

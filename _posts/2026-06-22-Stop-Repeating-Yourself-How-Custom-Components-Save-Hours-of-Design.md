@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Stop Repeating Yourself - How Custom Components Save Hours of Design
+title: "Stop Repeating Yourself - How Custom Components Save Hours of Design"
+seo_title: "Custom components in Peakboard for reusable UI elements"
+description: "Custom components in Peakboard turn a UI element into one master with many instances. We build a KPI tile and a header menu that change in one place."
 date: 2026-06-22 00:00:00 +0200
 tags: ui
 image: /assets/2026-06-22/title.png
@@ -24,6 +26,8 @@ redirect_from:
   - /Stop-Repeating-Yourself-How-Custom-Components-Save-Hours-of-Design.html
 permalink: /ui-design/custom-components/
 ---
+Custom components, introduced in [Peakboard 4.3](/administration/releases/peakboard-4-3/), follow the DRY principle: a UI element is built once as a master, placed as instances on many screens and changed in one place. In this article, we build a KPI tile as a component, use it across screens and add a second example, a header menu. Company-wide design rules are covered in our [enterprise template](/administration/enterprise-template/) article.
+
 Every Peakboard developer has lived through this scene. We build a clean KPI tile, polish the typography, get the border radius just right, then copy and paste it onto four more screens. A week later somebody asks for a 2px tighter shadow, and we are back in the Designer at midnight, hunting down all the copies one by one. Software engineers have had a name for this anti-pattern for thirty years - DRY, "Don't Repeat Yourself" - and the Peakboard answer is [Custom Components](https://help.peakboard.com/controls/Basics/en-components.html): one master, many instances, one place to edit. Let's build one.
 
 For the example we reuse the data backend from our [LoRaWAN article](/hardware/lorawan-the-things-network/) - a Dragino LHT65SE3 sensor pushing temperature and humidity readings into Peakboard via The Things Network and MQTT. The finished Peakboard project is attached as a download (`MyReuseableComponents.pbmx`), so we can open it in the Designer and follow along, or jump ahead and reverse-engineer it.
