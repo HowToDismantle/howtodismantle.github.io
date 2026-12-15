@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Holy Guacamole - Web-Enabling Your Peakboard Applications
+title: "Holy Guacamole - Web-Enabling Peakboard Applications"
+seo_title: "Peakboard dashboards in the browser with Apache Guacamole"
+description: "Apache Guacamole turns an RDP session into an HTML5 stream. We run Peakboard BYOD on an Azure VM and show its dashboard in any browser via Guacamole."
 date: 2026-06-01 00:00:00 +0200
 tags: administration
 image: /assets/2026-06-01/title.png
@@ -22,6 +24,8 @@ redirect_from:
   - /Holy-Guacamole-Web-Enabling-Your-Peakboard-Applications.html
 permalink: /administration/apache-guacamole/
 ---
+Apache Guacamole is a clientless remote desktop gateway that turns an RDP session into an HTML5 stream, so a Peakboard dashboard running on a Windows machine can be viewed in any web browser without installing anything. In this article, we set up Guacamole with Docker Compose and Nginx on a Linux VM in Azure, connect it to a Windows VM with the BYOD runtime and build a landing page that opens the dashboard directly. For running Peakboard applications in the browser natively, see [Peakboard LINK](/peakboard-hub/peakboard-link/).
+
 Here's a question that comes up surprisingly often: Can we show a Peakboard dashboard in a web browser without installing anything on the viewer's machine? The answer is yes, and the secret ingredient is Apache Guacamole, a clientless remote desktop gateway that turns any RDP session into a browser-accessible HTML5 stream. No plugins, no Java applets, no client software at all. Just a URL.
 
 In this article, we'll walk through the entire setup: a Windows VM running the Peakboard BYOD Runtime in Azure, a Linux VM running Guacamole, and a clean landing page that auto-connects visitors straight to the live dashboard. The Peakboard installation itself is covered in the [command line installation article](/administration/command-line-install/), so we'll focus on the Guacamole side of things here.

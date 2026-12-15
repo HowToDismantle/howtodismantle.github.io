@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Bed time stories - Three ways to shut down a Peakboard Box remotely
+title: "Bed time stories - Three ways to shut down a Peakboard Box remotely"
+seo_title: "Three ways to shut down a Peakboard Box remotely at night"
+description: "Peakboard Boxes don't need to run around the clock. We shut them down remotely in three ways: a timer script, a shared function and a network plug."
 date: 2023-10-29 12:00:00 +0200
 tags: administration
 image: /assets/2023-10-29/title.png
@@ -14,6 +16,7 @@ redirect_from:
   - /Bed-time-stories-Three-ways-to-shut-down-a-Peakboard-box-remotely.html
 permalink: /administration/remote-management/remote-shutdown/
 ---
+A Peakboard Box can be shut down without pulling the plug in three ways: a timer script in the application that shuts it down at a set time, a shared function that another system calls, or a switchable network plug. In this article, we build all three. The matching way to start a box again is [Wake-on-LAN](/administration/remote-management/wake-on-lan/).
 
 We often see Peakboard Boxes hanging overhead in large factory halls or warehouses. But there's no need for the boxes to run 24/7. You should turn them off when you don't need them. In this article, we cover three cool ways to shut down a Peakboard box without pulling the plug.
 

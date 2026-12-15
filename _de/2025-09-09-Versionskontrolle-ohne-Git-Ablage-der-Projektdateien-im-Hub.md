@@ -1,5 +1,6 @@
 ---
-title: Versionskontrolle ohne Git - Ablage der Projektdateien im Hub
+title: "Versionskontrolle für Projektdateien im Peakboard Hub"
+description: "Versionskontrolle ohne Git: Peakboard Hub speichert Anwendungen und Flows mit ihren Versionen. Wir speichern Projekte und verwalten Rechte und Deployment."
 date: 2025-09-09 05:00:00 +0300
 en_url: /administration/version-control/
 tags: administration
@@ -13,6 +14,8 @@ redirect_from:
   - /de/Versionskontrolle-ohne-Git-Ablage-der-Projektdateien-im-Hub.html
 permalink: /de/administration/versionskontrolle/
 ---
+Peakboard Hub bietet eine einfache Alternative zu Git für Peakboard-Anwendungen und Flows: Projekte werden im Hub gespeichert, jedes Speichern wird zu einer Version, und Berechtigungen legen fest, wer sie ändern und ausrollen darf. In diesem Artikel speichern und laden wir Projekte aus dem Designer, verwalten Projektdateien und Versionen im Hub und rollen von dort aus. Weitere Artikel liegen in unserem Ordner [Administration](/de/administration/).
+
 Jede Peakboard-Anwendung und jeder Peakboard Flow ist ein Entwicklungsartefakt, das ordentlich verwaltet werden sollte. Dazu gehört, es zu dokumentieren und Änderungen mit einem Versionskontrollsystem nachzuverfolgen.
 
 Was die Dokumentation angeht, bringt ein Peakboard-Projekt (eine Anwendung oder ein Flow) bereits eingebaute Möglichkeiten mit, etwa Beschreibungstexte und Kommentare, die sich an Controls und andere Teile des Projekts binden lassen.

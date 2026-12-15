@@ -1,5 +1,6 @@
 ---
-title: Gute-Nacht-Geschichten - Drei Wege, eine Peakboard Box aus der Ferne herunterzufahren
+title: "Peakboard Box aus der Ferne herunterfahren"
+description: "Peakboard Boxen müssen nicht rund um die Uhr laufen. Wir fahren sie auf drei Wegen herunter: per Timer-Skript, freigegebener Funktion und Netzwerkstecker."
 date: 2023-10-29 12:00:00 +0200
 en_url: /administration/remote-management/remote-shutdown/
 tags: administration
@@ -14,6 +15,7 @@ redirect_from:
   - /de/Gute-Nacht-Geschichten-Drei-Wege-eine-Peakboard-Box-aus-der-Ferne-herunterzufahren.html
 permalink: /de/administration/fernwartung/herunterfahren/
 ---
+Eine Peakboard Box lässt sich auf drei Wegen herunterfahren, ohne den Stecker zu ziehen: mit einem Timer-Skript in der Anwendung, das sie zu einer festen Uhrzeit herunterfährt, mit einer freigegebenen Funktion, die ein anderes System aufruft, oder mit einem schaltbaren Netzwerkstecker. In diesem Artikel bauen wir alle drei. Wie die Box wieder startet, zeigt der Artikel zu [Wake-on-LAN](/de/administration/fernwartung/wake-on-lan/).
 
 Peakboard Boxen hängen oft über Kopf in großen Werkshallen oder Lagern. Rund um die Uhr laufen müssen sie aber nicht. Werden sie nicht gebraucht, können sie genauso gut ausgeschaltet werden. In diesem Artikel stellen wir drei praktische Wege vor, eine Peakboard Box herunterzufahren, ohne den Stecker zu ziehen.
 

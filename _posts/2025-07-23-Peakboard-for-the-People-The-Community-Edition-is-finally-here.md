@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Peakboard for the People — The Community Edition is Finally Here
+title: "Peakboard for the People - The Community Edition is Finally Here"
+seo_title: "Peakboard Community Edition: free BYOD for private use"
+description: "The Peakboard Community Edition gives private and non-commercial users a free license for the BYOD runtime. We cover what it includes and how to start."
 date: 2025-07-23 00:00:00 +0000
 tags: administration
 image: /assets/2025-07-23/title.png
@@ -17,6 +19,8 @@ redirect_from:
   - /Peakboard-for-the-People-The-Community-Edition-is-finally-here.html
 permalink: /administration/community-edition/
 ---
+The Peakboard Community Edition, launched in summer 2025, gives private and non-commercial users a free license for the Peakboard BYOD runtime, so Peakboard can be tried without buying a box. In this article, we explain what the community license covers, how support works and how to get started. The setup of the runtime itself is in our [BYOD](/administration/byod/setup/) guide.
+
 Peakboard has become the ultimate data visualization platform for industrial workplaces. Peakboard connects to a wide variety of data sources and offers fast and simple application development. But until now, not many individual users have tried the Peakboard platform---because its price point was higher than free alternatives like Node-RED and Grafana.
 
 This all changed in the summer of 2025, when the company launched [**Peakboard Community Edition**](https://www.peakboard.com/en/community-edition), which gives private and non-commercial users a free license for the [Peakboard BYOD runtime](https://www.peakboard.com/en/product/peakboard-byod).

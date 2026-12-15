@@ -1,5 +1,6 @@
 ---
-title: Datensouveränität zerlegt - Wo Peakboard ins Bild passt
+title: "Datensouveränität und was Peakboard dazu beiträgt"
+description: "Datensouveränität heißt Kontrolle darüber, wo Daten entstehen, verarbeitet und gespeichert werden. Wir erklären den Begriff und was Peakboard am Edge beiträgt."
 date: 2026-08-03 00:00:00 +0200
 en_url: /administration/data-sovereignty/
 tags: bestpractice administration
@@ -17,6 +18,8 @@ redirect_from:
   - /de/Datensouveraenitaet-zerlegt-Wo-Peakboard-ins-Bild-passt.html
 permalink: /de/administration/datensouveraenitaet/
 ---
+Datensouveränität heißt Kontrolle darüber, wo Daten entstehen und verarbeitet werden, wer darauf zugreifen kann und welches Recht für sie gilt, und ist damit eine Frage der Architektur statt einer Einstellung. Peakboard unterstützt sie, weil es Daten auf der Box im eigenen Netzwerk verarbeitet, direkt an der Quelle liest, auch offline weiterarbeitet und auf offene Standards setzt. In diesem Artikel gehen wir diese Argumente durch und zeigen, wo ihre Grenzen liegen.
+
 In diesem Artikel nehmen wir einen Begriff auseinander, der in fast jedem Beschaffungsgespräch auftaucht, aber selten richtig erklärt wird: Datensouveränität. Er klingt wie ein höfliches Synonym für Datenschutz, ist aber nicht ganz dasselbe. Bei Souveränität geht es um Kontrolle - wer entscheidet, wo unsere Daten entstehen, wo sie verarbeitet werden, wer darauf zugreifen kann und welches Recht für sie gilt. So betrachtet ist sie kein Häkchen in einem Einstellungsmenü mehr, sondern eine Frage der Architektur. Und genau solche Dinge schrauben wir in diesem Blog gerne auf, um hineinzuschauen.
 
 Öffnen wir also die Box und sehen uns an, warum eine Industrieplattform wie Peakboard hier tatsächlich etwas beizutragen hat.

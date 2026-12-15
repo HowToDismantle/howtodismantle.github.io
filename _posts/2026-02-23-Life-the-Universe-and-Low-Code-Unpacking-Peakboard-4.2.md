@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Life, the Universe, and Low-Code - Unpacking Peakboard 4.2
+title: "Life, the Universe, and Low-Code - Unpacking Peakboard 4.2"
+seo_title: "Peakboard 4.2: data flows, nested lists and cameras"
+description: "Peakboard 4.2 brings parameterized data flows, nested styled lists, camera integration, OPC UA functions and complex nodes, and better performance."
 date: 2026-02-23 01:00:00 +0200
 tags: administration
 image: /assets/2026-02-23/title.png
@@ -15,6 +17,8 @@ redirect_from:
   - /Life-the-Universe-and-Low-Code-Unpacking-Peakboard-4.2.html
 permalink: /administration/releases/peakboard-4-2/
 ---
+Peakboard 4.2 brings five main features: parameterized data flows, nested styled lists, [camera integration](/hardware/cameras/camera-integration/) with the Video control, performance improvements, and [OPC UA](/opc-ua/) functions and complex nodes. In this article, we explore how each of these works. More releases are in our [releases](/administration/releases/) folder.
+
 The long-awaited [Peakboard version 4.2](https://help.peakboard.com/misc/en-version-history.html) is finally here!
 
 Let's take a look at the most important features:

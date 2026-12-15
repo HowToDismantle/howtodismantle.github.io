@@ -1,5 +1,6 @@
 ---
-title: Guck mal, Mama, ohne GUI! Peakboard-Installationen über die Kommandozeile automatisieren
+title: "Peakboard über die Kommandozeile installieren"
+description: "Stille Installation von Peakboard Designer und BYOD-Runtime: Wir nutzen Kommandozeilenparameter, prüfen Exit-Codes und konfigurieren per Config-Datei vor."
 date: 2026-05-25 00:00:00 +0200
 en_url: /administration/command-line-install/
 tags: administration
@@ -19,6 +20,8 @@ redirect_from:
   - /de/Guck-mal-Mama-ohne-GUI-Peakboard-Installationen-ueber-die-Kommandozeile-automatisieren.html
 permalink: /de/administration/installation-kommandozeile/
 ---
+Peakboard Designer und BYOD-Runtime sind eigenständige Installer, die Kommandozeilenparameter annehmen und sich so still und unbeaufsichtigt auf vielen Rechnern gleichzeitig installieren lassen. In diesem Artikel installieren wir beide über die Kommandozeile, prüfen Exit-Code und Logdatei und konfigurieren die Runtime mit einer Config-Datei vor. Wie eine solche Installation im Browser läuft, zeigt unser [Artikel zu Apache Guacamole](/de/administration/apache-guacamole/).
+
 Seien wir ehrlich: Sich durch Installationsassistenten zu klicken, ist für niemanden ein Vergnügen. Einmal geht das in Ordnung, aber zehnmal auf zehn Rechnern an einem Montagmorgen? Genau da kommt die Kommandozeile zur Rettung. Sowohl der Peakboard Designer als auch die BYOD Runtime kommen als eigenständige Executables, die bereitwillig Kommandozeilenparameter für vollständig stille, unbeaufsichtigte Installationen entgegennehmen. Kein Assistent, kein Klicken, kein verschütteter Kaffee, weil die Aufmerksamkeit mitten in der Installation abschweift.
 
 Bevor wir loslegen, bringen wir das Langweilige hinter uns. Für beide Installer brauchen wir Administratorrechte, und auf dem Zielrechner muss mindestens Windows 10 20H1 (Build 19041) laufen. Beide Setups sind eigenständige .NET-8.0-Anwendungen, wir müssen uns also nicht darum kümmern, vorher eine Laufzeitumgebung zu installieren. Und wenn wir prüfen wollen, ob alles glatt gelaufen ist: Ein Exit-Code von `0` bedeutet, dass alles in Ordnung ist. Beide Installer schreiben außerdem eine Logdatei nach `C:\ProgramData\Peakboard\LocalState\Logs\Setup`. Falls also doch etwas schiefgeht, ist das die erste Stelle, an der wir nach Hinweisen suchen.

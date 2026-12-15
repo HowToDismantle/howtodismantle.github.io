@@ -1,5 +1,6 @@
 ---
-title: Peakboard BYOD - Der Einsteigerleitfaden für die BYOD-Einrichtung
+title: "Peakboard BYOD einrichten"
+description: "Peakboard BYOD führt Peakboard auf eigener Windows-Hardware aus. Wir zeigen Mindestanforderungen, Setup, Lizenzierung und die automatische Anmeldung."
 date: 2023-10-19 12:00:00 +0200
 en_url: /administration/byod/setup/
 tags: administration bestpractice
@@ -8,6 +9,7 @@ redirect_from:
   - /de/Peakboard-BYOD-Der-Einsteigerleitfaden-fuer-die-BYOD-Einrichtung.html
 permalink: /de/administration/byod/einrichtung/
 ---
+Peakboard BYOD ist die Peakboard-Runtime für vorhandene Windows-Hardware, sodass eine Peakboard-Anwendung auf einem Industrie-PC oder Tablet statt auf einer Peakboard Box läuft. In diesem Artikel prüfen wir die Mindestanforderungen an die Hardware, führen das Setup aus, lizenzieren die Instanz, fügen sie im Designer hinzu und richten die automatische Anmeldung ein. Weitere Artikel liegen in unserem Ordner [BYOD](/de/administration/byod/).
 
 Seit Jahren ist die schwarze Box das Symbol schlechthin für Peakboard. Bis Ende 2023 bietet Peakboard aber zusätzlich eine Bring-your-own-Device-Edition (BYOD) an. In diesem Artikel sehen wir uns an, wie wir ein eigenes Gerät als eigenständige Runtime-Instanz für Peakboard BYOD einrichten.
 

@@ -1,5 +1,6 @@
 ---
-title: Das Leben, das Universum und der ganze Low-Code - Peakboard 4.2 ausgepackt
+title: "Peakboard 4.2 im Überblick"
+description: "Peakboard 4.2 bringt parametrisierte Dataflows, verschachtelte Styled Lists, Kameraeinbindung, OPC-UA-Funktionen und komplexe Knoten sowie mehr Leistung."
 date: 2026-02-23 01:00:00 +0200
 en_url: /administration/releases/peakboard-4-2/
 tags: administration
@@ -15,6 +16,8 @@ redirect_from:
   - /de/Das-Leben-das-Universum-und-der-ganze-Low-Code-Peakboard-4.2-ausgepackt.html
 permalink: /de/administration/releases/peakboard-4-2/
 ---
+Peakboard 4.2 bringt fünf wichtige Neuerungen: parametrisierte Dataflows, verschachtelte Styled Lists, die [Kameraeinbindung](/de/hardware/kameras/kamera-einbinden/) mit dem Video-Control, Leistungsverbesserungen sowie [OPC-UA](/de/opc-ua/)-Funktionen und komplexe Knoten. In diesem Artikel sehen wir uns an, wie sie funktionieren. Weitere Releases liegen in unserem Ordner [Releases](/de/administration/releases/).
+
 Die lang erwartete [Peakboard Version 4.2](https://help.peakboard.com/misc/en-version-history.html) ist endlich da!
 
 Werfen wir einen Blick auf die wichtigsten Neuerungen:

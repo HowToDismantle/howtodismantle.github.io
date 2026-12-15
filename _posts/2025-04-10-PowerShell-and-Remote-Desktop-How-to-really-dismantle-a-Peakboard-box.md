@@ -1,6 +1,8 @@
 ---
 layout: post
-title: PowerShell and Remote Desktop Connection - How to really dismantle a Peakboard box
+title: "PowerShell and Remote Desktop Connection - How to really dismantle a Peakboard box"
+seo_title: "PowerShell and Remote Desktop access to a Peakboard Box"
+description: "Admin tasks on a Peakboard Box: we enable Remote Desktop with PowerShell, log in to the Windows system of the box and exchange files with it."
 date: 2025-04-10 02:00:00 +0200
 tags: administration
 image: /assets/2025-04-10/title.png
@@ -13,6 +15,8 @@ redirect_from:
   - /PowerShell-and-Remote-Desktop-How-to-really-dismantle-a-Peakboard-box.html
 permalink: /administration/remote-management/powershell-remote-desktop/
 ---
+A Peakboard Box runs a locked-down Windows, and with the Windows credentials delivered with the box, administrators can enable Remote Desktop through PowerShell for tasks such as Windows updates, compliance software or ODBC drivers. In this article, we prepare the box with PowerShell, log in with Remote Desktop and exchange files with it. More articles are in our [remote management](/administration/remote-management/) folder.
+
 The Peakboard Box is designed to start working as soon as you take it out of the box and connect it to power and a network. The Peakboard runtime is designed to run securely on the Peakboard Box's hardware. All non-essential software components are switched off or put into hibernation. This reduces the attack surface.
 
 However, it's sometimes necessary to manage Peakboard Boxes on an administrative level. This is possible. The Peakboard Box runs on Windows, and the credentials for the Windows system are given to you during the physical delivery of the Box.

@@ -1,5 +1,6 @@
 ---
-title: Teamzugriff auf Peakboard Boxen in großen Organisationen verwalten und organisieren
+title: "Teamzugriff auf Peakboard Boxen in großen Organisationen"
+description: "Peakboard Boxen über viele Teams und Standorte: Wir vergleichen zwei Aufbauten: Peakboard Hub als zentraler Zugang oder Boxen in der AD-Domäne."
 date: 2023-01-28 12:00:00 +0200
 en_url: /administration/team-access/
 tags: administration bestpractice
@@ -13,6 +14,8 @@ redirect_from:
   - /de/Teamzugriff-auf-Peakboard-Boxen-in-grossen-Organisationen-verwalten-und-organisieren.html
 permalink: /de/administration/teamzugriff/
 ---
+In einer großen Organisation sollen Content-Teams ihre Peakboard Boxen erreichen, ohne je Box-Zugangsdaten zu erhalten, und das gelingt entweder über einen zentralen Peakboard Hub, der Zugriffe pro Benutzergruppe vergibt, oder indem die Boxen in die Active-Directory-Domäne des Unternehmens aufgenommen werden. In diesem Artikel vergleichen wir beide Aufbauten am Beispiel einer IT-Abteilung und zweier Content-Teams in Frankreich und China. Weitere Artikel liegen in unserem Ordner [Administration](/de/administration/).
+
 Wie lassen sich Peakboard Boxen in einer großen Organisation verwalten und organisieren, über verschiedene Teams von Content-Erstellern, technischen Administratoren und Standorten hinweg? Die Zugangsdaten der Boxen an alle Beteiligten zu verschicken, ist natürlich keine Option. Dieser Artikel erklärt einige grundlegende Konzepte für den Einsatz von Peakboard Boxen in einer großen Organisation.
 
 Nehmen wir an, es gibt eine IT-Abteilung in einer großen Organisation.

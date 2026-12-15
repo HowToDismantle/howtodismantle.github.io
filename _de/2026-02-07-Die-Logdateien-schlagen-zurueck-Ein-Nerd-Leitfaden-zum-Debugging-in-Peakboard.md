@@ -1,5 +1,6 @@
 ---
-title: Die Logdateien schlagen zurück - Ein Nerd-Leitfaden zum Debugging in Peakboard
+title: "Peakboard-Anwendungen mit Logdateien debuggen"
+description: "Peakboard-Anwendungen debuggen: Wir lesen die Logmeldungen in Vorschau und Runtime, überwachen Datenartefakte im Debug-Panel von 4.1 und rufen Funktionen auf."
 date: 2026-02-07 00:00:00 +0000
 en_url: /administration/log-files-debugging/
 tags: bestpractice administration
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Die-Logdateien-schlagen-zurueck-Ein-Nerd-Leitfaden-zum-Debugging-in-Peakboard.html
 permalink: /de/administration/logdateien-debugging/
 ---
+Peakboard-Anwendungen werden mit den Logmeldungen debuggt, die die Runtime für fast jede Aktivität und jeden Fehler schreibt, und seit Version 4.1 mit dem Debug-Panel, das den aktuellen Zustand von Datenquellen und Variablen zeigt und Funktionen auf Wunsch aufruft. In diesem Artikel sehen wir uns beides an, in der Vorschau des Designers und auf einer Box. Weitere Artikel liegen in unserem Ordner [Administration](/de/administration/).
+
 Mit der neuen Version 4.1 hat das Peakboard-Entwicklungsteam das Debugging von Peakboard-Anwendungen auf eine ganz neue Stufe gehoben. Bis dahin stützte sich das Debugging hauptsächlich auf Log-Meldungen. Diese erzeugt die Peakboard Runtime Engine automatisch für nahezu jede Aktivität und natürlich für jeden auftretenden Fehler. Daneben gibt es Info-Meldungen, die die Anwendung selbst erzeugen kann und die sowohl in der Vorschau als auch zur Laufzeit in den Stapel der Log-Meldungen geschrieben werden. Log-Meldungen lassen sich auch von den Boxen abrufen.
 
 In diesem Artikel geht es um das Debug-Panel, das sich perfekt eignet, um die Datenartefakte eines Peakboard-Projekts zu beobachten, und das Testern Zugriff auf Funktionen gibt, um sie manuell aufzurufen.

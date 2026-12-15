@@ -1,5 +1,6 @@
 ---
-title: Willkommen in der Zukunft - Das ist Peakboard 4.4
+title: "Peakboard 4.4 im Überblick"
+description: "Peakboard 4.4 bringt Projekte als Tabs, neue Datums- und Zeitauswahl, schnellere Browser und PDFs, ein STEP-Control für 3D-CAD-Modelle und einen Daten-Debugger."
 date: 2026-09-14 00:00:00 +0000
 en_url: /administration/releases/peakboard-4-4/
 tags: administration
@@ -15,6 +16,8 @@ redirect_from:
   - /de/Willkommen-in-der-Zukunft-Das-ist-Peakboard-4.4.html
 permalink: /de/administration/releases/peakboard-4-4/
 ---
+Peakboard 4.4 setzt beim Bauen von Anwendungen an: mehrere Projekte als Tabs im Designer, überarbeitete Datums- und Zeitauswahl, schnellere Webbrowser- und PDF-Controls, ein STEP-Control, das 3D-CAD-Modelle auf dem Bildschirm in der Fertigung darstellt, und ein Daten-Debugger, der in eine laufende Peakboard Box hineinschaut. In diesem Artikel gehen wir diese Highlights durch. Weitere Releases liegen in unserem Ordner [Releases](/de/administration/releases/).
+
 [Peakboard Version 4.4](https://help.peakboard.com/misc/en-version-history.html) ist da, und bei diesem Release geht es vor allem darum, wie wir arbeiten, und nicht nur darum, was wir bauen können. Wer schon einmal mit drei Fenstern des Peakboard Designers jongliert hat, um ein Dashboard mit seiner Building-Block-Bibliothek zu vergleichen, wird den Unterschied sofort spüren. Gleichzeitig öffnet 4.4 eine ganz neue Tür: 3D-CAD-Modelle, die direkt auf dem Bildschirm in der Werkshalle dargestellt werden.
 
 Das Release deckt eine Menge ab, von einem neu gestalteten Datums- und Uhrzeitauswahlfeld bis hin zu einem Remote-Datendebugger, mit dem wir endlich in eine laufende Peakboard Box hineinschauen können, ohne raten zu müssen. Das sind aus unserer Sicht die Highlights:

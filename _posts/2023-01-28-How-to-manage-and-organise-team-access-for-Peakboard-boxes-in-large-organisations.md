@@ -1,6 +1,8 @@
 ---
 layout: post
-title: How to manage and organise team access for Peakboard boxes in large organisations
+title: "How to manage and organise team access for Peakboard boxes in large organisations"
+seo_title: "Team access to Peakboard Boxes in large organisations"
+description: "Peakboard Boxes across many teams and sites: we compare two setups, with Peakboard Hub as central access point or with boxes in the Active Directory domain."
 date: 2023-01-28 12:00:00 +0200
 tags: administration bestpractice
 image: /assets/2023-01-28/title.png
@@ -13,6 +15,8 @@ redirect_from:
   - /How-to-manage-and-organise-team-access-for-Peakboard-boxes-in-large-organisations.html
 permalink: /administration/team-access/
 ---
+In a large organisation, content teams should reach their Peakboard Boxes without ever receiving box credentials, and that works either through a central Peakboard Hub that grants access per user group or by joining the boxes to the company's Active Directory domain. In this article, we compare both setups with an example of an IT department and two content teams in France and China. More articles are in our [administration](/administration/) folder.
+
 How do you manage and organise Peakboard boxes throughout a large organsation, across different teams of content creators, technical admins, and physical locations? Of course, you don't want to send out box credentials to all stakeholders. This article is here to help you understand some basic concepts in using Peakboard boxes in a large organisation.
 
 Let's assume we have an IT department in a large organsation.

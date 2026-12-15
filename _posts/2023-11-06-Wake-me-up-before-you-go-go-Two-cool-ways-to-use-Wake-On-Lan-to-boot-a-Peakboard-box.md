@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Wake me up before you go - Two cool ways to use Wake-On-Lan to boot a Peakboard Box
+title: "Wake Me Up - Two cool ways to use Wake-On-Lan to boot a Peakboard Box"
+seo_title: "Starting a Peakboard Box remotely with Wake-on-LAN"
+description: "Wake-on-LAN starts a Peakboard Box over the network with a magic packet. We send it with the free MagicPacket tool and with a short PowerShell script."
 date: 2023-11-06 12:00:00 +0200
 tags: administration
 image: /assets/2023-11-06/title.png
@@ -13,6 +15,7 @@ redirect_from:
   - /Wake-me-up-before-you-go-go-Two-cool-ways-to-use-Wake-On-Lan-to-boot-a-Peakboard-box.html
 permalink: /administration/remote-management/wake-on-lan/
 ---
+Wake-on-LAN (WoL) starts a computer over the network by sending a so-called magic packet to the MAC address of its network adapter, and Peakboard Boxes can be booted this way. In this article, we find the MAC address in the Designer and send the packet in two ways: with Microsoft's free tool MagicPacket and with a short PowerShell script. Shutting a box down is covered in our [remote shutdown article](/administration/remote-management/remote-shutdown/).
 
 In last week's [article](/administration/remote-management/remote-shutdown/), we learned how to shut down a Peakboard Box. In this article, we will learn how to use [Wake-on-Lan](https://en.wikipedia.org/wiki/Wake-on-LAN) (WoL) to boot a Peakboard Box remotely. There are two different methods for doing so.
 

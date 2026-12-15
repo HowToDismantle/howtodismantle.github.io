@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Data Sovereignty Dismantled - Where Peakboard Fits
+title: "Data Sovereignty Dismantled - Where Peakboard Fits"
+seo_title: "Data sovereignty explained and where Peakboard fits"
+description: "Data sovereignty means control over where data is created, processed and stored. We explain the term and why edge processing in Peakboard supports it."
 date: 2026-08-03 00:00:00 +0200
 tags: bestpractice administration
 image: /assets/2026-08-03/title.png
@@ -17,6 +19,8 @@ redirect_from:
   - /Data-Sovereignty-Dismantled-Where-Peakboard-Fits.html
 permalink: /administration/data-sovereignty/
 ---
+Data sovereignty means control over where data is created and processed, who can reach it and whose laws apply to it, which makes it a question of architecture rather than a setting. Peakboard supports it because it processes data on the box inside the own network, reads directly from the source, keeps working offline and relies on open standards. In this article, we go through these arguments and where their limits are.
+
 In this week's article we take apart a term that turns up in almost every procurement conversation but rarely gets explained properly: data sovereignty. It sounds like a polite synonym for data protection, but it isn't quite that. Sovereignty is about control - who decides where our data is created, where it gets processed, who can reach it, and whose laws apply to it. Frame it that way and it stops being a checkbox in a settings menu and turns into a question about architecture. Which is exactly the sort of thing this blog likes to unscrew and look inside.
 
 So let's open the box and see why an industrial platform like Peakboard has something genuine to contribute here.

@@ -1,5 +1,6 @@
 ---
-title: Seite an Seite - Peakboard BYOD friedlich neben anderen Windows-Anwendungen betreiben
+title: "Peakboard BYOD neben anderen Windows-Apps betreiben"
+description: "Peakboard BYOD im Fenster neben anderen Apps: Wir steuern das Runtime-Fenster, nutzen die Extension Desktop Toolbox und öffnen aus Peakboard einen Browser."
 date: 2026-04-20 00:00:00 +0200
 en_url: /administration/byod/windows-apps/
 tags: administration
@@ -17,6 +18,8 @@ redirect_from:
   - /de/Seite-an-Seite-Peakboard-BYOD-friedlich-neben-anderen-Windows-Anwendungen-betreiben.html
 permalink: /de/administration/byod/windows-apps/
 ---
+Peakboard BYOD läuft meist im Vollbild als einzige Anwendung, die Runtime kann aber auch in einem Fenster neben anderen Windows-Apps auf demselben Desktop laufen. In diesem Artikel starten und platzieren wir das Runtime-Fenster, steuern es mit der Extension Desktop Toolbox aus der Anwendung und öffnen aus Peakboard einen Webbrowser. Die Installation zeigt unsere [Anleitung zur Einrichtung von BYOD](/de/administration/byod/einrichtung/).
+
 Peakboard-Anwendungen sind dafür gemacht, auf Tablets, auf einer Peakboard Box mit angeschlossenem Touchscreen oder auf anderen Industrie-PCs zu laufen. In all diesen Szenarien sind sie normalerweise die einzige Anwendung auf dem Gerät und laufen im Vollbildmodus. Der Anwender weiß oder sieht in der Regel nicht, dass im Hintergrund ein Windows-Betriebssystem arbeitet, das eigentlich mehrere Windows-Anwendungen auf einem Desktop zulässt. In diesem Artikel sehen wir uns an, wie sich eine Peakboard-Anwendung auf einem Windows-Desktop neben anderen Anwendungen nutzen lässt. Dieses Nutzungsmuster ist nicht sehr verbreitet, kann für bestimmte Anwendungsfälle aber sehr praktisch sein.
 
 ## Einrichtung

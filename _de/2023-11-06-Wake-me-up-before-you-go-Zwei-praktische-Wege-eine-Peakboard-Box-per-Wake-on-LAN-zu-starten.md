@@ -1,5 +1,6 @@
 ---
-title: Wake me up before you go - Zwei praktische Wege, eine Peakboard Box per Wake-on-LAN zu starten
+title: "Peakboard Box per Wake-on-LAN starten"
+description: "Wake-on-LAN startet eine Peakboard Box mit einem Magic Packet über das Netzwerk. Wir senden es mit dem Tool MagicPacket und per PowerShell-Skript."
 date: 2023-11-06 12:00:00 +0200
 en_url: /administration/remote-management/wake-on-lan/
 tags: administration
@@ -13,6 +14,7 @@ redirect_from:
   - /de/Wake-me-up-before-you-go-Zwei-praktische-Wege-eine-Peakboard-Box-per-Wake-on-LAN-zu-starten.html
 permalink: /de/administration/fernwartung/wake-on-lan/
 ---
+Wake-on-LAN (WoL) startet einen Rechner über das Netzwerk, indem ein sogenanntes Magic Packet an die MAC-Adresse seines Netzwerkadapters geschickt wird, und auch Peakboard Boxen lassen sich so hochfahren. In diesem Artikel ermitteln wir die MAC-Adresse im Designer und senden das Paket auf zwei Wegen: mit dem kostenlosen Microsoft-Tool MagicPacket und mit einem kurzen PowerShell-Skript. Das Herunterfahren zeigt unser [Artikel zum Herunterfahren aus der Ferne](/de/administration/fernwartung/herunterfahren/).
 
 Im [Artikel](/de/administration/fernwartung/herunterfahren/) der letzten Woche haben wir gesehen, wie sich eine Peakboard Box herunterfahren lässt. In diesem Artikel geht es darum, wie wir eine Peakboard Box mit [Wake-on-LAN](https://en.wikipedia.org/wiki/Wake-on-LAN) (WoL) aus der Ferne starten. Dafür gibt es zwei verschiedene Methoden.
 

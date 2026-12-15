@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Look Ma, No GUI! Automating Peakboard Installs from the Command Line
+title: "Look Ma, No GUI! Automating Peakboard Installs from the Command Line"
+seo_title: "Silent Peakboard installs from the command line with config"
+description: "Silent installs of Peakboard Designer and the BYOD runtime: we use command line parameters, check exit codes and logs and preconfigure with a config file."
 date: 2026-05-25 00:00:00 +0200
 tags: administration
 image: /assets/2026-05-25/title.png
@@ -19,6 +21,8 @@ redirect_from:
   - /Look-Ma-No-GUI-Automating-Peakboard-Installs-from-the-Command-Line.html
 permalink: /administration/command-line-install/
 ---
+The Peakboard Designer and the BYOD runtime are self-contained installers that accept command line parameters, so they install silently and unattended on many machines at once. In this article, we install both from the command line, check the exit code and log file and preconfigure the runtime with a config file. Running such an installation in the browser is shown in our [Apache Guacamole article](/administration/apache-guacamole/).
+
 Let's be honest, clicking through installation wizards is nobody's idea of a good time. Doing it once is fine, but doing it ten times across ten machines on a Monday morning? That's where the command line comes to the rescue. Both the Peakboard Designer and the BYOD Runtime come as self-contained executables that happily accept command line parameters for fully silent, unattended installations. No wizard, no clicking, no coffee-spilling moments of distraction mid-install.
 
 Before we dive in, let's get the boring stuff out of the way. We need admin rights to run both installers, and the target machine must be running at least Windows 10 20H1 (build 19041). Both setups are .NET 8.0 self-contained apps, so we don't need to worry about installing any runtime first. And if we want to check whether everything went smoothly, an exit code of `0` means all good. Both installers also write a log file to `C:\ProgramData\Peakboard\LocalState\Logs\Setup`, so if something does go sideways, that's the first place to look for clues.

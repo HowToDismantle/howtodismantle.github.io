@@ -1,6 +1,8 @@
 ---
 layout: post
-title: The Ultimate Guide to Building an Enterprise Template for Peakboard Applications
+title: "The Ultimate Guide to Building an Enterprise Template for Peakboard Applications"
+seo_title: "Building an enterprise template for Peakboard applications"
+description: "An enterprise template keeps Peakboard apps in corporate design: we define project colors and fonts, a master screen, reusable UI components and a layout grid."
 date: 2024-10-01 12:00:00 +0200
 tags: administration bestpractice
 image: /assets/2024-10-01/title.png
@@ -14,6 +16,8 @@ redirect_from:
   - /The-Ultimate-Guide-to-build-Enterprise-Templates-for-Peakboard-applications.html
 permalink: /administration/enterprise-template/
 ---
+An enterprise template is a Peakboard project that every new application starts from, so colors, fonts, master screen and UI components follow the corporate design even when the builders are not designers. In this article, we set up the project colors and fonts, build a master screen, add reusable UI components and a grid, based on practices from hundreds of customer projects. More articles are in our [administration](/administration/) folder.
+
 Building a Peakboard application is easy and straightforward. But usually, as the scope increases, people from different parts of the company start getting involved---different departments and geographical locations. In this case, there are some [best practices and patterns for enterprise](/administration/team-access/) to consider.
 
 In this article, we'll discuss how to build an enterprise-wide Peakboard template that enforces corporate design requirements, and ensures that even non-design and non-marketing people can build dashboards and applications that comply with corporate requirements. These steps have turned out to be best practices for hundreds of customer projects.

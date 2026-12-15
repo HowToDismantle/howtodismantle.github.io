@@ -1,5 +1,6 @@
 ---
-title: PowerShell und Remotedesktopverbindung - Wie man eine Peakboard Box wirklich zerlegt
+title: "PowerShell und Remote Desktop auf der Peakboard Box"
+description: "Admin-Aufgaben auf einer Peakboard Box: Wir schalten Remote Desktop per PowerShell frei, melden uns am Windows-System der Box an und tauschen Dateien aus."
 date: 2025-04-10 02:00:00 +0200
 en_url: /administration/remote-management/powershell-remote-desktop/
 tags: administration
@@ -13,6 +14,8 @@ redirect_from:
   - /de/PowerShell-und-Remotedesktopverbindung-Wie-man-eine-Peakboard-Box-wirklich-zerlegt.html
 permalink: /de/administration/fernwartung/powershell-remote-desktop/
 ---
+Eine Peakboard Box läuft mit einem abgesicherten Windows, und mit den Windows-Zugangsdaten, die mit der Box geliefert werden, können Administratoren per PowerShell Remote Desktop freischalten, etwa für Windows-Updates, Compliance-Software oder ODBC-Treiber. In diesem Artikel bereiten wir die Box mit PowerShell vor, melden uns per Remote Desktop an und tauschen Dateien mit ihr aus. Weitere Artikel liegen in unserem Ordner [Fernwartung](/de/administration/fernwartung/).
+
 Die Peakboard Box ist so gebaut, dass sie sofort loslegt, sobald sie ausgepackt und an Strom und Netzwerk angeschlossen ist. Die Peakboard Runtime ist darauf ausgelegt, sicher auf der Hardware der Peakboard Box zu laufen. Alle nicht unbedingt nötigen Softwarekomponenten sind abgeschaltet oder in den Ruhezustand versetzt. Das verkleinert die Angriffsfläche.
 
 Manchmal ist es trotzdem nötig, Peakboard Boxen auf administrativer Ebene zu verwalten. Das ist möglich. Die Peakboard Box läuft unter Windows, und die Zugangsdaten für das Windows-System werden bei der physischen Auslieferung der Box mitgeliefert.

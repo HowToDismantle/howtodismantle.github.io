@@ -1,5 +1,6 @@
 ---
-title: Der ultimative Leitfaden für Enterprise-Templates in Peakboard-Anwendungen
+title: "Enterprise-Template für Peakboard-Anwendungen aufbauen"
+description: "Ein Enterprise-Template hält Peakboard-Apps im Corporate Design: Wir legen Projektfarben und Schriften, einen Master-Screen, UI-Komponenten und ein Raster an."
 date: 2024-10-01 12:00:00 +0200
 en_url: /administration/enterprise-template/
 tags: administration bestpractice
@@ -14,6 +15,8 @@ redirect_from:
   - /de/Der-ultimative-Leitfaden-fuer-Enterprise-Templates-in-Peakboard-Anwendungen.html
 permalink: /de/administration/enterprise-template/
 ---
+Ein Enterprise-Template ist ein Peakboard-Projekt, von dem jede neue Anwendung ausgeht, sodass Farben, Schriften, Master-Screen und UI-Komponenten dem Corporate Design folgen, auch wenn keine Designer am Werk sind. In diesem Artikel legen wir Projektfarben und Schriften fest, bauen einen Master-Screen und ergänzen wiederverwendbare UI-Komponenten und ein Raster, nach Erfahrungen aus Hunderten Kundenprojekten. Weitere Artikel liegen in unserem Ordner [Administration](/de/administration/).
+
 Eine Peakboard-Anwendung zu bauen, ist einfach und unkompliziert. Sobald der Umfang wächst, kommen aber meist Leute aus verschiedenen Teilen des Unternehmens dazu - aus unterschiedlichen Abteilungen und Standorten. In diesem Fall gibt es einige [Best Practices und Muster für Unternehmen](/de/administration/teamzugriff/), die man beachten sollte.
 
 In diesem Artikel geht es darum, wie wir ein unternehmensweites Peakboard-Template bauen, das die Vorgaben des Corporate Designs durchsetzt und dafür sorgt, dass auch Leute ohne Design- oder Marketinghintergrund Dashboards und Anwendungen bauen können, die diesen Vorgaben entsprechen. Die folgenden Schritte haben sich in Hunderten von Kundenprojekten als Best Practices bewährt.

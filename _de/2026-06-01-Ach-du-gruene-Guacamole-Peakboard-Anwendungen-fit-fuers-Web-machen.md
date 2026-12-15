@@ -1,5 +1,6 @@
 ---
-title: Ach du grüne Guacamole - Peakboard-Anwendungen fit fürs Web machen
+title: "Peakboard-Anwendungen mit Apache Guacamole im Browser zeigen"
+description: "Apache Guacamole macht aus einer RDP-Sitzung einen HTML5-Stream. Wir betreiben Peakboard BYOD auf einer Azure-VM und zeigen das Dashboard in jedem Browser."
 date: 2026-06-01 00:00:00 +0200
 en_url: /administration/apache-guacamole/
 tags: administration
@@ -22,6 +23,8 @@ redirect_from:
   - /de/Ach-du-gruene-Guacamole-Peakboard-Anwendungen-fit-fuers-Web-machen.html
 permalink: /de/administration/apache-guacamole/
 ---
+Apache Guacamole ist ein clientloses Remote-Desktop-Gateway, das eine RDP-Sitzung in einen HTML5-Stream verwandelt, sodass ein Peakboard-Dashboard auf einem Windows-Rechner in jedem Webbrowser zu sehen ist, ohne etwas zu installieren. In diesem Artikel richten wir Guacamole mit Docker Compose und Nginx auf einer Linux-VM in Azure ein, verbinden es mit einer Windows-VM mit BYOD-Runtime und bauen eine Startseite, die das Dashboard direkt öffnet. Wie Peakboard-Anwendungen nativ im Browser laufen, zeigt [Peakboard LINK](/de/peakboard-hub/peakboard-link/).
+
 Eine Frage taucht erstaunlich oft auf: Lässt sich ein Peakboard-Dashboard in einem Webbrowser anzeigen, ohne auf dem Rechner des Betrachters irgendetwas zu installieren? Die Antwort lautet ja, und die Geheimzutat heißt Apache Guacamole. Das ist ein clientloses Remote-Desktop-Gateway, das jede RDP-Sitzung in einen HTML5-Stream verwandelt, der im Browser läuft. Keine Plugins, keine Java-Applets, überhaupt keine Client-Software. Nur eine URL.
 
 In diesem Artikel gehen wir das komplette Setup durch: eine Windows-VM in Azure mit der Peakboard BYOD Runtime, eine Linux-VM mit Guacamole und eine schlanke Landingpage, die Besucher automatisch direkt mit dem Live-Dashboard verbindet. Die Installation von Peakboard selbst ist im [Artikel zur Installation über die Kommandozeile](/de/administration/installation-kommandozeile/) beschrieben, deshalb konzentrieren wir uns hier auf die Guacamole-Seite.
