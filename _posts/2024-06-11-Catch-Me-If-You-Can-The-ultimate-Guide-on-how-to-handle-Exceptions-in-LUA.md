@@ -18,6 +18,13 @@ downloads:
     url: /assets/2024-06-11/ExceptionHandling.pbmx
 redirect_from:
   - /Catch-Me-If-You-Can-The-ultimate-Guide-on-how-to-handle-Exceptions-in-LUA.html
+faq:
+  - q: Does Lua have try catch?
+    a: "No. Lua has no try catch statement. Errors are caught with the pcall function, which runs code in protected mode and returns false plus the error message when an error occurs. In Peakboard, the trycatch function and the try/catch Building Block follow the same pattern."
+  - q: How do we handle exceptions in Lua?
+    a: "The code that may fail goes into a function that is called with pcall or xpcall, and the first return value tells whether it ran without an error. In Peakboard scripts, trycatch returns a success flag and a result object whose message and type attributes describe the error."
+  - q: What is pcall in Lua?
+    a: "pcall stands for protected call. It calls a function and catches any error raised inside it, so the script keeps running. On success it returns true followed by the results of the function, on failure it returns false and the error object."
 permalink: /development/lua/try-catch/
 ---
 Lua has no built-in try catch statement: standard Lua catches errors with `pcall`, and Peakboard adds its own `trycatch` function that runs the monitored code and returns a success flag plus a result object with the error message and type. In this article, we use Lua try catch in Peakboard scripts and in Building Blocks, with examples for a Lua error and a failed SQL Server connection.
@@ -96,6 +103,22 @@ And the result:
 
 ![image](/assets/2024-06-11/020.png)
 
+## Lua exceptions and pcall in standard Lua
+
+In Lua, an exception is simply an error that is raised, either by the runtime, for example when a script indexes a `nil` value, or on purpose with the `error` function. Standard Lua catches errors with `pcall` (protected call): it runs a function and, instead of stopping the script, returns `false` and the error message if an error occurs.
+
+{% highlight lua %}
+local ok, err = pcall(function()
+  error("Machine not found")
+end)
+
+if not ok then
+  print("Caught error: " .. err)
+end
+{% endhighlight %}
+
+`error` can raise a string or any other value, such as a table with an error code, and `pcall` hands that value back unchanged. With `xpcall`, a message handler runs before the error is returned, for example `debug.traceback` to record where the error happened. In Peakboard scripts, the `trycatch` function shown above covers the same use case and also tells us whether the error came from the Lua code or from the runtime environment.
+
 ## Try/catch in Building Blocks
 
 The following screenshot shows the same example from earlier, but made with Building Blocks instead. The actual code is put into the try/catch frame (marked with **1**). There are two branches---one for success and one for failure. There are also three generated variables that can be used in case of a failure (marked with **2**). **Error message** and **type** is the same as the Lua example above. **Code** is only used in an SAP context.
@@ -106,4 +129,6 @@ The following screenshot shows the same example from earlier, but made with Buil
 
 Catching exceptions makes sense in a lot of contexts because it allows you to build apps that can react to unexpected events. With the built-in functions in Peakboard in both Building Blocks and pure Lua, it's quite easy to wrap code in try/catch blocks and handle any errors that pop up.
 
+## More Lua articles
 
+Reading values from JSON in Lua scripts is covered in our article on [JPath in Peakboard scripts](/development/lua/jpath/), and errors raised by SAP calls are handled in [SAP exception handling in Lua](/sap/exception-handling-lua/). All Lua articles are in our [Lua](/development/lua/) folder.

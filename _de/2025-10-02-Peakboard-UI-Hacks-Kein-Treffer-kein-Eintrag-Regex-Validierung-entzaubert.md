@@ -8,7 +8,7 @@ image: /assets/2025-10-02/title.png
 image_header: /assets/2025-10-02/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um UI (Englisch)
+  - name: Artikel rund um UI
     url: /de/ui-design/
 downloads:
   - name: TextInputCheck.pbmx

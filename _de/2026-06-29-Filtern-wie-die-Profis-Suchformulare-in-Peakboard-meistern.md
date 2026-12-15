@@ -12,7 +12,7 @@ read_more_links:
     url: /de/ui-design/eigene-komponenten/
   - name: Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level
     url: /de/ui-design/eigene-dialoge/
-  - name: Artikel rund um UI (Englisch)
+  - name: Artikel rund um UI
     url: /de/ui-design/
 downloads:
   - name: SearchFormLocalData.pbmx

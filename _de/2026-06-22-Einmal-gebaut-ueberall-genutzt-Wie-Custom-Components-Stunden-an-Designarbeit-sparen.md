@@ -14,7 +14,7 @@ read_more_links:
     url: /de/ui-design/eigene-dialoge/
   - name: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists
     url: /de/ui-design/verschachtelte-listen/
-  - name: Artikel rund um UI (Englisch)
+  - name: Artikel rund um UI
     url: /de/ui-design/
 downloads:
   - name: MyReuseableComponents.pbmx

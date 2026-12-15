@@ -7,7 +7,7 @@ en_url: /development/lua/try-catch/
 tags: lua
 image: /assets/2024-06-11/title.png
 read_more_links:
-  - name: Artikel rund um Lua (Englisch)
+  - name: Artikel rund um Lua
     url: https://how-to-dismantle-a-peakboard-box.com/de/entwicklung/lua/
   - name: Erstens kommt es anders - SAP-Exceptions in Lua-Skripten behandeln
     url: /de/sap/fehlerbehandlung-lua/
@@ -18,6 +18,13 @@ downloads:
     url: /assets/2024-06-11/ExceptionHandling.pbmx
 redirect_from:
   - /de/Erwischt-Der-ultimative-Leitfaden-zur-Behandlung-von-Exceptions-in-Lua.html
+faq:
+  - q: Gibt es try catch in Lua?
+    a: "Nein. Lua kennt keine try-catch-Anweisung. Fehler werden mit der Funktion pcall abgefangen, die Code im geschützten Modus ausführt und bei einem Fehler false und die Fehlermeldung zurückgibt. In Peakboard folgen die Funktion trycatch und der Baustein try/catch demselben Muster."
+  - q: Wie fängt man Fehler in Lua ab?
+    a: "Der Code, der fehlschlagen kann, kommt in eine Funktion, die mit pcall oder xpcall aufgerufen wird, und der erste Rückgabewert zeigt, ob sie ohne Fehler lief. In Peakboard-Skripten liefert trycatch ein Erfolgskennzeichen und ein Ergebnisobjekt, dessen Attribute message und type den Fehler beschreiben."
+  - q: Was ist pcall in Lua?
+    a: "pcall steht für protected call, also geschützter Aufruf. Die Funktion ruft eine andere Funktion auf und fängt jeden Fehler ab, der darin auftritt, sodass das Skript weiterläuft. Bei Erfolg gibt sie true und die Ergebnisse der Funktion zurück, bei einem Fehler false und das Fehlerobjekt."
 permalink: /de/entwicklung/lua/try-catch/
 ---
 Lua hat keine eingebaute try-catch-Anweisung: Standard-Lua fängt Fehler mit `pcall` ab, und Peakboard ergänzt eine eigene Funktion `trycatch`, die den überwachten Code ausführt und ein Erfolgskennzeichen sowie ein Ergebnisobjekt mit Fehlermeldung und Fehlertyp zurückgibt. In diesem Artikel nutzen wir Lua try catch in Peakboard-Skripten und in Building Blocks, mit Beispielen für einen Lua-Fehler und eine fehlgeschlagene SQL-Server-Verbindung.
@@ -96,6 +103,22 @@ Und das Ergebnis:
 
 ![Anzeige einer LUA-Exception in der Peakboard-Anwendung](/assets/2024-06-11/020.png)
 
+## Lua-Exceptions und pcall in Standard-Lua
+
+In Lua ist eine Exception einfach ein ausgelöster Fehler, entweder durch die Laufzeitumgebung, etwa wenn ein Skript auf einen `nil`-Wert zugreift, oder absichtlich mit der Funktion `error`. Standard-Lua fängt Fehler mit `pcall` (protected call) ab: Die Funktion führt eine andere Funktion aus und gibt bei einem Fehler `false` und die Fehlermeldung zurück, statt das Skript abzubrechen.
+
+{% highlight lua %}
+local ok, err = pcall(function()
+  error("Machine not found")
+end)
+
+if not ok then
+  print("Caught error: " .. err)
+end
+{% endhighlight %}
+
+`error` kann einen String oder jeden anderen Wert auslösen, etwa eine Tabelle mit einem Fehlercode, und `pcall` gibt diesen Wert unverändert zurück. Mit `xpcall` läuft ein Message-Handler, bevor der Fehler zurückgegeben wird, zum Beispiel `debug.traceback`, um festzuhalten, wo der Fehler auftrat. In Peakboard-Skripten deckt die oben gezeigte Funktion `trycatch` denselben Zweck ab und zeigt zusätzlich, ob der Fehler aus dem Lua-Code oder aus der Laufzeitumgebung stammt.
+
 ## Try/catch in Building Blocks
 
 Der folgende Screenshot zeigt dasselbe Beispiel wie oben, diesmal aber mit Building Blocks gebaut. Der eigentliche Code steckt im try/catch-Rahmen (markiert mit **1**). Es gibt zwei Zweige: einen für den Erfolg und einen für den Fehlerfall. Außerdem gibt es drei generierte Variablen, die im Fehlerfall verwendet werden können (markiert mit **2**). **Error message** und **type** entsprechen dem Lua-Beispiel oben. **Code** wird nur im SAP-Kontext verwendet.
@@ -105,3 +128,7 @@ Der folgende Screenshot zeigt dasselbe Beispiel wie oben, diesmal aber mit Build
 ## Fazit
 
 Exceptions abzufangen ist in vielen Situationen sinnvoll, weil sich so Anwendungen bauen lassen, die auf unerwartete Ereignisse reagieren können. Mit den eingebauten Funktionen von Peakboard, sowohl in Building Blocks als auch in reinem Lua, lässt sich Code ganz einfach in try/catch-Blöcke packen, und auftretende Fehler lassen sich sauber behandeln.
+
+## Weitere Artikel zu Lua
+
+Wie Lua-Skripte Werte aus JSON lesen, zeigt unser Artikel zu [JPath in Peakboard-Skripten](/de/entwicklung/lua/jpath/), und Fehler aus SAP-Aufrufen behandelt die [Fehlerbehandlung bei SAP in Lua](/de/sap/fehlerbehandlung-lua/). Alle Lua-Artikel liegen in unserem Ordner [Lua](/de/entwicklung/lua/).

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Plug-in, Baby - The ultimate guide to build your own Peakboard extensions - The Basics
+title: "Plug-in, Baby - The Ultimate Guide to Building Custom Peakboard Extensions - The Basics"
+seo_title: "Building custom Peakboard extensions in .NET: the basics"
+description: "Part 1 of building custom Peakboard extensions in .NET: we set up the project, write the extension and list classes, pack the extension and use it."
 date: 2025-11-03 02:00:00 +0000
 tags: dev
 image: /assets/2025-11-03/title.png
@@ -20,6 +22,8 @@ redirect_from:
   - /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-The-Basics.html
 permalink: /development/extensions/basics/
 ---
+A Peakboard extension is a .NET DLL that adds its own data sources to the Designer, for cases that the built-in and generic data sources such as ODBC or JSON do not cover. In this first part of our series, we set up the project, write the extension class and a list class for a data source, pack the extension and use it in the Designer. All four parts are in our [extensions](/development/extensions/) folder.
+
 Peakboard offers a lot of built-in data sources for almost every kind of modern IT interface. Even when it comes to very exotic requirements, a lot of connectivity challenges can be solved with generic data sources, like ODBC for databases or JSON for lots of different kinds of REST services. We have discussed all these options already multiple times in this blog, so you can easily revisit them whenever you need a refresher.
 
 Besides these generic options Peakboard also offers a very easy-to-use plug-in concept. We can build a DLL in our preferred .NET IDE with only very few lines of code and just plug it into our Peakboard application to use it almost like a regular data source. This concept is called Peakboard extensions, and it opens the door to tailor-made integrations. In our current series we will have a look at how to build these extensions, from a minimal version to more sophisticated options with complex parameters and event-triggered sources. Here are the parts:

@@ -8,11 +8,11 @@ image: /assets/2026-11-16/title.jpg
 image_header: /assets/2026-11-16/title.jpg
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Karten (Englisch)
+  - name: Artikel rund um Karten
     url: /de/ui-design/karten-control/
   - name: Artikel rund um APIs (Englisch)
     url: /category/api
-  - name: Artikel rund um UI (Englisch)
+  - name: Artikel rund um UI
     url: /de/ui-design/
 downloads:
   - name: CTABlueLineMap.pbmx

@@ -9,7 +9,7 @@ image: /assets/2026-12-14/title.jpg
 image_header: /assets/2026-12-14/title.jpg
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um UI (Englisch)
+  - name: Artikel rund um UI
     url: /de/ui-design/
   - name: Versionskontrolle ohne Git - Ablage der Projektdateien im Hub
     url: /de/administration/versionskontrolle/

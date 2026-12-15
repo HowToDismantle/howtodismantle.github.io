@@ -1,5 +1,6 @@
 ---
-title: Plug-in, Baby - Der ultimative Leitfaden für eigene Peakboard-Extensions - Die Grundlagen
+title: "Grundlagen für eigene Peakboard-Extensions"
+description: "Teil 1 zu eigenen Peakboard-Extensions in .NET: Wir richten das Projekt ein, schreiben Extension- und List-Klasse, packen die Extension und nutzen sie."
 date: 2025-11-03 02:00:00 +0000
 en_url: /development/extensions/basics/
 tags: dev
@@ -7,7 +8,7 @@ image: /assets/2025-11-03/title.png
 image_header: /assets/2025-11-03/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Entwicklung (Englisch)
+  - name: Artikel rund um Entwicklung
     url: /de/entwicklung/
   - name: Peakboard Extension Kit (Englisch)
     url: https://www.nuget.org/packages/Peakboard.ExtensionKit/
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html
 permalink: /de/entwicklung/extensions/grundlagen/
 ---
+Eine Peakboard-Extension ist eine .NET-DLL, die den Designer um eigene Datenquellen ergänzt, für Fälle, die die eingebauten und generischen Datenquellen wie ODBC oder JSON nicht abdecken. In diesem ersten Teil unserer Serie richten wir das Projekt ein, schreiben die Extension-Klasse und eine List-Klasse für eine Datenquelle, packen die Extension und nutzen sie im Designer. Alle vier Teile liegen in unserem Ordner [Extensions](/de/entwicklung/extensions/).
+
 Peakboard bringt eine große Zahl eingebauter Datenquellen für nahezu jede Art moderner IT-Schnittstelle mit. Selbst bei sehr exotischen Anforderungen lassen sich viele Anbindungsfragen mit generischen Datenquellen lösen, etwa mit ODBC für Datenbanken oder mit JSON für die unterschiedlichsten REST-Services. All diese Optionen haben wir in diesem Blog schon mehrfach behandelt, die entsprechenden Artikel lassen sich also jederzeit zur Auffrischung nachlesen.
 
 Neben diesen generischen Optionen bietet Peakboard auch ein sehr einfach zu nutzendes Plug-in-Konzept. Wir können in unserer bevorzugten .NET-IDE mit nur wenigen Zeilen Code eine DLL bauen und sie einfach in unsere Peakboard-Anwendung einstecken, um sie fast wie eine normale Datenquelle zu verwenden. Dieses Konzept heißt Peakboard-Extensions, und es öffnet die Tür für maßgeschneiderte Integrationen. In unserer aktuellen Serie sehen wir uns an, wie solche Extensions gebaut werden, von einer minimalen Version bis zu ausgefeilteren Varianten mit komplexen Parametern und ereignisgesteuerten Datenquellen. Das sind die Teile:

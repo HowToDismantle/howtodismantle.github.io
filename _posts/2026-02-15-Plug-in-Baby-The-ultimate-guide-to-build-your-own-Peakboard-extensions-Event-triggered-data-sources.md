@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Plug-in, Baby - The Ultimate Guide to Building Your Own Peakboard Extensions - Event-triggered data sources
+title: "Plug-in, Baby - The Ultimate Guide to Building Custom Peakboard Extensions - Event-triggered data sources"
+seo_title: "Custom Peakboard extensions: event-triggered data sources"
+description: "Part 4 of building custom Peakboard extensions: we create an event-triggered data source that pushes new data to the app when a message arrives."
 date: 2026-02-15 00:00:00 +0000
 tags: dev
 image: /assets/2026-02-15/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Event-triggered-data-sources.html
 permalink: /development/extensions/event-triggered-data-sources/
 ---
+An event-triggered data source does not wait to be reloaded on a schedule: it pushes new data into the Peakboard application as soon as a message arrives, the way the MQTT data source does. In this fourth part of our series, we define the terms, create such a data source in a custom extension and simulate incoming messages. The functions of a data source are covered in [part 3](/development/extensions/functions/).
+
 This article is part four of our custom Peakboard extensions series:
 
 * [Part I - The Basics](/development/extensions/basics/)

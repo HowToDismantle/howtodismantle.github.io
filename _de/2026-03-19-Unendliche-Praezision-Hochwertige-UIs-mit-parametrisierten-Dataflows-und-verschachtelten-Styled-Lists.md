@@ -8,7 +8,7 @@ image: /assets/2026-03-19/title.png
 image_header: /assets/2026-03-19/infinite-precision-header-landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um UI (Englisch)
+  - name: Artikel rund um UI
     url: /de/ui-design/
   - name: Artikel rund um Dataflows (Englisch)
     url: /category/dataflows

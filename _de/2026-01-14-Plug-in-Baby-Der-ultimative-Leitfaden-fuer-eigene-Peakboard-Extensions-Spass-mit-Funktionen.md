@@ -1,5 +1,6 @@
 ---
-title: Plug-in, Baby - Der ultimative Leitfaden für eigene Peakboard-Extensions - Spaß mit Funktionen
+title: "Funktionen in eigenen Peakboard-Extensions"
+description: "Teil 3 zu eigenen Peakboard-Extensions: Wir ergänzen eine eigene Datenquelle um Funktionen, mit einfachen Werten, Tabellenparametern und Objekten als Rückgabe."
 date: 2026-01-14 00:00:00 +0000
 en_url: /development/extensions/functions/
 tags: dev
@@ -7,7 +8,7 @@ image: /assets/2026-01-14/title.png
 image_header: /assets/2026-01-14/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Entwicklung (Englisch)
+  - name: Artikel rund um Entwicklung
     url: /de/entwicklung/
 downloads:
   - name: Source code for this article
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Spass-mit-Funktionen.html
 permalink: /de/entwicklung/extensions/funktionen/
 ---
+Eine eigene Peakboard-Datenquelle kann Funktionen anbieten, die Skripte und Bausteine aufrufen, etwa um Daten an das Quellsystem zurückzuschicken. In diesem dritten Teil unserer Serie bauen wir eine einfache Funktion, eine Funktion mit Tabellenparameter und eine Funktion, die ein Objekt zurückgibt. Der vorige Teil behandelt [Parameter und Nutzereingaben](/de/entwicklung/extensions/parameter/).
+
 Dieser Artikel ist der dritte Teil unserer Serie über eigene Peakboard-Extensions:
 * [Teil I - Die Grundlagen](/de/entwicklung/extensions/grundlagen/)
 * [Teil II - Parameter und Benutzereingaben](/de/entwicklung/extensions/parameter/)

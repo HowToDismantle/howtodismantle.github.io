@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Mind the Gap - How to Calculate Time Between Events in Peakboard
+title: "Mind the Gap - How to Calculate Time Between Events in Peakboard"
+seo_title: "Calculating the time between events in Peakboard dataflows"
+description: "The Duration step in Peakboard dataflows calculates the time between events per machine. We turn an event log into state durations for the shop floor."
 date: 2026-10-12 00:00:00 +0200
 tags: dataflows lua
 image: /assets/2026-10-12/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Mind-the-Gap-How-to-Calculate-Time-Between-Events-in-Peakboard.html
 permalink: /development/time-between-events/
 ---
+The Duration step in a Peakboard dataflow calculates the time from each event to the next, per machine when a reference column is set, so an event log turns into durations such as how long a press was down. In this article, we start with a plain event log, configure the step and its settings and show where the durations pay off. Storing machine states in a database is shown in our [machine states](/data-integration/sql-server/machine-states/) article.
+
 Machines are talkative these days. Whether we collect their signals over OPC UA, subscribe to an MQTT topic, or let a PLC write into a database table, the result usually looks the same: a long list of events, each with a timestamp, the machine it came from, and a few attributes describing what happened. "CNC Mill 02 went to Running at 08:05." "Press 01 reported Breakdown at 08:40."
 
 That list answers the question "what happened?" perfectly well. The trouble is that this is not the question anybody on the shop floor is asking. They ask "how long?". How long was the press down this morning, how much of the shift did the robot cell spend waiting for material, and is the mill running more today than yesterday. And that is precisely the information the event list does not contain, because the duration of an event is never stored anywhere. It only exists as the gap between one event and the next one from the same machine.

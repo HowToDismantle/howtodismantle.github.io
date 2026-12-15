@@ -1,5 +1,6 @@
 ---
-title: Achtung, Lücke - Zeitspannen zwischen Ereignissen in Peakboard berechnen
+title: "Zeit zwischen Ereignissen in Peakboard berechnen"
+description: "Der Schritt Duration in Peakboard-Dataflows berechnet die Zeit zwischen Ereignissen pro Maschine. Wir machen aus einem Ereignisprotokoll Zustandsdauern."
 date: 2026-10-12 00:00:00 +0200
 en_url: /development/time-between-events/
 tags: dataflows lua
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Achtung-Luecke-Zeitspannen-zwischen-Ereignissen-in-Peakboard-berechnen.html
 permalink: /de/entwicklung/zeit-zwischen-ereignissen/
 ---
+Der Schritt Duration in einem Peakboard-Dataflow berechnet die Zeit von jedem Ereignis bis zum nächsten, pro Maschine, wenn eine Referenzspalte gesetzt ist, sodass aus einem Ereignisprotokoll Dauern werden, etwa wie lange eine Presse stand. In diesem Artikel starten wir mit einem einfachen Ereignisprotokoll, konfigurieren den Schritt und seine Einstellungen und zeigen, wo sich die Dauern auszahlen. Wie Maschinenzustände in einer Datenbank landen, zeigt unser Artikel zu [Maschinenzuständen](/de/datenintegration/sql-server/maschinenzustaende/).
+
 Maschinen sind heutzutage gesprächig. Ob wir ihre Signale über OPC UA einsammeln, ein MQTT-Topic abonnieren oder eine SPS in eine Datenbanktabelle schreiben lassen, das Ergebnis sieht meistens gleich aus: eine lange Liste von Ereignissen, jedes mit einem Zeitstempel, der Maschine, von der es stammt, und ein paar Attributen, die beschreiben, was passiert ist. "CNC Mill 02 ging um 08:05 auf Running." "Press 01 meldete um 08:40 Breakdown."
 
 Diese Liste beantwortet die Frage "Was ist passiert?" ganz hervorragend. Das Problem ist nur, dass niemand in der Fertigung diese Frage stellt. Dort wird gefragt: "Wie lange?". Wie lange stand die Presse heute Morgen still, wie viel der Schicht hat die Roboterzelle auf Material gewartet, und läuft die Fräse heute mehr als gestern? Und genau diese Information enthält die Ereignisliste nicht, denn die Dauer eines Ereignisses wird nirgends gespeichert. Sie existiert nur als Lücke zwischen einem Ereignis und dem nächsten derselben Maschine.

@@ -14,7 +14,7 @@ read_more_links:
     url: /de/microsoft-365/office-365-datenquellen/
   - name: Einmal gebaut, überall genutzt - Wie Custom Components Stunden an Designarbeit sparen
     url: /de/ui-design/eigene-komponenten/
-  - name: Artikel rund um UI (Englisch)
+  - name: Artikel rund um UI
     url: /de/ui-design/
   - name: Artikel rund um Office 365
     url: /de/microsoft-365/

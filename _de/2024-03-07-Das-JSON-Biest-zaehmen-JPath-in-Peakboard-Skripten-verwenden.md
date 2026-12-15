@@ -1,5 +1,6 @@
 ---
-title: Das JSON-Biest zähmen - JPath in Peakboard-Skripten verwenden
+title: "JPath in Peakboard-Skripten für JSON nutzen"
+description: "JPath liest Werte aus JSON in Peakboard-Lua-Skripten, ohne Stringoperationen. Wir adressieren Objekte und Arrays, aggregieren Werte und nutzen Schleifen."
 date: 2024-03-07 02:00:00 +0200
 en_url: /development/lua/jpath/
 tags: api basics lua
@@ -16,6 +17,7 @@ redirect_from:
   - /de/Das-JSON-Biest-zaehmen-JPath-in-Peakboard-Skripten-verwenden.html
 permalink: /de/entwicklung/lua/jpath/
 ---
+JPath ist ein Pfadausdruck, der auf einen Wert in einem JSON-String zeigt, sodass ein Lua-Skript in Peakboard etwa ein Feld aus einer API-Antwort liest, ohne den String zu zerlegen. In diesem Artikel nutzen wir JPath an Beispielen, adressieren Objekte und Arrays und aggregieren und durchlaufen Ergebnisse. Die Fehlerbehandlung in Lua-Skripten zeigt unser Artikel zu [Lua try catch](/de/entwicklung/lua/try-catch/).
 
 JSON ist das beliebteste Datenformat in modernen Web- und Cloud-Umgebungen. Auch Peakboard-Anwendungen arbeiten oft mit JSON, zum Beispiel wenn sie eine API aufrufen und die Antwort verarbeiten.
 

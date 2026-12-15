@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Plug-in, Baby - The Ultimate Guide to Building Your Own Peakboard Extensions - Fun with Functions
+title: "Plug-in, Baby - The Ultimate Guide to Building Custom Peakboard Extensions - Fun with Functions"
+seo_title: "Custom Peakboard extensions: functions for data sources"
+description: "Part 3 of building custom Peakboard extensions: we add functions to a custom data source, with simple values, table parameters and objects as return values."
 date: 2026-01-14 00:00:00 +0000
 tags: dev
 image: /assets/2026-01-14/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Fun-with-Functions.html
 permalink: /development/extensions/functions/
 ---
+A custom Peakboard data source can offer functions that scripts and Building Blocks call, for example to send data back to the source system. In this third part of our series, we create a simple function, a function with a table parameter and a function that returns an object. The previous part covers [parameters and user input](/development/extensions/parameters/).
+
 This article is part three of our custom Peakboard extensions series:
 * [Part I - The Basics](/development/extensions/basics/)
 * [Part II - Parameters and User Input](/development/extensions/parameters/)

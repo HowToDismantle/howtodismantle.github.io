@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Plug-in, Baby - The ultimate guide to build your own Peakboard extensions - Parameters and User Input
+title: "Plug-in, Baby - The Ultimate Guide to Building Custom Peakboard Extensions - Parameters and User Input"
+seo_title: "Custom Peakboard extensions: parameters and user input"
+description: "Part 2 of building custom Peakboard extensions: we add text, selectable, masked and multi-line parameters to a data source and validate the user input."
 date: 2025-12-05 00:00:00 +0000
 tags: dev
 image: /assets/2025-12-05/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Plug-in-Baby-The-ultimate-guide-to-build-your-own-Peakboard-extensions-Parameters-and-User-Input.html
 permalink: /development/extensions/parameters/
 ---
+Parameters make a custom Peakboard data source configurable: the user fills them in the Designer, and the extension reads and validates the values. In this second part of our series, we add a text parameter, read and validate its value and add non-text, selectable-values, masked and multi-line parameters. The setup of the extension itself is in [part 1](/development/extensions/basics/).
+
 This article is part two of our custom Peakboard extensions series:
 
 * [Part I - The Basics](/development/extensions/basics/)

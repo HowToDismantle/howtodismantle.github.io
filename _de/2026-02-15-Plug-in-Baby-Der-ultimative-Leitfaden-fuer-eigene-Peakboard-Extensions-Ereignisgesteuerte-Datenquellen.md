@@ -1,5 +1,7 @@
 ---
-title: Plug-in, Baby - Der ultimative Leitfaden für eigene Peakboard-Extensions - Ereignisgesteuerte Datenquellen
+title: "Ereignisgesteuerte Datenquellen in eigenen Peakboard-Extensions"
+seo_title: "Ereignisgesteuerte Datenquellen in Peakboard-Extensions"
+description: "Teil 4 zu eigenen Peakboard-Extensions: Wir bauen eine ereignisgesteuerte Datenquelle, die neue Daten an die App liefert, sobald eine Nachricht eintrifft."
 date: 2026-02-15 00:00:00 +0000
 en_url: /development/extensions/event-triggered-data-sources/
 tags: dev
@@ -7,7 +9,7 @@ image: /assets/2026-02-15/title.png
 image_header: /assets/2026-02-15/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Entwicklung (Englisch)
+  - name: Artikel rund um Entwicklung
     url: /de/entwicklung/
 downloads:
   - name: Source code for this article
@@ -16,6 +18,8 @@ redirect_from:
   - /de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Ereignisgesteuerte-Datenquellen.html
 permalink: /de/entwicklung/extensions/ereignisgesteuerte-datenquellen/
 ---
+Eine ereignisgesteuerte Datenquelle wartet nicht auf ein zeitgesteuertes Neuladen: Sie liefert neue Daten in die Peakboard-Anwendung, sobald eine Nachricht eintrifft, so wie es die MQTT-Datenquelle tut. In diesem vierten Teil unserer Serie klären wir die Begriffe, bauen eine solche Datenquelle in einer eigenen Extension und simulieren eingehende Nachrichten. Die Funktionen einer Datenquelle behandelt [Teil 3](/de/entwicklung/extensions/funktionen/).
+
 Dieser Artikel ist der vierte Teil unserer Serie über eigene Peakboard-Extensions:
 
 * [Teil I - Die Grundlagen](/de/entwicklung/extensions/grundlagen/)

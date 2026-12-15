@@ -1,5 +1,6 @@
 ---
-title: Plug-in, Baby - Der ultimative Leitfaden für eigene Peakboard-Extensions - Parameter und Benutzereingaben
+title: "Parameter und Nutzereingaben in eigenen Peakboard-Extensions"
+description: "Teil 2 zu eigenen Peakboard-Extensions: Wir ergänzen eine Datenquelle um Text-, Auswahl-, maskierte und mehrzeilige Parameter und prüfen die Eingaben."
 date: 2025-12-05 00:00:00 +0000
 en_url: /development/extensions/parameters/
 tags: dev
@@ -7,7 +8,7 @@ image: /assets/2025-12-05/title.png
 image_header: /assets/2025-12-05/title.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Entwicklung (Englisch)
+  - name: Artikel rund um Entwicklung
     url: /de/entwicklung/
   - name: Extension-Vorlage für Visual Studio (Englisch)
     url: https://marketplace.visualstudio.com/items?itemName=Peakboard.PBEKTEMP
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Parameter-und-Benutzereingaben.html
 permalink: /de/entwicklung/extensions/parameter/
 ---
+Parameter machen eine eigene Peakboard-Datenquelle konfigurierbar: Der Anwender füllt sie im Designer aus, und die Extension liest und prüft die Werte. In diesem zweiten Teil unserer Serie ergänzen wir einen Textparameter, lesen und prüfen seinen Wert und fügen weitere Parameter hinzu: ohne Text, mit Auswahlwerten, maskiert und mehrzeilig. Das Setup der Extension selbst zeigt [Teil 1](/de/entwicklung/extensions/grundlagen/).
+
 Dieser Artikel ist der zweite Teil unserer Serie über eigene Peakboard-Extensions:
 
 * [Teil I - Die Grundlagen](/de/entwicklung/extensions/grundlagen/)
