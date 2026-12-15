@@ -17,6 +17,13 @@ downloads:
     url: /assets/2025-04-26/TransferOrderToPeakboardHub.zip
 redirect_from:
   - /de/Das-Eis-ist-gebrochen-Wie-SAP-Integration-Suite-und-Peakboard-Hub-beste-Freunde-wurden.html
+faq:
+  - q: Was ist die SAP Integration Suite?
+    a: "Die SAP Integration Suite ist die Integrationsplattform von SAP als Service auf SAP BTP. Sie verbindet SAP- und Nicht-SAP-Systeme in der Cloud und on-premises und bündelt Funktionen wie Cloud Integration für Integration Flows, API Management, Integration Advisor und Open Connectors."
+  - q: Was ist ein Integration Flow in SAP?
+    a: "Ein Integration Flow, kurz iFlow, ist ein grafisch modellierter Nachrichtenprozess in Cloud Integration, der Kernfunktion der SAP Integration Suite. Er empfängt über einen Adapter eine Nachricht von einem Sender, verarbeitet sie in Schritten wie Content Modifier, Konverter, Mappings oder Skripten und gibt sie an einen oder mehrere Empfänger weiter, etwa über HTTP, OData, SOAP oder RFC."
+  - q: Wie verbindet man die SAP Integration Suite mit Peakboard?
+    a: "Ein Integration Flow erreicht Peakboard über die Peakboard Hub API: Er holt mit dem API-Key ein Access Token und ruft dann einen Endpunkt der API über HTTP auf, etwa um einen Datensatz in einer Hub-Tabelle zu speichern. Umgekehrt kann ein iFlow einen HTTP-Endpunkt bereitstellen, den eine Peakboard-Anwendung aufruft."
 permalink: /de/sap/sap-integration-suite/
 ---
 
@@ -27,6 +34,19 @@ Die Zukunft von SAP ist klar: Alles wird in der Cloud laufen. Die Zeit der On-pr
 Ein großer Teil von SAP BTP ist die SAP Integration Suite. Hier passiert die ganze API-Magie, und hier wird die Kommunikation mit der Außenwelt aufgebaut und konfiguriert (genauer gesagt mit der Welt außerhalb von SAP). Eines der Artefakte, die sich mit der SAP Integration Suite bauen lassen, ist ein Integration Flow (iFlow). Genau das machen wir heute.
 
 Wir bauen einen iFlow, der einen Transportauftrag an den Peakboard Hub übermittelt und ihn dort in der Tabelle für Transportaufträge speichert. So lässt sich der iFlow als Blaupause für die Kommunikation zwischen SAP und Peakboard Hub im Allgemeinen nutzen.
+
+## Was ist die SAP Integration Suite?
+
+Die SAP Integration Suite ist die Integrationsplattform als Service (iPaaS) von SAP BTP. Sie läuft in der Cloud, verbindet Cloud- und On-Premises-Systeme von SAP und anderen Herstellern und erreicht SAP-Systeme vor Ort über den SAP Cloud Connector. Ihre wichtigsten Funktionen sind:
+
+| Funktion | Zweck |
+|---|---|
+| Cloud Integration | Integration Flows bauen und ausführen, die Nachrichten zwischen Systemen transportieren und umwandeln |
+| API Management | APIs veröffentlichen, absichern und überwachen |
+| Integration Advisor | Mapping-Richtlinien für B2B-Nachrichtenstandards erstellen |
+| Open Connectors | Fertige Konnektoren zu Cloud-Anwendungen anderer Anbieter |
+
+In diesem Artikel nutzen wir Cloud Integration. Ein Integration Flow wird im Browser modelliert: ein Sender, eine Kette von Verarbeitungsschritten wie Content Modifier, Konverter und Skripten und ein oder mehrere Empfänger, die über Adapter wie HTTP, OData, SOAP oder RFC erreicht werden.
 
 ## Vorbereitung
 
@@ -121,3 +141,7 @@ Der folgende Screenshot zeigt, wie unser Service einen Aufruf aus Postman verarb
 Und so sehen die Daten in der Tabelle im Peakboard Hub aus:
 
 ![Bild](/assets/2025-04-26/110.png)
+
+## Weitere Artikel zur SAP Integration Suite
+
+Die Gegenrichtung, einen Integration Flow, der einen RFC-Funktionsbaustein in einem SAP-System vor Ort ausführt und das Ergebnis als JSON an Peakboard zurückgibt, zeigt [eigene SAP-Funktionsbausteine mit Integration Flows ausführen](/de/sap/eigene-funktionsbausteine/). Alle SAP-Artikel liegen in unserem Ordner [SAP](/de/sap/).

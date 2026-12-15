@@ -19,6 +19,13 @@ downloads:
     url: /assets/2026-11-09/SAPTimeEntryCATS.pbmx
 redirect_from:
   - /de/Neun-Leben-vierzig-Stunden-Zeiteintraege-in-SAP-CATS-buchen.html
+faq:
+  - q: Was ist SAP CATS?
+    a: "SAP CATS (Cross-Application Time Sheet) ist das Arbeitszeitblatt von SAP ERP und SAP S/4HANA. Mitarbeiter erfassen ihre Arbeitszeiten einmal, meist in der Transaktion CAT2, und CATS gibt sie an die Komponenten weiter, die sie brauchen: HR für Zeitwirtschaft und Abrechnung, CO für die Leistungsverrechnung, PS für Projektrückmeldungen sowie PM und CS für Instandhaltungs- und Serviceaufträge."
+  - q: Welcher BAPI schreibt Zeiten in SAP CATS?
+    a: "BAPI_CATIMESHEETMGR_INSERT schreibt neue Zeiteinträge in CATS. Er ist freigegeben und RFC-fähig, führt dieselben Prüfungen wie CAT2 aus und erwartet das Datenerfassungsprofil sowie eine Tabelle mit Sätzen in der Struktur BAPICATS1. Endgültig gebucht wird mit einem Aufruf von BAPI_TRANSACTION_COMMIT."
+  - q: Wie erfasst man Zeiten in SAP CATS von außen?
+    a: "Eine externe Anwendung ruft BAPI_CATIMESHEETMGR_INSERT per RFC mit dem Datenerfassungsprofil und einem Satz pro Mitarbeiter, Tag und Empfängerobjekt auf, prüft die Tabelle RETURN auf Fehler und ruft danach BAPI_TRANSACTION_COMMIT auf. In Peakboard stehen beide Aufrufe in einer XQL-Anweisung der SAP-Datenquelle."
 permalink: /de/sap/sap-cats/
 ---
 
@@ -205,3 +212,7 @@ Um das Ergebnis auf der SAP-Seite zu prüfen, öffnen wir `CAT2` erneut mit dems
 Drei Felder und ein Button, und die Stunden sind in SAP, auf dem richtigen Auftrag, mit der richtigen Kostenstelle und Leistungsart dahinter. Kein Büro-PC, kein Zeitblatt-Raster, kein abendliches Abtippen.
 
 Der naheliegende nächste Schritt ist, das Tippen ganz loszuwerden. Die Personalnummer kommt vom Ausweis, den der Werker am Terminal scannt oder an einen RFID-Leser hält, die Auftragsnummer kommt vom Auftrag, den die Station gerade fertigt, und die Stunden ergeben sich aus der Zeit zwischen Start und Ende, die Peakboard für uns messen kann - dazu lohnt ein Blick in [Achtung, Lücke](/de/entwicklung/zeit-zwischen-ereignissen/). Übrig bleibt ein einziger Button mit der Aufschrift "fertig", und das Zeitblatt füllt sich von selbst.
+
+## Weitere Artikel zu SAP CATS
+
+Wie sich die gebuchten Stunden wieder auslesen lassen, etwa um die Woche eines Mitarbeiters am selben Terminal zu zeigen, beschreibt [SAP-CATS-Zeiten in Peakboard auslesen](/de/sap/sap-cats-auslesen/) mit `BAPI_CATIMESHEETRECORD_GETLIST`. Alle SAP-Artikel liegen in unserem Ordner [SAP](/de/sap/).

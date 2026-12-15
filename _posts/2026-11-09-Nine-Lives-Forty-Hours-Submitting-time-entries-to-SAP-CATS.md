@@ -19,6 +19,13 @@ downloads:
     url: /assets/2026-11-09/SAPTimeEntryCATS.pbmx
 redirect_from:
   - /Nine-Lives-Forty-Hours-Submitting-time-entries-to-SAP-CATS.html
+faq:
+  - q: What is SAP CATS?
+    a: "SAP CATS (Cross-Application Time Sheet) is the time sheet of SAP ERP and SAP S/4HANA. Employees enter their working times once, usually in transaction CAT2, and CATS passes them on to the components that need them: HR for time management and payroll, CO for cost allocation, PS for project confirmations and PM and CS for maintenance and service orders."
+  - q: Which BAPI writes time entries to SAP CATS?
+    a: "BAPI_CATIMESHEETMGR_INSERT writes new time entries to CATS. It is released and RFC-enabled, runs the same checks as CAT2 and takes the data entry profile plus a table of records in structure BAPICATS1. The posting becomes final with a call of BAPI_TRANSACTION_COMMIT."
+  - q: How do we submit time entries to SAP CATS from outside SAP?
+    a: "An external application calls BAPI_CATIMESHEETMGR_INSERT over RFC with the data entry profile and one record per employee, day and receiver object, checks the RETURN table for errors and then calls BAPI_TRANSACTION_COMMIT. In Peakboard, both calls go into one XQL statement of the SAP data source."
 permalink: /sap/sap-cats/
 ---
 
@@ -205,3 +212,7 @@ To check the result on the SAP side, open `CAT2` again with the same profile and
 Three fields and a button, and the hours are in SAP, on the right order, with the right cost centre and activity type behind them. No office PC, no time sheet grid, no re-typing in the evening.
 
 From here the obvious step is to get rid of the typing altogether. The personnel number comes from the badge the operator scans or holds against an RFID reader at the terminal, the order number comes from the order the station is currently running, and the hours come from the time between start and finish, which Peakboard can measure for you - have a look at [Mind the Gap](/development/time-between-events/) for that part. What is left is a single button that says "done", and the time sheet fills itself.
+
+## More SAP CATS articles
+
+Reading the posted hours back, for example to show an employee's week on the same terminal, is covered in [reading SAP CATS time entries in Peakboard](/sap/sap-cats-read/) with `BAPI_CATIMESHEETRECORD_GETLIST`. All SAP articles are in our [SAP](/sap/) folder.

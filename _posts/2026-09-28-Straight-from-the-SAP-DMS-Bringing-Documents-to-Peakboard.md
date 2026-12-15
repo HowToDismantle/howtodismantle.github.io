@@ -17,6 +17,13 @@ downloads:
     url: /assets/2026-09-28/SAPTechnicalDrawingWithpdf.pbmx
 redirect_from:
   - /Straight-from-the-SAP-DMS-Bringing-Documents-to-Peakboard.html
+faq:
+  - q: What is SAP DMS?
+    a: "SAP DMS (Document Management System) is the document management of SAP ERP and SAP S/4HANA. It stores documents such as drawings, work instructions and certificates as document info records with metadata, versions and status, keeps the files themselves as originals on a content server, and links each document to business objects such as materials, equipment or orders."
+  - q: How do we read documents from SAP DMS?
+    a: "Inside SAP, transaction CV03N displays a document info record and its originals. From outside SAP, a program first finds the document through its object link in table DRAD and then reads the original file from the content server, which is what our RFC-enabled function module Z_PB_DOC_GET_BASE64 does in one call for Peakboard."
+  - q: Which function modules does SAP DMS offer?
+    a: "SAP DMS offers released BAPIs for document info records, for example BAPI_DOCUMENT_CREATE2 to create, BAPI_DOCUMENT_CHANGE2 to change, BAPI_DOCUMENT_GETDETAIL2 to read and BAPI_DOCUMENT_GETLIST to search them. For the files, there are lower-level modules such as the CVAPI_DOC function modules for checking originals in and out and SCMS_DOC_READ for reading content from the content server."
 permalink: /sap/sap-dms/
 ---
 
@@ -27,6 +34,19 @@ SAP doesn't just store master data and transactions; it also manages documents t
 On the shop floor, this is exactly the kind of information workers need in front of them. In Peakboard, we typically pull these documents from SAP for work assistance and quality checks: showing the current drawing next to a workstation, guiding an operator through an assembly step, or displaying the inspection sheet a worker has to fill in. Because the document comes straight from SAP, everyone always sees the current, released version instead of an outdated printout.
 
 In this article, we'll look at how we get a document out of the SAP DMS and display it in a Peakboard application.
+
+## What is SAP DMS?
+
+SAP DMS (Document Management System) is the part of SAP ERP and SAP S/4HANA that manages documents alongside the business data. It is built from a few concepts:
+
+| Concept | Meaning |
+|---|---|
+| Document info record | The master record of a document, with number, type, part, version, description and status |
+| Document type | Controls which fields, statuses and file types a document can have, for example `DRW` for drawings |
+| Original | The actual file, stored on a content server or in the SAP database, depending on the storage category |
+| Object link | The connection between a document and a business object such as a material, an equipment or an order |
+
+Because documents are versioned and linked to the objects they describe, SAP DMS is often the single source of truth for drawings and work instructions in production. Uploading new documents from Peakboard is covered in our [SAP DMS upload](/sap/sap-dms-upload/) article.
 
 ## How documents are maintained in SAP
 
@@ -113,3 +133,6 @@ One detail you can see in the screenshot: SAP hands back the document number in 
 
 From here, the obvious next step is to get rid of the button. On a real workstation the material number rarely comes from someone typing it: it comes from a barcode scanner at the rack, from the order the operator has just started, or from a Kanban box that was scanned empty. Feed that value into the `MaterialNr` variable instead, and the right drawing simply appears - always the current, released version, because it comes straight from SAP.
 
+## More SAP DMS articles
+
+The way back into SAP is covered in [SAP DMS upload from a Peakboard application](/sap/sap-dms-upload/), where a photo taken on the shop floor becomes a new document info record. All SAP articles are in our [SAP](/sap/) folder.

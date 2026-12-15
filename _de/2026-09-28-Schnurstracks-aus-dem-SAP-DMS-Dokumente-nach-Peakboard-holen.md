@@ -17,6 +17,13 @@ downloads:
     url: /assets/2026-09-28/SAPTechnicalDrawingWithpdf.pbmx
 redirect_from:
   - /de/Schnurstracks-aus-dem-SAP-DMS-Dokumente-nach-Peakboard-holen.html
+faq:
+  - q: Was ist SAP DMS?
+    a: "SAP DMS (Document Management System) ist die Dokumentenverwaltung von SAP ERP und SAP S/4HANA. Es speichert Dokumente wie Zeichnungen, Arbeitsanweisungen und Zertifikate als Dokumentinfosätze mit Metadaten, Versionen und Status, legt die Dateien selbst als Originale auf einem Content-Server ab und verknüpft jedes Dokument mit Geschäftsobjekten wie Materialien, Equipments oder Aufträgen."
+  - q: Wie liest man Dokumente aus SAP DMS aus?
+    a: "In SAP zeigt die Transaktion CV03N einen Dokumentinfosatz und seine Originale an. Von außen sucht ein Programm das Dokument zuerst über seine Objektverknüpfung in der Tabelle DRAD und liest dann die Originaldatei vom Content-Server, und genau das erledigt unser RFC-fähiger Funktionsbaustein Z_PB_DOC_GET_BASE64 für Peakboard in einem Aufruf."
+  - q: Welche Funktionsbausteine bietet SAP DMS?
+    a: "SAP DMS bietet freigegebene BAPIs für Dokumentinfosätze, zum Beispiel BAPI_DOCUMENT_CREATE2 zum Anlegen, BAPI_DOCUMENT_CHANGE2 zum Ändern, BAPI_DOCUMENT_GETDETAIL2 zum Lesen und BAPI_DOCUMENT_GETLIST zum Suchen. Für die Dateien gibt es Bausteine auf tieferer Ebene, etwa die CVAPI_DOC-Funktionsbausteine zum Ein- und Auschecken von Originalen und SCMS_DOC_READ zum Lesen von Inhalten vom Content-Server."
 permalink: /de/sap/sap-dms/
 ---
 
@@ -27,6 +34,19 @@ SAP speichert nicht nur Stammdaten und Bewegungsdaten, sondern verwaltet über s
 Auf dem Shopfloor ist das genau die Art von Information, die Werker vor sich haben müssen. In Peakboard holen wir solche Dokumente typischerweise für Werkerassistenz und Qualitätsprüfungen aus SAP: Wir zeigen die aktuelle Zeichnung direkt am Arbeitsplatz, führen einen Werker durch einen Montageschritt oder zeigen das Prüfblatt an, das ausgefüllt werden muss. Weil das Dokument direkt aus SAP kommt, sieht jeder immer die aktuelle, freigegebene Version statt eines veralteten Ausdrucks.
 
 In diesem Artikel sehen wir uns an, wie wir ein Dokument aus dem SAP DMS holen und in einer Peakboard-Anwendung anzeigen.
+
+## Was ist SAP DMS?
+
+SAP DMS (Document Management System) ist der Teil von SAP ERP und SAP S/4HANA, der Dokumente neben den Geschäftsdaten verwaltet. Es baut auf wenigen Begriffen auf:
+
+| Begriff | Bedeutung |
+|---|---|
+| Dokumentinfosatz | Der Stammsatz eines Dokuments mit Nummer, Art, Teil, Version, Beschreibung und Status |
+| Dokumentart | Legt fest, welche Felder, Status und Dateitypen ein Dokument haben kann, zum Beispiel `DRW` für Zeichnungen |
+| Original | Die eigentliche Datei, je nach Ablagekategorie auf einem Content-Server oder in der SAP-Datenbank gespeichert |
+| Objektverknüpfung | Die Verbindung zwischen einem Dokument und einem Geschäftsobjekt wie einem Material, einem Equipment oder einem Auftrag |
+
+Weil Dokumente versioniert und mit den Objekten verknüpft sind, die sie beschreiben, ist SAP DMS in der Fertigung oft die verbindliche Quelle für Zeichnungen und Arbeitsanweisungen. Wie neue Dokumente aus Peakboard hochgeladen werden, zeigt unser Artikel zum [SAP-DMS-Upload](/de/sap/sap-dms-upload/).
 
 ## Wie Dokumente in SAP gepflegt werden
 
@@ -112,3 +132,7 @@ Und das ist der komplette Weg hin und zurück. Der Benutzer tippt eine Materialn
 Ein Detail ist im Screenshot zu sehen: SAP liefert die Dokumentnummer in ihrem internen Format zurück, mit führenden Nullen aufgefüllt. Das ist authentisch. Wer das auf einem Shopfloor-Bildschirm nicht haben möchte, entfernt die Nullen im Skript oder lässt den Funktionsbaustein die Nummer gleich formatiert zurückgeben.
 
 Der naheliegende nächste Schritt ist, den Button loszuwerden. An einem echten Arbeitsplatz kommt die Materialnummer selten dadurch zustande, dass jemand sie eintippt: Sie kommt von einem Barcodescanner am Regal, aus dem Auftrag, den der Werker gerade gestartet hat, oder von einem Kanban-Behälter, der leer gescannt wurde. Fließt dieser Wert stattdessen in die Variable `MaterialNr`, erscheint einfach die richtige Zeichnung - immer in der aktuellen, freigegebenen Version, weil sie direkt aus SAP kommt.
+
+## Weitere Artikel zu SAP DMS
+
+Den Weg zurück nach SAP zeigt [SAP-DMS-Upload aus einer Peakboard-Anwendung](/de/sap/sap-dms-upload/): Dort wird ein Foto aus der Fertigung zu einem neuen Dokumentinfosatz. Alle SAP-Artikel liegen in unserem Ordner [SAP](/de/sap/).

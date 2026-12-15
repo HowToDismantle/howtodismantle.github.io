@@ -19,6 +19,13 @@ downloads:
     url: /assets/2024-05-18/SAPOdata.pbmx
 redirect_from:
   - /de/Neue-Wege-zu-SAP-Wie-OData-in-der-SAP-Seifenoper-den-Tag-rettet.html
+faq:
+  - q: Was ist OData in SAP?
+    a: "OData (Open Data Protocol) ist ein offener, REST-basierter Standard zum Lesen und Ändern von Daten über HTTP. In SAP veröffentlicht das SAP Gateway OData-Services, die SAP-Daten als Entity Sets in JSON oder XML bereitstellen; modelliert werden sie in der Transaktion SEGW, und sie stecken auch hinter SAP-Fiori-Apps."
+  - q: Was ist der Unterschied zwischen OData und RFC?
+    a: "RFC ist das eigene Protokoll von SAP, um Funktionsbausteine direkt aufzurufen, und braucht auf dem Client eine RFC-Bibliothek, während OData ein offener REST-Standard über HTTP ist, den jeder HTTP-Client nutzen kann. RFC braucht für vorhandene Funktionsbausteine keine zusätzliche Einrichtung und ist meist schneller; OData braucht einen in SEGW gebauten Service, passt aber zu Web, Cloud und Firewall-Regeln, die nur HTTPS erlauben."
+  - q: Wie testet man einen SAP-OData-Service?
+    a: "SAP-OData-Services werden im SAP Gateway Client getestet, der sich aus der Transaktion /IWFND/MAINT_SERVICE oder direkt mit /IWFND/GW_CLIENT öffnet. Dort lassen sich GET- und andere Requests an jedes Entity Set schicken, auch mit Filtern, und die Antwort erscheint als XML oder JSON."
 permalink: /de/sap/sap-odata/
 ---
 
@@ -29,6 +36,22 @@ Auf diesem Blog haben wir schon viel darüber geschrieben, wie sich [Peakboard u
 Es gibt aber Situationen, in denen es sinnvoll ist, OData statt RFC zu verwenden. Zum Beispiel, wenn OData der Unternehmensstandard ist und externe Systeme keine direkte SAP-Verbindung aufbauen dürfen.
 
 Dieser Artikel zeigt, wie wir per OData eine Verbindung zu SAP herstellen. Aber noch einmal: OData sollte RFC nur dann vorgezogen werden, wenn es sehr gute und unausweichliche Gründe dafür gibt. Im Allgemeinen ist OData langsamer und deutlich aufwendiger einzurichten als RFC.
+
+## OData und RFC im Vergleich
+
+Beide Protokolle erreichen dieselben SAP-Daten, unterscheiden sich aber in fast jeder praktischen Hinsicht:
+
+| | RFC | OData |
+|---|---|---|
+| Standard | Eigenes Protokoll von SAP | Offener REST-Standard (OASIS) über HTTP |
+| Datenformat | ABAP-Parameter und -Tabellen | JSON oder XML |
+| Client | Braucht eine RFC-Bibliothek, etwa die in Peakboard eingebaute | Jeder HTTP-Client |
+| SAP-Seite | Jeder RFC-fähige Funktionsbaustein, ohne zusätzliche Einrichtung | Ein in `SEGW` modellierter und in `/IWFND/MAINT_SERVICE` registrierter Service |
+| Netzwerk | SAP-Gateway-Ports, meist im Firmennetz | HTTPS, leicht durch Firewalls und in die Cloud zu führen |
+| Leistung | Schnell, wenig Overhead | Langsamer, mehr Overhead pro Aufruf |
+| Typischer Einsatz | Systemintegration, Anwendungen in der Fertigung | SAP Fiori, Web- und Cloud-Anwendungen |
+
+Für Peakboard bleibt RFC über die eingebaute SAP-Datenquelle die erste Wahl. OData lohnt sich, wenn Unternehmensregeln nur HTTP-Zugriffe auf SAP erlauben.
 
 ## Die SAP-Seite konfigurieren
 
@@ -84,3 +107,7 @@ Die Entität für die Tabelle `SLFIGHT` funktioniert genauso. Hier werden allerd
 ## Fazit
 
 Bevor OData statt RFC zum Einsatz kommt, sollte das sehr gründlich abgewogen werden. Einen sauberen OData-Service zu erstellen, erfordert tiefes Verständnis und viel Aufwand. Dafür braucht es sehr gute Gründe. Im Zweifel ist die klassische RFC-Methode immer die bessere Wahl.
+
+## Weitere Artikel zu SAP
+
+Den Funktionsbaustein hinter unserer OData-Entität erklärt [der perfekte RFC-Funktionsbaustein für Peakboard](/de/sap/rfc-funktionsbaustein/), und den Weg über SAP BTP in die Cloud zeigt unser Artikel zur [SAP Integration Suite](/de/sap/sap-integration-suite/). Alle SAP-Artikel liegen in unserem Ordner [SAP](/de/sap/).

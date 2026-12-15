@@ -12,6 +12,13 @@ read_more_links:
     url: /de/sap/rfc-funktionsbaustein/
 redirect_from:
   - /de/Einfacher-Zugriff-auf-komplexe-SAP-Daten-Spass-mit-SAP-Queries.html
+faq:
+  - q: Was ist eine SAP Query?
+    a: "Eine SAP Query ist ein Bericht, der ohne ABAP-Code definiert wird. Sie basiert auf einem InfoSet, das Daten aus einer Tabelle, einem Tabellen-Join oder einer logischen Datenbank liest, und wird in der Transaktion SQ01 angelegt und ausgeführt. Das Ergebnis erscheint als Liste mit Selektionsbild, genau wie bei einem klassischen SAP-Report."
+  - q: Was ist der Unterschied zwischen SQ01 und SQVI?
+    a: "SQ01 pflegt SAP Queries, die auf InfoSets aus SQ02 basieren, zu Benutzergruppen aus SQ03 gehören und sich teilen und im globalen Arbeitsbereich transportieren lassen. SQVI ist der QuickViewer für persönliche QuickViews: Er braucht weder InfoSet noch Benutzergruppe, baut direkt auf einer Tabelle, einem Join oder einer logischen Datenbank auf und ist nur für den Benutzer sichtbar, der ihn angelegt hat."
+  - q: Wie ruft man eine SAP Query von außen auf?
+    a: "SAP Queries lassen sich per RFC ausführen, zum Beispiel mit dem Funktionsbaustein RSAQ_REMOTE_QUERY_CALL. In Peakboard erledigt das die SAP-Datenquelle mit der XQL-Anweisung SELECT * FROM QUERY, die Arbeitsbereich, Benutzergruppe, Query-Namen und optional eine Variante erwartet und nur einen RFC-Benutzer mit passenden Berechtigungen braucht."
 permalink: /de/sap/sap-query/
 ---
 
@@ -36,6 +43,19 @@ Beim Ausführen einer Query erscheint zunächst ein Selektionsbild, ähnlich wie
 Die Ergebnismenge sieht aus wie eine klassische ALV-Grid-Ausgabe mit Spalten und Zeilen.
 
 ![Bild](/assets/2023-01-19/030.png)
+
+## SQ01, SQ02, SQ03 und SQVI
+
+SAP Query verteilt seine Arbeit auf einige Transaktionen:
+
+| Transaktion | Zweck |
+|---|---|
+| `SQ01` | Queries anlegen, ändern und ausführen |
+| `SQ02` | InfoSets pflegen, die Datenquellen der Queries |
+| `SQ03` | Benutzergruppen pflegen und Benutzer sowie InfoSets zuordnen |
+| `SQVI` | QuickViewer für persönliche QuickViews |
+
+Ein QuickView in `SQVI` funktioniert wie eine Query, kommt aber ohne InfoSets und Benutzergruppen aus: Er baut direkt auf einer Tabelle, einem Join oder einer logischen Datenbank auf und ist nur für den Benutzer sichtbar, der ihn angelegt hat. Damit lässt sich eine Datenauswahl gut ausprobieren. Für alles, was andere Benutzer oder Peakboard ausführen sollen, ist eine echte Query in `SQ01` die bessere Wahl, und ein QuickView lässt sich dort in eine umwandeln.
 
 ## Die Begriffe "InfoSet", "Arbeitsbereich" und "Benutzergruppe" verstehen
 
@@ -109,3 +129,7 @@ SP$00018 MP '100*'
 ## Fazit
 
 SAP Queries in Peakboard zu verwenden, ist einfach und bequem. Wo immer Queries möglich sind, sollten wir sie nutzen, statt auf Tabellen oder Reports auszuweichen. Allerdings kann der SAP-Query-Prozessor nicht mehr als etwa 10000 Zeilen extrahieren. Deshalb eignet er sich nicht für jeden Anwendungsfall.
+
+## Weitere Artikel zu SAP
+
+Wenn eine Query nicht reicht, kann Peakboard auch klassische SAP-Reports ausführen, wie unser Artikel zum [Ausführen von SAP-Reports](/de/sap/reports-ausfuehren/) zeigt. Alle SAP-Artikel liegen in unserem Ordner [SAP](/de/sap/).

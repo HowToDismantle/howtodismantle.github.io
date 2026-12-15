@@ -19,6 +19,13 @@ downloads:
     url: /assets/2024-05-18/SAPOdata.pbmx
 redirect_from:
   - /New-ways-to-access-SAP-How-OData-saves-the-Day-in-the-SAP-Soap-Opera.html
+faq:
+  - q: What is OData in SAP?
+    a: "OData (Open Data Protocol) is an open, REST-based standard for reading and changing data over HTTP. In SAP, the SAP Gateway publishes OData services that expose SAP data as entity sets in JSON or XML; they are modeled in transaction SEGW and also power SAP Fiori apps."
+  - q: What is the difference between OData and RFC?
+    a: "RFC is SAP's own protocol for calling function modules directly and needs an RFC library on the client, while OData is an open REST standard over HTTP that any HTTP client can use. RFC needs no extra setup for existing function modules and is usually faster; OData needs a service built in SEGW but fits web, cloud and firewall policies that allow only HTTPS."
+  - q: How do we test an SAP OData service?
+    a: "SAP OData services are tested in the SAP Gateway Client, which opens from transaction /IWFND/MAINT_SERVICE or directly with /IWFND/GW_CLIENT. There, GET and other requests can be sent to each entity set, including filters, and the response is shown as XML or JSON."
 permalink: /sap/sap-odata/
 ---
 
@@ -30,6 +37,22 @@ However, there are times when it makes sense to use OData instead of RFC. For ex
 
 This article covers how to use OData to connect to SAP. But once again, choosing OData over RFC should only be done when there are very good and unavoidable reasons for doing so. In general, OData is slower and much harder to set up than RFC.
  
+## OData and RFC compared
+
+Both protocols reach the same SAP data, but they differ in almost every practical aspect:
+
+| | RFC | OData |
+|---|---|---|
+| Standard | SAP's own protocol | Open REST standard (OASIS) over HTTP |
+| Data format | ABAP parameters and tables | JSON or XML |
+| Client | Needs an RFC library, such as the one built into Peakboard | Any HTTP client |
+| SAP side | Any remote-enabled function module, no extra setup | A service modeled in `SEGW` and registered in `/IWFND/MAINT_SERVICE` |
+| Network | SAP gateway ports, usually inside the company network | HTTPS, easy to route through firewalls and to the cloud |
+| Performance | Fast, little overhead | Slower, more overhead per call |
+| Typical use | System integration, shop floor applications | SAP Fiori, web and cloud applications |
+
+For Peakboard, RFC through the built-in SAP data source stays the first choice. OData makes sense when company rules allow only HTTP access to SAP.
+
 ## Configure the SAP side
 
 Building OData services from scratch is explained very well in other tutorials, so we won't explain that here. Instead, take a look at one of these tutorials:
@@ -85,4 +108,6 @@ The entity for the `SLFIGHT` table works the same. However, no filters are proce
 
 You should consider things very carefully before using OData instead of RFC. Creating a proper OData service requires a deep understanding and lots of effort. You need very good reasons to ever do it. When in doubt, always go for the traditional RFC method.
 
+## More SAP articles
 
+The function module behind our OData entity is explained in [how to build a perfect RFC function module](/sap/rfc-function-module/), and the cloud route through SAP BTP is covered in our [SAP Integration Suite](/sap/sap-integration-suite/) article. All SAP articles are in our [SAP](/sap/) folder.

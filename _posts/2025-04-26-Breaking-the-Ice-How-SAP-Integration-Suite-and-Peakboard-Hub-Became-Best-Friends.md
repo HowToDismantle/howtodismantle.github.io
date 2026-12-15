@@ -17,6 +17,13 @@ downloads:
     url: /assets/2025-04-26/TransferOrderToPeakboardHub.zip
 redirect_from:
   - /Breaking-the-Ice-How-SAP-Integration-Suite-and-Peakboard-Hub-Became-Best-Friends.html
+faq:
+  - q: What is the SAP Integration Suite?
+    a: "The SAP Integration Suite is SAP's integration platform as a service on SAP BTP. It connects SAP and non-SAP systems in the cloud and on-premises and bundles capabilities such as Cloud Integration for integration flows, API Management, Integration Advisor and Open Connectors."
+  - q: What is an integration flow in SAP?
+    a: "An integration flow, or iFlow, is a message process modeled graphically in Cloud Integration, the core capability of the SAP Integration Suite. It receives a message from a sender through an adapter, processes it in steps such as content modifiers, converters, mappings or scripts and passes it to one or more receivers, for example over HTTP, OData, SOAP or RFC."
+  - q: How do we connect the SAP Integration Suite to Peakboard?
+    a: "An integration flow reaches Peakboard through the Peakboard Hub API: it requests an access token with the API key, then calls an endpoint of the API over HTTP, for example to store a record in a Hub table. The other way round, an iFlow can expose an HTTP endpoint that a Peakboard application calls."
 permalink: /sap/sap-integration-suite/
 ---
 
@@ -27,6 +34,19 @@ The future of SAP is clear: Everything will be cloud based. The age of on-prem S
 A big part of SAP BTP is the SAP Integration Suite. This is where all the API magic happens, and where communication with the outside world is built and configured (more precisely, the outside-of-SAP world). One of the artifacts we can build with the SAP Integration Suite is an integration flow (iFlow). This is what we will do today.
 
 We will build an iFlow that submits a transfer order to Peakboard Hub, and stores it in the transfer order table. That way, we can use the iFlow like a blueprint for general SAP-to-Peakboard-Hub communications.
+
+## What is the SAP Integration Suite?
+
+The SAP Integration Suite is the integration platform as a service (iPaaS) of SAP BTP. It runs in the cloud, connects cloud and on-premise systems from SAP and other vendors, and reaches on-premise SAP systems through the SAP Cloud Connector. Its main capabilities are:
+
+| Capability | Purpose |
+|---|---|
+| Cloud Integration | Build and run integration flows that move and transform messages between systems |
+| API Management | Publish, secure and monitor APIs |
+| Integration Advisor | Create mapping guidelines for B2B message standards |
+| Open Connectors | Prebuilt connectors to third-party cloud applications |
+
+In this article, we use Cloud Integration. An integration flow is modeled in the browser: a sender, a chain of processing steps such as content modifiers, converters and scripts, and one or more receivers that are reached through adapters such as HTTP, OData, SOAP or RFC.
 
 ## Setup
 
@@ -122,4 +142,6 @@ And here's what the data looks like in the Peakboard Hub table:
 
 ![image](/assets/2025-04-26/110.png)
 
+## More SAP Integration Suite articles
 
+The opposite direction, an integration flow that runs an RFC function module in an on-premise SAP system and returns the result to Peakboard as JSON, is shown in [custom SAP function modules executed with integration flows](/sap/custom-function-modules/). All SAP articles are in our [SAP](/sap/) folder.
