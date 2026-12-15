@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="460" fill="#ffffff"/>
+<text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">RS485-Verkabelung für Modbus RTU</text>
+<rect x="40" y="70" width="170" height="60" rx="8" fill="#e0f2fe" stroke="#334155" stroke-width="1.5"/><text x="125.0" y="106" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Peakboard Box</text><text x="125.0" y="116" text-anchor="middle" font-size="13" fill="#334155"></text>
+<line x1="125" y1="130" x2="125" y2="180" stroke="#0369a1" stroke-width="3"/>
+<text x="135" y="160" font-size="13" fill="#0369a1">Ethernet, Modbus TCP, Port 502</text>
+<rect x="40" y="180" width="170" height="60" rx="8" fill="#fef3c7" stroke="#334155" stroke-width="1.5"/><text x="125.0" y="206" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Gateway</text><text x="125.0" y="226" text-anchor="middle" font-size="13" fill="#334155">Modbus RTU auf TCP</text>
+<line x1="105" y1="240" x2="105" y2="290" stroke="#2563eb" stroke-width="2"/>
+<circle cx="105" cy="290" r="3.5" fill="#2563eb"/>
+<line x1="125" y1="240" x2="125" y2="310" stroke="#dc2626" stroke-width="2"/>
+<circle cx="125" cy="310" r="3.5" fill="#dc2626"/>
+<line x1="145" y1="240" x2="145" y2="335" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="145" cy="335" r="3.5" fill="#475569"/>
+<rect x="300" y="180" width="170" height="60" rx="8" fill="#ecfccb" stroke="#334155" stroke-width="1.5"/><text x="385.0" y="206" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Temperatursensor</text><text x="385.0" y="226" text-anchor="middle" font-size="13" fill="#334155">Unit ID 1</text>
+<line x1="365" y1="240" x2="365" y2="290" stroke="#2563eb" stroke-width="2"/>
+<circle cx="365" cy="290" r="3.5" fill="#2563eb"/>
+<line x1="385" y1="240" x2="385" y2="310" stroke="#dc2626" stroke-width="2"/>
+<circle cx="385" cy="310" r="3.5" fill="#dc2626"/>
+<line x1="405" y1="240" x2="405" y2="335" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="405" cy="335" r="3.5" fill="#475569"/>
+<rect x="520" y="180" width="170" height="60" rx="8" fill="#ecfccb" stroke="#334155" stroke-width="1.5"/><text x="605.0" y="206" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Energiezähler</text><text x="605.0" y="226" text-anchor="middle" font-size="13" fill="#334155">Unit ID 2</text>
+<line x1="585" y1="240" x2="585" y2="290" stroke="#2563eb" stroke-width="2"/>
+<circle cx="585" cy="290" r="3.5" fill="#2563eb"/>
+<line x1="605" y1="240" x2="605" y2="310" stroke="#dc2626" stroke-width="2"/>
+<circle cx="605" cy="310" r="3.5" fill="#dc2626"/>
+<line x1="625" y1="240" x2="625" y2="335" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="625" cy="335" r="3.5" fill="#475569"/>
+<rect x="740" y="180" width="170" height="60" rx="8" fill="#ecfccb" stroke="#334155" stroke-width="1.5"/><text x="825.0" y="206" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Frequenzumrichter</text><text x="825.0" y="226" text-anchor="middle" font-size="13" fill="#334155">Unit ID 3</text>
+<line x1="805" y1="240" x2="805" y2="290" stroke="#2563eb" stroke-width="2"/>
+<circle cx="805" cy="290" r="3.5" fill="#2563eb"/>
+<line x1="825" y1="240" x2="825" y2="310" stroke="#dc2626" stroke-width="2"/>
+<circle cx="825" cy="310" r="3.5" fill="#dc2626"/>
+<line x1="845" y1="240" x2="845" y2="335" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="845" cy="335" r="3.5" fill="#475569"/>
+<line x1="70" y1="290" x2="890" y2="290" stroke="#2563eb" stroke-width="3"/>
+<line x1="70" y1="310" x2="890" y2="310" stroke="#dc2626" stroke-width="3"/>
+<line x1="70" y1="335" x2="890" y2="335" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="904" y="295" font-size="13" fill="#2563eb">A</text>
+<text x="904" y="315" font-size="13" fill="#dc2626">B</text>
+<text x="904" y="340" font-size="13" fill="#475569">GND</text>
+<line x1="70" y1="290" x2="70" y2="293" stroke="#0f172a" stroke-width="2"/>
+<rect x="64" y="293" width="12" height="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<line x1="70" y1="307" x2="70" y2="310" stroke="#0f172a" stroke-width="2"/>
+<line x1="890" y1="290" x2="890" y2="293" stroke="#0f172a" stroke-width="2"/>
+<rect x="884" y="293" width="12" height="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<line x1="890" y1="307" x2="890" y2="310" stroke="#0f172a" stroke-width="2"/>
+<text x="70" y="363" text-anchor="start" font-size="13" fill="#0f172a">120 Ω Abschluss</text>
+<text x="890" y="363" text-anchor="end" font-size="13" fill="#0f172a">120 Ω Abschluss</text>
+<text x="480" y="363" text-anchor="middle" font-size="13" fill="#0f172a">A, B: Datenpaar (Beschriftung je nach Hersteller A/B, D+/D-, +/-)</text>
+<text x="480" y="383" text-anchor="middle" font-size="13" fill="#475569">GND: gemeinsames Bezugspotenzial</text>
+<text x="480" y="428" text-anchor="middle" font-size="14" fill="#0f172a">RS485-Bus: ein verdrilltes Adernpaar als Linie von Gerät zu Gerät, nur kurze Stichleitungen</text>
+<text x="480" y="448" text-anchor="middle" font-size="14" fill="#0f172a">Bis 1.200 m und 32 Geräte ohne Repeater, gleiche Baudrate und Parität an jedem Gerät</text>
+</svg>
