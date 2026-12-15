@@ -59,7 +59,7 @@ Werte können einfache Zahlen, Texte und Wahrheitswerte sein oder komplexe Struk
 
 Ein OPC-UA-Server stellt den Adressraum bereit, verwaltet die Sitzungen der Clients und prüft, wer was lesen, schreiben oder aufrufen darf. Viele SPSen, etwa die Siemens S7-1500, haben einen Server eingebaut, der nur eingeschaltet und mit den freigegebenen Variablen gefüllt werden muss. Ältere Steuerungen bekommen einen OPC-UA-Server über ein Gateway oder einen Software-Server auf einem PC, der ihr eigenes Protokoll übersetzt. Auch I/O-Module wie die [ICP DAS U-7500-Serie](/de/hardware/io-module/icp-das-u-7500/) und der [IO-Link-Master von Pepperl+Fuchs](/de/hardware/io-module/pepperl-fuchs-io-link-master/) bringen ihren eigenen Server mit.
 
-Für erste Versuche reicht ein [öffentlicher OPC-UA-Server](/de/OPC-UA-Grundlagen-Erste-Schritte-mit-einem-oeffentlichen-OPC-UA-Server.html): Er simuliert Klimaanlagen mit Temperatur, Sollwert und Stromverbrauch und braucht keinerlei Hardware.
+Für erste Versuche reicht ein [öffentlicher OPC-UA-Server](/de/opc-ua/opc-ua-testserver/): Er simuliert Klimaanlagen mit Temperatur, Sollwert und Stromverbrauch und braucht keinerlei Hardware.
 
 ## Sicherheit bei OPC UA
 
@@ -77,7 +77,7 @@ Bausteine schreiben Werte zurück in Knoten und rufen seit Peakboard 4.2 [OPC-UA
 
 ## Beispiele aus diesem Blog
 
-- **Erste Schritte:** ein [öffentlicher OPC-UA-Server](/de/OPC-UA-Grundlagen-Erste-Schritte-mit-einem-oeffentlichen-OPC-UA-Server.html) mit simulierten Klimaanlagen und eine Kaffeemaschine, gesteuert über [OPC-UA-Methoden](/de/opc-ua/opc-ua-methoden/).
+- **Erste Schritte:** ein [öffentlicher OPC-UA-Server](/de/opc-ua/opc-ua-testserver/) mit simulierten Klimaanlagen und eine Kaffeemaschine, gesteuert über [OPC-UA-Methoden](/de/opc-ua/opc-ua-methoden/).
 - **Datentypen:** dynamische Arrays und der verschachtelte Serverstatus in [Komplexe OPC-UA-Datentypen](/de/opc-ua/opc-ua-datentypen/).
 - **I/O-Module:** die [ICP DAS U-7500-Serie](/de/hardware/io-module/icp-das-u-7500/), der [IO-Link-Master von Pepperl+Fuchs](/de/hardware/io-module/pepperl-fuchs-io-link-master/), das [Advantech ADAM-6051](/de/hardware/io-module/adam-6051/) und der [Überblick über I/O-Geräte](/de/hardware/io-module/io-module-ueberblick/).
 

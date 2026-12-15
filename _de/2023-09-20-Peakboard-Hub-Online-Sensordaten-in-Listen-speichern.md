@@ -9,7 +9,7 @@ read_more_links:
   - name: Peakboard Hub Online - Eine Einführung für absolute Einsteiger
     url: /de/peakboard-hub/peakboard-hub-online/
   - name: OPC-UA-Grundlagen - Erste Schritte mit einem öffentlichen OPC-UA-Server
-    url: /de/OPC-UA-Grundlagen-Erste-Schritte-mit-einem-oeffentlichen-OPC-UA-Server.html
+    url: /de/opc-ua/opc-ua-testserver/
 downloads:
   - name: AirConditionerList.pbmx
     url: /assets/2023-09-20/AirConditionerList.pbmx
@@ -24,7 +24,7 @@ In diesem Artikel sehen wir uns an, wie wir Listen in Peakboard Hub Online (PBHO
 Hier ein Überblick über die einzelnen Schritte:
 
 1. **Eine neue Liste in PBHO anlegen.**
-2. **Eine Datenquelle für die Sensordaten der Klimaanlage anlegen.** Wie das geht, haben wir in einem [früheren Artikel](/de/OPC-UA-Grundlagen-Erste-Schritte-mit-einem-oeffentlichen-OPC-UA-Server.html) gezeigt.
+2. **Eine Datenquelle für die Sensordaten der Klimaanlage anlegen.** Wie das geht, haben wir in einem [früheren Artikel](/de/opc-ua/opc-ua-testserver/) gezeigt.
 3. **Eine Datenquelle für unsere PBHO-Liste anlegen.** Damit können wir in die Liste schreiben und aus ihr lesen.
 4. **Ein Skript anlegen, das neue Sensordaten in unsere PBHO-Liste schreibt.** Jedes Mal, wenn neue Sensordaten eintreffen, wird dieses Skript ausgeführt und schreibt die neuen Daten in die Liste.
 5. **Eine Datenquelle anlegen, die die Daten unserer PBHO-Liste per SQL-Abfrage aggregiert.** Mit einer SQL-Abfrage ermitteln wir die höchste, die niedrigste und die durchschnittliche Temperatur aus unserer Liste.

@@ -65,7 +65,7 @@ following columns:
 
 This app idea is based on an OPC UA article we did two years ago, about [how to
 connect to an A/C via OPC
-UA](/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html).
+UA](/opc-ua/public-opc-ua-server/).
 
 For production workloads, you would typically create the table through an
 automated deployment script, apply proper clustering keys, and enable time

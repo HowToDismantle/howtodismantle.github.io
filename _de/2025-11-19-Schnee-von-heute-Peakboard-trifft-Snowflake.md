@@ -49,7 +49,7 @@ Die Tabelle enthält Zeitreihendaten einer Klimaanlage. Sie hat folgende Spalten
 * `TEMPERATURE`, die Temperatur.
 * `COOLING`, einen booleschen Wert, der angibt, ob die Klimaanlage gerade kühlt.
 
-Die Idee für diese Anwendung stammt aus einem OPC-UA-Artikel von vor zwei Jahren darüber, [wie man eine Klimaanlage per OPC UA anbindet](/de/OPC-UA-Grundlagen-Erste-Schritte-mit-einem-oeffentlichen-OPC-UA-Server.html).
+Die Idee für diese Anwendung stammt aus einem OPC-UA-Artikel von vor zwei Jahren darüber, [wie man eine Klimaanlage per OPC UA anbindet](/de/opc-ua/opc-ua-testserver/).
 
 Für produktive Workloads würde man die Tabelle typischerweise über ein automatisiertes Deployment-Skript anlegen, passende Clustering Keys definieren und die Time-Travel-Aufbewahrung aktivieren, um Rollbacks und Audits abzusichern.
 

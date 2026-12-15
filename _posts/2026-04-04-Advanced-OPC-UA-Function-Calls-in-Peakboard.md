@@ -27,7 +27,7 @@ Feel free to download the accompanying [pbmx](/assets/2026-04-04/OPCUAMethods.pb
 
 In the address space of an OPC UA server, everything is a node. Variable nodes hold values such as a temperature, object nodes group the nodes that belong together, for example everything about one air conditioner, and method nodes are functions attached to an object. OPC UA browsers such as [UaExpert](https://www.unified-automation.com/products/development-tools/uaexpert.html) show methods with a pink box icon.
 
-To call a method, a client needs two node IDs: the ID of the object the method belongs to and the ID of the method itself. A node ID combines a namespace index with an identifier. On the demo server `opc.tcp://opcuaserver.com:48010` from our [public OPC UA server article](/OPC-UA-Basics-Getting-started-with-a-public-OPC-UA-server.html), the air conditioner object is `ns=3;s=AirConditioner_1`, and its start method is `ns=3;s=AirConditioner_1.Start`. Like functions in a programming language, methods can take input arguments and return output arguments.
+To call a method, a client needs two node IDs: the ID of the object the method belongs to and the ID of the method itself. A node ID combines a namespace index with an identifier. On the demo server `opc.tcp://opcuaserver.com:48010` from our [public OPC UA server article](/opc-ua/public-opc-ua-server/), the air conditioner object is `ns=3;s=AirConditioner_1`, and its start method is `ns=3;s=AirConditioner_1.Start`. Like functions in a programming language, methods can take input arguments and return output arguments.
 
 ![UaExpert attributes pane showing the node ID of an OPC UA method node on the public air conditioner demo server](/assets/2023-06-01/030.png)
 
