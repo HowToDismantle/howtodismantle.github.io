@@ -122,5 +122,5 @@ SAP is the number one data source for most Peakboard projects. Especially in the
 
 ## Misc
 
-[The Ultimate Guide to Building an Enterprise Template for Peakboard Applications](/The-Ultimate-Guide-to-build-Enterprise-Templates-for-Peakboard-applications.html)
+[The Ultimate Guide to Building an Enterprise Template for Peakboard Applications](/administration/enterprise-template/)
 

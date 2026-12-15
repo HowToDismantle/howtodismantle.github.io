@@ -8,7 +8,7 @@ image_header: /assets/2026-06-22/title.png
 bg_alternative: true
 read_more_links:
   - name: Peakboard 4.3 - Optimiert, verfeinert und bereit zum Skalieren
-    url: /de/Peakboard-4.3-Optimiert-verfeinert-und-bereit-zum-Skalieren.html
+    url: /de/administration/releases/peakboard-4-3/
   - name: Peakboard UI Hacks - Eigene Dialoge auf dem nächsten Level
     url: /de/Peakboard-UI-Hacks-Eigene-Dialoge-auf-dem-naechsten-Level.html
   - name: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists

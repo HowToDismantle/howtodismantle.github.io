@@ -12,7 +12,7 @@ read_more_links:
   - name: Learn more about data flows
     url: /category/dataflows
   - name: What's new in version 4.2?
-    url: /Life-the-Universe-and-Low-Code-Unpacking-Peakboard-4.2.html
+    url: /administration/releases/peakboard-4-2/
 downloads:
   - name: ParameterFlows.pbmx
     url: /assets/2026-03-19/ParameterFlows.pbmx

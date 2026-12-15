@@ -60,7 +60,7 @@ Thematic groupings of related posts:
 
 ### Categories (tags)
 
-- Administration: https://how-to-dismantle-a-peakboard-box.com/category/administration.html
+- Administration: https://how-to-dismantle-a-peakboard-box.com/administration/
 - AI: https://how-to-dismantle-a-peakboard-box.com/category/ai.html
 - API: https://how-to-dismantle-a-peakboard-box.com/category/api.html
 - Basics: https://how-to-dismantle-a-peakboard-box.com/category/basics.html

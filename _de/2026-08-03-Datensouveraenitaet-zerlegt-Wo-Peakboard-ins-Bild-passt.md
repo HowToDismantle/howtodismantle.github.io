@@ -1,7 +1,7 @@
 ---
 title: Datensouveränität zerlegt - Wo Peakboard ins Bild passt
 date: 2026-08-03 00:00:00 +0200
-en_url: /Data-Sovereignty-Dismantled-Where-Peakboard-Fits.html
+en_url: /administration/data-sovereignty/
 tags: bestpractice administration
 image: /assets/2026-08-03/title.png
 image_header: /assets/2026-08-03/title.png
@@ -10,9 +10,12 @@ read_more_links:
   - name: Vibe Coding für die Werkshalle - Warum Peakboard eine generische KI-Web-App schlägt
     url: /de/Vibe-Coding-fuer-die-Werkshalle-Warum-Peakboard-eine-generische-KI-Web-App-schlaegt.html
   - name: Versionskontrolle ohne Git - Ablage der Projektdateien im Hub
-    url: /de/Versionskontrolle-ohne-Git-Ablage-der-Projektdateien-im-Hub.html
+    url: /de/administration/versionskontrolle/
   - name: Weitere Artikel rund um Best Practices (Englisch)
     url: /category/bestpractice
+redirect_from:
+  - /de/Datensouveraenitaet-zerlegt-Wo-Peakboard-ins-Bild-passt.html
+permalink: /de/administration/datensouveraenitaet/
 ---
 In diesem Artikel nehmen wir einen Begriff auseinander, der in fast jedem Beschaffungsgespräch auftaucht, aber selten richtig erklärt wird: Datensouveränität. Er klingt wie ein höfliches Synonym für Datenschutz, ist aber nicht ganz dasselbe. Bei Souveränität geht es um Kontrolle - wer entscheidet, wo unsere Daten entstehen, wo sie verarbeitet werden, wer darauf zugreifen kann und welches Recht für sie gilt. So betrachtet ist sie kein Häkchen in einem Einstellungsmenü mehr, sondern eine Frage der Architektur. Und genau solche Dinge schrauben wir in diesem Blog gerne auf, um hineinzuschauen.
 

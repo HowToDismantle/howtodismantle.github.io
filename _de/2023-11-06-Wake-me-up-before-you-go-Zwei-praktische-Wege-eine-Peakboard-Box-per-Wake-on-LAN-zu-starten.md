@@ -1,17 +1,20 @@
 ---
 title: Wake me up before you go - Zwei praktische Wege, eine Peakboard Box per Wake-on-LAN zu starten
 date: 2023-11-06 12:00:00 +0200
-en_url: /Wake-me-up-before-you-go-go-Two-cool-ways-to-use-Wake-On-Lan-to-boot-a-Peakboard-box.html
+en_url: /administration/remote-management/wake-on-lan/
 tags: administration
 image: /assets/2023-11-06/title.png
 read_more_links:
   - name: Stack Overflow zu WoL mit PowerShell (Englisch)
     url: https://stackoverflow.com/questions/72853502/how-to-send-a-wake-on-lan-magic-packet-using-powershell
   - name: Gute-Nacht-Geschichten - Drei Wege, eine Peakboard Box aus der Ferne herunterzufahren
-    url: /de/Gute-Nacht-Geschichten-Drei-Wege-eine-Peakboard-Box-aus-der-Ferne-herunterzufahren.html
+    url: /de/administration/fernwartung/herunterfahren/
+redirect_from:
+  - /de/Wake-me-up-before-you-go-Zwei-praktische-Wege-eine-Peakboard-Box-per-Wake-on-LAN-zu-starten.html
+permalink: /de/administration/fernwartung/wake-on-lan/
 ---
 
-Im [Artikel](/de/Gute-Nacht-Geschichten-Drei-Wege-eine-Peakboard-Box-aus-der-Ferne-herunterzufahren.html) der letzten Woche haben wir gesehen, wie sich eine Peakboard Box herunterfahren lässt. In diesem Artikel geht es darum, wie wir eine Peakboard Box mit [Wake-on-LAN](https://en.wikipedia.org/wiki/Wake-on-LAN) (WoL) aus der Ferne starten. Dafür gibt es zwei verschiedene Methoden.
+Im [Artikel](/de/administration/fernwartung/herunterfahren/) der letzten Woche haben wir gesehen, wie sich eine Peakboard Box herunterfahren lässt. In diesem Artikel geht es darum, wie wir eine Peakboard Box mit [Wake-on-LAN](https://en.wikipedia.org/wiki/Wake-on-LAN) (WoL) aus der Ferne starten. Dafür gibt es zwei verschiedene Methoden.
 
 ## MagicPacket
 

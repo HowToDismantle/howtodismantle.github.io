@@ -8,9 +8,9 @@ image_header: /assets/2026-06-01/title.png
 bg_alternative: true
 read_more_links:
   - name: Look Ma, No GUI! Automating Peakboard Installs from the Command Line
-    url: /Look-Ma-No-GUI-Automating-Peakboard-Installs-from-the-Command-Line.html
+    url: /administration/command-line-install/
   - name: Side-by-Side - Making Peakboard BYOD Play Nice among other Windows Apps
-    url: /Side-by-Side-Making-Peakboard-BYOD-Play-Nice-among-other-Windows-Apps.html
+    url: /administration/byod/windows-apps/
   - name: Apache Guacamole Project
     url: https://guacamole.apache.org/
 downloads:
@@ -18,10 +18,13 @@ downloads:
     url: /assets/2026-06-01/guacamole-setup.sh
   - name: index.html
     url: /assets/2026-06-01/index.html
+redirect_from:
+  - /Holy-Guacamole-Web-Enabling-Your-Peakboard-Applications.html
+permalink: /administration/apache-guacamole/
 ---
 Here's a question that comes up surprisingly often: Can we show a Peakboard dashboard in a web browser without installing anything on the viewer's machine? The answer is yes, and the secret ingredient is Apache Guacamole, a clientless remote desktop gateway that turns any RDP session into a browser-accessible HTML5 stream. No plugins, no Java applets, no client software at all. Just a URL.
 
-In this article, we'll walk through the entire setup: a Windows VM running the Peakboard BYOD Runtime in Azure, a Linux VM running Guacamole, and a clean landing page that auto-connects visitors straight to the live dashboard. The Peakboard installation itself is covered in the [command line installation article](/Look-Ma-No-GUI-Automating-Peakboard-Installs-from-the-Command-Line.html), so we'll focus on the Guacamole side of things here.
+In this article, we'll walk through the entire setup: a Windows VM running the Peakboard BYOD Runtime in Azure, a Linux VM running Guacamole, and a clean landing page that auto-connects visitors straight to the live dashboard. The Peakboard installation itself is covered in the [command line installation article](/administration/command-line-install/), so we'll focus on the Guacamole side of things here.
 
 ## The architecture
 

@@ -4,6 +4,9 @@ title: Peakboard BYOD - The beginner's guide to BYOD setup
 date: 2023-10-19 12:00:00 +0200
 tags: administration bestpractice
 image: /assets/2023-10-19/title.jpg
+redirect_from:
+  - /Peakboard-BYOD-The-beginners-guide-to-BYOD-setup.html
+permalink: /administration/byod/setup/
 ---
 
 For years, the physical, black box has been the definitive symbol for Peakboard. But by the end of 2023, Peakboard will offer a bring-your-own-device (BYOD) edition. In this article, we will learn how to use our own device as a standalone runtime instance for Peakboard BYOD.

@@ -8,7 +8,10 @@ image_header: /assets/2025-04-10/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: More articles around administration topics
-    url: /category/administration
+    url: /administration/
+redirect_from:
+  - /PowerShell-and-Remote-Desktop-How-to-really-dismantle-a-Peakboard-box.html
+permalink: /administration/remote-management/powershell-remote-desktop/
 ---
 The Peakboard Box is designed to start working as soon as you take it out of the box and connect it to power and a network. The Peakboard runtime is designed to run securely on the Peakboard Box's hardware. All non-essential software components are switched off or put into hibernation. This reduces the attack surface.
 

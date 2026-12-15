@@ -1,7 +1,7 @@
 ---
 title: Das Leben, das Universum und der ganze Low-Code - Peakboard 4.2 ausgepackt
 date: 2026-02-23 01:00:00 +0200
-en_url: /Life-the-Universe-and-Low-Code-Unpacking-Peakboard-4.2.html
+en_url: /administration/releases/peakboard-4-2/
 tags: administration
 image: /assets/2026-02-23/title.png
 image_header: /assets/2026-02-23/title.png
@@ -11,6 +11,9 @@ read_more_links:
     url: https://help.peakboard.com/misc/en-version-history.html
   - name: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists
     url: /de/Unendliche-Praezision-Hochwertige-UIs-mit-parametrisierten-Dataflows-und-verschachtelten-Styled-Lists.html
+redirect_from:
+  - /de/Das-Leben-das-Universum-und-der-ganze-Low-Code-Peakboard-4.2-ausgepackt.html
+permalink: /de/administration/releases/peakboard-4-2/
 ---
 Die lang erwartete [Peakboard Version 4.2](https://help.peakboard.com/misc/en-version-history.html) ist endlich da!
 

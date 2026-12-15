@@ -8,7 +8,7 @@ image_header: /assets/2026-06-15/title.png
 bg_alternative: true
 read_more_links:
   - name: Peakboard 4.3 - Optimiert, verfeinert und bereit zum Skalieren
-    url: /de/Peakboard-4.3-Optimiert-verfeinert-und-bereit-zum-Skalieren.html
+    url: /de/administration/releases/peakboard-4-3/
   - name: Offizielle Versionshistorie (Englisch)
     url: https://help.peakboard.com/misc/en-version-history.html
   - name: Artikel rund um KI (Englisch)
@@ -17,7 +17,7 @@ downloads:
   - name: CafeteriaSelfService.pbmx
     url: /assets/2026-06-15/CafeteriaSelfService.pbmx
 ---
-Mit [Peakboard 4.3](/de/Peakboard-4.3-Optimiert-verfeinert-und-bereit-zum-Skalieren.html) haben wir einen ersten Vorgeschmack auf Vibe Coding für industrielle Anwendungen bekommen. Statt Controls auf einen Bildschirm zu ziehen und Skripte von Hand zu verdrahten, beschreiben wir einfach, was wir wollen, und lassen Peakbot das Projekt für uns erzeugen. Es ist die erste Iteration dieser Funktion, und KI-gestützte Anwendungsentwicklung gehört zu den Kernprioritäten des Peakboard-Entwicklungsteams. Wir dürfen also in den kommenden Monaten mit einem stetigen Strom an Verbesserungen rechnen. Alles in diesem Artikel entspricht dem Stand von Juni 2026.
+Mit [Peakboard 4.3](/de/administration/releases/peakboard-4-3/) haben wir einen ersten Vorgeschmack auf Vibe Coding für industrielle Anwendungen bekommen. Statt Controls auf einen Bildschirm zu ziehen und Skripte von Hand zu verdrahten, beschreiben wir einfach, was wir wollen, und lassen Peakbot das Projekt für uns erzeugen. Es ist die erste Iteration dieser Funktion, und KI-gestützte Anwendungsentwicklung gehört zu den Kernprioritäten des Peakboard-Entwicklungsteams. Wir dürfen also in den kommenden Monaten mit einem stetigen Strom an Verbesserungen rechnen. Alles in diesem Artikel entspricht dem Stand von Juni 2026.
 
 ## Am Anfang steht ein Prompt
 

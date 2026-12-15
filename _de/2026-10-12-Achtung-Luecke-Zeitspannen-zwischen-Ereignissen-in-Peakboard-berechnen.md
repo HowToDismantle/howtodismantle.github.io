@@ -8,7 +8,7 @@ image_header: /assets/2026-10-12/title.png
 bg_alternative: true
 read_more_links:
   - name: Willkommen in der Zukunft - Das ist Peakboard 4.4
-    url: /de/Willkommen-in-der-Zukunft-Das-ist-Peakboard-4.4.html
+    url: /de/administration/releases/peakboard-4-4/
   - name: Artikel rund um Dataflows (Englisch)
     url: /category/dataflows
 downloads:
@@ -19,7 +19,7 @@ Maschinen sind heutzutage gesprächig. Ob wir ihre Signale über OPC UA einsamme
 
 Diese Liste beantwortet die Frage "Was ist passiert?" ganz hervorragend. Das Problem ist nur, dass niemand in der Fertigung diese Frage stellt. Dort wird gefragt: "Wie lange?". Wie lange stand die Presse heute Morgen still, wie viel der Schicht hat die Roboterzelle auf Material gewartet, und läuft die Fräse heute mehr als gestern? Und genau diese Information enthält die Ereignisliste nicht, denn die Dauer eines Ereignisses wird nirgends gespeichert. Sie existiert nur als Lücke zwischen einem Ereignis und dem nächsten derselben Maschine.
 
-Diese Lücke zu schließen war früher eine Skript-Übung. Seit [Peakboard 4.4](/de/Willkommen-in-der-Zukunft-Das-ist-Peakboard-4.4.html) gibt es einen Dataflow-Schritt, der das für uns erledigt, und um diesen Schritt geht es in diesem Artikel.
+Diese Lücke zu schließen war früher eine Skript-Übung. Seit [Peakboard 4.4](/de/administration/releases/peakboard-4-4/) gibt es einen Dataflow-Schritt, der das für uns erledigt, und um diesen Schritt geht es in diesem Artikel.
 
 ## Der Ausgangspunkt: ein schlichtes Ereignisprotokoll
 

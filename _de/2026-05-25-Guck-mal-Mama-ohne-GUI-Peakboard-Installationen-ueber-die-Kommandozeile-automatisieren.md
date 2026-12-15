@@ -1,20 +1,23 @@
 ---
 title: Guck mal, Mama, ohne GUI! Peakboard-Installationen über die Kommandozeile automatisieren
 date: 2026-05-25 00:00:00 +0200
-en_url: /Look-Ma-No-GUI-Automating-Peakboard-Installs-from-the-Command-Line.html
+en_url: /administration/command-line-install/
 tags: administration
 image: /assets/2026-05-25/title.png
 image_header: /assets/2026-05-25/title.png
 bg_alternative: true
 read_more_links:
   - name: PowerShell und Remotedesktopverbindung - Wie man eine Peakboard Box wirklich zerlegt
-    url: /de/PowerShell-und-Remotedesktopverbindung-Wie-man-eine-Peakboard-Box-wirklich-zerlegt.html
+    url: /de/administration/fernwartung/powershell-remote-desktop/
   - name: Seite an Seite - Peakboard BYOD friedlich neben anderen Windows-Anwendungen betreiben
-    url: /de/Seite-an-Seite-Peakboard-BYOD-friedlich-neben-anderen-Windows-Anwendungen-betreiben.html
+    url: /de/administration/byod/windows-apps/
   - name: Die Logdateien schlagen zurück - Ein Nerd-Leitfaden zum Debugging in Peakboard
-    url: /de/Die-Logdateien-schlagen-zurueck-Ein-Nerd-Leitfaden-zum-Debugging-in-Peakboard.html
+    url: /de/administration/logdateien-debugging/
   - name: Gute-Nacht-Geschichten - Drei Wege, eine Peakboard Box aus der Ferne herunterzufahren
-    url: /de/Gute-Nacht-Geschichten-Drei-Wege-eine-Peakboard-Box-aus-der-Ferne-herunterzufahren.html
+    url: /de/administration/fernwartung/herunterfahren/
+redirect_from:
+  - /de/Guck-mal-Mama-ohne-GUI-Peakboard-Installationen-ueber-die-Kommandozeile-automatisieren.html
+permalink: /de/administration/installation-kommandozeile/
 ---
 Seien wir ehrlich: Sich durch Installationsassistenten zu klicken, ist für niemanden ein Vergnügen. Einmal geht das in Ordnung, aber zehnmal auf zehn Rechnern an einem Montagmorgen? Genau da kommt die Kommandozeile zur Rettung. Sowohl der Peakboard Designer als auch die BYOD Runtime kommen als eigenständige Executables, die bereitwillig Kommandozeilenparameter für vollständig stille, unbeaufsichtigte Installationen entgegennehmen. Kein Assistent, kein Klicken, kein verschütteter Kaffee, weil die Aufmerksamkeit mitten in der Installation abschweift.
 

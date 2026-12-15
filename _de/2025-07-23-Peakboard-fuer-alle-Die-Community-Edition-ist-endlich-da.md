@@ -1,18 +1,21 @@
 ---
 title: Peakboard für alle - Die Community Edition ist endlich da
 date: 2025-07-23 00:00:00 +0000
-en_url: /Peakboard-for-the-People-The-Community-Edition-is-finally-here.html
+en_url: /administration/community-edition/
 tags: administration
 image: /assets/2025-07-23/title.png
 image_header: /assets/2025-07-23/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Organisation & Administration (Englisch)
-    url: /category/administration
+  - name: Artikel rund um Organisation & Administration
+    url: /de/administration/
   - name: Peakboard-Community auf Reddit (Englisch)
     url: https://www.reddit.com/r/Peakboard/
   - name: Peakboard BYOD - Der Einsteigerleitfaden für die BYOD-Einrichtung
-    url: /de/Peakboard-BYOD-Der-Einsteigerleitfaden-fuer-die-BYOD-Einrichtung.html
+    url: /de/administration/byod/einrichtung/
+redirect_from:
+  - /de/Peakboard-fuer-alle-Die-Community-Edition-ist-endlich-da.html
+permalink: /de/administration/community-edition/
 ---
 Peakboard hat sich zur führenden Plattform für Datenvisualisierung an industriellen Arbeitsplätzen entwickelt. Peakboard verbindet sich mit einer Vielzahl von Datenquellen und ermöglicht eine schnelle und einfache Anwendungsentwicklung. Bisher haben aber nur wenige Einzelanwender die Peakboard-Plattform ausprobiert - weil der Preis höher lag als bei kostenlosen Alternativen wie Node-RED und Grafana.
 
@@ -53,5 +56,5 @@ Da offizieller Support in der Community Edition nicht enthalten ist, steht Commu
 Der Einstieg in die Community Edition gelingt in diesen Schritten:
 1. [Download-Link für den Peakboard Designer anfordern](https://www.peakboard.com/en/product/peakboard-designer#download).
 1. [BYOD-/Runtime-Binaries herunterladen](https://peakboard.com/download/Peakboard/master/PeakboardRuntimeSetupUI.exe) (direkter Download-Link).
-1. [Der Setup-Anleitung für die BYOD-/Runtime-Binaries folgen](/de/Peakboard-BYOD-Der-Einsteigerleitfaden-fuer-die-BYOD-Einrichtung.html).
+1. [Der Setup-Anleitung für die BYOD-/Runtime-Binaries folgen](/de/administration/byod/einrichtung/).
 1. [Einen Community-Lizenzschlüssel anfordern](https://www.peakboard.com/en/community-edition#communityedition).

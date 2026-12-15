@@ -1,20 +1,23 @@
 ---
 title: Gute-Nacht-Geschichten - Drei Wege, eine Peakboard Box aus der Ferne herunterzufahren
 date: 2023-10-29 12:00:00 +0200
-en_url: /Bed-time-stories-Three-ways-to-shut-down-a-Peakboard-box-remotely.html
+en_url: /administration/remote-management/remote-shutdown/
 tags: administration
 image: /assets/2023-10-29/title.png
 read_more_links:
   - name: Wake me up before you go - Zwei praktische Wege, eine Peakboard Box per Wake-on-LAN zu starten
-    url: /de/Wake-me-up-before-you-go-Zwei-praktische-Wege-eine-Peakboard-Box-per-Wake-on-LAN-zu-starten.html
+    url: /de/administration/fernwartung/wake-on-lan/
 downloads:
   - name: ShutdownTimer.pbmx
     url: /assets/2023-10-29/ShutdownTimer.pbmx
+redirect_from:
+  - /de/Gute-Nacht-Geschichten-Drei-Wege-eine-Peakboard-Box-aus-der-Ferne-herunterzufahren.html
+permalink: /de/administration/fernwartung/herunterfahren/
 ---
 
 Peakboard Boxen hängen oft über Kopf in großen Werkshallen oder Lagern. Rund um die Uhr laufen müssen sie aber nicht. Werden sie nicht gebraucht, können sie genauso gut ausgeschaltet werden. In diesem Artikel stellen wir drei praktische Wege vor, eine Peakboard Box herunterzufahren, ohne den Stecker zu ziehen.
 
-Es gibt außerdem einen Artikel darüber, [wie sich eine Peakboard Box wieder aufwecken lässt](/de/Wake-me-up-before-you-go-Zwei-praktische-Wege-eine-Peakboard-Box-per-Wake-on-LAN-zu-starten.html).
+Es gibt außerdem einen Artikel darüber, [wie sich eine Peakboard Box wieder aufwecken lässt](/de/administration/fernwartung/wake-on-lan/).
 
 ## Methode 1 - Ein Timer-Skript
 

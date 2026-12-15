@@ -1,7 +1,7 @@
 ---
 title: Seite an Seite - Peakboard BYOD friedlich neben anderen Windows-Anwendungen betreiben
 date: 2026-04-20 00:00:00 +0200
-en_url: /Side-by-Side-Making-Peakboard-BYOD-Play-Nice-among-other-Windows-Apps.html
+en_url: /administration/byod/windows-apps/
 tags: administration
 image: /assets/2026-04-20/title.png
 bg_alternative: true
@@ -13,12 +13,15 @@ read_more_links:
 downloads:
   - name: DesktopAppSamples.pbmx
     url: /assets/2026-04-20/DesktopAppSamples.pbmx
+redirect_from:
+  - /de/Seite-an-Seite-Peakboard-BYOD-friedlich-neben-anderen-Windows-Anwendungen-betreiben.html
+permalink: /de/administration/byod/windows-apps/
 ---
 Peakboard-Anwendungen sind dafür gemacht, auf Tablets, auf einer Peakboard Box mit angeschlossenem Touchscreen oder auf anderen Industrie-PCs zu laufen. In all diesen Szenarien sind sie normalerweise die einzige Anwendung auf dem Gerät und laufen im Vollbildmodus. Der Anwender weiß oder sieht in der Regel nicht, dass im Hintergrund ein Windows-Betriebssystem arbeitet, das eigentlich mehrere Windows-Anwendungen auf einem Desktop zulässt. In diesem Artikel sehen wir uns an, wie sich eine Peakboard-Anwendung auf einem Windows-Desktop neben anderen Anwendungen nutzen lässt. Dieses Nutzungsmuster ist nicht sehr verbreitet, kann für bestimmte Anwendungsfälle aber sehr praktisch sein.
 
 ## Einrichtung
 
-Für die Einrichtung der Runtime verwenden wir einfach eine normale BYOD-Installation, wie in [diesem Artikel](/de/Peakboard-BYOD-Der-Einsteigerleitfaden-fuer-die-BYOD-Einrichtung.html) beschrieben. Die Runtime lässt sich wie jede andere Windows-Anwendung starten, indem wir `Peakboard.Runtime.WPF.exe` ausführen. Sie kann nur einmal gestartet werden. Nachdem die Runtime hochgefahren ist, zeigt sie die zuletzt aktivierte Anwendung. Wollen wir zwischen Anwendungen wechseln, genügt ein Doppelklick auf eine pbmx-Datei im Windows Explorer.
+Für die Einrichtung der Runtime verwenden wir einfach eine normale BYOD-Installation, wie in [diesem Artikel](/de/administration/byod/einrichtung/) beschrieben. Die Runtime lässt sich wie jede andere Windows-Anwendung starten, indem wir `Peakboard.Runtime.WPF.exe` ausführen. Sie kann nur einmal gestartet werden. Nachdem die Runtime hochgefahren ist, zeigt sie die zuletzt aktivierte Anwendung. Wollen wir zwischen Anwendungen wechseln, genügt ein Doppelklick auf eine pbmx-Datei im Windows Explorer.
 
 Neben der Runtime selbst gibt es zwei Windows-Dienste: den Peakboard Management Service und den Peakboard Webserver. Sie werden benötigt, um wie bei jeder anderen Peakboard-Instanz über den Designer oder den Hub auf die BYOD-Instanz zuzugreifen, sowohl lokal als auch aus der Ferne.
 

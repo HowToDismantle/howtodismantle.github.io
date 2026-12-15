@@ -8,7 +8,7 @@ image_header: /assets/2026-09-21/title.png
 bg_alternative: true
 read_more_links:
   - name: Willkommen in der Zukunft - Das ist Peakboard 4.4
-    url: /de/Willkommen-in-der-Zukunft-Das-ist-Peakboard-4.4.html
+    url: /de/administration/releases/peakboard-4-4/
   - name: Artikel rund um Anwendungsfälle (Englisch)
     url: /category/usecase
 downloads:
@@ -19,7 +19,7 @@ downloads:
 ---
 Jedes Fertigungsunternehmen hat denselben Schatz ungenutzt herumliegen: ein CAD-System voller 3D-Modelle, die jedes einzelne Teil im Werk bis zur letzten Fase beschreiben. Und jedes Fertigungsunternehmen hat am Montagearbeitsplatz dasselbe Problem: Der Werker bekommt ein ausgedrucktes Blatt mit einem körnigen Screenshot dieses Modells, aufgenommen aus genau dem Blickwinkel, den der technische Redakteur vor zwei Jahren zufällig gewählt hat.
 
-Mit dem Step-Control, das mit [Peakboard 4.4](/de/Willkommen-in-der-Zukunft-Das-ist-Peakboard-4.4.html) eingeführt wurde, fällt dieser Umweg weg. Wir legen die echte STEP-Datei in eine Peakboard-Anwendung, und das Modell erscheint auf dem Bildschirm in der Fertigung, drehbar, zoombar und vor allem per Skript ansprechbar. In diesem Artikel bauen wir darum herum ein komplettes Werkerassistenzsystem: eine Montageanleitung in fünf Schritten, bei der jeder Arbeitsschritt genau die Teile zeigt, die bereits montiert sind, und das Teil hervorhebt, das als Nächstes drankommt.
+Mit dem Step-Control, das mit [Peakboard 4.4](/de/administration/releases/peakboard-4-4/) eingeführt wurde, fällt dieser Umweg weg. Wir legen die echte STEP-Datei in eine Peakboard-Anwendung, und das Modell erscheint auf dem Bildschirm in der Fertigung, drehbar, zoombar und vor allem per Skript ansprechbar. In diesem Artikel bauen wir darum herum ein komplettes Werkerassistenzsystem: eine Montageanleitung in fünf Schritten, bei der jeder Arbeitsschritt genau die Teile zeigt, die bereits montiert sind, und das Teil hervorhebt, das als Nächstes drankommt.
 
 Das sind die Themen:
 

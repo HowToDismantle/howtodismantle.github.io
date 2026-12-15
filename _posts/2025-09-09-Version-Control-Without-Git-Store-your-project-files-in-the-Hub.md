@@ -8,7 +8,10 @@ image_header: /assets/2025-09-09/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: Organisation & Administration
-    url: /category/administration
+    url: /administration/
+redirect_from:
+  - /Version-Control-Without-Git-Store-your-project-files-in-the-Hub.html
+permalink: /administration/version-control/
 ---
 Every Peakboard application and Peakboard Flow is a development artifact that should be managed properly. This means providing documentation for them and using a version control system to keep track of changes.
 

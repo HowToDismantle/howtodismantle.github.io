@@ -12,7 +12,7 @@ read_more_links:
   - name: Artikel rund um UI (Englisch)
     url: /category/ui
   - name: Versionskontrolle ohne Git - Ablage der Projektdateien im Hub
-    url: /de/Versionskontrolle-ohne-Git-Ablage-der-Projektdateien-im-Hub.html
+    url: /de/administration/versionskontrolle/
   - name: SharePoint zerlegt - Technische Zeichnungen in einer Dokumentbibliothek ablegen und dynamisch in Peakboard laden
     url: /de/microsoft-365/sharepoint/dokumentbibliothek/
   - name: Unendliche Präzision - Hochwertige UIs mit parametrisierten Dataflows und verschachtelten Styled Lists

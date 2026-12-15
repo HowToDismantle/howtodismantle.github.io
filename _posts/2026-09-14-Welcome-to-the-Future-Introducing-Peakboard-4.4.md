@@ -10,7 +10,10 @@ read_more_links:
   - name: Official Version History
     url: https://help.peakboard.com/misc/en-version-history.html
   - name: Peakboard 4.3 - Optimized, Refined, and Ready for Scale
-    url: /Peakboard-4.3-Optimized-Refined-and-Ready-for-Scale.html
+    url: /administration/releases/peakboard-4-3/
+redirect_from:
+  - /Welcome-to-the-Future-Introducing-Peakboard-4.4.html
+permalink: /administration/releases/peakboard-4-4/
 ---
 [Peakboard version 4.4](https://help.peakboard.com/misc/en-version-history.html) is here, and it is a release that mostly cares about how we work rather than only about what we can build. Anyone who has ever juggled three Peakboard Designer windows while comparing a dashboard with its Building Block library will immediately feel the difference. At the same time, 4.4 opens a completely new door with 3D CAD models rendered directly on the shop floor screen.
 

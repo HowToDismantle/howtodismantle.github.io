@@ -1,7 +1,7 @@
 ---
 title: Teamzugriff auf Peakboard Boxen in großen Organisationen verwalten und organisieren
 date: 2023-01-28 12:00:00 +0200
-en_url: /How-to-manage-and-organise-team-access-for-Peakboard-boxes-in-large-organisations.html
+en_url: /administration/team-access/
 tags: administration bestpractice
 image: /assets/2023-01-28/title.png
 read_more_links:
@@ -9,6 +9,9 @@ read_more_links:
     url: https://help.peakboard.com/hub/en-hub_connectpbdesigner.html
   - name: Sehenswertes Video auf YouTube
     url: https://www.youtube.com/watch?v=E-aYuWoDiEM&ab_channel=Peakboard
+redirect_from:
+  - /de/Teamzugriff-auf-Peakboard-Boxen-in-grossen-Organisationen-verwalten-und-organisieren.html
+permalink: /de/administration/teamzugriff/
 ---
 Wie lassen sich Peakboard Boxen in einer großen Organisation verwalten und organisieren, über verschiedene Teams von Content-Erstellern, technischen Administratoren und Standorten hinweg? Die Zugangsdaten der Boxen an alle Beteiligten zu verschicken, ist natürlich keine Option. Dieser Artikel erklärt einige grundlegende Konzepte für den Einsatz von Peakboard Boxen in einer großen Organisation.
 

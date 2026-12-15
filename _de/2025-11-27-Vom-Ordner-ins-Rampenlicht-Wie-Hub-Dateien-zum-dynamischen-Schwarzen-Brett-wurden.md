@@ -16,7 +16,7 @@ permalink: /de/peakboard-hub/hub-dateien/aushaenge/
 ---
 Seit Peakboard 4.1 lädt eine Anwendung mit der Hub-Dateien-Datenquelle Dokumente direkt aus der Dateiverwaltung von Peakboard Hub, sodass neue PDFs auf dem Bildschirm erscheinen, sobald sie hochgeladen sind. In diesem Artikel bauen wir ein dynamisches Schwarzes Brett, das die PDFs eines Hub-Ordners auflistet und das angetippte öffnet. Weitere Artikel liegen in unserem Ordner [Hub-Dateien](/de/peakboard-hub/hub-dateien/).
 
-Viele nutzen den Peakboard Hub schon länger als Dateiablage. Mit [Peakboard Version 4.1](/de/Peakboard-4.1-ist-da-und-veraendert-alles.html) lassen sich Hub-Dateien jetzt auch direkt in Peakboard-Anwendungen verwenden, und zwar über die neue *Hub-Files-Datenquelle*. Das eröffnet eine ganze Reihe spannender Möglichkeiten.
+Viele nutzen den Peakboard Hub schon länger als Dateiablage. Mit [Peakboard Version 4.1](/de/administration/releases/peakboard-4-1/) lassen sich Hub-Dateien jetzt auch direkt in Peakboard-Anwendungen verwenden, und zwar über die neue *Hub-Files-Datenquelle*. Das eröffnet eine ganze Reihe spannender Möglichkeiten.
 
 In diesem Artikel zeigen wir, wie die neue Hub-Files-Datenquelle funktioniert. Dazu bauen wir eine dynamische Schwarzes-Brett-Anwendung, mit der sich Info-PDFs anzeigen lassen.
 

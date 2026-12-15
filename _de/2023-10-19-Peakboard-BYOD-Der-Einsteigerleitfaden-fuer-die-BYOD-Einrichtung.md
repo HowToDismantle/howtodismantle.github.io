@@ -1,9 +1,12 @@
 ---
 title: Peakboard BYOD - Der Einsteigerleitfaden für die BYOD-Einrichtung
 date: 2023-10-19 12:00:00 +0200
-en_url: /Peakboard-BYOD-The-beginners-guide-to-BYOD-setup.html
+en_url: /administration/byod/setup/
 tags: administration bestpractice
 image: /assets/2023-10-19/title.jpg
+redirect_from:
+  - /de/Peakboard-BYOD-Der-Einsteigerleitfaden-fuer-die-BYOD-Einrichtung.html
+permalink: /de/administration/byod/einrichtung/
 ---
 
 Seit Jahren ist die schwarze Box das Symbol schlechthin für Peakboard. Bis Ende 2023 bietet Peakboard aber zusätzlich eine Bring-your-own-Device-Edition (BYOD) an. In diesem Artikel sehen wir uns an, wie wir ein eigenes Gerät als eigenständige Runtime-Instanz für Peakboard BYOD einrichten.

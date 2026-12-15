@@ -102,3 +102,16 @@ weather:
 node-red:
   en: /data-integration/node-red/
   de: /de/datenintegration/node-red/
+administration:
+  en: /administration/
+  de: /de/administration/
+# administration subfolders without a tag of their own
+releases:
+  en: /administration/releases/
+  de: /de/administration/releases/
+byod:
+  en: /administration/byod/
+  de: /de/administration/byod/
+remote-management:
+  en: /administration/remote-management/
+  de: /de/administration/fernwartung/

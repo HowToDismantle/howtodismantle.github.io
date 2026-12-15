@@ -11,6 +11,9 @@ read_more_links:
     url: https://help.peakboard.com/misc/en-version-history.html
   - name: Infinite Precision - Engineering High-End UI with Parameterized Data Flows and Nested Styled Lists
     url: /Infinite-Precision-Engineering-High-End-UI-with-Parameterized-Data-Flows-and-Nested-Styled-Lists.html
+redirect_from:
+  - /Life-the-Universe-and-Low-Code-Unpacking-Peakboard-4.2.html
+permalink: /administration/releases/peakboard-4-2/
 ---
 The long-awaited [Peakboard version 4.2](https://help.peakboard.com/misc/en-version-history.html) is finally here!
 

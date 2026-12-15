@@ -1,7 +1,7 @@
 ---
 title: Willkommen in der Zukunft - Das ist Peakboard 4.4
 date: 2026-09-14 00:00:00 +0000
-en_url: /Welcome-to-the-Future-Introducing-Peakboard-4.4.html
+en_url: /administration/releases/peakboard-4-4/
 tags: administration
 image: /assets/2026-09-14/title.png
 image_header: /assets/2026-09-14/title.png
@@ -10,7 +10,10 @@ read_more_links:
   - name: Offizielle Versionshistorie (Englisch)
     url: https://help.peakboard.com/misc/en-version-history.html
   - name: Peakboard 4.3 - Optimiert, verfeinert und bereit zum Skalieren
-    url: /de/Peakboard-4.3-Optimiert-verfeinert-und-bereit-zum-Skalieren.html
+    url: /de/administration/releases/peakboard-4-3/
+redirect_from:
+  - /de/Willkommen-in-der-Zukunft-Das-ist-Peakboard-4.4.html
+permalink: /de/administration/releases/peakboard-4-4/
 ---
 [Peakboard Version 4.4](https://help.peakboard.com/misc/en-version-history.html) ist da, und bei diesem Release geht es vor allem darum, wie wir arbeiten, und nicht nur darum, was wir bauen können. Wer schon einmal mit drei Fenstern des Peakboard Designers jongliert hat, um ein Dashboard mit seiner Building-Block-Bibliothek zu vergleichen, wird den Unterschied sofort spüren. Gleichzeitig öffnet 4.4 eine ganz neue Tür: 3D-CAD-Modelle, die direkt auf dem Bildschirm in der Werkshalle dargestellt werden.
 

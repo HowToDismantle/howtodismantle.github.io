@@ -83,7 +83,7 @@ To make our app work on a Peakboard Box, we install the ODBC driver on the Box:
 
 1. Copy the installation binaries to the share folder, `\\{Boxname}\Share` (admin credentials needed).
 2. Unzip the binaries.
-3. Start a PowerShell session and connect to the Box, as described in [this article](/PowerShell-and-Remote-Desktop-How-to-really-dismantle-a-Peakboard-box.html).
+3. Start a PowerShell session and connect to the Box, as described in [this article](/administration/remote-management/powershell-remote-desktop/).
 4. Execute `\\{Boxname}\Share\dbinst.exe` inside the PowerShell session.
 
 ## Result and conclusion

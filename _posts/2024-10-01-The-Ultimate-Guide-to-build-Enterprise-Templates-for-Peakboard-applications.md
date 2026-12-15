@@ -6,12 +6,15 @@ tags: administration bestpractice
 image: /assets/2024-10-01/title.png
 read_more_links:
   - name: How to manage and organize team access for Peakboard boxes in large organisations
-    url: /How-to-manage-and-organise-team-access-for-Peakboard-boxes-in-large-organisations.html
+    url: /administration/team-access/
 downloads:
   - name: CorporateDesignTemplate.pbmx
     url: /assets/2024-10-01/CorporateDesignTemplate.pbmx
+redirect_from:
+  - /The-Ultimate-Guide-to-build-Enterprise-Templates-for-Peakboard-applications.html
+permalink: /administration/enterprise-template/
 ---
-Building a Peakboard application is easy and straightforward. But usually, as the scope increases, people from different parts of the company start getting involved---different departments and geographical locations. In this case, there are some [best practices and patterns for enterprise](/How-to-manage-and-organise-team-access-for-Peakboard-boxes-in-large-organisations.html) to consider.
+Building a Peakboard application is easy and straightforward. But usually, as the scope increases, people from different parts of the company start getting involved---different departments and geographical locations. In this case, there are some [best practices and patterns for enterprise](/administration/team-access/) to consider.
 
 In this article, we'll discuss how to build an enterprise-wide Peakboard template that enforces corporate design requirements, and ensures that even non-design and non-marketing people can build dashboards and applications that comply with corporate requirements. These steps have turned out to be best practices for hundreds of customer projects.
 

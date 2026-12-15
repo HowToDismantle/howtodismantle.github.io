@@ -10,9 +10,12 @@ read_more_links:
   - name: Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App
     url: /Vibe-Coding-for-the-Factory-Floor-Why-Peakboard-Beats-a-Generic-AI-Web-App.html
   - name: Version Control Without Git - Store your project files in the Hub
-    url: /Version-Control-Without-Git-Store-your-project-files-in-the-Hub.html
+    url: /administration/version-control/
   - name: More articles around best practice topics
     url: /category/bestpractice
+redirect_from:
+  - /Data-Sovereignty-Dismantled-Where-Peakboard-Fits.html
+permalink: /administration/data-sovereignty/
 ---
 In this week's article we take apart a term that turns up in almost every procurement conversation but rarely gets explained properly: data sovereignty. It sounds like a polite synonym for data protection, but it isn't quite that. Sovereignty is about control - who decides where our data is created, where it gets processed, who can reach it, and whose laws apply to it. Frame it that way and it stops being a checkbox in a settings menu and turns into a question about architecture. Which is exactly the sort of thing this blog likes to unscrew and look inside.
 

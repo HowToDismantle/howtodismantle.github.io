@@ -10,7 +10,7 @@ read_more_links:
   - name: Das Industrial Vibe Coding Tutorial - Peakboards neues Paradigma in der Praxis
     url: /de/Das-Industrial-Vibe-Coding-Tutorial-Peakboards-neues-Paradigma-in-der-Praxis.html
   - name: Peakboard 4.3 - Optimiert, verfeinert und bereit zum Skalieren
-    url: /de/Peakboard-4.3-Optimiert-verfeinert-und-bereit-zum-Skalieren.html
+    url: /de/administration/releases/peakboard-4-3/
   - name: Artikel rund um KI (Englisch)
     url: /category/ai
 ---

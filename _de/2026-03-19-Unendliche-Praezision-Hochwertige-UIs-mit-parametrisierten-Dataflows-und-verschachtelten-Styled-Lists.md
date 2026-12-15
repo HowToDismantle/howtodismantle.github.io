@@ -12,7 +12,7 @@ read_more_links:
   - name: Artikel rund um Dataflows (Englisch)
     url: /category/dataflows
   - name: Das Leben, das Universum und der ganze Low-Code - Peakboard 4.2 ausgepackt
-    url: /de/Das-Leben-das-Universum-und-der-ganze-Low-Code-Peakboard-4.2-ausgepackt.html
+    url: /de/administration/releases/peakboard-4-2/
 downloads:
   - name: ParameterFlows.pbmx
     url: /assets/2026-03-19/ParameterFlows.pbmx

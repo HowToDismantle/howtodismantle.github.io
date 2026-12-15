@@ -13,12 +13,15 @@ read_more_links:
 downloads:
   - name: DesktopAppSamples.pbmx
     url: /assets/2026-04-20/DesktopAppSamples.pbmx
+redirect_from:
+  - /Side-by-Side-Making-Peakboard-BYOD-Play-Nice-among-other-Windows-Apps.html
+permalink: /administration/byod/windows-apps/
 ---
 Peakboard applications are designed to run on tablets, on a Peakboard Box connected to a touch screen, or on other industrial PCs. In all of these scenarios, they are typically the sole application on the machine, running in full screen mode. The user usually doesn't know or see that there is a Windows OS in the background that actually allows multiple Windows apps on a single desktop. In this article, we will discuss how to use a Peakboard application on a Windows desktop alongside other applications. This usage pattern is not very common, but it can come in handy for certain use cases.
 
 ## Setup
 
-To set up the runtime, we just use a regular BYOD installation as described in [this article](https://how-to-dismantle-a-peakboard-box.com/Peakboard-BYOD-The-beginners-guide-to-BYOD-setup.html). The runtime can be launched like any other Windows application by running `Peakboard.Runtime.WPF.exe`. It can only be started once. After the runtime has booted, it shows the last activated application. If we want to switch between applications, we can simply double-click on a pbmx file in the Windows Explorer.
+To set up the runtime, we just use a regular BYOD installation as described in [this article](https://how-to-dismantle-a-peakboard-box.com/administration/byod/setup/). The runtime can be launched like any other Windows application by running `Peakboard.Runtime.WPF.exe`. It can only be started once. After the runtime has booted, it shows the last activated application. If we want to switch between applications, we can simply double-click on a pbmx file in the Windows Explorer.
 
 Besides the runtime itself, there are two Windows services: the Peakboard Management Service and the Peakboard Webserver. They are necessary to access the BYOD instance like any other Peakboard instance through the Designer or the Hub, both locally and remotely.
 

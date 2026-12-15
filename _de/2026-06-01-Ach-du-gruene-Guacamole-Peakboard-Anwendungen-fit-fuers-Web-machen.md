@@ -1,16 +1,16 @@
 ---
 title: Ach du grüne Guacamole - Peakboard-Anwendungen fit fürs Web machen
 date: 2026-06-01 00:00:00 +0200
-en_url: /Holy-Guacamole-Web-Enabling-Your-Peakboard-Applications.html
+en_url: /administration/apache-guacamole/
 tags: administration
 image: /assets/2026-06-01/title.png
 image_header: /assets/2026-06-01/title.png
 bg_alternative: true
 read_more_links:
   - name: Guck mal, Mama, ohne GUI! Peakboard-Installationen über die Kommandozeile automatisieren
-    url: /de/Guck-mal-Mama-ohne-GUI-Peakboard-Installationen-ueber-die-Kommandozeile-automatisieren.html
+    url: /de/administration/installation-kommandozeile/
   - name: Seite an Seite - Peakboard BYOD friedlich neben anderen Windows-Anwendungen betreiben
-    url: /de/Seite-an-Seite-Peakboard-BYOD-friedlich-neben-anderen-Windows-Anwendungen-betreiben.html
+    url: /de/administration/byod/windows-apps/
   - name: Apache-Guacamole-Projekt (Englisch)
     url: https://guacamole.apache.org/
 downloads:
@@ -18,10 +18,13 @@ downloads:
     url: /assets/2026-06-01/guacamole-setup.sh
   - name: index.html
     url: /assets/2026-06-01/index.html
+redirect_from:
+  - /de/Ach-du-gruene-Guacamole-Peakboard-Anwendungen-fit-fuers-Web-machen.html
+permalink: /de/administration/apache-guacamole/
 ---
 Eine Frage taucht erstaunlich oft auf: Lässt sich ein Peakboard-Dashboard in einem Webbrowser anzeigen, ohne auf dem Rechner des Betrachters irgendetwas zu installieren? Die Antwort lautet ja, und die Geheimzutat heißt Apache Guacamole. Das ist ein clientloses Remote-Desktop-Gateway, das jede RDP-Sitzung in einen HTML5-Stream verwandelt, der im Browser läuft. Keine Plugins, keine Java-Applets, überhaupt keine Client-Software. Nur eine URL.
 
-In diesem Artikel gehen wir das komplette Setup durch: eine Windows-VM in Azure mit der Peakboard BYOD Runtime, eine Linux-VM mit Guacamole und eine schlanke Landingpage, die Besucher automatisch direkt mit dem Live-Dashboard verbindet. Die Installation von Peakboard selbst ist im [Artikel zur Installation über die Kommandozeile](/de/Guck-mal-Mama-ohne-GUI-Peakboard-Installationen-ueber-die-Kommandozeile-automatisieren.html) beschrieben, deshalb konzentrieren wir uns hier auf die Guacamole-Seite.
+In diesem Artikel gehen wir das komplette Setup durch: eine Windows-VM in Azure mit der Peakboard BYOD Runtime, eine Linux-VM mit Guacamole und eine schlanke Landingpage, die Besucher automatisch direkt mit dem Live-Dashboard verbindet. Die Installation von Peakboard selbst ist im [Artikel zur Installation über die Kommandozeile](/de/administration/installation-kommandozeile/) beschrieben, deshalb konzentrieren wir uns hier auf die Guacamole-Seite.
 
 ## Die Architektur
 

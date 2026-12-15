@@ -1,14 +1,17 @@
 ---
 title: PowerShell und Remotedesktopverbindung - Wie man eine Peakboard Box wirklich zerlegt
 date: 2025-04-10 02:00:00 +0200
-en_url: /PowerShell-and-Remote-Desktop-How-to-really-dismantle-a-Peakboard-box.html
+en_url: /administration/remote-management/powershell-remote-desktop/
 tags: administration
 image: /assets/2025-04-10/title.png
 image_header: /assets/2025-04-10/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Organisation & Administration (Englisch)
-    url: /category/administration
+  - name: Artikel rund um Organisation & Administration
+    url: /de/administration/
+redirect_from:
+  - /de/PowerShell-und-Remotedesktopverbindung-Wie-man-eine-Peakboard-Box-wirklich-zerlegt.html
+permalink: /de/administration/fernwartung/powershell-remote-desktop/
 ---
 Die Peakboard Box ist so gebaut, dass sie sofort loslegt, sobald sie ausgepackt und an Strom und Netzwerk angeschlossen ist. Die Peakboard Runtime ist darauf ausgelegt, sicher auf der Hardware der Peakboard Box zu laufen. Alle nicht unbedingt nötigen Softwarekomponenten sind abgeschaltet oder in den Ruhezustand versetzt. Das verkleinert die Angriffsfläche.
 

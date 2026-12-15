@@ -8,11 +8,14 @@ image_header: /assets/2025-07-23/title_landscape.png
 bg_alternative: true
 read_more_links:
   - name: All articles about Peakboard administration
-    url: /category/administration
+    url: /administration/
   - name: Peakboard community on Reddit
     url: https://www.reddit.com/r/Peakboard/
   - name: How to install Peakboard BYOD
-    url: /Peakboard-BYOD-The-beginners-guide-to-BYOD-setup.html
+    url: /administration/byod/setup/
+redirect_from:
+  - /Peakboard-for-the-People-The-Community-Edition-is-finally-here.html
+permalink: /administration/community-edition/
 ---
 Peakboard has become the ultimate data visualization platform for industrial workplaces. Peakboard connects to a wide variety of data sources and offers fast and simple application development. But until now, not many individual users have tried the Peakboard platform---because its price point was higher than free alternatives like Node-RED and Grafana.
 
@@ -53,5 +56,5 @@ Because official support is not included in the Community Edition, community use
 Here are the steps you need to take to get started with the Community Edition:
 1. [Request a Peakboard Designer download link](https://www.peakboard.com/en/product/peakboard-designer#download).
 1. [Download the BYOD/runtime binaries](https://peakboard.com/download/Peakboard/master/PeakboardRuntimeSetupUI.exe) (direct download link).
-1. [Follow the setup guide for BYOD/runtime binaries](https://how-to-dismantle-a-peakboard-box.com/Peakboard-BYOD-The-beginners-guide-to-BYOD-setup.html).
+1. [Follow the setup guide for BYOD/runtime binaries](https://how-to-dismantle-a-peakboard-box.com/administration/byod/setup/).
 1. [Request a Community License key](https://www.peakboard.com/en/community-edition#communityedition).

@@ -1,17 +1,20 @@
 ---
 title: Der ultimative Leitfaden für Enterprise-Templates in Peakboard-Anwendungen
 date: 2024-10-01 12:00:00 +0200
-en_url: /The-Ultimate-Guide-to-build-Enterprise-Templates-for-Peakboard-applications.html
+en_url: /administration/enterprise-template/
 tags: administration bestpractice
 image: /assets/2024-10-01/title.png
 read_more_links:
   - name: Teamzugriff auf Peakboard Boxen in großen Organisationen verwalten und organisieren
-    url: /de/Teamzugriff-auf-Peakboard-Boxen-in-grossen-Organisationen-verwalten-und-organisieren.html
+    url: /de/administration/teamzugriff/
 downloads:
   - name: CorporateDesignTemplate.pbmx
     url: /assets/2024-10-01/CorporateDesignTemplate.pbmx
+redirect_from:
+  - /de/Der-ultimative-Leitfaden-fuer-Enterprise-Templates-in-Peakboard-Anwendungen.html
+permalink: /de/administration/enterprise-template/
 ---
-Eine Peakboard-Anwendung zu bauen, ist einfach und unkompliziert. Sobald der Umfang wächst, kommen aber meist Leute aus verschiedenen Teilen des Unternehmens dazu - aus unterschiedlichen Abteilungen und Standorten. In diesem Fall gibt es einige [Best Practices und Muster für Unternehmen](/de/Teamzugriff-auf-Peakboard-Boxen-in-grossen-Organisationen-verwalten-und-organisieren.html), die man beachten sollte.
+Eine Peakboard-Anwendung zu bauen, ist einfach und unkompliziert. Sobald der Umfang wächst, kommen aber meist Leute aus verschiedenen Teilen des Unternehmens dazu - aus unterschiedlichen Abteilungen und Standorten. In diesem Fall gibt es einige [Best Practices und Muster für Unternehmen](/de/administration/teamzugriff/), die man beachten sollte.
 
 In diesem Artikel geht es darum, wie wir ein unternehmensweites Peakboard-Template bauen, das die Vorgaben des Corporate Designs durchsetzt und dafür sorgt, dass auch Leute ohne Design- oder Marketinghintergrund Dashboards und Anwendungen bauen können, die diesen Vorgaben entsprechen. Die folgenden Schritte haben sich in Hunderten von Kundenprojekten als Best Practices bewährt.
 

@@ -8,13 +8,16 @@ image_header: /assets/2026-05-25/title.png
 bg_alternative: true
 read_more_links:
   - name: PowerShell and Remote Desktop Connection - How to really dismantle a Peakboard box
-    url: /PowerShell-and-Remote-Desktop-How-to-really-dismantle-a-Peakboard-box.html
+    url: /administration/remote-management/powershell-remote-desktop/
   - name: Side-by-Side - Making Peakboard BYOD Play Nice among other Windows Apps
-    url: /Side-by-Side-Making-Peakboard-BYOD-Play-Nice-among-other-Windows-Apps.html
+    url: /administration/byod/windows-apps/
   - name: The Log Files Strike Back - A Nerd's Guide to Peakboard Debugging
-    url: /The-Log-Files-Strike-Back-A-Nerds-Guide-to-Peakboard-Debugging.html
+    url: /administration/log-files-debugging/
   - name: Bed time stories - Three ways to shut down a Peakboard Box remotely
-    url: /Bed-time-stories-Three-ways-to-shut-down-a-Peakboard-box-remotely.html
+    url: /administration/remote-management/remote-shutdown/
+redirect_from:
+  - /Look-Ma-No-GUI-Automating-Peakboard-Installs-from-the-Command-Line.html
+permalink: /administration/command-line-install/
 ---
 Let's be honest, clicking through installation wizards is nobody's idea of a good time. Doing it once is fine, but doing it ten times across ten machines on a Monday morning? That's where the command line comes to the rescue. Both the Peakboard Designer and the BYOD Runtime come as self-contained executables that happily accept command line parameters for fully silent, unattended installations. No wizard, no clicking, no coffee-spilling moments of distraction mid-install.
 

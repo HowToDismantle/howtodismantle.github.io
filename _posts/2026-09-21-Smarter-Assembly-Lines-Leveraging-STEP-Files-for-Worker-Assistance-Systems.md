@@ -8,7 +8,7 @@ image_header: /assets/2026-09-21/title.png
 bg_alternative: true
 read_more_links:
   - name: Welcome to the Future - Introducing Peakboard 4.4
-    url: /Welcome-to-the-Future-Introducing-Peakboard-4.4.html
+    url: /administration/releases/peakboard-4-4/
   - name: Use case articles
     url: /category/usecase
 downloads:
@@ -19,7 +19,7 @@ downloads:
 ---
 Every manufacturing company has the same treasure lying around unused: a CAD system full of 3D models that describe every single part in the plant down to the last chamfer. And every manufacturing company has the same problem at the assembly station: the worker gets a printed sheet with a grainy screenshot of that model, taken from whatever angle the technical writer happened to pick two years ago.
 
-With the Step control introduced in [Peakboard 4.4](/Welcome-to-the-Future-Introducing-Peakboard-4.4.html), that detour disappears. We drop the actual STEP file into a Peakboard application, and the model appears on the shop floor screen, rotatable, zoomable, and, most importantly, addressable from a script. In this article we build a complete worker assistance system around it: a five step assembly instruction where each work step shows exactly the parts that are already mounted and highlights the one that has to go on next.
+With the Step control introduced in [Peakboard 4.4](/administration/releases/peakboard-4-4/), that detour disappears. We drop the actual STEP file into a Peakboard application, and the model appears on the shop floor screen, rotatable, zoomable, and, most importantly, addressable from a script. In this article we build a complete worker assistance system around it: a five step assembly instruction where each work step shows exactly the parts that are already mounted and highlights the one that has to go on next.
 
 Here is what we cover:
 

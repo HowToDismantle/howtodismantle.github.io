@@ -60,7 +60,7 @@ Außerdem gab es zwei Artikel speziell für Entwickler:
 * In [Plug-in, Baby - Die Grundlagen](/de/Plug-in-Baby-Der-ultimative-Leitfaden-fuer-eigene-Peakboard-Extensions-Die-Grundlagen.html) haben wir eine Einführung gegeben, wie sich eigene Extensions für Peakboard erstellen lassen.
 * In [Zeitreihendaten mit Peakboard schreiben und abfragen](/de/datenintegration/bi/influxdb-tutorial/) haben wir ein sauberes, wiederverwendbares Muster für Zeitreihen-Workloads vorgestellt.
 
-All das gipfelte im [Überblick über das Release von Peakboard 4.1](/de/Peakboard-4.1-ist-da-und-veraendert-alles.html), in dem wir alle neuen Features von Peakboard 4.1 durchgegangen sind. Dazu gehören BACnet, KI-Helfer, das neue Zeichenwerkzeug, verbessertes Debugging und intelligentere Hub-Interna.
+All das gipfelte im [Überblick über das Release von Peakboard 4.1](/de/administration/releases/peakboard-4-1/), in dem wir alle neuen Features von Peakboard 4.1 durchgegangen sind. Dazu gehören BACnet, KI-Helfer, das neue Zeichenwerkzeug, verbessertes Debugging und intelligentere Hub-Interna.
 
 Alles in allem hat dieses Thema 2025 zu dem Jahr gemacht, in dem Peakboard in die Breite genauso stark gewachsen ist wie in die Tiefe: breitere Integrationen, reichhaltigere Plattform-Features und ein deutlich mächtigerer Werkzeugkasten für alle, die damit bauen.
 

@@ -8,10 +8,13 @@ read_more_links:
   - name: Stack overflow for WoL with PowerShell
     url: https://stackoverflow.com/questions/72853502/how-to-send-a-wake-on-lan-magic-packet-using-powershell
   - name: Bed time stories - Three ways to shut down a Peakboard box remotely
-    url: /Bed-time-stories-Three-ways-to-shut-down-a-Peakboard-box-remotely.html
+    url: /administration/remote-management/remote-shutdown/
+redirect_from:
+  - /Wake-me-up-before-you-go-go-Two-cool-ways-to-use-Wake-On-Lan-to-boot-a-Peakboard-box.html
+permalink: /administration/remote-management/wake-on-lan/
 ---
 
-In last week's [article](/Bed-time-stories-Three-ways-to-shut-down-a-Peakboard-box-remotely.html), we learned how to shut down a Peakboard Box. In this article, we will learn how to use [Wake-on-Lan](https://en.wikipedia.org/wiki/Wake-on-LAN) (WoL) to boot a Peakboard Box remotely. There are two different methods for doing so.
+In last week's [article](/administration/remote-management/remote-shutdown/), we learned how to shut down a Peakboard Box. In this article, we will learn how to use [Wake-on-Lan](https://en.wikipedia.org/wiki/Wake-on-LAN) (WoL) to boot a Peakboard Box remotely. There are two different methods for doing so.
 
 ## MagicPacket
 

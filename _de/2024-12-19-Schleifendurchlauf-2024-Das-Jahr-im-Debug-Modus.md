@@ -122,4 +122,4 @@ SAP ist für die meisten Peakboard-Projekte die Datenquelle Nummer eins, besonde
 
 ## Sonstiges
 
-[Der ultimative Leitfaden für Enterprise-Templates in Peakboard-Anwendungen](/de/Der-ultimative-Leitfaden-fuer-Enterprise-Templates-in-Peakboard-Anwendungen.html)
+[Der ultimative Leitfaden für Enterprise-Templates in Peakboard-Anwendungen](/de/administration/enterprise-template/)

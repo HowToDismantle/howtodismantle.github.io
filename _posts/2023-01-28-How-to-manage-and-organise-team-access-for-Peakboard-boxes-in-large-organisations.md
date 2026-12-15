@@ -9,6 +9,9 @@ read_more_links:
     url: https://help.peakboard.com/hub/en-hub_connectpbdesigner.html
   - name: Cool video on YouTube
     url: https://www.youtube.com/watch?v=E-aYuWoDiEM&ab_channel=Peakboard
+redirect_from:
+  - /How-to-manage-and-organise-team-access-for-Peakboard-boxes-in-large-organisations.html
+permalink: /administration/team-access/
 ---
 How do you manage and organise Peakboard boxes throughout a large organsation, across different teams of content creators, technical admins, and physical locations? Of course, you don't want to send out box credentials to all stakeholders. This article is here to help you understand some basic concepts in using Peakboard boxes in a large organisation.
 

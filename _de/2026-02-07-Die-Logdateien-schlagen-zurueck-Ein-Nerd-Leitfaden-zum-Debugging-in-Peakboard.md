@@ -1,19 +1,22 @@
 ---
 title: Die Logdateien schlagen zurück - Ein Nerd-Leitfaden zum Debugging in Peakboard
 date: 2026-02-07 00:00:00 +0000
-en_url: /The-Log-Files-Strike-Back-A-Nerds-Guide-to-Peakboard-Debugging.html
+en_url: /administration/log-files-debugging/
 tags: bestpractice administration
 image: /assets/2026-02-07/title.png
 image_header: /assets/2026-02-07/title_landscape.png
 bg_alternative: true
 read_more_links:
-  - name: Artikel rund um Organisation & Administration (Englisch)
-    url: /category/administration
+  - name: Artikel rund um Organisation & Administration
+    url: /de/administration/
   - name: Artikel rund um Best Practices (Englisch)
     url: /category/bestpractice
 downloads:
   - name: DebugDemo.pbmx
     url: /assets/2026-02-07/DebugDemo.pbmx
+redirect_from:
+  - /de/Die-Logdateien-schlagen-zurueck-Ein-Nerd-Leitfaden-zum-Debugging-in-Peakboard.html
+permalink: /de/administration/logdateien-debugging/
 ---
 Mit der neuen Version 4.1 hat das Peakboard-Entwicklungsteam das Debugging von Peakboard-Anwendungen auf eine ganz neue Stufe gehoben. Bis dahin stützte sich das Debugging hauptsächlich auf Log-Meldungen. Diese erzeugt die Peakboard Runtime Engine automatisch für nahezu jede Aktivität und natürlich für jeden auftretenden Fehler. Daneben gibt es Info-Meldungen, die die Anwendung selbst erzeugen kann und die sowohl in der Vorschau als auch zur Laufzeit in den Stapel der Log-Meldungen geschrieben werden. Log-Meldungen lassen sich auch von den Boxen abrufen.
 

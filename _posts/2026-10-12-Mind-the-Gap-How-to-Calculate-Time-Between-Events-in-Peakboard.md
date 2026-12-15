@@ -8,7 +8,7 @@ image_header: /assets/2026-10-12/title.png
 bg_alternative: true
 read_more_links:
   - name: Welcome to the Future - Introducing Peakboard 4.4
-    url: /Welcome-to-the-Future-Introducing-Peakboard-4.4.html
+    url: /administration/releases/peakboard-4-4/
   - name: Dataflow articles
     url: /category/dataflows
 downloads:
@@ -19,7 +19,7 @@ Machines are talkative these days. Whether we collect their signals over OPC UA,
 
 That list answers the question "what happened?" perfectly well. The trouble is that this is not the question anybody on the shop floor is asking. They ask "how long?". How long was the press down this morning, how much of the shift did the robot cell spend waiting for material, and is the mill running more today than yesterday. And that is precisely the information the event list does not contain, because the duration of an event is never stored anywhere. It only exists as the gap between one event and the next one from the same machine.
 
-Closing that gap used to be a scripting exercise. Since [Peakboard 4.4](/Welcome-to-the-Future-Introducing-Peakboard-4.4.html) there is a dataflow step that does it for us, and this article is about that step.
+Closing that gap used to be a scripting exercise. Since [Peakboard 4.4](/administration/releases/peakboard-4-4/) there is a dataflow step that does it for us, and this article is about that step.
 
 ## The Starting Point: a Plain Event Log
 

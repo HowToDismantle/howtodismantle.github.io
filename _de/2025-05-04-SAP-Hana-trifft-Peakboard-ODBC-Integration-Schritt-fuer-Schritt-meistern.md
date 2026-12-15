@@ -83,7 +83,7 @@ Damit unsere Anwendung auch auf einer Peakboard Box funktioniert, installieren w
 
 1. Die Installations-Binaries in den Freigabeordner `\\{Boxname}\Share` kopieren (dafür sind Admin-Anmeldedaten nötig).
 2. Die Binaries entpacken.
-3. Eine PowerShell-Sitzung starten und sich mit der Box verbinden, wie in [diesem Artikel](/de/PowerShell-und-Remotedesktopverbindung-Wie-man-eine-Peakboard-Box-wirklich-zerlegt.html) beschrieben.
+3. Eine PowerShell-Sitzung starten und sich mit der Box verbinden, wie in [diesem Artikel](/de/administration/fernwartung/powershell-remote-desktop/) beschrieben.
 4. In der PowerShell-Sitzung `\\{Boxname}\Share\dbinst.exe` ausführen.
 
 ## Ergebnis und Fazit
