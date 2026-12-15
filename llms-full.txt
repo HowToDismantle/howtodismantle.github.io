@@ -98,7 +98,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 
 <!-- AUTOGEN:START — content between the AUTOGEN markers is regenerated from sitemap.xml; do not edit by hand -->
 
-### All blog posts (178)
+### All blog posts (179)
 
 - 2026-12-14 — Folders All the Way Down - Building a Safety Instruction Browser with the Hierarchy Control: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-files/hierarchy-control/
 - 2026-12-07 — Read SAP CATS time entries in Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/sap-cats-read/
@@ -272,6 +272,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2023-03-01 — Easy as Pi - Turning a Raspberry Pi into a Thin Client for Peakboard LINK: https://how-to-dismantle-a-peakboard-box.com/Easy-as-Pi-Turning-a-Raspberry-Pi-into-a-Thin-Client-for-Peakboard-LINK.html
 - 2023-03-01 — MQTT QoS levels 0, 1 and 2 explained: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-qos/
 - 2023-03-01 — MQTT topics and wildcards explained: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-topics/
+- 2023-03-01 — OPC UA client tools for Windows compared: https://how-to-dismantle-a-peakboard-box.com/opc-ua/opc-ua-client/
 - 2023-02-27 — MQTT button with the Shelly Button1 and Peakboard: https://how-to-dismantle-a-peakboard-box.com/mqtt/mqtt-button/
 - 2023-02-09 — Fun with Shelly Plug S - Switching Power on and off: https://how-to-dismantle-a-peakboard-box.com/hardware/shelly/plug-s/
 - 2023-01-28 — How to manage and organise team access for Peakboard boxes in large organisations: https://how-to-dismantle-a-peakboard-box.com/administration/team-access/
