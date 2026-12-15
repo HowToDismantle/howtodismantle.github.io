@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Christmas Special - Michelle's unique Christmas moment generator machine with crazy AI
+title: "Christmas Special - Michelle's unique Christmas moment generator machine with crazy AI"
+seo_title: "Generating images with OpenAI in a Peakboard application"
+description: "Peakboard calls the OpenAI image API with a POST request and shows the result. We build a Christmas image generator from mood, color scheme and animal."
 date: 2023-12-16 00:00:00 +0200
 tags: api ai
 image: /assets/2023-12-16/title.png
@@ -10,7 +12,11 @@ read_more_links:
 downloads:
   - name: ChristmasMomentGeneratorMachine.pbmx
     url: /assets/2023-12-16/ChristmasMomentGeneratorMachine.pbmx
+redirect_from:
+  - /Christmas-Special-Michelles-unique-Christmas-moment-generator-machine-with-crazy-AI.html
+permalink: /ai/openai-image-generator/
 ---
+A Peakboard application can generate images with OpenAI by sending a prompt to the image generation endpoint of the OpenAI API in an HTTP POST request and showing the returned image. In this article, we build a Christmas moment generator that turns a mood, a color scheme and an animal into a prompt for DALL-E, including the API token and the request body. More AI articles are in our [AI](/ai/) folder.
 
 This article marks the one-year anniversary of this blog!
 The first article was published in December 2022. Now, 2023 was clearly the year of the rise of artificial intelligence (AI). That's why we're dedicating this article on to how to use AI.

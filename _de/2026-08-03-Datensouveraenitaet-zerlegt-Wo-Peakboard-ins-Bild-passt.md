@@ -9,7 +9,7 @@ image_header: /assets/2026-08-03/title.png
 bg_alternative: true
 read_more_links:
   - name: Vibe Coding für die Werkshalle - Warum Peakboard eine generische KI-Web-App schlägt
-    url: /de/Vibe-Coding-fuer-die-Werkshalle-Warum-Peakboard-eine-generische-KI-Web-App-schlaegt.html
+    url: /de/ki/vibe-coding-fertigung/
   - name: Versionskontrolle ohne Git - Ablage der Projektdateien im Hub
     url: /de/administration/versionskontrolle/
   - name: Weitere Artikel rund um Best Practices (Englisch)

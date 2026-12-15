@@ -1,7 +1,8 @@
 ---
-title: Das Industrial Vibe Coding Tutorial - Peakboards neues Paradigma in der Praxis
+title: "Industrial Vibe Coding Tutorial mit Peakboard"
+description: "Industrial Vibe Coding in Peakboard 4.3: Wir beschreiben eine App im Prompt, beantworten Rückfragen von Peakbot, verfeinern das Ergebnis und dokumentieren es."
 date: 2026-06-15 00:00:00 +0200
-en_url: /The-Industrial-Vibe-Coding-Tutorial-Peakboards-New-Paradigm-in-Action.html
+en_url: /ai/industrial-vibe-coding-tutorial/
 tags: ai
 image: /assets/2026-06-15/title.png
 image_header: /assets/2026-06-15/title.png
@@ -12,11 +13,16 @@ read_more_links:
   - name: Offizielle Versionshistorie (Englisch)
     url: https://help.peakboard.com/misc/en-version-history.html
   - name: Artikel rund um KI (Englisch)
-    url: /category/ai
+    url: /de/ki/
 downloads:
   - name: CafeteriaSelfService.pbmx
     url: /assets/2026-06-15/CafeteriaSelfService.pbmx
+redirect_from:
+  - /de/Das-Industrial-Vibe-Coding-Tutorial-Peakboards-neues-Paradigma-in-der-Praxis.html
+permalink: /de/ki/industrial-vibe-coding-tutorial/
 ---
+Industrial Vibe Coding heißt, eine Peakboard-Anwendung in einfachen Worten zu beschreiben und Peakbot, den mit [Peakboard 4.3](/de/administration/releases/peakboard-4-3/) eingeführten KI-Assistenten, das Projekt erzeugen zu lassen, das sich dann mit weiteren Prompts verfeinern lässt. In diesem Tutorial bauen wir aus einem Prompt ein Selbstbedienungsterminal für die Kantine, beantworten Rückfragen von Peakbot, arbeiten im Designer weiter und erzeugen eine Projektdokumentation. Warum das eine generische KI-Web-App schlägt, zeigt unser Artikel zu [Vibe Coding für die Fertigung](/de/ki/vibe-coding-fertigung/).
+
 Mit [Peakboard 4.3](/de/administration/releases/peakboard-4-3/) haben wir einen ersten Vorgeschmack auf Vibe Coding für industrielle Anwendungen bekommen. Statt Controls auf einen Bildschirm zu ziehen und Skripte von Hand zu verdrahten, beschreiben wir einfach, was wir wollen, und lassen Peakbot das Projekt für uns erzeugen. Es ist die erste Iteration dieser Funktion, und KI-gestützte Anwendungsentwicklung gehört zu den Kernprioritäten des Peakboard-Entwicklungsteams. Wir dürfen also in den kommenden Monaten mit einem stetigen Strom an Verbesserungen rechnen. Alles in diesem Artikel entspricht dem Stand von Juni 2026.
 
 ## Am Anfang steht ein Prompt

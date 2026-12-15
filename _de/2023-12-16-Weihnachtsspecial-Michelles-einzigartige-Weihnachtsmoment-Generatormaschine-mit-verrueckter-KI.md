@@ -1,7 +1,8 @@
 ---
-title: Weihnachtsspecial - Michelles einzigartige Weihnachtsmoment-Generatormaschine mit verrückter KI
+title: "Bilder mit OpenAI in einer Peakboard-Anwendung erzeugen"
+description: "Peakboard ruft die Bild-API von OpenAI per POST-Request auf und zeigt das Ergebnis. Wir bauen einen Weihnachtsbild-Generator aus Stimmung, Farben und Tier."
 date: 2023-12-16 00:00:00 +0200
-en_url: /Christmas-Special-Michelles-unique-Christmas-moment-generator-machine-with-crazy-AI.html
+en_url: /ai/openai-image-generator/
 tags: api ai
 image: /assets/2023-12-16/title.png
 read_more_links:
@@ -10,7 +11,11 @@ read_more_links:
 downloads:
   - name: ChristmasMomentGeneratorMachine.pbmx
     url: /assets/2023-12-16/ChristmasMomentGeneratorMachine.pbmx
+redirect_from:
+  - /de/Weihnachtsspecial-Michelles-einzigartige-Weihnachtsmoment-Generatormaschine-mit-verrueckter-KI.html
+permalink: /de/ki/openai-bildgenerator/
 ---
+Eine Peakboard-Anwendung kann mit OpenAI Bilder erzeugen, indem sie einen Prompt per HTTP-POST-Request an den Endpunkt für Bildgenerierung der OpenAI-API schickt und das zurückgegebene Bild anzeigt. In diesem Artikel bauen wir einen Weihnachtsmoment-Generator, der Stimmung, Farbschema und Tier zu einem Prompt für DALL-E verbindet, samt API-Token und Request-Body. Weitere Artikel zu KI liegen in unserem Ordner [KI](/de/ki/).
 
 Mit diesem Artikel feiert dieser Blog seinen ersten Geburtstag!
 Der erste Artikel erschien im Dezember 2022. Und 2023 war ganz klar das Jahr, in dem die künstliche Intelligenz (KI) durchgestartet ist. Deshalb widmen wir diesen Artikel der Frage, wie sich KI nutzen lässt.

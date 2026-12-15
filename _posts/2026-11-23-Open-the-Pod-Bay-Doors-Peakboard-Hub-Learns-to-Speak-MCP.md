@@ -10,7 +10,7 @@ image_header: /assets/2026-11-23/title.jpg
 bg_alternative: true
 read_more_links:
   - name: AI-related articles
-    url: /category/ai
+    url: /ai/
   - name: Peakboard Hub API-related articles
     url: /peakboard-hub/hub-api/
   - name: Peakboard Hub-related articles

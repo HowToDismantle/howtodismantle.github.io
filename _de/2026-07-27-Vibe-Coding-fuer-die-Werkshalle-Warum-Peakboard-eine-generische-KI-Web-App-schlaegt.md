@@ -1,20 +1,26 @@
 ---
-title: Vibe Coding für die Werkshalle - Warum Peakboard eine generische KI-Web-App schlägt
+title: "Vibe Coding für die Fertigung mit Peakboard"
+description: "Warum Industrial Vibe Coding mit Peakboard in der Fertigung eine generische KI-Web-App schlägt: industrielle Datenquellen, Dauerbetrieb, On-Prem, kein Lock-in."
 date: 2026-07-27 00:00:00 +0200
-en_url: /Vibe-Coding-for-the-Factory-Floor-Why-Peakboard-Beats-a-Generic-AI-Web-App.html
+en_url: /ai/vibe-coding-factory-floor/
 tags: ai bestpractice
 image: /assets/2026-07-27/title.png
 image_header: /assets/2026-07-27/title.png
 bg_alternative: true
 read_more_links:
   - name: Das Industrial Vibe Coding Tutorial - Peakboards neues Paradigma in der Praxis
-    url: /de/Das-Industrial-Vibe-Coding-Tutorial-Peakboards-neues-Paradigma-in-der-Praxis.html
+    url: /de/ki/industrial-vibe-coding-tutorial/
   - name: Peakboard 4.3 - Optimiert, verfeinert und bereit zum Skalieren
     url: /de/administration/releases/peakboard-4-3/
   - name: Artikel rund um KI (Englisch)
-    url: /category/ai
+    url: /de/ki/
+redirect_from:
+  - /de/Vibe-Coding-fuer-die-Werkshalle-Warum-Peakboard-eine-generische-KI-Web-App-schlaegt.html
+permalink: /de/ki/vibe-coding-fertigung/
 ---
-Vibe Coding erlebt gerade seinen großen Moment. Mit einem einzigen Prompt und einer Kaffeepause lässt sich heute mit Tools wie v0, Lovable, Bolt oder Claude Code eine schicke Web-App, eine Landingpage oder ein Marketing-Dashboard erzeugen. Das ist wirklich beeindruckend, und für viele interne Tools ist das Ergebnis gut genug, um noch am selben Nachmittag live zu gehen. Die naheliegende nächste Frage ist, ob das auch für die Art von Anwendungen funktioniert, die wir mit Peakboard bauen - Terminals in der Werkshalle, OEE-Dashboards, Kiosksysteme, Etikettendruckstationen, Küchendisplays. Die kurze Antwort lautet: ja, und das haben wir bereits in unserem [Industrial Vibe Coding Tutorial](/de/Das-Industrial-Vibe-Coding-Tutorial-Peakboards-neues-Paradigma-in-der-Praxis.html) gezeigt. Die längere und spannendere Frage ist, ob man dafür zu einem generischen Web-App-Generator greifen sollte oder zum maßgeschneiderten Vibe Coding von Peakboard, und dazu haben wir eine klare Meinung.
+Generische KI-Werkzeuge bauen eine Web-App in Minuten aus einem Prompt, in der Fertigung passt aber das Industrial Vibe Coding von Peakboard besser: Das Ergebnis läuft auf eigener Hardware an der Maschine, spricht industrielle Datenquellen wie OPC UA oder SAP an, läuft rund um die Uhr on-premises und lässt keinen Web-Stack zur Pflege zurück. In diesem Artikel begründen wir das Punkt für Punkt. Ein Beispiel Schritt für Schritt ist unser [Industrial Vibe Coding Tutorial](/de/ki/industrial-vibe-coding-tutorial/).
+
+Vibe Coding erlebt gerade seinen großen Moment. Mit einem einzigen Prompt und einer Kaffeepause lässt sich heute mit Tools wie v0, Lovable, Bolt oder Claude Code eine schicke Web-App, eine Landingpage oder ein Marketing-Dashboard erzeugen. Das ist wirklich beeindruckend, und für viele interne Tools ist das Ergebnis gut genug, um noch am selben Nachmittag live zu gehen. Die naheliegende nächste Frage ist, ob das auch für die Art von Anwendungen funktioniert, die wir mit Peakboard bauen - Terminals in der Werkshalle, OEE-Dashboards, Kiosksysteme, Etikettendruckstationen, Küchendisplays. Die kurze Antwort lautet: ja, und das haben wir bereits in unserem [Industrial Vibe Coding Tutorial](/de/ki/industrial-vibe-coding-tutorial/) gezeigt. Die längere und spannendere Frage ist, ob man dafür zu einem generischen Web-App-Generator greifen sollte oder zum maßgeschneiderten Vibe Coding von Peakboard, und dazu haben wir eine klare Meinung.
 
 Dieser Artikel plädiert für industrielles Vibe Coding innerhalb von Peakboard. Er richtet sich an Ingenieure, die Peakboard bereits einsetzen, und ebenso an Teams, die gerade abwägen, ob sie ihr nächstes Shopfloor-Projekt einem Allzweck-KI-Tool anvertrauen sollen. Wir sehen uns an, wo die generischen Tools glänzen, wo sie still und leise auseinanderfallen und was Peakboard anders macht, damit KI-gestützte Anwendungsentwicklung im industriellen Umfeld tatsächlich funktioniert. Dabei vergleichen wir, was beide Seiten von Haus aus mitbringen: wie uns der generierte Code präsentiert wird, wie die Anwendung an die Datenquellen kommt, die es im Werksnetz bereits gibt, wie sie schließlich auf einem Bildschirm an der Linie läuft und was passiert, wenn sechs Monate später zwangsläufig etwas geändert werden muss.
 

@@ -141,3 +141,6 @@ lua:
 extensions:
   en: /development/extensions/
   de: /de/entwicklung/extensions/
+ai:
+  en: /ai/
+  de: /de/ki/

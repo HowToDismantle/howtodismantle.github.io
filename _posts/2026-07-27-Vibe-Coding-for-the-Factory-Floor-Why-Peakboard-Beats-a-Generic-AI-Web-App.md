@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App
+title: "Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App"
+seo_title: "Vibe coding for the factory floor: Peakboard vs. web apps"
+description: "Why industrial vibe coding with Peakboard beats a generic AI web app on the shop floor: industrial data sources, continuous operation, on-prem and no lock-in."
 date: 2026-07-27 00:00:00 +0200
 tags: ai bestpractice
 image: /assets/2026-07-27/title.png
@@ -8,13 +10,18 @@ image_header: /assets/2026-07-27/title.png
 bg_alternative: true
 read_more_links:
   - name: The Industrial Vibe Coding Tutorial - Peakboard's New Paradigm in Action
-    url: /The-Industrial-Vibe-Coding-Tutorial-Peakboards-New-Paradigm-in-Action.html
+    url: /ai/industrial-vibe-coding-tutorial/
   - name: Peakboard 4.3 - Optimized, Refined, and Ready for Scale
     url: /administration/releases/peakboard-4-3/
   - name: More articles around AI topics
-    url: /category/ai
+    url: /ai/
+redirect_from:
+  - /Vibe-Coding-for-the-Factory-Floor-Why-Peakboard-Beats-a-Generic-AI-Web-App.html
+permalink: /ai/vibe-coding-factory-floor/
 ---
-Vibe coding is having a moment. With a single prompt and a coffee break we can now generate a slick web app, a landing page, or a marketing dashboard from tools like v0, Lovable, Bolt or Claude Code. It is genuinely impressive, and for a lot of internal tools the result is good enough to ship the same afternoon. The natural next question is whether we can do the same thing for the kind of applications we build with Peakboard - factory floor terminals, OEE dashboards, kiosks, label printing stations, kitchen displays. The short answer is: yes, and we have already shown that in our [Industrial Vibe Coding Tutorial](/The-Industrial-Vibe-Coding-Tutorial-Peakboards-New-Paradigm-in-Action.html). The longer and more interesting question is whether we should reach for a generic web-app generator or for Peakboard's purpose-built vibe coding, and on that one we have strong opinions.
+Generic AI tools build a web app from a prompt in minutes, but on the factory floor, Peakboard's industrial vibe coding fits better: the result runs on dedicated hardware next to the machine, talks to industrial data sources such as OPC UA or SAP, runs around the clock on-prem and leaves no web stack to maintain. In this article, we make that case point by point. A step-by-step example is our [industrial vibe coding tutorial](/ai/industrial-vibe-coding-tutorial/).
+
+Vibe coding is having a moment. With a single prompt and a coffee break we can now generate a slick web app, a landing page, or a marketing dashboard from tools like v0, Lovable, Bolt or Claude Code. It is genuinely impressive, and for a lot of internal tools the result is good enough to ship the same afternoon. The natural next question is whether we can do the same thing for the kind of applications we build with Peakboard - factory floor terminals, OEE dashboards, kiosks, label printing stations, kitchen displays. The short answer is: yes, and we have already shown that in our [Industrial Vibe Coding Tutorial](/ai/industrial-vibe-coding-tutorial/). The longer and more interesting question is whether we should reach for a generic web-app generator or for Peakboard's purpose-built vibe coding, and on that one we have strong opinions.
 
 This article is the case for industrial vibe coding done inside Peakboard, written for engineers who already use Peakboard, and equally for teams who are evaluating whether to point their next shop floor project at a general-purpose AI tool. We will look at where the generic tools shine, where they quietly fall apart, and what Peakboard does differently to make AI-assisted application development actually work in an industrial environment. We will compare what each side ships out of the box: how the generated code is exposed to us, how the application reaches the data sources that already exist on the plant network, how it ends up running on a screen on the line, and what happens when something inevitably needs to change six months later.
 

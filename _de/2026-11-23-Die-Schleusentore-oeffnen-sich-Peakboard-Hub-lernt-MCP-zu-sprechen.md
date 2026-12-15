@@ -9,7 +9,7 @@ image_header: /assets/2026-11-23/title.jpg
 bg_alternative: true
 read_more_links:
   - name: Artikel rund um KI (Englisch)
-    url: /category/ai
+    url: /de/ki/
   - name: Artikel rund um die Peakboard Hub API
     url: /de/peakboard-hub/hub-api/
   - name: Artikel rund um den Peakboard Hub

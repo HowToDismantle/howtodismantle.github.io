@@ -10,7 +10,7 @@ image_header: /assets/2026-08-03/title.png
 bg_alternative: true
 read_more_links:
   - name: Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App
-    url: /Vibe-Coding-for-the-Factory-Floor-Why-Peakboard-Beats-a-Generic-AI-Web-App.html
+    url: /ai/vibe-coding-factory-floor/
   - name: Version Control Without Git - Store your project files in the Hub
     url: /administration/version-control/
   - name: More articles around best practice topics

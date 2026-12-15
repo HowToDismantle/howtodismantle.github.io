@@ -1,6 +1,8 @@
 ---
 layout: post
-title: The Industrial Vibe Coding Tutorial - Peakboard's New Paradigm in Action
+title: "The Industrial Vibe Coding Tutorial - Peakboard's New Paradigm in Action"
+seo_title: "Industrial vibe coding tutorial with Peakbot in Peakboard"
+description: "Industrial vibe coding in Peakboard 4.3: we describe an app in a prompt, answer Peakbot's questions, refine the result and generate project documentation."
 date: 2026-06-15 00:00:00 +0200
 tags: ai
 image: /assets/2026-06-15/title.png
@@ -12,11 +14,16 @@ read_more_links:
   - name: Official Version History
     url: https://help.peakboard.com/misc/en-version-history.html
   - name: More articles around AI topics
-    url: /category/ai
+    url: /ai/
 downloads:
   - name: CafeteriaSelfService.pbmx
     url: /assets/2026-06-15/CafeteriaSelfService.pbmx
+redirect_from:
+  - /The-Industrial-Vibe-Coding-Tutorial-Peakboards-New-Paradigm-in-Action.html
+permalink: /ai/industrial-vibe-coding-tutorial/
 ---
+Industrial vibe coding means describing a Peakboard application in plain words and letting Peakbot, the AI assistant introduced with [Peakboard 4.3](/administration/releases/peakboard-4-3/), generate the project, which can then be refined with further prompts. In this tutorial, we build a cafeteria self-service terminal from a prompt, answer Peakbot's questions, iterate in the Designer and generate project documentation. Why this beats a generic AI web app is covered in our [vibe coding for the factory floor](/ai/vibe-coding-factory-floor/) article.
+
 With [Peakboard 4.3](/administration/releases/peakboard-4-3/) we got our first taste of vibe coding for industrial applications. Instead of dragging controls onto a screen and wiring up scripts by hand, we simply describe what we want and let Peakbot generate the project for us. This is the first iteration of the feature, and AI-driven application development is one of the core priorities of the Peakboard dev team, so we should expect a steady stream of improvements over the coming months. Everything in this article reflects the state of June 2026.
 
 ## Starting from a prompt
