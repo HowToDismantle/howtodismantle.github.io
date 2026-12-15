@@ -114,7 +114,7 @@ Im Peakboard Designer legen wir eine Modbus-Datenquelle an und füllen diese Fel
 2. **Port:** `502`, der Standardport für Modbus TCP.
 3. **Unit ID:** die Busadresse des Sensors, in unserem Fall `1`.
 4. **Function code:** `Read input registers (0x04)`, weil Temperatur und Luftfeuchte Input Register sind.
-5. **Start address** und **Number of datapoints:** `1` und `2`, weil die Dokumentation des Sensors Temperatur und Luftfeuchte in den ersten beiden Input Registern führt.
+5. **Start address** und **Number of datapoints:** `1` und `2`, weil die Dokumentation des Sensors die Temperatur bei Input-Register-Adresse 1 und die Luftfeuchte bei Adresse 2 führt.
 
 Stimmt alles, zeigt die Vorschau rechts sofort die Werte. Der Sensor meldet die Temperatur in Zehntelgrad und die Luftfeuchte in Zehntelprozent, `219` bedeutet also 21,9 °C.
 

@@ -114,7 +114,7 @@ In the Peakboard Designer, we add a Modbus data source and fill in these fields:
 2. **Port:** `502`, the standard port for Modbus TCP.
 3. **Unit ID:** the bus address of the sensor, in our case `1`.
 4. **Function code:** `Read input registers (0x04)`, because temperature and humidity are input registers.
-5. **Start address** and **Number of datapoints:** `1` and `2`, because the sensor's documentation lists temperature and humidity in the first two input registers.
+5. **Start address** and **Number of datapoints:** `1` and `2`, because the sensor's documentation lists temperature at input register address 1 and humidity at address 2.
 
 If everything is right, the preview on the right shows the values at once. The sensor reports the temperature in tenths of a degree and the humidity in tenths of a percent, so `219` means 21.9 °C.
 
