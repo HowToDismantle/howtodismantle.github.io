@@ -1,5 +1,6 @@
 ---
-title: Flurfunk aus der Werkshalle in Echtzeit - Peakboard an Slack
+title: "Nachrichten aus Peakboard an Slack senden"
+description: "Slack-Nachrichten aus Peakboard: Wir legen eine Slack-App mit eingehendem Webhook an und lassen eine Peakboard-Anwendung Maschinenalarme in einen Kanal posten."
 date: 2025-10-26 05:00:00 +0000
 en_url: /data-integration/notifications/slack/
 tags: api
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Flurfunk-aus-der-Werkshalle-in-Echtzeit-Peakboard-an-Slack.html
 permalink: /de/datenintegration/benachrichtigungen/slack/
 ---
+Peakboard postet Nachrichten in einen Slack-Kanal über einen eingehenden Webhook einer Slack-App, eine URL, die eine JSON-Nachricht per einfachem HTTP-Aufruf annimmt. In diesem Artikel legen wir Slack-App und Webhook an und bauen eine Peakboard-Anwendung, die Alarme einer Schweißmaschine an den Kanal schickt. Weitere Kanäle liegen in unserem Ordner [Benachrichtigungen](/de/datenintegration/benachrichtigungen/).
+
 Viele Peakboard-Anwendungen drehen sich um die Kommunikation mit der Außenwelt. Im heutigen Artikel geht es darum, wie wir aus einer Peakboard-Anwendung heraus Slack-Nachrichten verschicken. Ein typisches Beispiel: Die Anwendung ist mit einer Maschine verbunden, etwa per OPC UA, verarbeitet deren Informationen, erzeugt daraus Alarme und schickt sie an Slack.
 
 Wir gehen dabei in zwei Schritten vor: Zuerst richten wir in den Slack-Einstellungen eine App ein, und im zweiten Schritt löst eine Peakboard-Anwendung einen eingehenden Webhook aus, um eine Nachricht in einen Channel zu schicken. Nehmen wir an, die Peakboard-Anwendung spricht mit einer Schweißmaschine und meldet bestimmte Alarme an Slack.

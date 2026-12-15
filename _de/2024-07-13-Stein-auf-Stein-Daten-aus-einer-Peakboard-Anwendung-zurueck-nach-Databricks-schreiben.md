@@ -1,5 +1,6 @@
 ---
-title: Stein auf Stein - Daten aus einer Peakboard-Anwendung zurück nach Databricks schreiben
+title: "Daten aus Peakboard nach Databricks zurückschreiben"
+description: "Sensordaten aus Peakboard in eine Databricks-Tabelle schreiben: Wir schicken ein INSERT per einfachem HTTP-Aufruf an den REST-Endpunkt, ganz ohne Extension."
 date: 2024-07-13 12:00:00 +0200
 en_url: /data-integration/bi/databricks-write-back/
 tags: bi
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Stein-auf-Stein-Daten-aus-einer-Peakboard-Anwendung-zurueck-nach-Databricks-schreiben.html
 permalink: /de/datenintegration/bi/databricks-zurueckschreiben/
 ---
+Peakboard schreibt Daten in eine Databricks-Tabelle, indem es mit seinen eingebauten HTTP-Funktionen eine `INSERT`-Anweisung an den REST-Endpunkt von Databricks schickt, ganz ohne Extension. In diesem Artikel bereiten wir die Tabelle vor, bauen den Aufruf und schreiben ein Skript, das Sensordaten an Databricks übergibt. Das Lesen zeigt der [erste Teil](/de/datenintegration/bi/databricks/).
+
 Vor einiger Zeit haben wir gezeigt, wie wir [Daten aus Databricks abfragen](/de/datenintegration/bi/databricks/). Damals haben wir die Databricks-Extension verwendet, um einen RESTful-HTTP-Endpunkt aufzurufen und auszuwerten, über den wir ein `SELECT`-Statement an die Datenbank geschickt haben.
 
 In diesem Artikel lernen wir, wie wir Daten in eine Databricks-Tabelle einfügen. Für diesen Befehl verwenden wir denselben Endpunkt. Diesmal brauchen wir aber keine Extension, sondern nutzen einfach die eingebaute Funktion zum Aufruf von HTTP-Endpunkten.

@@ -1,5 +1,6 @@
 ---
-title: Zug um Zug durch die API - Peakboard trifft die Deutsche Bahn
+title: "Zugdaten der Deutschen Bahn per API in Peakboard anzeigen"
+description: "Eine Abfahrtstafel in Peakboard: Wir laden Abfahrten der Deutschen Bahn aus der offenen DBF-API und formatieren sie mit Dataflows und bedingter Formatierung."
 date: 2025-05-28 03:00:00 +0200
 en_url: /data-integration/rest-api/deutsche-bahn-api/
 tags: api
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Zug-um-Zug-durch-die-API-Peakboard-trifft-die-Deutsche-Bahn.html
 permalink: /de/datenintegration/rest-api/deutsche-bahn-api/
 ---
+Die DBF-API ist eine inoffizielle Open-Source-API, die Ankunfts- und Abfahrtszeiten der Züge der Deutschen Bahn für jeden Bahnhof in Deutschland liefert. In diesem Artikel bauen wir damit eine Abfahrtstafel in Peakboard und zeigen, wie die Antwort der API mit Dataflows verarbeitet und Verspätungen mit bedingter Formatierung hervorgehoben werden. Weitere APIs liegen in unserem Ordner [REST API](/de/datenintegration/rest-api/).
+
 In diesem Blog haben wir schon viele verschiedene APIs vorgestellt und erklärt, wie man sie in Peakboard nutzt. Heute sehen wir uns die [DBF-API](https://dbf.finalrewind.org) an. Das ist eine inoffizielle API, die die Ankunfts- und Abfahrtszeiten von Zügen in Deutschland liefert. Das Backend der API ist Open Source; mehr darüber findet sich im [GitHub-Repository](https://github.com/derf/db-fakedisplay).
 
 Mit dieser API bauen wir eine Anwendung, die alle Zugabfahrten einer deutschen Stadt anzeigt, genau wie eine Abfahrtstafel im Bahnhof. Das übergeordnete Ziel dieses Artikels ist es zu zeigen, wie wir die Antwort einer API verarbeiten und eine formatierte Version der Daten darstellen, mit Dataflows und bedingter Formatierung.

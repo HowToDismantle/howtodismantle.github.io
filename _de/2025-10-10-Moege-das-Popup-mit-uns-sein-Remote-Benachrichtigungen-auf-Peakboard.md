@@ -1,5 +1,6 @@
 ---
-title: Möge das Popup mit uns sein - Remote-Benachrichtigungen auf Peakboard
+title: "Alarme aus der Ferne an eine Peakboard-Anwendung senden"
+description: "Alarme direkt an eine Peakboard Box im selben Netz: Wir bauen eine App mit freigegebener Alarmfunktion, legen einen Box-Benutzer an und rufen sie von außen auf."
 date: 2025-10-10 05:00:00 +0300
 en_url: /data-integration/notifications/remote-alerts/
 tags: api
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Moege-das-Popup-mit-uns-sein-Remote-Benachrichtigungen-auf-Peakboard.html
 permalink: /de/datenintegration/benachrichtigungen/alarme-aus-der-ferne/
 ---
+Wenn eine Peakboard Box im selben Netzwerk erreichbar ist, kann eine externe Anwendung eine freigegebene Funktion der laufenden Peakboard-Anwendung direkt aufrufen, ohne Hub API, und einen Alarm auf dem Bildschirm anzeigen. In diesem Artikel bauen wir eine App mit Alarmfunktion, legen einen Box-Benutzer für den Aufruf an und lösen den Alarm aus einer externen Anwendung aus. Boxen außerhalb des Netzwerks erreicht die [Hub API](/de/peakboard-hub/hub-api/funktionen-aufrufen/).
+
 In einem früheren Artikel haben wir gezeigt, wie wir über die Peakboard Hub API [eine Benachrichtigung an eine Peakboard Box senden](/de/peakboard-hub/hub-api/funktionen-aufrufen/). Diese Methode ist sehr nützlich, wenn die Peakboard Box (oder BYOD-Instanz) vom Aufrufer nicht direkt erreichbar ist oder ihre IP-Adresse nicht bekannt ist. Sie funktioniert sogar mit entfernten Boxen, solange diese mit dem Peakboard Hub Online verbunden sind.
 
 Was aber, wenn sich alles in einem einzigen Standort befindet und wir die Box direkt erreichen können? Dann brauchen wir die Hub API überhaupt nicht. Wir können die Benachrichtigung einfach direkt an die Box schicken. Wie das geht, zeigen wir im heutigen Artikel.

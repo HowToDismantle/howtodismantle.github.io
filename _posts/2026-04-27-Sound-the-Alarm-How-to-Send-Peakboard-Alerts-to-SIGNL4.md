@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Sound the Alarm - How to Send Peakboard Alerts to SIGNL4
+title: "Sound the Alarm - How to Send Peakboard Alerts to SIGNL4"
+description: "SIGNL4 alerts from Peakboard: we send alerts to the SIGNL4 webhook, add images and read back acknowledgments, so on-call staff react and Peakboard knows."
 date: 2026-04-27 00:00:00 +0200
 tags: api
 image: /assets/2026-04-27/title.png
@@ -21,6 +22,8 @@ redirect_from:
   - /Sound-the-Alarm-How-to-Send-Peakboard-Alerts-to-SIGNL4.html
 permalink: /data-integration/notifications/signl4/
 ---
+SIGNL4 is a mobile alerting platform that delivers alerts by push, SMS and voice call and adds on-call schedules, escalation and acknowledgments, and Peakboard triggers it with a simple webhook call. In this article, we set up SIGNL4, send alerts from a Peakboard application, attach images and read the acknowledgment back into Peakboard. More channels are in our [notifications](/data-integration/notifications/) folder.
+
 SIGNL4 is a mobile alerting platform built by [Derdack](https://www.derdack.com/) that bridges the gap between automated systems and the people who need to react. It delivers critical alerts via push notifications, SMS, and voice calls. But it's more than just a notification cannon. SIGNL4 adds on-call scheduling, automatic escalation, acknowledgment tracking, and team collaboration right out of the box. If an alert isn't acknowledged within a defined time window, it automatically escalates to the next person on duty — and that's just one of many powerful features it brings to the table.
 
 For industrial environments, this is a game changer. Let's imagine a Peakboard application monitoring production KPIs, machine states, or sensor data on the shop floor. The moment a critical threshold is crossed — a temperature spike, a conveyor belt stop, or an OEE drop below target — Peakboard can fire off an alert directly to SIGNL4. Within seconds, the right technician gets a push notification on their phone, complete with all the context needed: which machine, what happened, and how severe the situation is.

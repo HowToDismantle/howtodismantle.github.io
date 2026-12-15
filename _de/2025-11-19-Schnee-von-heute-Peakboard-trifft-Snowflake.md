@@ -1,5 +1,6 @@
 ---
-title: Schnee von heute - Peakboard trifft Snowflake
+title: "Snowflake mit Peakboard verbinden"
+description: "Snowflake mit Peakboard verbinden: Wir installieren den ODBC-Treiber, bauen den Verbindungsstring und lesen und schreiben eine Tabelle aus Peakboard."
 date: 2025-11-19 03:00:00 +0200
 en_url: /data-integration/bi/snowflake/
 tags: bi 
@@ -20,6 +21,7 @@ redirect_from:
   - /de/Schnee-von-heute-Peakboard-trifft-Snowflake.html
 permalink: /de/datenintegration/bi/snowflake/
 ---
+Peakboard verbindet sich mit dem Cloud-Data-Warehouse Snowflake über den ODBC-Treiber von Snowflake und seine ODBC-Datenquelle, die Tabellen liest und auch Daten zurückschreibt. In diesem Artikel installieren wir den Treiber, richten in Snowflake eine Beispieldatenbank ein, bauen den Verbindungsstring und lesen und schreiben Daten aus einer Peakboard-Anwendung. Weitere Datenbanken liegen in unserem Ordner [BI und Datenbanken](/de/datenintegration/bi/).
 
 In den letzten Jahren hat sich [Snowflake](https://www.snowflake.com/) zu einem der weltweit führenden Anbieter für Cloud-Data-Warehousing und BI-Backends entwickelt. Snowflake vereint Flexibilität, Governance und eine beeindruckende Elastizität in einer einzigen Plattform - und bleibt dabei auch für neue Teams erstaunlich zugänglich.
 

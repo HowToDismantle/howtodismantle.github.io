@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Influx and Chill - Writing and Querying Time Series Data with Peakboard
+title: "InfluxDB tutorial for time series data with Peakboard"
+description: "InfluxDB tutorial: we run InfluxDB in Docker, write time series data from a Peakboard application and query it back with Flux to show it in a chart."
 date: 2025-08-16 05:00:00 +0300
 tags: api bi
 image: /assets/2025-08-16/title.png
@@ -20,6 +21,8 @@ redirect_from:
   - /Influx-and-Chill-Writing-and-Querying-Time-Series-Data-with-Peakboard.html
 permalink: /data-integration/bi/influxdb-tutorial/
 ---
+InfluxDB is a time series database built for timestamped data such as sensor readings, and Peakboard writes to it and reads from it over its HTTP API. In this tutorial, we start InfluxDB with the official Docker image, write data points from a Peakboard application and query them back to show them in a chart. More databases are in our [BI and databases](/data-integration/bi/) folder.
+
 InfluxDB is a time-series database. Unlike general-purpose databases like MySQL, InfluxDB is designed specifically to deal with timestamped data---and it can scale to handle large volumes of data. It was created by InfluxData, a company based in the Bay Area.
 
 In this article, we'll explain how to build a Peakboard app that reads from and writes to an InfluxDB database.

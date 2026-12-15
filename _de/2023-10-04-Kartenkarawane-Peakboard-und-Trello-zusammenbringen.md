@@ -1,5 +1,6 @@
 ---
-title: Kartenkarawane - Peakboard und Trello zusammenbringen
+title: "Trello mit Peakboard verbinden"
+description: "Trello-Boards auf einem Peakboard-Bildschirm: Wir holen API-Schlüssel und Token, lesen Trello-Listen mit Label-Farben und legen aus Peakboard neue Karten an."
 date: 2023-10-04 12:00:00 +0200
 en_url: /data-integration/rest-api/trello/
 tags: api
@@ -16,6 +17,7 @@ redirect_from:
   - /de/Kartenkarawane-Peakboard-und-Trello-zusammenbringen.html
 permalink: /de/datenintegration/rest-api/trello/
 ---
+Peakboard liest und ändert Trello-Boards über die REST-API von Trello, angemeldet mit API-Schlüssel und Token, sodass Listen und Karten auf einem Bildschirm in der Fertigung angezeigt und bearbeitet werden können. In diesem Artikel laden wir Trello-Listen in Styled Lists mit Kartentiteln und Label-Farben und ergänzen Buttons, um das Board zu aktualisieren und neue Karten anzulegen. Weitere APIs liegen in unserem Ordner [REST API](/de/datenintegration/rest-api/).
 
 [Trello](https://trello.com) ist ein kollaboratives Online-Tool zum Erstellen von Listen. In diesem Artikel sehen wir uns an, wie wir ein Peakboard-Dashboard bauen, das Trello-Listen anzeigen und verändern kann.
 

@@ -1,6 +1,7 @@
 ---
 layout: post
-title: How to handle historian machine state data in SQL queries and turn it into useful information with the LEAD command
+title: "Historian machine states analyzed in SQL with LEAD"
+description: "Historian data stores one row per state change. With the SQL window function LEAD, we turn those rows into durations per state and machine for Peakboard."
 date: 2023-05-23 12:00:00 +0200
 tags: basics sqlserver
 image: /assets/2023-05-23/title.png
@@ -8,6 +9,7 @@ redirect_from:
   - /How-to-handle-historian-machine-state-data-in-SQL-queries-and-turn-it-into-useful-information-with-LEAD-command.html
 permalink: /data-integration/sql-server/sql-historian/
 ---
+A SQL historian stores one row per state change, and the window function `LEAD` reads the timestamp of the following row, so each state gets its end time and duration in a single query. In this article, we use `LEAD` to turn the raw state changes of two drilling machines into running and stopped times that a Peakboard dashboard can show. The data comes from our [machine states article](/data-integration/sql-server/machine-states/).
 
 In this [article]({% post_url 2023-05-01-Best-Practice-Store-machine-states-in-SQL-Server-and-build-data-historian %}), we learned how to store historical events in a SQL Server database. Every time a state changes, a new row is created with the timestamp and the name of the new state. As you can see in the sample data, there are two drilling machines switching between `RUN` and `STOP` throughout a regular working day.
 

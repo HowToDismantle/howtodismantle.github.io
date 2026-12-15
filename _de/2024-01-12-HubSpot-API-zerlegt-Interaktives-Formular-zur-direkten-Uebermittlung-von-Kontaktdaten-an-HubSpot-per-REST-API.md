@@ -1,5 +1,6 @@
 ---
-title: HubSpot API zerlegt - Interaktives Formular zur direkten Übermittlung von Kontaktdaten an HubSpot per REST API
+title: "Kontaktformular mit der HubSpot API in Peakboard bauen"
+description: "Ein Selbstbedienungsterminal, das Kontakte direkt an HubSpot schickt: Wir bauen ein Formular in Peakboard und legen den Kontakt per REST-Aufruf in HubSpot an."
 date: 2024-01-12 12:00:00 +0200
 en_url: /data-integration/rest-api/hubspot-api/
 tags: api
@@ -14,6 +15,8 @@ redirect_from:
   - /de/HubSpot-API-zerlegt-Interaktives-Formular-zur-direkten-Uebermittlung-von-Kontaktdaten-an-HubSpot-per-REST-API.html
 permalink: /de/datenintegration/rest-api/hubspot-api/
 ---
+Eine Peakboard-Anwendung kann über die REST-API von HubSpot direkt Kontakte anlegen und macht so aus einem Touchscreen ein Selbstbedienungsformular für Messen, Läden oder Gewinnspiele. In diesem Artikel bauen wir ein solches Formular für einen Eisstand, setzen das JSON für den Kontakt zusammen und schicken es per REST-Aufruf an HubSpot. Weitere APIs liegen in unserem Ordner [REST API](/de/datenintegration/rest-api/).
+
 In den letzten Jahren hat sich HubSpot zu einem der führenden Tools für Marketing-Automatisierung und Vertrieb entwickelt. Ein typischer Anwendungsfall ist es, alle möglichen Kontakte in HubSpot zu sammeln, die das Unternehmen auf den unterschiedlichsten Wegen gewinnt.
 
 Dieser Artikel zeigt, wie sich ein Self-Service-Formular bauen lässt, das Kontaktdaten an HubSpot übermittelt.

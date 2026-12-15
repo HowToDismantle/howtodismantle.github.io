@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Snow Business Like Data Business - Peakboard Meets Snowflake
+title: "Snow Business Like Data Business - Peakboard Meets Snowflake"
+seo_title: "Snowflake data warehouse connected to Peakboard via ODBC"
+description: "Snowflake connected to Peakboard: we install the Snowflake ODBC driver, build the connection string and read and write a Snowflake table from Peakboard."
 date: 2025-11-19 03:00:00 +0200
 tags: bi 
 image: /assets/2025-11-19/title.png
@@ -20,6 +22,7 @@ redirect_from:
   - /Snow-Business-Like-Data-Business-Peakboard-Meets-Snowflake.html
 permalink: /data-integration/bi/snowflake/
 ---
+Peakboard connects to the cloud data warehouse Snowflake through the Snowflake ODBC driver and its ODBC data source, which reads tables and also writes data back. In this article, we install the driver, set up a sample database in Snowflake, build the connection string and read and write data from a Peakboard application. More databases are in our [BI and databases](/data-integration/bi/) folder.
 
 Over the past few years, [Snowflake](https://www.snowflake.com/) has become one
 of the world's leading vendors for cloud-based data warehousing and BI backends.

@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Card Caravan - Bringing Peakboard and Trello together
+title: "Card Caravan - Bringing Peakboard and Trello together"
+description: "Trello boards on a Peakboard screen: we get an API key and token, read Trello lists into styled lists with label colors and create new cards from Peakboard."
 date: 2023-10-04 12:00:00 +0200
 tags: api
 image: /assets/2023-10-04/title.png
@@ -16,6 +17,7 @@ redirect_from:
   - /Card-Caravan-Bringing-Peakboard-and-Trello-together.html
 permalink: /data-integration/rest-api/trello/
 ---
+Peakboard reads and changes Trello boards through the Trello REST API, authenticated with an API key and a token, so lists and cards can be shown and edited on a shop floor screen. In this article, we load Trello lists into styled lists with card titles and label colors and add buttons to refresh the board and create new cards. More APIs are in our [REST API](/data-integration/rest-api/) folder.
 
 [Trello](https://trello.com) is an online, collaborative list-making tool. In this article, we will learn how to create a Peakboard dashboard that can display and modify Trello lists.
 

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Mastering the Merge - A Guide to Seamless Tableau Integration in Peakboard Applications
+title: "Mastering the Merge - A Guide to Seamless Tableau Integration in Peakboard Applications"
+seo_title: "Tableau dashboards embedded in Peakboard applications"
+description: "Tableau dashboards in Peakboard: we generate an access token with the Tableau Token Generator extension and embed the dashboard with the HTML control."
 date: 2024-02-05 00:00:00 +0200
 tags: tutorial bestpractice api
 image: /assets/2024-02-05/title.png
@@ -18,7 +20,7 @@ redirect_from:
   - /Mastering-the-Merge-A-Guide-to-Seamless-Tableau-Integration-in-Peakboard-Applications.html
 permalink: /data-integration/bi/tableau/
 ---
-
+Peakboard embeds Tableau dashboards with the HTML control, because there is no dedicated Tableau control, and the Tableau Token Generator extension provides the token that grants access to the Tableau portal. In this article, we set up the Tableau side, generate the token in a data source and build the HTML that shows the dashboard. More BI tools are in our [BI and databases](/data-integration/bi/) folder.
 
 Peakboard applications are often used with BI tools. We discussed this topic in [this article](/microsoft-365/power-bi/maps/) where we embedded a Power BI map. In today's article, we will do something similar, but with [Tableau](https://www.tableau.com/).
 

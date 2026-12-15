@@ -1,5 +1,7 @@
 ---
-title: Dynamische Bilder laden und ein eigenes Wetter-Widget mit weatherapi.com bauen
+title: "Wetter-Widget mit weatherapi.com und dynamischen Bildern bauen"
+seo_title: "Wetter-Widget mit weatherapi.com in Peakboard bauen"
+description: "weatherapi.com liefert im kostenlosen Tarif das aktuelle Wetter für jeden Ort. Wir rufen die API aus Peakboard auf und bauen ein Widget mit Wetter-Icons."
 date: 2023-03-13 12:00:00 +0200
 en_url: /data-integration/weather/weatherapi/
 tags: api basics
@@ -8,6 +10,8 @@ redirect_from:
   - /de/Dynamische-Bilder-laden-und-ein-eigenes-Wetter-Widget-mit-weatherapicom-bauen.html
 permalink: /de/datenintegration/wetter/weatherapi/
 ---
+weatherapi.com ist ein Wetterdienst, dessen kostenloser Tarif die aktuellen Bedingungen für jeden Ort nach Name, Koordinaten oder Postleitzahl liefert, samt Link auf ein passendes Wetter-Icon. In diesem Artikel rufen wir die API aus Peakboard auf und bauen ein Wetter-Widget, das dieses Icon dynamisch als Bild lädt. Weitere Wetter-Artikel liegen in unserem Ordner [Wetter](/de/datenintegration/wetter/).
+
 Im Internet gibt es unzählige Dienste, die Wetterinformationen liefern, entweder als Widget oder als API. In diesem Artikel sehen wir uns an, wie wir [weatherapi.com](http://weatherapi.com) nutzen. Der Dienst bietet einen kostenlosen Tarif, mit dem sich grundlegende Wetterinformationen für jeden Ort der Welt abrufen lassen. Wer dieses Tutorial Schritt für Schritt nachvollziehen möchte, braucht eine Anmeldung für den kostenlosen Tarif und einen eigenen API-Schlüssel.
 
 Im [API Explorer](https://www.weatherapi.com/api-explorer.aspx) lässt sich der API-Aufruf, den wir verwenden, ausprobieren. Der einzige Parameter ist der Ort (das kann ein Name, ein Koordinatenpaar oder eine Postleitzahl sein). Der Aufruf, den wir verwenden, lautet

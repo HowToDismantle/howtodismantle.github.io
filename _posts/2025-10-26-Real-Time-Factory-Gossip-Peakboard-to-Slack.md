@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Real-Time Factory Gossip - Peakboard to Slack
+title: "Real-Time Factory Gossip - Peakboard to Slack"
+description: "Slack messages from Peakboard: we create a Slack app with an incoming webhook and let a Peakboard application post machine alerts into a Slack channel."
 date: 2025-10-26 05:00:00 +0000
 tags: api
 image: /assets/2025-10-26/title.png
@@ -18,6 +19,8 @@ redirect_from:
   - /Real-Time-Factory-Gossip-Peakboard-to-Slack.html
 permalink: /data-integration/notifications/slack/
 ---
+Peakboard posts messages to a Slack channel through an incoming webhook of a Slack app, a URL that accepts a JSON message with a simple HTTP call. In this article, we create the Slack app and webhook and build a Peakboard application that sends alerts from a welding machine to the channel. More channels are in our [notifications](/data-integration/notifications/) folder.
+
 A lot of Peakboard applications circle around communication with the outside world. In today's article, we will discuss to send Slack messages from your Peakboard application. A typical example would be to be connected to a machine, for example, by OPC UA, and then process this information, and then  generate alerts and send it to Slack. 
 
 So what we're going to do today is first we set up an app in the Slack settings and then in the second step we will use a Peakboard application to trigger an incoming webhook to send a message to a channel. Let's assume the Peakboard application is talking to a welding machine and sends certain alerts to Slack.

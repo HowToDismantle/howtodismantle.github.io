@@ -1,6 +1,8 @@
 ---
 layout: post
-title: May the Popup Be With You – Remote Alerts on Peakboard 
+title: "May the Popup Be With Us - Remote Alerts on Peakboard"
+seo_title: "Remote alerts sent directly to a Peakboard Box over the LAN"
+description: "Alerts straight to a Peakboard Box in the same network: we build an app with a shared alert function, create a box user and call it from an external app."
 date: 2025-10-10 05:00:00 +0300
 tags: api
 image: /assets/2025-10-10/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /May-the-Popup-Be-With-You-Remote-Alerts-on-Peakboard.html
 permalink: /data-integration/notifications/remote-alerts/
 ---
+When a Peakboard Box is reachable in the same network, an external application can call a shared function of the running Peakboard application directly, without the Hub API, and show an alert on the screen. In this article, we build an app with an alert function, create a box user for the call and trigger the alert from an external application. Boxes outside the network are reached through the [Hub API](/peakboard-hub/hub-api/remote-functions/).
+
 In a previous article, we discussed how to use the Peakboard Hub API to [send a notification to a Peakboard Box](/peakboard-hub/hub-api/remote-functions/). This method is very useful when the Peakboard Box (or BYOD instance) is not directly reachable from the caller, or when the IP address is unknown. It works even with remote Boxes, so long as they are connected to Peakboard Hub Online.
 
 But what if everything is in a single facility, and we can access the Box directly? In that case, we don't need to use the Hub API at all. We can just send our notification directly to the Box. And in today's article, we'll explain how to do this.

@@ -1,5 +1,6 @@
 ---
-title: Stein auf Stein - Databricks und Peakboard verbinden
+title: "Databricks mit Peakboard verbinden"
+description: "Databricks mit Peakboard verbinden: Wir nutzen die Databricks-Extension und den REST-Endpunkt für SQL-Anweisungen statt ODBC, um Daten abzufragen."
 date: 2024-06-19 01:00:00 +0200
 en_url: /data-integration/bi/databricks/
 tags: bi
@@ -18,6 +19,8 @@ redirect_from:
   - /de/Stein-auf-Stein-Databricks-und-Peakboard-verbinden.html
 permalink: /de/datenintegration/bi/databricks/
 ---
+Peakboard liest Daten aus Databricks mit der Databricks-Extension, die SQL-Anweisungen an den REST-Endpunkt von Databricks schickt, ein einfacherer Weg als die Einrichtung von ODBC. In diesem Artikel konfigurieren wir eine Databricks-Instanz in Azure, richten Extension und Datenquelle ein und fragen eine Tabelle aus Peakboard ab. Der [zweite Teil](/de/datenintegration/bi/databricks-zurueckschreiben/) schreibt Daten zurück.
+
 [Databricks](https://en.wikipedia.org/wiki/Databricks) ist ein BI-Unternehmen mit Sitz in Kalifornien. In diesem Artikel sehen wir uns an, wie wir Peakboard mit Databricks verbinden und Daten abrufen.
 
 Databricks bietet eine ganze Reihe von Zugriffsmethoden auf die gespeicherten Daten, damit jede Art von Client bedient werden kann. Da Peakboard ODBC-Treiber unterstützt, liegt ODBC als Weg auf der Hand. Wir verwenden aber stattdessen den REST-API-Endpunkt, um Abfragen abzuschicken und Daten zu empfangen.

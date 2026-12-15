@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Dismantle Hubspot API - Create an interactive form to submit contact data directly to Hubspot by using a REST API
+title: "Dismantle HubSpot API - Create an interactive form to submit contact data directly to HubSpot by using a REST API"
+seo_title: "Self-service contact form that submits to the HubSpot API"
+description: "A self-service terminal that sends contacts straight to HubSpot: we build an input form in Peakboard and create the contact with a call to the HubSpot REST API."
 date: 2024-01-12 12:00:00 +0200
 tags: api
 image: /assets/2024-01-12/title.png
@@ -14,6 +16,8 @@ redirect_from:
   - /Dismantle-Hubspot-API-Create-an-interactive-form-to-submit-contact-data-directly-to-Hubspot-by-using-REST-API.html
 permalink: /data-integration/rest-api/hubspot-api/
 ---
+A Peakboard application can create contacts in HubSpot directly through the HubSpot REST API, which turns a touch screen into a self-service form for trade fairs, shops or lucky draws. In this article, we build such a form for an ice cream stand, assemble the JSON for the contact and send it to HubSpot with a REST call. More APIs are in our [REST API](/data-integration/rest-api/) folder.
+
 Over the past few years, HubSpot has become one of the top tools for marketing automation and sales. A typical use case would be to put all kinds of contacts into HubSpot, which are gathered by the company through various ways.
 
 This article shows how to build a self-service form to submit contact data to HubSpot.

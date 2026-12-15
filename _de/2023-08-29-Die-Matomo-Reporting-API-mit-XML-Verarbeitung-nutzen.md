@@ -1,5 +1,6 @@
 ---
-title: Die Matomo Reporting API mit XML-Verarbeitung nutzen
+title: "Matomo Reporting API mit XML in Peakboard auswerten"
+description: "Die Matomo Reporting API liefert Webanalyse-Daten in mehreren Verdichtungsstufen. Wir erzeugen ein Token und lesen die Berichte mit der XML-Datenquelle."
 date: 2023-08-29 12:00:00 +0200
 en_url: /data-integration/rest-api/matomo-reporting-api/
 tags: api basics
@@ -14,6 +15,8 @@ redirect_from:
   - /de/Die-Matomo-Reporting-API-mit-XML-Verarbeitung-nutzen.html
 permalink: /de/datenintegration/rest-api/matomo-reporting-api/
 ---
+Die Matomo Reporting API gibt Zugriff auf die Besucherstatistiken einer Matomo-Webanalyse in mehreren Verdichtungsstufen, abgesichert mit einem API-Token, das ein Matomo-Administrator ausstellt. In diesem Artikel erzeugen wir das Token, rufen die API auf und verarbeiten ihre XML-Antwort mit der XML-Datenquelle von Peakboard. Weitere APIs liegen in unserem Ordner [REST API](/de/datenintegration/rest-api/).
+
 Neben Google Analytics ist Matomo der Goldstandard, wenn es darum geht, das Besucherverhalten auf einer Website zu erfassen und auszuwerten. Dieser Artikel gibt eine kurze Einführung in die Matomo Reporting API. Diese API bietet Zugriff auf die Analysedaten in verschiedenen Aggregationsstufen.
 
 Am besten greifen wir auf diese Daten über die XML-Datenquelle in Peakboard zu. Deshalb behandeln wir auch dazu ein paar Grundlagen.

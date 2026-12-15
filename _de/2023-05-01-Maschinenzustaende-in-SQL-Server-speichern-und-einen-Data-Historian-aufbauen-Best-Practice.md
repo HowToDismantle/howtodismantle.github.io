@@ -1,5 +1,7 @@
 ---
-title: Maschinenzustände in SQL Server speichern und einen Data Historian aufbauen (Best Practice)
+title: "Maschinenzustände im SQL Server speichern und Historian aufbauen"
+seo_title: "Maschinenzustände im SQL Server als Historian speichern"
+description: "Maschinenzustände wie Läuft und Steht im SQL Server: Wir entwerfen die Tabellen, setzen neue Zustände per Stored Procedure und rufen sie aus Peakboard auf."
 date: 2023-05-01 12:00:00 +0200
 en_url: /data-integration/sql-server/machine-states/
 tags: sqlserver bestpractice
@@ -8,6 +10,8 @@ redirect_from:
   - /de/Maschinenzustaende-in-SQL-Server-speichern-und-einen-Data-Historian-aufbauen-Best-Practice.html
 permalink: /de/datenintegration/sql-server/maschinenzustaende/
 ---
+Ein Historian für Maschinenzustände speichert jeden Zustandswechsel, etwa Läuft oder Steht, als Zeile mit Zeitstempel, sodass sich Laufzeiten und Stillstände später berechnen lassen. In diesem Artikel entwerfen wir die Tabellen im SQL Server, schreiben eine Stored Procedure, die einen neuen Zustand setzt, und rufen sie aus einer Peakboard-Anwendung auf. Unser [Artikel zur Auswertung mit SQL](/de/datenintegration/sql-server/sql-historian/) wertet die Daten anschließend aus.
+
 ## Was sind Maschinenzustände und wozu ein Data Historian?
 
 Peakboard wird häufig genutzt, um verschiedene Zustände von Objekten zu erfassen. Dazu gehören der Zustand einer Maschine (läuft, gestoppt), der Zustand einer Person (arbeitet, macht Pause) oder der Zustand einer Tür (offen, geschlossen). Im industriellen Umfeld gibt es unzählige Beispiele, in denen eine Historie der Zustandswechsel nützlich ist. Meist liegt das daran, dass sich auf Basis dieser Historie Datenanalysen durchführen lassen, die Fragen beantworten wie "Wie lange ist die Maschine insgesamt gelaufen?" oder "Wie viel Arbeitszeit hat diese Person diese Woche insgesamt geleistet?".

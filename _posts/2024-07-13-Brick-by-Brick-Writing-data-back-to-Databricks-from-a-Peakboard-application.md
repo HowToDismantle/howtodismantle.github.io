@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Brick by Brick - Writing data back to Databricks from a Peakboard application
+title: "Brick by Brick - Writing data back to Databricks from a Peakboard application"
+seo_title: "Writing sensor data back to Databricks from Peakboard"
+description: "Writing sensor data into a Databricks table from Peakboard: we send an INSERT statement to the Databricks REST endpoint with a plain HTTP call, no extension."
 date: 2024-07-13 12:00:00 +0200
 tags: bi
 image: /assets/2024-07-13/title.png
@@ -18,6 +20,8 @@ redirect_from:
   - /Brick-by-Brick-Writing-data-back-to-Databricks-from-a-Peakboard-application.html
 permalink: /data-integration/bi/databricks-write-back/
 ---
+Peakboard writes data into a Databricks table by sending an `INSERT` statement to the Databricks REST endpoint with its built-in HTTP functions, without any extension. In this article, we prepare the table, build the call and write a script that submits sensor data to Databricks. Reading data is covered in the [first part](/data-integration/bi/databricks/).
+
 A while ago, we discussed how to [query data from Databricks](/data-integration/bi/databricks/). Back then, we used the Databricks extension to call and process a RESTful HTTP endpoint for submitting a `SELECT` statement to the database.
 
 In this article, we will learn how to insert data into a Databricks table. We'll use the same endpoint for executing this command. But in this case, we won't need any extension. We'll just use the built-in function for calling HTTP endpoints to accomplish this task.

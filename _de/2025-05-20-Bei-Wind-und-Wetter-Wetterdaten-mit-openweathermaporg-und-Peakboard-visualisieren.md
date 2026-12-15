@@ -1,5 +1,6 @@
 ---
-title: Bei Wind und Wetter - Wetterdaten mit openweathermap.org und Peakboard visualisieren
+title: "Wetterdaten von openweathermap.org in Peakboard anzeigen"
+description: "openweathermap.org bietet kostenlose Wetter-Endpunkte. Wir zeigen Wetter und Vorhersage in Peakboard, rechnen Sonnenzeiten um und setzen Icons mit LUA."
 date: 2025-05-20 01:00:00 +0200
 en_url: /data-integration/weather/openweathermap/
 tags: api lua
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Bei-Wind-und-Wetter-Wetterdaten-mit-openweathermaporg-und-Peakboard-visualisieren.html
 permalink: /de/datenintegration/wetter/openweathermap/
 ---
+OpenWeatherMap bietet eine Wetter-API mit kostenlosen Endpunkten für das aktuelle Wetter und eine mehrtägige Vorhersage an jedem Ort der Erde, innerhalb eines Kontingents. In diesem Artikel legen wir ein Konto an, zeigen aktuelles Wetter und Vorhersage in Peakboard, rechnen Sonnenauf- und -untergang um und setzen die Wetter-Icons dynamisch mit LUA. Weitere Wetter-Artikel liegen in unserem Ordner [Wetter](/de/datenintegration/wetter/).
+
 [OpenWeatherMap](https://openweathermap.org) bietet eine einfache, leicht zu nutzende API, die Wetterdaten für jeden Ort der Erde liefert. Diese API läuft im Hintergrund vieler Websites und Anwendungen. Und das Beste daran: Einige der API-Endpunkte sind kostenlos nutzbar, solange ein bestimmtes Kontingent nicht überschritten wird.
 
 In diesem Artikel zeigen wir, wie wir die OpenWeatherMap-API für das aktuelle Wetter nutzen und wie wir eine Wettervorhersage für die nächsten Tage bauen. Außerdem geht es darum, wie wir mit LUA Zeitangaben formatieren und ein Bild dynamisch setzen. Hier schon einmal eine Vorschau auf das fertige Ergebnis:

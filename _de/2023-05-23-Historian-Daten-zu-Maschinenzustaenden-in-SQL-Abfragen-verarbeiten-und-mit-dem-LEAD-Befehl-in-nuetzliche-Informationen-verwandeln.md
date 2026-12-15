@@ -1,5 +1,6 @@
 ---
-title: Historian-Daten zu Maschinenzuständen in SQL-Abfragen verarbeiten und mit dem LEAD-Befehl in nützliche Informationen verwandeln
+title: "Historische Maschinenzustände per SQL mit LEAD auswerten"
+description: "Historian-Daten speichern eine Zeile pro Zustandswechsel. Mit der SQL-Fensterfunktion LEAD machen wir daraus Dauern pro Zustand und Maschine für Peakboard."
 date: 2023-05-23 12:00:00 +0200
 en_url: /data-integration/sql-server/sql-historian/
 tags: basics sqlserver
@@ -8,6 +9,7 @@ redirect_from:
   - /de/Historian-Daten-zu-Maschinenzustaenden-in-SQL-Abfragen-verarbeiten-und-mit-dem-LEAD-Befehl-in-nuetzliche-Informationen-verwandeln.html
 permalink: /de/datenintegration/sql-server/sql-historian/
 ---
+Ein SQL-Historian speichert eine Zeile pro Zustandswechsel, und die Fensterfunktion `LEAD` liest den Zeitstempel der folgenden Zeile, sodass jeder Zustand in einer einzigen Abfrage sein Ende und seine Dauer erhält. In diesem Artikel machen wir mit `LEAD` aus den rohen Zustandswechseln zweier Bohrmaschinen Lauf- und Stillstandszeiten, die ein Peakboard-Dashboard anzeigen kann. Die Daten stammen aus unserem [Artikel zu Maschinenzuständen](/de/datenintegration/sql-server/maschinenzustaende/).
 
 In diesem [Artikel](/de/datenintegration/sql-server/maschinenzustaende/) haben wir gelernt, wie sich historische Ereignisse in einer SQL-Server-Datenbank speichern lassen. Bei jedem Zustandswechsel wird eine neue Zeile mit dem Zeitstempel und dem Namen des neuen Zustands angelegt. Wie in den Beispieldaten zu sehen, gibt es zwei Bohrmaschinen, die im Laufe eines normalen Arbeitstags zwischen `RUN` und `STOP` wechseln.
 

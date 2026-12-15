@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Rain or Shine - Visualizing Weather Data with openweathermap.org and Peakboard
+title: "Rain or Shine - Visualizing Weather Data with openweathermap.org and Peakboard"
+seo_title: "Weather and forecasts from openweathermap.org in Peakboard"
+description: "openweathermap.org offers free weather endpoints. We show the current weather and a forecast in Peakboard, convert sunrise times and set icons with LUA."
 date: 2025-05-20 01:00:00 +0200
 tags: api lua
 image: /assets/2025-05-20/title.png
@@ -20,6 +22,8 @@ redirect_from:
   - /Rain-or-Shine-Visualizing-Weather-Data-with-openweathermap.org-and-Peakboard.html
 permalink: /data-integration/weather/openweathermap/
 ---
+OpenWeatherMap offers a weather API with free endpoints for the current weather and a multi-day forecast anywhere on Earth, within a usage quota. In this article, we set up an account, show the current weather and a forecast in Peakboard, convert the sunrise and sunset times and set the weather icons dynamically with LUA. More weather articles are in our [weather](/data-integration/weather/) folder.
+
 [OpenWeatherMap](https://openweathermap.org) offers a simple, easy-to-use API that provides weather data for anywhere on Earth. This API runs in the backend of many websites and applications. And here's the best part: Some of the API endpoints are free to use, so long as you don't exceed a certain quota.
 
 In this article, we'll explain how to use the OpenWeatherMap API for the current weather, and how to build a weather forecast for the next few days. We will also discuss how to handle time formatting, and how to dynamically set an image, with LUA. Here's a preview of the final result:

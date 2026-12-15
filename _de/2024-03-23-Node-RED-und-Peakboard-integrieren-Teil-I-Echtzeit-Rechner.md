@@ -1,5 +1,7 @@
 ---
-title: Node-RED und Peakboard integrieren - Teil I - Echtzeit-Rechner
+title: "Node-RED und Peakboard verbinden am Beispiel Echtzeit-Rechner"
+seo_title: "Node-RED und Peakboard verbinden: ein Echtzeit-Rechner"
+description: "Node-RED und Peakboard sprechen über HTTP: Peakboard schickt zwei Werte an einen Node-RED-Flow, der das Ergebnis berechnet und in Echtzeit zurückgibt."
 date: 2024-03-23 12:00:00 +0200
 en_url: /data-integration/node-red/calculator/
 tags: api mqtt
@@ -24,6 +26,8 @@ redirect_from:
   - /de/Node-RED-und-Peakboard-integrieren-Teil-I-Echtzeit-Rechner.html
 permalink: /de/datenintegration/node-red/rechner/
 ---
+Node-RED und Peakboard tauschen Daten über HTTP oder MQTT aus, und mit HTTP kann eine Peakboard-Anwendung Werte an einen Node-RED-Flow schicken und seine Antwort sofort verarbeiten. Im ersten Teil unserer Reihe zu [Node-RED](/de/datenintegration/node-red/) bauen wir einen Flow, der zwei Zahlen empfängt, das Ergebnis berechnet und es in Echtzeit an einen Peakboard-Rechner zurückgibt.
+
 In dieser zweiteiligen Artikelserie stellen wir einige Best Practices vor, um Peakboard mit Node-RED-Anwendungen zu integrieren.
 
 Meistens läuft die Kommunikation zwischen Node-RED und der Außenwelt über MQTT oder HTTP. Wir nutzen hier HTTP:

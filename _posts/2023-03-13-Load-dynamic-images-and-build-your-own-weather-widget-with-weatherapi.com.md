@@ -1,6 +1,7 @@
 ---
 layout: post
-title: Load dynamic images and build your own weather widget with weatherapi.com
+title: "Weather widget built with weatherapi.com and dynamic images"
+description: "weatherapi.com delivers current weather for any location on a free plan. We call its API from Peakboard and build a weather widget with dynamic condition icons."
 date: 2023-03-13 12:00:00 +0200
 tags: api basics
 image: /assets/2023-03-13/title.png
@@ -8,6 +9,8 @@ redirect_from:
   - /Load-dynamic-images-and-build-your-own-weather-widget-with-weatherapi.com.html
 permalink: /data-integration/weather/weatherapi/
 ---
+weatherapi.com is a weather service whose free plan returns the current conditions for any location by name, coordinates or zip code, including a link to a matching condition icon. In this article, we call the API from Peakboard and build a weather widget that loads that icon dynamically as an image. More weather articles are in our [weather](/data-integration/weather/) folder.
+
 There are countless services on the internet that provide weather information, either as a widget or as an API. In this article, we will learn how to use [weatherapi.com](http://weatherapi.com). They offer a free plan to get basic weather information from any location in the world. If you want to follow this tutorial step-by-step, make sure to sign up for the free plan and get your own API key.
 
 The [API explorer](https://www.weatherapi.com/api-explorer.aspx) lets you play around with the API call we will use. The only parameter is the name of the location (it can be a name, a set of coordinates, or a zip code). The call we're using is

@@ -1,5 +1,6 @@
 ---
-title: Alarm schlagen - Peakboard-Alarme an SIGNL4 senden
+title: "Alarme aus Peakboard an SIGNL4 senden"
+description: "SIGNL4-Alarme aus Peakboard: Wir senden Alarme an den SIGNL4-Webhook, hängen Bilder an und lesen Quittierungen zurück, damit Peakboard die Reaktion kennt."
 date: 2026-04-27 00:00:00 +0200
 en_url: /data-integration/notifications/signl4/
 tags: api
@@ -21,6 +22,8 @@ redirect_from:
   - /de/Alarm-schlagen-Peakboard-Alarme-an-SIGNL4-senden.html
 permalink: /de/datenintegration/benachrichtigungen/signl4/
 ---
+SIGNL4 ist eine mobile Alarmierungsplattform, die Alarme per Push, SMS und Anruf zustellt und Bereitschaftspläne, Eskalation und Quittierung ergänzt, und Peakboard löst sie mit einem einfachen Webhook-Aufruf aus. In diesem Artikel richten wir SIGNL4 ein, senden Alarme aus einer Peakboard-Anwendung, hängen Bilder an und lesen die Quittierung zurück in Peakboard. Weitere Kanäle liegen in unserem Ordner [Benachrichtigungen](/de/datenintegration/benachrichtigungen/).
+
 SIGNL4 ist eine mobile Alarmierungsplattform von [Derdack](https://www.derdack.com/), die die Lücke zwischen automatisierten Systemen und den Menschen schließt, die reagieren müssen. Sie stellt kritische Alarme per Push-Benachrichtigung, SMS und Sprachanruf zu. Dabei ist sie aber weit mehr als eine reine Benachrichtigungskanone. SIGNL4 bringt Bereitschaftsplanung, automatische Eskalation, Nachverfolgung von Quittierungen und Zusammenarbeit im Team direkt mit. Wird ein Alarm nicht innerhalb eines festgelegten Zeitfensters quittiert, eskaliert er automatisch an die nächste Person im Dienst - und das ist nur eine von vielen starken Funktionen, die die Plattform mitbringt.
 
 Für industrielle Umgebungen ist das ein echter Gewinn. Stellen wir uns eine Peakboard-Anwendung vor, die auf dem Shopfloor Produktionskennzahlen, Maschinenzustände oder Sensordaten überwacht. Sobald ein kritischer Schwellenwert überschritten wird - ein Temperaturanstieg, ein stehendes Förderband oder eine OEE unter dem Zielwert - kann Peakboard direkt einen Alarm an SIGNL4 absetzen. Innerhalb von Sekunden bekommt der richtige Techniker eine Push-Benachrichtigung auf sein Smartphone, samt allem nötigen Kontext: welche Maschine, was passiert ist und wie ernst die Lage ist.

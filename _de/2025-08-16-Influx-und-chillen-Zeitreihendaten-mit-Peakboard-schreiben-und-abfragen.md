@@ -1,5 +1,6 @@
 ---
-title: Influx und chillen - Zeitreihendaten mit Peakboard schreiben und abfragen
+title: "InfluxDB-Tutorial für Zeitreihendaten mit Peakboard"
+description: "InfluxDB-Tutorial: Wir starten InfluxDB in Docker, schreiben Zeitreihendaten aus einer Peakboard-Anwendung und lesen sie für ein Diagramm wieder aus."
 date: 2025-08-16 05:00:00 +0300
 en_url: /data-integration/bi/influxdb-tutorial/
 tags: api bi
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Influx-und-chillen-Zeitreihendaten-mit-Peakboard-schreiben-und-abfragen.html
 permalink: /de/datenintegration/bi/influxdb-tutorial/
 ---
+InfluxDB ist eine Zeitreihendatenbank für Daten mit Zeitstempel wie Sensorwerte, und Peakboard schreibt und liest sie über ihre HTTP-API. In diesem Tutorial starten wir InfluxDB mit dem offiziellen Docker-Image, schreiben Datenpunkte aus einer Peakboard-Anwendung und lesen sie wieder aus, um sie in einem Diagramm zu zeigen. Weitere Datenbanken liegen in unserem Ordner [BI und Datenbanken](/de/datenintegration/bi/).
+
 InfluxDB ist eine Zeitreihendatenbank. Anders als Allzweckdatenbanken wie MySQL ist InfluxDB speziell für Daten mit Zeitstempel gebaut - und sie skaliert auch bei großen Datenmengen. Entwickelt wurde sie von InfluxData, einem Unternehmen aus der Bay Area.
 
 In diesem Artikel zeigen wir, wie wir eine Peakboard-Anwendung bauen, die aus einer InfluxDB-Datenbank liest und in sie schreibt.

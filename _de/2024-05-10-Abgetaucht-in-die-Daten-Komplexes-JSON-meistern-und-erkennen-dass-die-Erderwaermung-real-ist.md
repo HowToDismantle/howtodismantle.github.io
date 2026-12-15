@@ -1,5 +1,6 @@
 ---
-title: Abgetaucht in die Daten - Komplexes JSON meistern und erkennen, dass die Erderwärmung real ist
+title: "Komplexes JSON in Peakboard verarbeiten"
+description: "Komplexes JSON in Peakboard: Wir laden Klimadaten aus Jahrzehnten vom Climate Reanalyzer, machen das verschachtelte JSON flach und zeigen den Trend im Diagramm."
 date: 2024-05-10 00:00:00 +0200
 en_url: /data-integration/complex-json/
 tags: api basics
@@ -16,6 +17,8 @@ redirect_from:
   - /de/Abgetaucht-in-die-Daten-Komplexes-JSON-meistern-und-erkennen-dass-die-Erderwaermung-real-ist.html
 permalink: /de/datenintegration/komplexes-json/
 ---
+Tief verschachteltes JSON, das zuerst kaum beherrschbar wirkt, verarbeitet Peakboard, indem es als JSON-Datenquelle geladen und die verschachtelten Arrays Schritt für Schritt in Zeilen aufgelöst werden. In diesem Artikel nutzen wir tägliche Oberflächentemperaturen seit 1940 vom Climate Reanalyzer, machen aus dem JSON eine Tabelle und zeigen im Diagramm, wie deutlich sich das Klima erwärmt. Weitere Artikel liegen in unserem Ordner [Datenintegration](/de/datenintegration/).
+
 Klimawandel und Erderwärmung sind real, und wer sich in die Zahlen und Fakten vertieft, ist oft erschrocken, wie klar und eindeutig das Bild ist. Genau darum geht es im heutigen Artikel. Nebenbei lernen wir einen schönen Ansatz kennen, um JSON-Daten zu verarbeiten, die auf den ersten Blick fast unbeherrschbar wirken.
 
 Die Daten, die wir verwenden, stammen von einer Website namens [Climate Reanalyzer](https://climatereanalyzer.org/), die von der University of Maine betrieben wird. Sie stellt rohe Wetterdaten - insbesondere historische Klimadaten - öffentlich zur Verfügung. [Hier](https://climatereanalyzer.org/clim/t2_daily/?dm_id=world) gibt es Informationen zur täglichen Oberflächentemperatur auf der Nordhalbkugel seit 1940.

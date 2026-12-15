@@ -1,5 +1,6 @@
 ---
-title: Gekonnt verschmolzen - Ein Leitfaden für die nahtlose Tableau-Integration in Peakboard-Anwendungen
+title: "Tableau in Peakboard-Anwendungen einbinden"
+description: "Tableau-Dashboards in Peakboard: Wir erzeugen mit der Extension Tableau Token Generator ein Zugriffstoken und betten das Dashboard mit dem HTML-Control ein."
 date: 2024-02-05 00:00:00 +0200
 en_url: /data-integration/bi/tableau/
 tags: tutorial bestpractice api
@@ -18,7 +19,7 @@ redirect_from:
   - /de/Gekonnt-verschmolzen-Ein-Leitfaden-fuer-die-nahtlose-Tableau-Integration-in-Peakboard-Anwendungen.html
 permalink: /de/datenintegration/bi/tableau/
 ---
-
+Peakboard bettet Tableau-Dashboards mit dem HTML-Control ein, weil es kein eigenes Tableau-Control gibt, und die Extension Tableau Token Generator liefert das Token, das den Zugriff auf das Tableau-Portal erlaubt. In diesem Artikel richten wir die Tableau-Seite ein, erzeugen das Token in einer Datenquelle und bauen das HTML, das das Dashboard anzeigt. Weitere BI-Werkzeuge liegen in unserem Ordner [BI und Datenbanken](/de/datenintegration/bi/).
 
 Peakboard-Anwendungen werden häufig zusammen mit BI-Tools eingesetzt. In [diesem Artikel](/de/microsoft-365/power-bi/karten/) haben wir das Thema bereits behandelt und eine Power-BI-Karte eingebettet. Heute machen wir etwas Ähnliches, diesmal aber mit [Tableau](https://www.tableau.com/).
 

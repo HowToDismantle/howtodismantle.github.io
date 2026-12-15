@@ -1,5 +1,6 @@
 ---
-title: Pling! Die Maschine hat gerade eine SMS geschickt - mit Peakboard und seven.io
+title: "SMS aus Peakboard mit seven.io versenden"
+description: "Die API von seven.io verschickt SMS aus Geschäftsanwendungen. Wir legen im seven-Portal einen API-Schlüssel an und bauen eine App, die eine Nummer anschreibt."
 date: 2025-07-31 00:00:00 +0000
 en_url: /data-integration/notifications/seven-io-sms/
 tags: api
@@ -20,6 +21,8 @@ redirect_from:
   - /de/Pling-Die-Maschine-hat-gerade-eine-SMS-geschickt-mit-Peakboard-und-sevenio.html
 permalink: /de/datenintegration/benachrichtigungen/seven-io-sms/
 ---
+seven.io ist ein Gateway für Geschäftsnachrichten, dessen API mit einer einzigen HTTP-Anfrage und einem API-Schlüssel SMS verschickt, sodass eine Peakboard-Anwendung Menschen benachrichtigen kann, wenn eine Maschine Aufmerksamkeit braucht. In diesem Artikel legen wir den Schlüssel im seven-Portal an und bauen eine kleine App, die eine SMS an eine Telefonnummer schickt. Weitere Kanäle liegen in unserem Ordner [Benachrichtigungen](/de/datenintegration/benachrichtigungen/).
+
 Eine der wichtigsten Aufgaben einer Peakboard-Anwendung ist die Kommunikation mit der Außenwelt. Im heutigen Artikel sehen wir uns die [seven-API](https://www.seven.io/en/products/sms-gateway-api/) an, einen Business-Messaging-Gateway-Dienst, mit dem Unternehmen ganz einfach SMS senden und empfangen können.
 
 Zuerst erklären wir, wie die seven-API funktioniert. Danach bauen wir eine kleine Peakboard-Anwendung, die eine SMS an eine Telefonnummer schickt. Wer die API nicht nutzen möchte, findet bei seven außerdem einen [E-Mail-to-SMS-Dienst](https://www.seven.io/en/products/email-to-sms/).

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Integrating Node-RED and Peakboard - Part II - Sending Alerts to a Peakboard application
+title: "Integrating Node-RED and Peakboard - Part II - Sending Alerts to a Peakboard application"
+seo_title: "Sending alerts from Node-RED to a Peakboard application"
+description: "Node-RED can push alerts to a Peakboard application: we prepare the box, build a flow that sends an HTTP request and show the alert on the Peakboard screen."
 date: 2024-04-08 01:00:00 +0200
 tags: api mqtt
 image: /assets/2024-04-08/title.png
@@ -22,6 +24,8 @@ redirect_from:
   - /Integrating-Node-RED-and-Peakboard-Part-II-Sending-Alerts-to-an-Peakboard-application.html
 permalink: /data-integration/node-red/alerts/
 ---
+A Node-RED flow can send an alert to a Peakboard application by calling the box over HTTP, so events detected in Node-RED appear immediately on the shop floor screen. In this second part of our [Node-RED](/data-integration/node-red/) series, we build the Peakboard app, prepare the box for external calls and create the flow that triggers the alert.
+
 In this two-part article series, we discuss some best practices for integrating Peakboard with Node-RED applications.
 
 Most of the time, communication between Node-RED and the outside world happens through MQTT or HTTP. We will use the HTTP option:

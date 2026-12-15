@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Store machine states in SQL Server and build a data historian (best practice)
+title: "Store machine states in SQL Server and build a data historian (best practice)"
+seo_title: "Storing machine states in SQL Server as a data historian"
+description: "Machine states such as running and stopped stored in SQL Server: we design the tables, set new states with a stored procedure and call it from Peakboard."
 date: 2023-05-01 12:00:00 +0200
 tags: sqlserver bestpractice
 image: /assets/2023-05-01/title.png
@@ -8,6 +10,8 @@ redirect_from:
   - /Best-Practice-Store-machine-states-in-SQL-Server-and-build-data-historian.html
 permalink: /data-integration/sql-server/machine-states/
 ---
+A data historian for machine states stores every state change, such as running or stopped, as a row with a timestamp, so running times and downtimes can be calculated later. In this article, we design the SQL Server tables, write a stored procedure that sets a new state, and call it from a Peakboard application. Our [SQL historian article](/data-integration/sql-server/sql-historian/) then evaluates the data.
+
 ## What are machine states and why would I want to build a data historian?
 
 It is common to use Peakboard to collect various states for artefacts. This includes the state of a machine (running, stopped), the state of person (working, having a break), or the state of a door (open, closed). In the industrial applications space, there are countless examples where having a state change history is useful. Usually, this is because data analysis can be performed on the state change history in order to answer questions like, "How long has the machine been running in total," or, "What was the aggregated working time of this person this week".

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Data Deep Dive - Techniques for Mastering Complex JSON and understand that Global Warming is real
+title: "Data Deep Dive - Techniques for Mastering Complex JSON and understand that Global Warming is real"
+seo_title: "Processing complex JSON in Peakboard with climate data"
+description: "Complex JSON in Peakboard: we load decades of daily climate data from Climate Reanalyzer, flatten the deeply nested JSON and show the warming trend in a chart."
 date: 2024-05-10 00:00:00 +0200
 tags: api basics
 image: /assets/2024-05-10/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /Data-Deep-Dive-Techniques-for-Mastering-Complex-JSON-and-understand-that-Global-Warming-is-real.html
 permalink: /data-integration/complex-json/
 ---
+Deeply nested JSON that seems unmanageable at first can be processed in Peakboard by loading it as a JSON data source and flattening the nested arrays into rows step by step. In this article, we use daily surface temperatures since 1940 from Climate Reanalyzer, turn the JSON into a table and show in a chart how clearly the climate is warming. More APIs are in our [data integration](/data-integration/) folder.
+
 Climate change and global warming are real, and anyone who digs into the numbers and facts is often shocked by how clear and obvious it is. We will discuss this in today's article. We will also learn a nice approach for processing JSON data that seems almost unmanageable at first.
 
 The data we will use comes from a website called [Climate Reanalyzer](https://climatereanalyzer.org/), which is run by the University of Maine. It makes raw weather data---especially historic climate data---available to the public.  [Here](https://climatereanalyzer.org/clim/t2_daily/?dm_id=world), you can find some information about the daily surface temperature in the Northern Hemisphere, since 1940.

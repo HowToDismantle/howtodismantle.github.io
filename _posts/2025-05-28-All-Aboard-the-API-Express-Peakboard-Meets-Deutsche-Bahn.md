@@ -1,6 +1,8 @@
 ---
 layout: post
-title: All Aboard the API Express - Peakboard Meets Deutsche Bahn
+title: "All Aboard the API Express - Peakboard Meets Deutsche Bahn"
+seo_title: "Deutsche Bahn departures via API on a Peakboard board"
+description: "A train departure board in Peakboard: we load departures from the open DBF API for Deutsche Bahn and format them with dataflows and conditional formatting."
 date: 2025-05-28 03:00:00 +0200
 tags: api
 image: /assets/2025-05-28/title.png
@@ -16,6 +18,8 @@ redirect_from:
   - /All-Aboard-the-API-Express-Peakboard-Meets-Deutsche-Bahn.html
 permalink: /data-integration/rest-api/deutsche-bahn-api/
 ---
+The DBF API is an unofficial, open source API that returns the arrival and departure times of Deutsche Bahn trains for any German station. In this article, we use it to build a departure board in Peakboard and show how to process the API payload with dataflows and format delays with conditional formatting. More APIs are in our [REST API](/data-integration/rest-api/) folder.
+
 On this blog, we've introduced many different APIs and explained how to use them in Peakboard. Today, we'll be looking at the [DBF API](https://dbf.finalrewind.org). This is an unofficial API that returns the arrival and departure times of trains in Germany. The API's backend is open source, and you can learn more about it by checking out the [GitHub repo](https://github.com/derf/db-fakedisplay).
 
 We'll use this API to build an app that shows all the train departures of a German city, just like a departure board in a train station. The greater goal of this article is to explain how to process an API payload and display a formatted version of the data, using dataflows and conditional formatting.

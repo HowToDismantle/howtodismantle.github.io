@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Ding! Your Machine Just Texted You – Powered by Peakboard + seven.io
+title: "Ding! The Machine Just Texted - Powered by Peakboard + seven.io"
+seo_title: "Sending SMS from a Peakboard app with the seven.io API"
+description: "The seven.io API sends SMS from business applications. We create an API key in the seven portal and build a Peakboard app that texts a phone number."
 date: 2025-07-31 00:00:00 +0000
 tags: api
 image: /assets/2025-07-31/title.png
@@ -20,6 +22,8 @@ redirect_from:
   - /Ding-Your-Machine-Just-Texted-You-Powered-by-Peakboard-and-seven.io.html
 permalink: /data-integration/notifications/seven-io-sms/
 ---
+seven.io is a business messaging gateway whose API sends SMS with a single HTTP request authenticated by an API key, so a Peakboard application can text people when a machine needs attention. In this article, we create the key in the seven portal and build a small app that sends an SMS to a phone number. More channels are in our [notifications](/data-integration/notifications/) folder.
+
 One the most important jobs of a Peakboard application is to communicate with the outside world. In today's article, we'll take a look at the [seven API](https://www.seven.io/en/products/sms-gateway-api/), a business messaging gateway service that makes it easy for businesses to send and receive SMS.
 
 First, we'll explain how the seven API works. Then, we'll build a small Peakboard application that sends an SMS message to a phone number. Seven also offers an [email-to-SMS service](https://www.seven.io/en/products/email-to-sms/) if you don't want to use the API.

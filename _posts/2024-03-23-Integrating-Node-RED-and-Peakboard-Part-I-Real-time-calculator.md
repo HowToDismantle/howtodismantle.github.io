@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Integrating Node-RED and Peakboard - Part I - Real-time calculator
+title: "Integrating Node-RED and Peakboard - Part I - Real-time calculator"
+seo_title: "Node-RED and Peakboard: a real-time calculator via HTTP"
+description: "Node-RED and Peakboard talk over HTTP: Peakboard sends two values to a Node-RED flow, which calculates the result and returns it in real time."
 date: 2024-03-23 12:00:00 +0200
 tags: api mqtt
 image: /assets/2024-03-23/title.png
@@ -24,6 +26,8 @@ redirect_from:
   - /Integrating-Node-RED-and-Peakboard-Part-I-Real-time-calculator.html
 permalink: /data-integration/node-red/calculator/
 ---
+Node-RED and Peakboard exchange data over HTTP or MQTT, and with HTTP a Peakboard application can send values to a Node-RED flow and process its answer right away. In this first part of our [Node-RED](/data-integration/node-red/) series, we build a flow that receives two numbers, calculates the result and returns it to a Peakboard calculator in real time.
+
 In this two-part article series, we discuss some best practices for integrating Peakboard with Node-RED applications.
 
 Most of the time, communication between Node-RED and the outside world happens through MQTT or HTTP. We will use the HTTP option:
