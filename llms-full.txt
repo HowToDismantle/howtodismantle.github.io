@@ -120,13 +120,13 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2026-08-16 — Bring the Schedule to the Shop Floor - Integrating Office 365 Calendar with Peakboard: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/calendars/office-365-calendar/
 - 2026-08-09 — Zero Blind Spots, Zero Latency - Bringing GVision 360° AI Cameras into Peakboard: https://how-to-dismantle-a-peakboard-box.com/hardware/cameras/gvision-360-camera/
 - 2026-08-02 — Data Sovereignty Dismantled - Where Peakboard Fits: https://how-to-dismantle-a-peakboard-box.com/administration/data-sovereignty/
-- 2026-07-26 — Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App: https://how-to-dismantle-a-peakboard-box.com/Vibe-Coding-for-the-Factory-Floor-Why-Peakboard-Beats-a-Generic-AI-Web-App.html
+- 2026-07-26 — Vibe Coding for the Factory Floor - Why Peakboard Beats a Generic AI Web App: https://how-to-dismantle-a-peakboard-box.com/ai/vibe-coding-factory-floor/
 - 2026-07-19 — From v1 to v2 - The Peakboard Hub API Just Got an Upgrade: https://how-to-dismantle-a-peakboard-box.com/peakboard-hub/hub-api/v2/
 - 2026-07-12 — From Sensor to Screen - Hooking up LoRaWAN to Peakboard via The Things Network: https://how-to-dismantle-a-peakboard-box.com/hardware/lorawan-the-things-network/
 - 2026-07-05 — Leveling Up the Kanban - Turning Microsoft Planner into a Peakboard Power-Up: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/graph-api/microsoft-planner/
 - 2026-06-28 — Filter Like a Pro - Mastering Search Forms in Peakboard: https://how-to-dismantle-a-peakboard-box.com/ui-design/search-forms/
 - 2026-06-21 — Stop Repeating Yourself - How Custom Components Save Hours of Design: https://how-to-dismantle-a-peakboard-box.com/ui-design/custom-components/
-- 2026-06-14 — The Industrial Vibe Coding Tutorial - Peakboard's New Paradigm in Action: https://how-to-dismantle-a-peakboard-box.com/The-Industrial-Vibe-Coding-Tutorial-Peakboards-New-Paradigm-in-Action.html
+- 2026-06-14 — The Industrial Vibe Coding Tutorial - Peakboard's New Paradigm in Action: https://how-to-dismantle-a-peakboard-box.com/ai/industrial-vibe-coding-tutorial/
 - 2026-06-07 — Peakboard 4.3 - Optimized, Refined, and Ready for Scale: https://how-to-dismantle-a-peakboard-box.com/administration/releases/peakboard-4-3/
 - 2026-05-31 — Holy Guacamole - Web-Enabling Peakboard Applications: https://how-to-dismantle-a-peakboard-box.com/administration/apache-guacamole/
 - 2026-05-24 — Look Ma, No GUI! Automating Peakboard Installs from the Command Line: https://how-to-dismantle-a-peakboard-box.com/administration/command-line-install/
@@ -238,7 +238,7 @@ Posts are listed in reverse chronological order (newest first). Each entry shows
 - 2024-01-20 — Reading and writing SharePoint lists with Graph extension: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/sharepoint/lists-graph-extension/
 - 2024-01-12 — Dismantle HubSpot API - Create an interactive form to submit contact data directly to HubSpot by using a REST API: https://how-to-dismantle-a-peakboard-box.com/data-integration/rest-api/hubspot-api/
 - 2024-01-02 — COOIS in SAP explained and shown in a Peakboard application: https://how-to-dismantle-a-peakboard-box.com/sap/coois/
-- 2023-12-15 — Christmas Special - Michelle's unique Christmas moment generator machine with crazy AI: https://how-to-dismantle-a-peakboard-box.com/Christmas-Special-Michelles-unique-Christmas-moment-generator-machine-with-crazy-AI.html
+- 2023-12-15 — Christmas Special - Michelle's unique Christmas moment generator machine with crazy AI: https://how-to-dismantle-a-peakboard-box.com/ai/openai-image-generator/
 - 2023-12-09 — SAP work center capacity read with Peakboard: https://how-to-dismantle-a-peakboard-box.com/sap/work-center-capacity/
 - 2023-12-01 — Table madness - How to modify and reformat rows in a table control dynamically without any code: https://how-to-dismantle-a-peakboard-box.com/basics/table-rows-formatting/
 - 2023-11-24 — Dismantle SharePoint - How to use a document library to store technical drawings and download them in Peakboard dynamically: https://how-to-dismantle-a-peakboard-box.com/microsoft-365/sharepoint/document-library/
