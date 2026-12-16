@@ -65,11 +65,11 @@ Zuerst legen wir im Hub-Portal drei Hub-Variablen an.
 | `RunningSpeed` | Number | Die Geschwindigkeit, mit der die Maschine läuft, sofern sie läuft. Andernfalls 0.
 | `ErrorMessage` | String | Die Fehlermeldung, falls bei der Maschine ein Problem auftritt. Andernfalls ein leerer String.
 
-![Anlegen einer Hub-Variable im Peakboard-Hub-Portal](/assets/2025-09-01/010.png)
+![Dialog Add MQTT Variable im Peakboard Hub mit dem Identifier RunningSpeed, Datentyp number und Option Add constraints](/assets/2025-09-01/010.png)
 
 So sehen unsere drei Variablen nach dem Anlegen aus:
 
-![Die drei angelegten Hub-Variablen im Peakboard Hub](/assets/2025-09-01/020.png)
+![Variables-Seite im Peakboard Hub mit den Shared Variables IsRunning, ErrorMessage mit Running und RunningSpeed mit 58](/assets/2025-09-01/020.png)
 
 ## Den Flow anlegen
 
@@ -84,7 +84,7 @@ Außerdem verbinden wir jede Variable mit der zugehörigen Hub-Variable:
 
 Sobald sich unsere lokalen Variablen ändern, aktualisiert der Flow automatisch die Hub-Variablen.
 
-![Lokale Variable, die im Flow-Projekt mit einer Hub-Variable verbunden wird](/assets/2025-09-01/030.png)
+![Peakboard-Dialog Edit variable für die lokale Variable ErrorMessage, verbunden mit der Peakboard-Hub-Variable ErrorMessage](/assets/2025-09-01/030.png)
 
 ### Die Datenquelle vorbereiten
 
@@ -92,13 +92,13 @@ Als Nächstes legen wir eine Datenquelle für die S7-Daten an. Wir verwenden die
 
 Wir konfigurieren sie so, dass sie auf die drei Variablen in der S7 zugreift:
 
-![Siemens-S7-Datenquelle mit den drei konfigurierten Variablen](/assets/2025-09-01/040.png)
+![Peakboard-Dialog Add Siemens S7 Data für MySiemensS7 mit den Variablen IsRunning, ErrorMessage und RunningSpeed](/assets/2025-09-01/040.png)
 
 ### Die Variablen schreiben
 
 Danach legen wir eine einfache Funktion an, die die Werte aus der S7-Datenquelle nimmt und in die lokalen Variablen schreibt (zur Erinnerung: Jede Änderung an den lokalen Variablen wird automatisch an die Hub-Variablen übertragen).
 
-![Funktion, die die S7-Werte in die lokalen Variablen schreibt](/assets/2025-09-01/050.png)
+![Peakboard-Funktion WriteVariable mit Blöcken, die IsRunning, ErrorMessage und RunningSpeed aus Zeile 0 von MySiemensS7 setzen](/assets/2025-09-01/050.png)
 
 ## Den Hub Flow bauen und deployen
 
@@ -106,15 +106,15 @@ Der Flow läuft automatisch alle 10 Sekunden. Alle 10 Sekunden macht er Folgende
 1. Die Siemens-S7-Datenquelle neu laden, um neue Daten aus der S7 zu holen.
 1. Die Funktion ausführen, die die S7-Rohdaten verarbeitet und die lokalen Variablen aktualisiert. (Dadurch werden automatisch die Hub-Variablen aktualisiert.)
 
-![Hub Flow mit periodischem Trigger und den Schritten zum Laden und Verarbeiten](/assets/2025-09-01/060.png)
+![Peakboard-Hub-Flow ProcessS7 mit periodischem Trigger alle 10 Sekunden, Reload von MySiemensS7 und Run function WriteVariable](/assets/2025-09-01/060.png)
 
 Wir deployen den Hub Flow, und er legt sofort los:
 
-![Deployter Hub Flow im Peakboard Hub mit regelmäßigen Ausführungen](/assets/2025-09-01/070.png)
+![Flows-Seite im Peakboard Hub für ProcessS7 mit grünen Schritten Periodic 10 sec, LoadList und RunFunction WriteVariable](/assets/2025-09-01/070.png)
 
 Wie zu sehen ist, aktualisiert der Flow die Hub-Variablen mit den Daten aus der S7:
 
-![Hub-Variablen mit den aktuellen Werten aus der S7](/assets/2025-09-01/080.png)
+![Vom Flow aktualisierte Shared Variables im Peakboard Hub mit IsRunning aktiv, ErrorMessage Part Stuck und RunningSpeed 0](/assets/2025-09-01/080.png)
 
 ## Die Daten nutzen
 
@@ -127,11 +127,11 @@ Danach fügen wir ein paar Controls hinzu, um die drei Variablen zu visualisiere
 * Ein Gauge-Control für `RunningSpeed`.
 * Ein Text-Control für `ErrorMessage`. Gibt es keinen Fehler, zeigt es standardmäßig *Running* an.
 
-![Peakboard-App mit Controls für die drei Hub-Variablen](/assets/2025-09-01/090.png)
+![Peakboard Designer mit Hub-Variablen für ein Icon mit bedingter Formatierung, ein RunningSpeed-Gauge und einen Statustext](/assets/2025-09-01/090.png)
 
 Das Video zeigt, wie unsere App aussieht, wenn die S7 einen Fehler erkennt:
 
-![Peakboard-App, die einen von der S7 erkannten Fehler anzeigt](/assets/2025-09-01/result.gif)
+![Animierte Peakboard-App mit Häkchen-Icon, RunningSpeed-Gauge und Statustext Running, die auf einen S7-Fehler reagieren](/assets/2025-09-01/result.gif)
 
 ## Fazit
 

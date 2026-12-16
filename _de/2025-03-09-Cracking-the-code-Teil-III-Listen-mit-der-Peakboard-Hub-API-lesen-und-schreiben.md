@@ -33,7 +33,7 @@ Ein häufiger Anwendungsfall für den Peakboard Hub ist seine Nutzung als Datens
 
 In diesem Artikel verwenden wir die Liste `StockInfo` als Beispiel.
 
-![Bild](/assets/2025-03-09/010.png)
+![Peakboard-Hub-Liste StockInfo mit den Spalten ID, MaterialNo, Quantity und Locked und vier absteigend sortierten Zeilen](/assets/2025-03-09/010.png)
 
 Das richtige URL-Präfix (Origin) hängt von der eingesetzten Version des Peakboard Hub ab. Für den Peakboard Hub Online lautet das richtige Präfix:
 

@@ -34,7 +34,7 @@ Ein weiterer Unterschied: Peakboard Hub Online ist in einem Peakboard-Box-Abonne
 
 Weitere Informationen liefert diese Übersicht von der [Peakboard-Website](https://peakboard.com/en/product/peakboard-hub/):
 
-![Vergleich von Peakboard Hub On-Premises und Peakboard Hub Online](/assets/2023-09-05/010.png)
+![Vergleichstabelle Peakboard Hub on-premise und online nach Infrastruktur, Installation, Datenlimits und Lizenzierung](/assets/2023-09-05/010.png)
 {% endcomment %}
 
 
@@ -43,10 +43,10 @@ Weitere Informationen liefert diese Übersicht von der [Peakboard-Website](https
 1. Wir öffnen [hub.peakboard.com](https://hub.peakboard.com/) und melden uns an.
 
 2. Wir holen uns unseren User Group Key.
-![User Group Key in Peakboard Hub Online](/assets/2023-09-05/020.png)
+![Boxes Overview im Peakboard Hub Online mit geöffnetem Benutzermenü, der Eintrag Show Group Key ist markiert](/assets/2023-09-05/020.png)
 
 3. Wir öffnen den Peakboard Designer und klicken in der Menüleiste auf den Peakboard-Hub-Button. Dann setzen wir den Typ auf *Online* und geben unseren User Group Key ein. Zum Schluss klicken wir auf *Connect*.
-![Verbindung zu Peakboard Hub Online im Peakboard Designer herstellen](/assets/2023-09-05/021.png)
+![Peakboard Designer mit Peakboard-Hub-Dialog, Verbindungstyp Online, maskiertem Group Key und Schaltfläche Connect](/assets/2023-09-05/021.png)
 
 4. Wir klicken auf *Synchronize*.
 
@@ -61,7 +61,7 @@ Sehen wir uns nun die Funktionen von Peakboard Hub Online an.
 
 Bei einer verbundenen Peakboard Box können wir zum Beispiel die Netzwerkeinstellungen ändern, das aktuelle Dashboard ansehen, die Ressourcenauslastung überwachen und vieles mehr.
 
-![Verbundene Peakboard Box in Peakboard Hub Online](/assets/2023-09-05/024.png)
+![Boxes Overview im Peakboard Hub Online mit drei Peakboard Boxen der Gruppe Office, Vorschau und Restart-Schaltfläche](/assets/2023-09-05/024.png)
 
 Wie sich eine Box zu Peakboard Hub Online hinzufügen lässt, zeigt [dieser Artikel](/de/peakboard-hub/peakboard-hub-online-boxen/).
 
@@ -76,7 +76,7 @@ Connections machen es bequem, mehrere Datenquellen anzulegen, die auf dasselbe D
 
 Hier nutzen wir im Peakboard Designer eine Connection, um die Informationen für eine SAP-Datenquelle auszufüllen:
 
-![SAP-Datenquelle im Peakboard Designer über eine Connection ausfüllen](/assets/2023-09-05/022.png)
+![Vorher-nachher-Ansicht einer Peakboard-SAP-Datenquelle, die wiederverwendete Verbindung EC5 füllt Server und Login](/assets/2023-09-05/022.png)
 
 
 ## Listen
@@ -89,7 +89,7 @@ Eine Peakboard Box ändert eine Liste über ein Skript, das die Liste bearbeitet
 
 So sieht eine Liste in Peakboard Hub Online aus:
 
-![Liste in Peakboard Hub Online](/assets/2023-09-05/025.png)
+![Peakboard-Hub-Online-Liste FridgePowerConsumption mit den Spalten TS und Power und Symbolleiste mit Save und Add](/assets/2023-09-05/025.png)
 
 Einen ausführlicheren Blick auf Listen in Peakboard Hub Online wirft [dieser Artikel](/de/peakboard-hub/hub-listen/sensordaten/).
 
@@ -100,7 +100,7 @@ Peakboard Boxen können **Alerts** an Peakboard Hub Online senden. Ein Alert ist
 
 Peakboard Boxen senden Alerts per Skript. In Peakboard Hub Online lassen sich alle Alerts einsehen. Neue Alerts können auf Wunsch auch per E-Mail zugestellt werden.
 
-![Alerts in Peakboard Hub Online](/assets/2023-09-05/023.png)
+![Alerts-Seite im Peakboard Hub Online mit Warning-, Problem- und Info-Meldungen neben Alert Settings für E-Mails](/assets/2023-09-05/023.png)
 
 
 ## Organisationen und Benutzergruppen
@@ -113,4 +113,4 @@ Nehmen wir zum Beispiel an, John Doe arbeitet bei der Acme Corporation im amerik
 
 Benutzergruppen dienen der Zugriffssteuerung für Peakboard Boxen, Connections und Listen.
 
-![Organisationen und Benutzergruppen in Peakboard Hub Online](/assets/2023-09-05/030.png)
+![Diagramm der Organisation Acme Corporation im Peakboard Hub mit American, French und Chinese Team als Benutzergruppen](/assets/2023-09-05/030.png)

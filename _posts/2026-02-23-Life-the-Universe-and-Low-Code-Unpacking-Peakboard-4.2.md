@@ -35,13 +35,13 @@ Let's explore how these features work!
 
 Since their introduction more than three years ago, data flows have been the number one tool for transforming data from its original shape to the form needed for visualization or processing. With the new version, we can use parameterized data flows. The idea is to always use the same data flow for different tasks, as long as the data flows are similar and distinguished by one or more parameters. [In this article](/ui-design/nested-styled-lists/), we were discussing a great example of how to filter the same source for different parameters using only one dedicated data flow.
 
-![image](/assets/2026-02-23/010.png)
+![Peakboard data flow ProductsForOneBrand with Parameters button and Edit parameters dialog defining Brand as String, Apple](/assets/2026-02-23/010.png)
 
 ## Nested Styled Lists
 
 Many dedicated Peakboard users have asked for a better option to build UIs that display multidimensional data. With version 4.2, nested styled lists are now a reality. We can place a styled list within the template of another styled list to create Kanban-board-like applications that are fully dynamic. This means that the data for both dimensions does not need to be known during design time. This works perfectly in combination with [parameterized data flows](/ui-design/nested-styled-lists/).
 
-![image](/assets/2026-02-23/020.png)
+![Peakboard nested styled lists on a product selection screen with brand columns like Apple and Oppo, each listing its products](/assets/2026-02-23/020.png)
 
 ## Camera Integration
 

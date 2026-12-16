@@ -25,7 +25,7 @@ Im Januar geht es weiter, mit jeder Menge neuem, nerdigem Peakboard-Content!
 Liebe Grüße,
 Michelle
 
-![Bild](/assets/2024-12-19/title.png)
+![Frau mit Weihnachtsmütze hält im Schnee ein Schild Merry Christmas from the Dismantle Blog zum Peakboard-Jahresrückblick 2024](/assets/2024-12-19/title.png)
 
 ## SAP
 

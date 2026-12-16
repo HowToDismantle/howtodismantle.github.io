@@ -63,7 +63,7 @@ Der Einfachheit halber verwenden wir die deutschen PDFs in unserer Demo-Anwendun
 ### Die PDFs hinzufügen
 
 Jetzt legen wir alle PDFs in die passenden Unterordner:
-![Ordnerstruktur nach Kategorien im Peakboard Hub](/assets/2025-11-27/peakboard-hub-category-folder-structure.png)
+![Files-Seite im Peakboard Hub mit Unterordnern von Template_Company_Information_PDF und drei PDFs im Ordner Announcements](/assets/2025-11-27/peakboard-hub-category-folder-structure.png)
 
 Bei der Benennung der PDFs halten wir uns an dieses Schema:
 ```
@@ -78,14 +78,14 @@ Jetzt geht es an die Peakboard-Anwendung.
 ### Eine Hub-Files-Datenquelle hinzufügen
 Zuerst fügen wir eine Hub-Files-Datenquelle hinzu. Als *Path* der Datenquelle tragen wir den PDF-Hauptordner ein, den wir im Peakboard Hub angelegt haben, also `Template_Company_Information_PDF/`. Dann aktivieren wir *Check subfolders*, damit die Datenquelle auch alle Unterordner einbezieht, in denen die PDFs tatsächlich liegen.
 
-![Hub-Files-Datenquelle im Peakboard Designer](/assets/2025-11-27/peakboard-hub-files-data-source.png)
+![Peakboard-Hub-Files-Datenquelle Hub_PDF_Files mit Pfad /Template_Company_Information_PDF, Check subfolders und PDF-Vorschau](/assets/2025-11-27/peakboard-hub-files-data-source.png)
 
 
 ### Einen Dataflow hinzufügen
 
 Als Nächstes erstellen wir einen Dataflow, der die Ausgabe der Datenquelle weiterverarbeitet. Mit dem Dataflow bereinigen wir die Daten, sortieren die Zeilen und ermitteln die Titel. So sieht der fertige Dataflow aus:
 
-![Dataflow zur Bereinigung der Daten](/assets/2025-11-27/peakboard-data-flow-cleanup.png)
+![Peakboard-Dataflow DF_PDF_Files mit Filter, Sort, Remove columns, Add column, Update column und Replace column text](/assets/2025-11-27/peakboard-data-flow-cleanup.png)
 
 Die ersten Schritte des Dataflows sind recht einfach. (Wie sie funktionieren, zeigt die [Vorlage zum Herunterladen](https://templates.peakboard.com/Company_Information_PDF/en).) Wir springen deshalb direkt zu dem Schritt, in dem wir den Titel des PDFs aus dem Dateinamen gewinnen.
 
@@ -93,18 +93,18 @@ Die ersten Schritte des Dataflows sind recht einfach. (Wie sie funktionieren, ze
 
 Im Schritt *Update column* holen wir den Titel aus dem Dateinamen und schreiben ihn in die Spalte `Name`. Aus der Datei `2025-05-MyAnnouncement.pdf` wird so zum Beispiel `My Announcement`. Dafür kürzen wir Anfang und Ende des Dateinamens, um das Datum (`2025-05-`) und die Dateiendung (`.pdf`) zu entfernen. Mit einem `if`-Block prüfen wir dabei, ob der Dateiname überhaupt mit einem Datum beginnt. Fehlt das Datum, muss nur die Dateiendung entfernt werden.
 
-![Update-column-Schritt, der den Monat aus dem Dateinamen herausschneidet](/assets/2025-11-27/peakboard-update-column-extract-month.png)
+![Peakboard-Schritt Update column für Name mit If-Block, der Datumspräfix und Endung .pdf aus dem Dateinamen entfernt](/assets/2025-11-27/peakboard-update-column-extract-month.png)
 
 
 Das Ergebnis sind saubere, gut lesbare Titel:
 
-![Gut lesbare Dateinamen in der Vorschau](/assets/2025-11-27/peakboard-human-readable-file-names.png)
+![Vorschau des Peakboard-Dataflows nach Replace column text mit lesbaren Namen wie Lunch Week 22 und Christmas Charity Event](/assets/2025-11-27/peakboard-human-readable-file-names.png)
 
 #### Dataflows für die Kategorien hinzufügen
 
 Unterhalb des Haupt-Dataflows legen wir für jede PDF-Kategorie einen weiteren Dataflow an. Diese Dataflows filtern die Ausgabe des Haupt-Dataflows und liefern nur die Dateien ihrer jeweiligen Kategorie. In unserem Kantinen-Dataflow filtern wir zum Beispiel auf die Zeilen, bei denen die Spalte `Path` gleich `Lunch` ist.
 
-![Filter im Kantinen-Dataflow](/assets/2025-11-27/peakboard-lunch-data-flow-filter.png)
+![Peakboard-Dataflow DF_Lunch mit erweitertem Filter, Path enthält Lunch, die Vorschau zeigt Lunch Week 22 bis 25](/assets/2025-11-27/peakboard-lunch-data-flow-filter.png)
 
 ## Das Dashboard bauen
 
@@ -114,7 +114,7 @@ Im linken Bereich des Dashboards platzieren wir drei Styled Lists, die die verf�
 
 Im rechten Bereich des Dashboards fügen wir ein PDF-Control hinzu, das das ausgewählte PDF anzeigt. Als Standard-PDF setzen wir `placeholder.pdf`, eine leere PDF-Datei, die wir in unserem Hauptverzeichnis abgelegt haben. So wird anfangs nichts angezeigt.
 
-![Layout des Schwarzen Bretts in der Vorschau](/assets/2025-11-27/peakboard-infoboard-layout-preview.png)
+![Peakboard-Designer-Arbeitsfläche mit Seitenleiste Company News für Shift plan, Lunch, Announcements und leerer PDF-Fläche](/assets/2025-11-27/peakboard-infoboard-layout-preview.png)
 
 ## Die Tapped-Events der Styled Lists behandeln
 
@@ -122,11 +122,11 @@ Zum Schluss kümmern wir uns um die Tapped-Events unserer Styled Lists. Angezeig
 
 Außerdem speichern wir den Index der Dokument-ID. Damit können wir die Farbe des PDF-Titels ändern und so kenntlich machen, welcher Eintrag ausgewählt ist. Das ist optional, aber eine schöne Komfortverbesserung.
 
-![Tapped-Event-Skript und bedingte Formatierung](/assets/2025-11-27/peakboard-tapped-event-conditional-formatting.png)
+![Peakboard-Tapped-Skript eines Vorlagen-Buttons setzt PDF_Viewer, VarS_Selected_DocumentID und VarN_Current_Index](/assets/2025-11-27/peakboard-tapped-event-conditional-formatting.png)
 
 ## Ergebnis
 
 Bei Peakboard-Anwendungen, die mit Hub-Dateien arbeiten, lohnt es sich, die Dateien im Hub nach einem einheitlichen Schema zu benennen. So kann die Anwendung Metadaten direkt aus dem Dateinamen lesen, und auch die Pflege der Dateien wird deutlich einfacher.
 
 So sieht die fertige Anwendung aus:
-![Die fertige Schwarzes-Brett-Anwendung in Aktion](/assets/2025-11-27/result.gif)
+![Animiertes Peakboard-Infoboard Company News wechselt zwischen Schicht-, Speiseplan- und Ankündigungs-PDFs](/assets/2025-11-27/result.gif)

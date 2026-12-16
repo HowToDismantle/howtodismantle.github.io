@@ -30,13 +30,13 @@ The control comes with several settings. End users can choose the color and thic
 
 In our example, we will hide all these buttons and offer the end user only a black drawing line for their signature.
 
-![image](/assets/2026-01-22/010.png)
+![Peakboard Designer drawing area control for order 47110815 with color, thickness and toolbar options highlighted](/assets/2026-01-22/010.png)
 
 ## Preparing the Screen
 
 For our example, we assume the user needs to sign an order. The order number is stored in a variable. To process the signature, we must place the drawing area control into a group and name the group `SignGroup`. 
 
-![image](/assets/2026-01-22/020.png)
+![Peakboard Designer explorer with the OrderNo variable and the SignGroup group holding the MySignatureBoard drawing area](/assets/2026-01-22/020.png)
 
 ## Processing the Drawing
 
@@ -44,17 +44,17 @@ To process a drawing, we use a universal function. Peakboard offers several Buil
 
 In our example, the signature is stored with a timestamp and the order number in the filename in a dedicated Hub file system folder. Then, the area is cleared for the next signature.
 
-![image](/assets/2026-01-22/030.png)
+![Peakboard Building Blocks saving a SignGroup screenshot to the OrderSignatures folder named by order and timestamp](/assets/2026-01-22/030.png)
 
 ## Result
 
 For our test, we sign the order...
 
-![image](/assets/2026-01-22/040.png)
+![Peakboard app for order 47110815 with a handwritten signature in the drawing area and the Confirm and Submit to Hub button](/assets/2026-01-22/040.png)
 
 ... and check the Peakboard Hub filesystem to confirm the signature is stored successfully.
 
-![image](/assets/2026-01-22/050.png)
+![Peakboard Hub Files view with the OrderSignatures folder listing signature PNGs and a preview of the latest signature](/assets/2026-01-22/050.png)
 
 
 

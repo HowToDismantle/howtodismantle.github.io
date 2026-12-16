@@ -22,13 +22,13 @@ Der erste Artikel erschien im Dezember 2022. Und 2023 war ganz klar das Jahr, in
 
 Wir bauen eine einzigartige Weihnachtsmoment-Generatormaschine. Die aktuelle Stimmung, ein Farbschema und ein Tier werden ausgewählt, und [DALL-E](https://en.wikipedia.org/wiki/DALL-E) erzeugt daraus ein einzigartiges Bild, das diese Stichworte widerspiegelt. In diesem Artikel werfen wir einen Blick hinter die Kulissen und sehen uns an, wie sich Peakboard mit dem Large Language Model (LLM) von OpenAI verbinden lässt, um Bilder zu generieren.
 
-![Die Weihnachtsmoment-Generatormaschine in Aktion](/assets/2023-12-16/result.gif)
+![Peakboard-App als Weihnachtsmoment-Generator mit Dropdowns für Mood, Color und Animal sowie Button Generate für ein KI-Bild](/assets/2023-12-16/result.gif)
 
 ## Die OpenAI API
 
 Um die OpenAI API zu nutzen, brauchen wir ein API-Token. Für ein Token ist ein OpenAI-Account mit einem kostenpflichtigen Plan nötig.
 
-![API-Token im OpenAI-Account](/assets/2023-12-16/010.png)
+![OpenAI-Seite API keys mit dem Schlüssel Dismantle und dem Button Create new secret key für das Token der Peakboard-App](/assets/2023-12-16/010.png)
 
 Wir verwenden den API-Endpunkt `https://api.openai.com/v1/images/generations`. Er erwartet einen HTTP-POST-Request mit einem bestimmten Body. Im Body beschreibt der `prompt` die Szene. In unserem Beispiel-Request bitten wir um eine Weihnachtsszene mit einem Farbschema (dunkel), einem Tier (Terrier) und einer Stimmung (fröhlich).
 
@@ -43,7 +43,7 @@ Wir verwenden den API-Endpunkt `https://api.openai.com/v1/images/generations`. E
 
 Schicken wir unseren Beispiel-Request ab, erhalten wir die folgende Antwort. Der wichtigste Teil ist die URL. Unter dieser URL ist das generierte Bild eine gewisse Zeit lang gespeichert. Mehr API-Wissen brauchen wir für die nächsten Schritte nicht.
 
-![Antwort der OpenAI API mit der URL des generierten Bildes](/assets/2023-12-16/020.png)
+![JSON-Antwort der OpenAI-Bild-API für Peakboard mit created-Zeitstempel, revised_prompt und der url des generierten Bildes](/assets/2023-12-16/020.png)
 
 ## Die Peakboard-App bauen
 
@@ -51,11 +51,11 @@ Die Peakboard-App ist relativ einfach. Zuerst brauchen wir drei Variablenlisten.
 
 Außerdem legen wir eine einzelne String-Variable namens JsonResponse an. Die brauchen wir später.
 
-![Variablenlisten und die String-Variable JsonResponse](/assets/2023-12-16/030.png)
+![Peakboard Designer mit Listenvariablen Animals, Colors, Moods, String JsonResponse und an Moods Mood gebundenem Dropdown](/assets/2023-12-16/030.png)
 
 Das Bild-Control zeigt das generierte Bild an. Wir verwenden eine Dummy-Webressource mit einem Link auf ein schwarzes Quadrat. Im Ausgangszustand (bevor das erste Bild dynamisch erzeugt und angezeigt wird) zeigt das Bild-Control also nur das schwarze Quadrat.
 
-![Bild-Control mit der Dummy-Webressource](/assets/2023-12-16/035.png)
+![Peakboard Designer mit Dialog Add web source für die Ressource placeholder, verweist auf ein schwarzes SVG bei Wikimedia](/assets/2023-12-16/035.png)
 
 ## Den API-Aufruf bauen
 
@@ -66,7 +66,7 @@ Der eigentliche API-Aufruf steckt im Code hinter dem Button "Generate". Er macht
 3. Das ist der eigentliche Aufruf des API-Endpunkts. Wir fügen zwei Header hinzu: den Authorization/Bearer-Header mit dem API-Token und den Content-Type-Header, der der API mitteilt, dass wir unseren Request im JSON-Format schicken.
 4. Das Ergebnis in die Variable JsonResponse schreiben.
 
-![Building Blocks hinter dem Button Generate](/assets/2023-12-16/040.png)
+![Peakboard-Bausteine bauen den DALL-E-Prompt aus den Dropdowns und senden einen POST an die OpenAI-API mit Headern](/assets/2023-12-16/040.png)
 
 Sehen wir uns nun das "Refreshed"-Skript des Strings JsonResponse an. Jedes Mal, wenn das Skript mit dem API-Aufruf JsonResponse ändert, wird das folgende Lua-Skript ausgeführt. Es liest die Bild-URL aus dem JSON-String und setzt sie als Quelle des Bild-Controls. So erscheint das neue Bild auf dem Bildschirm.
 
@@ -78,7 +78,7 @@ local url = jsonContent["data"][1]["url"]
 screens['Screen1'].MainImage.source = url
 {% endhighlight %}
 
-![Refreshed-Skript der Variable JsonResponse](/assets/2023-12-16/050.png)
+![Peakboard-Skripteditor mit Refresh-Skript von JsonResponse, das das JSON parst und MainImage.source auf die Bild-URL setzt](/assets/2023-12-16/050.png)
 
 ## Fazit
 

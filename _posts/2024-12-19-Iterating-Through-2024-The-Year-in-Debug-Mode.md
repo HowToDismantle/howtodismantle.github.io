@@ -25,7 +25,7 @@ See you in January with lots of new, nerdy Peakboard content!
 Love,
 Michelle
 
-![image](/assets/2024-12-19/title.png)
+![Woman in a Santa hat holding a sign Merry Christmas from the Dismantle Blog for the Peakboard 2024 year in review in snow](/assets/2024-12-19/title.png)
 
 ## SAP
 

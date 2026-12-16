@@ -25,15 +25,15 @@ The first method is to use the tool [MagicPacket](https://apps.microsoft.com/det
 
 After installing the tool, just add a new computer. You only need to provide a name and the MAC address of the Peakboard Box's LAN adapter. The easiest way to get this is to use the "Connections" tab within the Box dialog in Peakboard Designer:
 
-![image](/assets/2023-11-06/005.png)
+![Peakboard Designer box settings on the Connections tab showing the Ethernet PhysicalAddress of box PB0000PT](/assets/2023-11-06/005.png)
 
 Here's how to fill the MAC address field in MagicPacket:
 
-![image](/assets/2023-11-06/010.png)
+![MagicPacket computer form with name pb0000pt and the MAC address of the Peakboard Box filled in, plus the save button](/assets/2023-11-06/010.png)
 
 That's it! Now, just push the button to initiate the boot sequence and start up the Box:
 
-![image](/assets/2023-11-06/020.png)
+![MagicPacket start screen with the saved computer pb0000pt and its MAC address, ready to wake up the Peakboard Box](/assets/2023-11-06/020.png)
 
 ## Powershell
 

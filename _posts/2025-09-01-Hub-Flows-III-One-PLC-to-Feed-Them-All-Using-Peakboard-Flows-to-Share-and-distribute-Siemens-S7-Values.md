@@ -66,11 +66,11 @@ First, we create three Hub Variables in the Hub Portal.
 | `RunningSpeed` | Number | The speed that the machine is running at, if it's running. Otherwise it's 0.
 | `ErrorMessage` | String | The error message, if the machine encounters a problem. Otherwise, it's an empty string.
 
-![image](/assets/2025-09-01/010.png)
+![Peakboard Hub Add MQTT Variable dialog with the identifier RunningSpeed, the datatype number and an Add constraints checkbox](/assets/2025-09-01/010.png)
 
 Here's what our three Variables look like after creation:
 
-![image](/assets/2025-09-01/020.png)
+![Peakboard Hub Variables page with the shared variables IsRunning, ErrorMessage set to Running and RunningSpeed set to 58](/assets/2025-09-01/020.png)
 
 ## Create the Flow
 
@@ -85,7 +85,7 @@ We also connect each variable to their respective Hub Variables:
 
 Whenever our local variables updates, the Flow automatically updates the Hub Variables.
 
-![image](/assets/2025-09-01/030.png)
+![Peakboard Edit variable dialog for the local ErrorMessage variable connected to the Peakboard Hub variable ErrorMessage](/assets/2025-09-01/030.png)
 
 ### Prepare the data source
 
@@ -93,13 +93,13 @@ Next, we create a data source for the S7 data. We use the standard Siemens S7 da
 
 We configure it to give it access to the three variables on the S7:
 
-![image](/assets/2025-09-01/040.png)
+![Peakboard Add Siemens S7 Data dialog for MySiemensS7 at 192.168.20.50 reading IsRunning, ErrorMessage and RunningSpeed](/assets/2025-09-01/040.png)
 
 ### Write the variables
 
 Next, we create a simple function that takes the values from the S7 data source and writes the data into local variables (remember, any changes to the local variables are automatically sent to the Hub Variables).
 
-![image](/assets/2025-09-01/050.png)
+![Peakboard function WriteVariable with blocks setting IsRunning, ErrorMessage and RunningSpeed from row 0 of MySiemensS7](/assets/2025-09-01/050.png)
 
 ## Build and deploy the Hub Flow
 
@@ -107,15 +107,15 @@ The Flow automatically runs every 10 seconds. Every 10 seconds, it does the foll
 1. Reload the Siemens S7 data source, in order to get new data from the S7.
 1. Execute the function that processes the raw S7 data and updates the local variables. (This automatically updates the Hub Variables.)
 
-![image](/assets/2025-09-01/060.png)
+![Peakboard Hub Flow ProcessS7 with a 10 second periodic trigger, a Reload of MySiemensS7 and a Run function WriteVariable](/assets/2025-09-01/060.png)
 
 We deploy the Hub Flow and it starts working right away:
 
-![image](/assets/2025-09-01/070.png)
+![Peakboard Hub Flows page for ProcessS7 with green steps Periodic 10 sec, LoadList MySiemensS7 and RunFunction WriteVariable](/assets/2025-09-01/070.png)
 
 You can see that the Flow updates the Hub Variables with the data from the S7:
 
-![image](/assets/2025-09-01/080.png)
+![Peakboard Hub shared variables updated by the Flow with IsRunning checked, ErrorMessage Part Stuck and RunningSpeed 0](/assets/2025-09-01/080.png)
 
 ## Consume the data
 
@@ -128,11 +128,11 @@ Next, we add a couple of controls to visualize the three variables:
 * A gauge control for `RunningSpeed`.
 * A text control for `ErrorMessage`. It defaults to *Running*, if there's no error.
 
-![image](/assets/2025-09-01/090.png)
+![Peakboard Designer with Hub variables bound to an icon with conditional formatting, a RunningSpeed gauge and a status text](/assets/2025-09-01/090.png)
 
 This video shows what our app looks like when the S7 detects an error:
 
-![image](/assets/2025-09-01/result.gif)
+![Animated Peakboard app with a check icon, a RunningSpeed gauge and the status text Running that react to an S7 error](/assets/2025-09-01/result.gif)
 
 ## Conclusion
 

@@ -38,7 +38,7 @@ We will use Remote Desktop to manage a Peakboard Box. But before we can do that,
 
 First, run PowerShell as an administrator:
 
-![image](/assets/2025-04-10/010.png)
+![Windows search for powe with the context menu of Windows PowerShell open on Run as administrator for the Peakboard Box](/assets/2025-04-10/010.png)
 
 Then, run these commands:
 
@@ -54,9 +54,9 @@ Here's an explanation:
 2. We whitelist the IP address of our Peakboard Box.
 3. We start a remote session in our Peakboard Box. There is a prompt for the adminstrator password.
 
-![image](/assets/2025-04-10/020.png)
+![Admin PowerShell running net start winrm, adding the Peakboard Box IP to TrustedHosts and calling Enter-PSSession](/assets/2025-04-10/020.png)
 
-![image](/assets/2025-04-10/025.png)
+![Windows PowerShell credential request for user PB7403 pbadmin with masked password while connecting to the Peakboard Box](/assets/2025-04-10/025.png)
 
 After having successfully established the PowerShell session, we run these commands:
 
@@ -73,7 +73,7 @@ Here's an explanation.
 2. We open the port for remote desktop in the firewall.
 3. We exit the remote session and close PowerShell console.
 
-![image](/assets/2025-04-10/030.png)
+![Remote PowerShell session on the Peakboard Box setting fDenyTSConnections to 0 and enabling the Remote Desktop firewall rule](/assets/2025-04-10/030.png)
 
 ## Log in with Remote Desktop
 
@@ -83,7 +83,7 @@ Now, we can log into the Peakboard Box with Remote Desktop. Here are the steps:
 2. Use the IP address and the admin credentials of the Box to initiate a Remote Desktop session. After having logged on successfully, you will see a black desktop with a single terminal window open.
 3. Type `explorer` into the terminal and press `Enter`. Then, the standard Windows desktop environment will launch.
 
-![image](/assets/2025-04-10/040.png)
+![Remote Desktop connection to the Peakboard Box at 192.168.1.152 showing a black desktop with a single cmd.exe window](/assets/2025-04-10/040.png)
 
 ## Exchange files with the Box
 

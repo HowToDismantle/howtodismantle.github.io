@@ -30,13 +30,13 @@ Damit sich PBHO mit der Peakboard Box verbinden kann, müssen wir die Box zuerst
 
 Dazu öffnen wir im Peakboard Designer die Einstellungen der Peakboard Box.
 
-![Einstellungen der Peakboard Box im Peakboard Designer öffnen](/assets/2023-09-27/010.png)
+![Symbolleiste des Peakboard Designers, die Schaltfläche für die Peakboard-Box-Einstellungen ist rot eingekreist](/assets/2023-09-27/010.png)
 
 Dann wählen wir unsere Peakboard Box aus. Im Tab *General* klicken wir unter *Cloud Connection* auf das Cloud-Symbol. Jetzt ist unsere Box mit der Cloud verbunden.
 
 Zum Schluss kopieren wir die *Cloud ID*. Wir brauchen sie später noch.
 
-![Cloud Connection und Cloud ID im Tab General](/assets/2023-09-27/020.png)
+![Reiter General der Peakboard Box Settings für PBR1004, Schalter Cloud Connection und Kopierknopf der Cloud ID markiert](/assets/2023-09-27/020.png)
 
 
 ## Die Box zu PBHO hinzufügen
@@ -45,10 +45,10 @@ Jetzt können wir die Peakboard Box zu PBHO hinzufügen.
 
 Zuerst öffnen wir PBHO und wechseln in den Tab *Peakboard Boxes*. Dann klicken wir auf *Add Peakboard Box*.
 
-![Tab Peakboard Boxes mit dem Button Add Peakboard Box in PBHO](/assets/2023-09-27/030.png)
+![Boxes Overview im Peakboard Hub Online, Menüeintrag Peakboard Boxes und Schaltfläche Add Peakboard Box eingekreist](/assets/2023-09-27/030.png)
 
 Als Nächstes geben wir die Cloud ID von vorhin ein. Danach tragen wir die Zugangsdaten eines Benutzers mit ausreichenden Berechtigungen ein. (Alle Benutzer sind im Tab *Users and roles* im Peakboard Designer aufgeführt.) Zum Schluss klicken wir auf *Save*.
 
 Damit ist unsere Box zu PBHO hinzugefügt. Wenn wir die Seite aktualisieren und auf unsere Box klicken, sehen wir alle möglichen Informationen über die Box sowie Bedienelemente, um sie zu verwalten.
 
-![Detailansicht der Box in PBHO](/assets/2023-09-27/040.png)
+![Detailseite der Box PBR1004 im Peakboard Hub Online mit Box Information, Netzwerkstatus, Version 3.4.1.0.8 und Log Files](/assets/2023-09-27/040.png)

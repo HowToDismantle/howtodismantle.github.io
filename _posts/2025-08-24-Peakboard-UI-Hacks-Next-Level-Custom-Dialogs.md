@@ -30,7 +30,7 @@ In Peakboard Designer, we can create a modal window by building a *custom dialog
 The core idea is to build a custom dialog using multiple controls. But, we make the controls invisible, so the user doesn't see them. Then, when we want the dialog to show up, we make the controls visible. Let's go through this step by step with an example.
 
 We'll make a simple app that prompts the user to enter their name. Here's what the finished app looks like:
-![image](/assets/2025-08-24/result.gif)
+![Peakboard app where the Call me by my name button opens a custom name dialog with text box and OK, then greets the user](/assets/2025-08-24/result.gif)
 
 Here's how it works:
 1. The user clicks on the *Call me by my name* button.
@@ -51,7 +51,7 @@ First, we add the following controls to the app:
   * A text input where the user enters their name.
   * A button for the user to submit their name, labelled *OK*.
 
-![image](/assets/2025-08-24/010.png)
+![Peakboard Designer canvas with the Call me by my name button and a dialog with the label, a text box and an OK button](/assets/2025-08-24/010.png)
 
 Next, we group the dialog controls together, by doing the following:
 1. We drag and drop one control on top of another, in the control tree on the left side. This automatically creates a new control group.
@@ -60,11 +60,11 @@ Next, we group the dialog controls together, by doing the following:
 
 Now, we can easily make the entire dialog visible and invisible.
 
-![image](/assets/2025-08-24/020.png)
+![Peakboard Designer explorer with the control group MyDialogGroup holding Button OK, txtUserName, text and rectangle](/assets/2025-08-24/020.png)
 
 Next, we right click the control group and select *Hide*. 
 
-![image](/assets/2025-08-24/030.png)
+![Peakboard Designer explorer with all MyDialogGroup controls marked hidden by eye icons, leaving only the Call me button](/assets/2025-08-24/030.png)
 
 This makes the dialog invisible by default. We will use Building Blocks to make it visible.
 
@@ -76,7 +76,7 @@ We add two Building Blocks scripts---one for each button.
 
 The *Call me by my name* button initiates the modal dialog. So, we use a Building Block that makes `MyDialogGroup` visible, when the button is clicked:
 
-![image](/assets/2025-08-24/040.png)
+![Peakboard script editor for the Tapped event of the Call me by my name button with a Run Show of MyDialogGroup block](/assets/2025-08-24/040.png)
 
 ### The *OK* button
 
@@ -85,10 +85,10 @@ The *OK* button does two things:
 1. Make the modal dialog hidden.
 
 So, this is what the Building Blocks look like:
-![image](/assets/2025-08-24/050.png)
+![Peakboard script editor for the OK button showing a Hi notification with txtUserName text and Run Hide of MyDialogGroup](/assets/2025-08-24/050.png)
 
 ## Result
 
 Let's take another look at the end result. With the techniques we showed off in this article, it's easy to build all sorts of user input and alert dialogs in Peakboard!
 
-![image](/assets/2025-08-24/result.gif)
+![Peakboard app where the Call me by my name button opens a custom name dialog with text box and OK, then greets the user](/assets/2025-08-24/result.gif)

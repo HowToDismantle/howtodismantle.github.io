@@ -22,7 +22,7 @@ Python spricht die Peakboard Hub API mit einfachen HTTP-Anfragen an: Es tauscht 
 
 Vor ein paar Wochen haben wir eine [Einführung in die Peakboard Hub API](/de/peakboard-hub/hub-api/erste-schritte/) gegeben. Außerdem gibt es eine Anleitung, wie wir mit der API [Listen im Peakboard Hub verwalten](/de/peakboard-hub/hub-api/listen/). In diesem Artikel dreht sich alles um die Nutzung der Peakboard Hub API mit Python. Legen wir los.
 
-![Bild](/assets/2025-01-20/005.png)
+![Listenseite im Peakboard Hub mit geöffneter Liste StockInfo und den Spalten ID, MaterialNo, Quantity und Locked](/assets/2025-01-20/005.png)
 
 ## Authentifizierung
 
@@ -73,7 +73,7 @@ for item in response.json():
     print(f"Table found: {item['name']}")
 {% endhighlight %}
 
-![Bild](/assets/2025-01-20/010.png)
+![Python-Konsolenausgabe nach Autorisierung an der Peakboard-Hub-API mit Ablaufzeit und den Tabellen Booking und StockInfo](/assets/2025-01-20/010.png)
 
 ## Listendaten abrufen
 
@@ -96,7 +96,7 @@ items = [{entry['column']: entry['value'] for entry in item} for item in respons
 print(pandas.DataFrame(items, columns=columns))
 {% endhighlight %}
 
-![Bild](/assets/2025-01-20/020.png)
+![Pandas-DataFrame in der Python-Konsole mit den vier Zeilen der Peakboard-Hub-Liste StockInfo und den Spalten ID bis Locked](/assets/2025-01-20/020.png)
 
 ## Einen Datensatz anlegen
 
@@ -201,4 +201,4 @@ print(pandas.DataFrame(items, columns=columns))
 
 So sieht die Ausgabe aus:
 
-![Bild](/assets/2025-01-20/030.png)
+![Python-Konsolenausgabe einer SQL-Abfrage auf die Peakboard-Hub-Liste StockInfo mit Zeilen je Locked-Wert, False 1, True 3](/assets/2025-01-20/030.png)

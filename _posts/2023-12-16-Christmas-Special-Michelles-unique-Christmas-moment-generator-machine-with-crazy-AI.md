@@ -23,13 +23,13 @@ The first article was published in December 2022. Now, 2023 was clearly the year
 
 We will build a unique Christmas moment generator machine. You submit your current mood, a color scheme, and an animal. Then, [DALL-E](https://en.wikipedia.org/wiki/DALL-E) will generate a unique image that reflects these keywords. In this article, we'll have a look behind the scenes on how to connect Peakboard to the OpenAI Large Language Model (LLM) for generating images.
 
-![image](/assets/2023-12-16/result.gif)
+![Peakboard app Christmas moment generator with Mood, Color and Animal drop-downs and a Generate button creating an AI image](/assets/2023-12-16/result.gif)
 
 ## The OpenAI API
 
 To use the OpenAI API, we need an API token. To generate a token, we need an OpenAI account with a paid plan. 
 
-![image](/assets/2023-12-16/010.png)
+![OpenAI API keys page with the key Dismantle and the Create new secret key button, used to get a token for the Peakboard app](/assets/2023-12-16/010.png)
 
 The API endpoint we use is `https://api.openai.com/v1/images/generations`. It requires an HTTP POST request with a certain body. In the body, the `prompt` describes the situation. In our sample request, we ask for a Christmas scene with a color scheme (dark), an animal (terrier), and a mood (happy).
 
@@ -44,7 +44,7 @@ The API endpoint we use is `https://api.openai.com/v1/images/generations`. It re
 
 If we try out our sample request, we get the following response. The most important part is the URL. The generated image is stored in this URL for a certain amount of time. That's all the API knowledge we need to proceed.
 
-![image](/assets/2023-12-16/020.png)
+![JSON response of the OpenAI image API for Peakboard with created timestamp, revised_prompt and the url of the generated image](/assets/2023-12-16/020.png)
 
 ## Build the Peakboard app
 
@@ -52,11 +52,11 @@ The Peakboard app is relatively simple. First, we need three variable lists. The
 
 We also create a single string variable called JsonResponse. We will need it later.
 
-![image](/assets/2023-12-16/030.png)
+![Peakboard Designer with list variables Animals, Colors, Moods, the JsonResponse string and a drop-down bound to Moods Mood](/assets/2023-12-16/030.png)
 
 The image control is used to display the generated image. We use a dummy web resource with a link to a black square. So in the initial stage (before the first image is dynamically generated and displayed), the image control just shows the black square.
 
-![image](/assets/2023-12-16/035.png)
+![Peakboard Designer Add web source dialog for the placeholder resource pointing to a solid black SVG on Wikimedia Commons](/assets/2023-12-16/035.png)
 
 ## Build the API call
 
@@ -67,7 +67,7 @@ The actual API call can be found in the code behind the "Generate" button. This 
 3. This is the actual call to the API endpoint. We add two headers: The Authorization/Bearer header that contains the API token, and the Content-Type header that informs the API that we're sending our request in JSON format.
 4. Write the result into the JsonResponse variable.
 
-![image](/assets/2023-12-16/040.png)
+![Peakboard Building Blocks building the DALL-E prompt from drop-downs, sending a POST to the OpenAI API with headers](/assets/2023-12-16/040.png)
 
 Now, let's have a look at the "Refreshed" script of the JsonResponse string. Each time JsonResponse is changed by the API call script, the following Lua script executes. The script gets the image URL from the JSON string and sets it as the source for the image control. This displays the new image on the screen.
 
@@ -79,7 +79,7 @@ local url = jsonContent["data"][1]["url"]
 screens['Screen1'].MainImage.source = url
 {% endhighlight %}
 
-![image](/assets/2023-12-16/050.png)
+![Peakboard script editor with the JsonResponse refresh script parsing the JSON and setting MainImage source to the image url](/assets/2023-12-16/050.png)
 
 ## Conclusion
 

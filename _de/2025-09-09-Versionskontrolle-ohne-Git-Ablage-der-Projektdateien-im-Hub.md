@@ -32,11 +32,11 @@ Ein [Versionskontrollsystem](https://about.gitlab.com/topics/version-control/) v
 
 Normalerweise speichern wir unser Projekt im Peakboard Designer lokal auf dem eigenen Rechner. Um die Projekte mit Peakboard Hub zu versionieren, müssen wir sie lediglich stattdessen im Peakboard Hub speichern:
 
-![Speichern eines Projekts im Peakboard Hub aus dem Peakboard Designer](/assets/2025-09-09/020.png)
+![Peakboard-Designer-Toolbar mit geöffnetem Speichern-Menü mit Save, Save as und der markierten Option Save to Peakboard Hub](/assets/2025-09-09/020.png)
 
 Wir wählen einen Ordner im Peakboard Hub aus, in dem die Projektdatei abgelegt werden soll, und klicken auf *OK*:
 
-![Auswahl eines Ordners im Peakboard Hub](/assets/2025-09-09/025.png)
+![Peakboard-Designer-Dialog Select file mit ausgewähltem Hub-Ordner Misc Projects, seinen PBMX-Dateien und Dateiname My Project](/assets/2025-09-09/025.png)
 
 Dadurch wird die Projektdatei (PBMX für Anwendungen, PFX für Flows) in den gewählten Ordner im Peakboard Hub hochgeladen und dort automatisch versioniert.
 
@@ -44,13 +44,13 @@ Dadurch wird die Projektdatei (PBMX für Anwendungen, PFX für Flows) in den gew
 
 Um ein Projekt aus dem Peakboard Hub zu laden, klicken wir auf *Open from Peakboard Hub*:
 
-![Öffnen eines Projekts aus dem Peakboard Hub](/assets/2025-09-09/027.png)
+![Peakboard-Designer-Toolbar mit aufgeklapptem Öffnen-Menü mit Open und der markierten Option Open from Peakboard Hub](/assets/2025-09-09/027.png)
 
 ## Projektdateien im Peakboard Hub verwalten
 
 Um alle Projektdateien zu sehen, die wir in den Peakboard Hub hochgeladen haben, öffnen wir den Peakboard Hub und wechseln auf den Tab *Files*. Wir verwenden hier Peakboard Hub Online, mit der On-Prem-Version funktioniert es aber genauso.
 
-![Tab Files im Peakboard Hub](/assets/2025-09-09/010.png)
+![Reiter Files in Peakboard Hub Online mit geöffnetem Ordner Misc Projects und PBMX- und PBFX-Dateien samt Datum und Größe](/assets/2025-09-09/010.png)
 
 Die Dateien lassen sich über Ordner beliebig organisieren. Denkbar ist zum Beispiel ein Ordner für Peakboard-Anwendungen, die in der Werkshalle laufen, und ein Ordner für Peakboard-Anwendungen, die im Büro laufen. Innerhalb dieser Ordner kann es weitere Unterordner geben, zum Beispiel `/office/sap/` für Peakboard-Apps mit SAP-Anbindung.
 
@@ -59,10 +59,10 @@ Die Dateien lassen sich über Ordner beliebig organisieren. Denkbar ist zum Beis
 
 Alle im Peakboard Hub gespeicherten Dateien werden automatisch versioniert. Um zu einer früheren Version einer Datei zurückzukehren, klicken wir mit der rechten Maustaste auf die Datei und wählen *Manage Versions*:
 
-![Kontextmenü einer Datei mit dem Eintrag Manage Versions](/assets/2025-09-09/030.png)
+![Dateiliste im Peakboard Hub mit geöffnetem Kontextmenü von TemperatureFlow.pbfx und Mauszeiger auf Manage versions](/assets/2025-09-09/030.png)
 
 Jede frühere Version der Datei lässt sich wiederherstellen:
-![Wiederherstellen einer früheren Dateiversion](/assets/2025-09-09/040.png)
+![Peakboard-Hub-Dialog Manage versions für TemperatureFlow.pbfx mit datierten Versionen, Größen und Button Set active version](/assets/2025-09-09/040.png)
 
 ## Berechtigungen
 
@@ -70,13 +70,13 @@ Aus Sicherheitsgründen empfiehlt es sich, den Zugriff - vor allem den Schreibzu
 
 Im folgenden Screenshot konfigurieren wir die Berechtigungen für den Ordner `Misc Projects`. Alle dürfen die Dateien lesen und herunterladen, aber nur Entwickler dürfen in das Verzeichnis schreiben und Dateien ändern.
 
-![Berechtigungen für den Ordner Misc Projects](/assets/2025-09-09/050.png)
+![Peakboard-Hub-Dialog Manage permissions für den Ordner Misc Projects, Default darf lesen, Developers lesen und schreiben](/assets/2025-09-09/050.png)
 
 ## Deployment
 
 Eine Anwendung lässt sich direkt aus dem Peakboard Hub auf eine Peakboard Box deployen. Dazu klicken wir mit der rechten Maustaste auf die PBMX-Datei und wählen *Upload to box*. Voraussetzung ist, dass die Ziel-Box [mit dem Peakboard Hub verbunden](/de/peakboard-hub/peakboard-hub-online-boxen/) ist.
 
-![Kontextmenü einer PBMX-Datei mit dem Eintrag Upload to box](/assets/2025-09-09/060.png)
+![Dateiliste im Peakboard Hub mit geöffnetem Kontextmenü von BeckhoffBoiler.pbmx und Mauszeiger auf dem Eintrag Upload to box](/assets/2025-09-09/060.png)
 
 Der klassische Weg, Projekte aus dem Peakboard Designer auf die Box oder eine BYOD-Instanz zu deployen, steht aber natürlich weiterhin zur Verfügung.
 

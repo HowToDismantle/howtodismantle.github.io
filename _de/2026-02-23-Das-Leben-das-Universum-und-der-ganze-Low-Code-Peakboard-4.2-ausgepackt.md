@@ -34,13 +34,13 @@ Sehen wir uns an, wie diese Funktionen arbeiten!
 
 Seit ihrer Einführung vor mehr als drei Jahren sind Dataflows das Werkzeug Nummer eins, um Daten aus ihrer ursprünglichen Form in die Form zu bringen, die für die Visualisierung oder Weiterverarbeitung gebraucht wird. Mit der neuen Version können wir parametrisierte Dataflows verwenden. Die Idee dahinter: Derselbe Dataflow wird immer wieder für unterschiedliche Aufgaben genutzt, solange sich die Abläufe ähneln und nur durch einen oder mehrere Parameter unterscheiden. [In diesem Artikel](/de/ui-design/verschachtelte-listen/) haben wir ein schönes Beispiel besprochen, wie sich dieselbe Quelle mit nur einem einzigen Dataflow nach unterschiedlichen Parametern filtern lässt.
 
-![Parametrisierter Dataflow im Peakboard Designer](/assets/2026-02-23/010.png)
+![Peakboard-Datenfluss ProductsForOneBrand mit Parameters-Button und Dialog Edit parameters, Brand als String mit Wert Apple](/assets/2026-02-23/010.png)
 
 ## Verschachtelte Styled Lists
 
 Viele treue Peakboard-Anwender haben sich eine bessere Möglichkeit gewünscht, Oberflächen für mehrdimensionale Daten zu bauen. Mit Version 4.2 sind verschachtelte Styled Lists jetzt Wirklichkeit. Wir können eine Styled List in die Vorlage einer anderen Styled List setzen und so vollständig dynamische Anwendungen im Stil eines Kanban-Boards erstellen. Die Daten für beide Dimensionen müssen also zur Designzeit noch nicht bekannt sein. Das funktioniert hervorragend im Zusammenspiel mit [parametrisierten Dataflows](/de/ui-design/verschachtelte-listen/).
 
-![Verschachtelte Styled Lists im Peakboard Designer](/assets/2026-02-23/020.png)
+![Verschachtelte Styled Lists in Peakboard zur Produktauswahl mit Markenspalten wie Apple und Oppo samt ihren Produkten](/assets/2026-02-23/020.png)
 
 ## Kameraintegration
 

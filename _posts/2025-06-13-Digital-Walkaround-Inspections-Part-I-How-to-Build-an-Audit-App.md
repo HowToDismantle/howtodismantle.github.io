@@ -45,19 +45,19 @@ This is what an audit, or "digital walk-around," looks like:
 The following is an example of an audit. It tells the user how to perform a safety check for a CNC machine. Steps 4 and 5 require the user to enter information into the app.
 
 1. Welcome the user and explain the purpose of the audit.
-![image](/assets/2025-06-13/AuditStep1.png)
+![Peakboard audit app welcome step of the CNC safety audit ISO 45001 with intro text, CNC machine photo and Mark as done button](/assets/2025-06-13/AuditStep1.png)
 
 2. Tell the user to inspect both emergency stops.
-![image](/assets/2025-06-13/AuditStep2.png)
+![Peakboard audit app step Emergeny stop asking if both emergency stop switches work, both circled on the CNC photo](/assets/2025-06-13/AuditStep2.png)
 
 3. Tell the user to test the safety door to make sure it works properly.
-![image](/assets/2025-06-13/AuditStep3.png)
+![Peakboard audit app step Safety door asking if the door is intact and locks correctly, with the door framed on the CNC photo](/assets/2025-06-13/AuditStep3.png)
 
 4. Tell the user to visually inspect the milling head, and record their observations in the app.
-![image](/assets/2025-06-13/AuditStep4.png)
+![Peakboard audit app step Milling head with a text field reading No unnormal things found next to a milling spindle photo](/assets/2025-06-13/AuditStep4.png)
 
 5. Tell the user the inspect the lubricant canister, and record the amount of remaining lubricant in the app.
-![image](/assets/2025-06-13/AuditStep5.png)
+![Peakboard audit app step Lubricant canister with radio buttons above 50 %, below 50 % and Almost empty, the last selected](/assets/2025-06-13/AuditStep5.png)
 
 ## How to define audits
 
@@ -74,14 +74,14 @@ The `AuditTemplateHeader` table is a list of all the audits. It contains one row
 | `Name` | The name of the audit.
 | `Description` | A short description of the audit.
 
-![image](/assets/2025-06-13/010.png)
+![Peakboard Hub list AuditTemplateHeader with columns Name and Description and four audits such as WMC01, DEKO-944 and CNCSA1](/assets/2025-06-13/010.png)
 
 
 ### The `AuditTemplateItem` table
 
 The `AuditTemplateItem` table defines the steps of all the audits. Each row represents a single step in an audit. The following is an overview of all the columns in this table.
 
-![image](/assets/2025-06-13/020.png)
+![Peakboard Hub list AuditTemplateItem filtered to CNCSA1 with StepNo, Layout FT01, ENTRY01 or CHOICE01 and Var01 to Var05](/assets/2025-06-13/020.png)
 
 #### Audit name
 `AuditName` specifies the audit that the step belongs to. Remember that the `AuditTemplateItem` table contains the steps for *all* the audits. This column tells Peakboard which steps belong to which audits.
@@ -124,7 +124,7 @@ When an audit is performed, the data for that audit run is stored in two tables:
 
 The `AuditHeader` table is a list of every audit run. It contains one row for each audit run.
 
-![image](/assets/2025-06-13/030.png)
+![Peakboard Hub list AuditHeader with columns TS, Name and State, showing audit runs of WMC02, WMC01 and DEKO-944 in state A](/assets/2025-06-13/030.png)
 
 Here's an overview of the columns:
 
@@ -138,7 +138,7 @@ Here's an overview of the columns:
 
 The `AuditItem` table is a list of every step in every audit run. It contains one row for each step, for each audit run.
 
-![image](/assets/2025-06-13/040.png)
+![Peakboard Hub list AuditItem with five done steps of one audit run, with TSDone, Input01 to Input05, Var columns and Layout](/assets/2025-06-13/040.png)
 
 Here's an overview of the columns:
 

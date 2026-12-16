@@ -37,7 +37,7 @@ Für die Verwaltung der Peakboard Box nutzen wir Remotedesktop. Vorher müssen w
 
 Zuerst starten wir PowerShell als Administrator:
 
-![PowerShell über die Windows-Suche als Administrator starten](/assets/2025-04-10/010.png)
+![Windows-Suche nach powe mit geöffnetem Kontextmenü von Windows PowerShell, Als Administrator ausführen für die Peakboard Box](/assets/2025-04-10/010.png)
 
 Dann führen wir diese Befehle aus:
 
@@ -53,9 +53,9 @@ Was dabei passiert:
 2. Wir setzen die IP-Adresse unserer Peakboard Box auf die Liste der vertrauenswürdigen Hosts.
 3. Wir starten eine Remote-Sitzung auf unserer Peakboard Box. Dabei werden wir nach dem Administratorpasswort gefragt.
 
-![Die ausgeführten PowerShell-Befehle zum Starten von WinRM und zum Eintragen der Box als vertrauenswürdiger Host](/assets/2025-04-10/020.png)
+![Admin-PowerShell mit net start winrm, Eintrag der Peakboard-Box-IP in TrustedHosts und Aufruf von Enter-PSSession](/assets/2025-04-10/020.png)
 
-![Abfrage der Anmeldedaten für den Benutzer pbadmin beim Start der Remote-Sitzung](/assets/2025-04-10/025.png)
+![Windows-PowerShell-Anmeldedialog für Benutzer PB7403 pbadmin mit maskiertem Passwort beim Verbinden mit der Peakboard Box](/assets/2025-04-10/025.png)
 
 Sobald die PowerShell-Sitzung steht, führen wir diese Befehle aus:
 
@@ -72,7 +72,7 @@ Was dabei passiert:
 2. Wir öffnen den Port für Remotedesktop in der Firewall.
 3. Wir beenden die Remote-Sitzung und schließen die PowerShell-Konsole.
 
-![Die PowerShell-Befehle zum Aktivieren von Remotedesktop in der Remote-Sitzung auf der Box](/assets/2025-04-10/030.png)
+![Remote-PowerShell-Sitzung auf der Peakboard Box setzt fDenyTSConnections auf 0 und aktiviert die Firewallregel Remote Desktop](/assets/2025-04-10/030.png)
 
 ## Anmeldung per Remotedesktop
 
@@ -82,7 +82,7 @@ Jetzt können wir uns per Remotedesktop an der Peakboard Box anmelden. Die Schri
 2. Mit der IP-Adresse und den Administrator-Zugangsdaten der Box eine Remotedesktop-Sitzung aufbauen. Nach erfolgreicher Anmeldung erscheint ein schwarzer Desktop mit einem einzigen geöffneten Terminalfenster.
 3. `explorer` in das Terminal eingeben und `Enter` drücken. Daraufhin startet die gewohnte Windows-Desktopumgebung.
 
-![Remotedesktopverbindung zur Box mit schwarzem Desktop und einem geöffneten Terminalfenster](/assets/2025-04-10/040.png)
+![Remotedesktopverbindung zur Peakboard Box unter 192.168.1.152 mit schwarzem Desktop und einem einzelnen cmd.exe-Fenster](/assets/2025-04-10/040.png)
 
 ## Dateien mit der Box austauschen
 

@@ -33,15 +33,15 @@ Every group has a group key. The French and the Chinese content creators can use
 
 Here's what a group looks like in the Hub portal. The group contains a single box, and the group key is visible in the top-right.
 
-![image](/assets/2023-01-28/010.png)
+![Peakboard Hub group China with its group key at the top right and box pb0000pt with user pbadmin and IP 192.168.0.66](/assets/2023-01-28/010.png)
 
 This is how the content creator can connect their Designer instance to the Hub, with their group key and Hub URL:
 
-![image](/assets/2023-01-28/020.png)
+![Peakboard Hub connection dialog in the Designer with OnPremise type, Hub URL, masked group key and a Synchronize button](/assets/2023-01-28/020.png)
 
 Then, they will have access to the boxes within their group:
 
-![image](/assets/2023-01-28/030.png)
+![Peakboard Designer box settings showing box PB0000PT in My Group with preview and actions like Upload visualization](/assets/2023-01-28/030.png)
 
 ## With Active Directory
 

@@ -44,19 +44,19 @@ So sieht ein Audit, also ein "digitaler Kontrollrundgang", aus:
 Das folgende Beispiel zeigt ein Audit. Es leitet den Benutzer durch eine Sicherheitsprüfung an einer CNC-Maschine. In den Schritten 4 und 5 muss der Benutzer Informationen in die App eingeben.
 
 1. Den Benutzer begrüßen und den Zweck des Audits erklären.
-![Bild](/assets/2025-06-13/AuditStep1.png)
+![Begrüßungsschritt des CNC-Sicherheitsaudits ISO 45001 in der Peakboard-Audit-App mit Einleitung, Foto und Mark as done](/assets/2025-06-13/AuditStep1.png)
 
 2. Den Benutzer auffordern, beide Not-Aus-Schalter zu prüfen.
-![Bild](/assets/2025-06-13/AuditStep2.png)
+![Peakboard-Audit-App, Schritt Emergeny stop fragt nach beiden Not-Aus-Schaltern, die im Foto der CNC-Maschine eingekreist sind](/assets/2025-06-13/AuditStep2.png)
 
 3. Den Benutzer auffordern, die Schutztür zu testen und sicherzustellen, dass sie einwandfrei funktioniert.
-![Bild](/assets/2025-06-13/AuditStep3.png)
+![Peakboard-Audit-App, Schritt Safety door fragt, ob die Schutztür intakt ist und verriegelt, die Tür ist im Foto markiert](/assets/2025-06-13/AuditStep3.png)
 
 4. Den Benutzer auffordern, den Fräskopf per Sichtprüfung zu kontrollieren und seine Beobachtungen in der App festzuhalten.
-![Bild](/assets/2025-06-13/AuditStep4.png)
+![Peakboard-Audit-App, Schritt Milling head mit Textfeld No unnormal things found neben einem Foto der Frässpindel](/assets/2025-06-13/AuditStep4.png)
 
 5. Den Benutzer auffordern, den Schmiermittelbehälter zu prüfen und die verbleibende Schmiermittelmenge in der App zu erfassen.
-![Bild](/assets/2025-06-13/AuditStep5.png)
+![Peakboard-Audit-App, Schritt Lubricant canister mit Optionen über 50 %, unter 50 % und Almost empty, letztere gewählt](/assets/2025-06-13/AuditStep5.png)
 
 ## Audits definieren
 
@@ -73,14 +73,14 @@ Die Tabelle `AuditTemplateHeader` ist eine Liste aller Audits. Sie enthält eine
 | `Name` | Der Name des Audits.
 | `Description` | Eine kurze Beschreibung des Audits.
 
-![Bild](/assets/2025-06-13/010.png)
+![Peakboard-Hub-Liste AuditTemplateHeader mit den Spalten Name und Description und vier Audits wie WMC01, DEKO-944 und CNCSA1](/assets/2025-06-13/010.png)
 
 
 ### Die Tabelle `AuditTemplateItem`
 
 Die Tabelle `AuditTemplateItem` definiert die Schritte aller Audits. Jede Zeile steht für einen einzelnen Schritt eines Audits. Im Folgenden ein Überblick über alle Spalten dieser Tabelle.
 
-![Bild](/assets/2025-06-13/020.png)
+![Peakboard-Hub-Liste AuditTemplateItem, gefiltert auf CNCSA1, mit StepNo, Layout FT01, ENTRY01 oder CHOICE01 und Var-Spalten](/assets/2025-06-13/020.png)
 
 #### Audit-Name
 `AuditName` gibt an, zu welchem Audit der Schritt gehört. Die Tabelle `AuditTemplateItem` enthält die Schritte *aller* Audits. Über diese Spalte weiß Peakboard, welche Schritte zu welchem Audit gehören.
@@ -123,7 +123,7 @@ Wenn ein Audit durchgeführt wird, landen die Daten dieses Audit-Durchlaufs in z
 
 Die Tabelle `AuditHeader` ist eine Liste aller Audit-Durchläufe. Sie enthält eine Zeile pro Audit-Durchlauf.
 
-![Bild](/assets/2025-06-13/030.png)
+![Peakboard-Hub-Liste AuditHeader mit den Spalten TS, Name und State und Auditläufen von WMC02, WMC01 und DEKO-944 mit A](/assets/2025-06-13/030.png)
 
 Ein Überblick über die Spalten:
 
@@ -137,7 +137,7 @@ Ein Überblick über die Spalten:
 
 Die Tabelle `AuditItem` ist eine Liste aller Schritte aller Audit-Durchläufe. Sie enthält eine Zeile pro Schritt und Audit-Durchlauf.
 
-![Bild](/assets/2025-06-13/040.png)
+![Peakboard-Hub-Liste AuditItem mit fünf erledigten Schritten eines Auditlaufs samt TSDone, Input- und Var-Spalten und Layout](/assets/2025-06-13/040.png)
 
 Ein Überblick über die Spalten:
 

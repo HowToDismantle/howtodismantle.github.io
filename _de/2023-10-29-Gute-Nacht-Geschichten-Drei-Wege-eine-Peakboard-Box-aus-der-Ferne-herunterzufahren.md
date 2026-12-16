@@ -29,7 +29,7 @@ Das Skript ist ziemlich einfach: Es prüft nur, ob die gewünschte Uhrzeit zum H
 
 Ist der Zeitpunkt erreicht, sendet das Skript einen Befehl zum Herunterfahren. Dieser Befehl steht als Building Block zur Verfügung. Wer lieber reines LUA schreibt, kann `peakboard.shutdown(X)` verwenden, wobei `X` die Anzahl der Sekunden ist, die bis zum tatsächlichen Herunterfahren der Box gewartet wird.
 
-![Timer-Skript mit dem Building Block zum Herunterfahren](/assets/2023-10-29/010.png)
+![Peakboard-Designer-Timerskript Timer1 löst shutdown in 10 Sekunden aus, sobald MyTime im Format HHmm größer als 2130 ist](/assets/2023-10-29/010.png)
 
 In der offiziellen Peakboard-Dokumentation gibt es einen [Artikel](https://help.peakboard.com/scripting/en-quick-tipp-restart.html), der einen etwas anderen Ansatz für ein zeitgesteuertes Skript zum Herunterfahren zeigt. Je nach Anwendungsfall kann diese Alternative die bessere Wahl sein.
 
@@ -37,13 +37,13 @@ In der offiziellen Peakboard-Dokumentation gibt es einen [Artikel](https://help.
 
 Hier verwenden wir denselben Building Block bzw. dieselbe LUA-Funktion wie zuvor. Allerdings packen wir sie in eine globale Funktion, die nicht nur global, sondern auch geteilt (shared) ist. Das bedeutet, dass die Peakboard Box einen REST-Endpunkt bereitstellt, der von außen aufgerufen werden kann.
 
-![Globale Funktion mit dem Befehl zum Herunterfahren](/assets/2023-10-29/020.png)
+![Peakboard-Designer-Funktionseinstellungen für ShutMeDown mit aktivierter Option Shared function und der REST-Endpunkt-URL](/assets/2023-10-29/020.png)
 
-![Die Funktion als Shared Function markiert](/assets/2023-10-29/030.png)
+![Peakboard-Designer-Bausteine der Funktion ShutMeDown mit shutdown in 10 Sekunden und dem Text Shutdown in progress](/assets/2023-10-29/030.png)
 
 Dieser öffentliche Endpunkt lässt sich über die Weboberfläche (Web Access) aufrufen.
 
-![Aufruf der Funktion über die Weboberfläche der Box](/assets/2023-10-29/040.png)
+![Web-Zugriff der Peakboard Box PB0000PT mit Screenshot-Vorschau und der Kachel ShutMeDown unter Global Functions](/assets/2023-10-29/040.png)
 
 Er kann aber auch von Drittanwendungen aufgerufen werden. Wie im folgenden Screenshot zu sehen ist, lautet der Endpunkt der Funktion:
 
@@ -55,7 +55,7 @@ Dabei müssen Basic-Credentials (Benutzer und Passwort der Box) mitgegeben werde
 
 Im POST-Request muss zudem ein leerer JSON-String (`{ }`) übergeben werden. Der folgende Postman-Screenshot zeigt ein Beispiel für einen gültigen Aufruf.
 
-![Gültiger Aufruf des Endpunkts in Postman](/assets/2023-10-29/045.png)
+![Postman-POST-Request an den Endpunkt api/functions/ShutMeDown der Peakboard Box mit leerem JSON-Body und Antwort 200 OK](/assets/2023-10-29/045.png)
 
 Diese Funktionen lassen sich auch in jede Systemlandschaft und jedes Administrations- oder Monitoring-Tool einbinden, das im Unternehmen ohnehin schon im Einsatz ist. Solche Tools unterstützen REST-Aufrufe in der Regel von Haus aus.
 

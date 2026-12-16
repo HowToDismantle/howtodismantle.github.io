@@ -24,15 +24,15 @@ Die erste Methode nutzt das Tool [MagicPacket](https://apps.microsoft.com/detail
 
 Nach der Installation des Tools legen wir einfach einen neuen Computer an. Dafür werden nur ein Name und die MAC-Adresse des LAN-Adapters der Peakboard Box benötigt. Am einfachsten finden wir diese im Tab "Connections" des Box-Dialogs im Peakboard Designer:
 
-![MAC-Adresse der Peakboard Box im Tab Connections des Box-Dialogs](/assets/2023-11-06/005.png)
+![Box-Einstellungen im Peakboard Designer auf dem Reiter Connections mit der Ethernet-PhysicalAddress der Box PB0000PT](/assets/2023-11-06/005.png)
 
 So wird das Feld für die MAC-Adresse in MagicPacket ausgefüllt:
 
-![MAC-Adresse im Feld von MagicPacket eingetragen](/assets/2023-11-06/010.png)
+![MagicPacket-Formular für einen Computer mit Name pb0000pt, eingetragener MAC-Adresse der Peakboard Box und Speichern-Button](/assets/2023-11-06/010.png)
 
 Das war's schon! Jetzt genügt ein Klick auf den Button, um den Bootvorgang auszulösen und die Box zu starten:
 
-![Button in MagicPacket, der die Box startet](/assets/2023-11-06/020.png)
+![MagicPacket-Startseite mit dem gespeicherten Computer pb0000pt und seiner MAC-Adresse, bereit zum Aufwecken der Peakboard Box](/assets/2023-11-06/020.png)
 
 ## Powershell
 

@@ -30,7 +30,7 @@ The script is pretty simple: It just checks if the desired shutdown time has pas
 
 When the shutdown time is reached, the script sends a shutdown command. This shutdown command is available as a Building Block. But if you prefer pure LUA scripting, you can use `peakboard.shutdown(X)`, where `X` is the number of seconds to wait before actually shutting down the Box.
 
-![image](/assets/2023-10-29/010.png)
+![Peakboard Designer timer script Timer1 that runs shutdown in 10 seconds once MyTime in format HHmm is greater than 2130](/assets/2023-10-29/010.png)
 
 In the official Peakboard documentation, you can find an [article](https://help.peakboard.com/scripting/en-quick-tipp-restart.html) that shows a slightly different approach for making a timer-based shutdown script. Depending on your use case, you may prefer this alternative.
 
@@ -38,13 +38,13 @@ In the official Peakboard documentation, you can find an [article](https://help.
 
 In this case, we use the same Building Block / LUA function as before. However, we put it into a global function, which is not only global but also shared. This means the Peakboard Box exposes a REST endpoint that can be called from outside.
 
-![image](/assets/2023-10-29/020.png)
+![Peakboard Designer function settings for ShutMeDown with the Shared function checkbox enabled and its REST endpoint URL](/assets/2023-10-29/020.png)
 
-![image](/assets/2023-10-29/030.png)
+![Peakboard Designer Building Blocks of the function ShutMeDown with shutdown in 10 seconds and text Shutdown in progress](/assets/2023-10-29/030.png)
 
 This public endpoint can be called through the web access interface.
 
-![image](/assets/2023-10-29/040.png)
+![Peakboard Box web access for PB0000PT with a screenshot preview and the ShutMeDown tile under Global Functions](/assets/2023-10-29/040.png)
 
 Or it can be implemented by third-party applications that call the endpoint. As you can see in the following screenshot, the endpoint for the function is:
 
@@ -56,7 +56,7 @@ You have to provide basic credentials (user and password of the Box). And the ca
 
 Also, in the POST request, you have to provide an empty JSON string (`{ }`). Check out the following Postman screenshot to see an example of a valid call.
 
-![image](/assets/2023-10-29/045.png)
+![Postman POST request to the Peakboard Box endpoint api/functions/ShutMeDown with empty JSON body and a 200 OK response](/assets/2023-10-29/045.png)
 
 These functions can also be used in whatever system landscape / administration or monitoring tool your company already uses. All these tools usually support REST calls natively.
 

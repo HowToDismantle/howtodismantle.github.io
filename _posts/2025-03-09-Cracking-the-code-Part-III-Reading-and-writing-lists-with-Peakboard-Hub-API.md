@@ -34,7 +34,7 @@ A common use case for Peakboard Hub is using the Hub for data storage. That's wh
 
 In this article, we will use the `StockInfo` list as an example.
 
-![image](/assets/2025-03-09/010.png)
+![Peakboard Hub list StockInfo with the columns ID, MaterialNo, Quantity and Locked, four material rows sorted by MaterialNo](/assets/2025-03-09/010.png)
 
 The correct URL prefix (origin) depends on the version of Peakboard Hub that you're using. This is the correct prefix for Peakboard Hub Online:
 

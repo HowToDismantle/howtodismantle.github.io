@@ -140,7 +140,7 @@ new CustomListPropertyDefinition { Name = "MySecretCode", Value = "18899", TypeD
 
 Here's what the masked parameter looks like:
 
-![image](/assets/2025-12-05/peakboard-masked-parameter-input.png)
+![Peakboard Designer extension properties with MySecretCode masked as asterisks in the list and in the Edit property dialog](/assets/2025-12-05/peakboard-masked-parameter-input.png)
 
 ## Add a multi-line text parameter
 
@@ -155,7 +155,7 @@ new CustomListPropertyDefinition { Name = "MultilineDescription",
 
 Here's what it looks like in Peakboard Designer:
 
-![image](/assets/2025-12-05/peakboard-multiline-parameter.png)
+![Peakboard Designer Edit property dialog for MultilineDescription with a three-line value in the MyBigCats data source](/assets/2025-12-05/peakboard-multiline-parameter.png)
 
 ## Result
 

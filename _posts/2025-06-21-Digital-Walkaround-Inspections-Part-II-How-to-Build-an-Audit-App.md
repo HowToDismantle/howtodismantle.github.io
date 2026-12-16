@@ -30,11 +30,11 @@ The main screen of our app is simple. It has two buttons:
 * One for creating a new audit from a template.
 * One for loading an existing audit.
 
-![image](/assets/2025-06-21/010.png)
+![Peakboard Designer with MyAudit.pbmx and the Peakboard Audit main screen with Load and continue and Generate new audit](/assets/2025-06-21/010.png)
 
 ## Prepare the data sources and variables
 
-![image](/assets/2025-06-21/020.png)
+![Peakboard Edit data dialog for the Hub list AuditTemplateHeader, with the data sources and variables marked in the explorer](/assets/2025-06-21/020.png)
 
 Here are the data sources we need:
 
@@ -60,11 +60,11 @@ For more details, you can [download the PBMX](/assets/2025-06-13/MyAudit.pbmx).
 
 The new-audit screen shows all the possible audits (using the `AuditTemplateHeader` table). The user can select *Create new audit*, in order to start a new audit.
 
-![image](/assets/2025-06-21/030.png)
+![Peakboard screen NewAudit titled Generate new audit from template listing CNCSA1, WMC01 and WMC02 with Create buttons](/assets/2025-06-21/030.png)
 
 Here is the Building Blocks script for the *Create new audit* buttons:
 
-![image](/assets/2025-06-21/040.png)
+![Peakboard Building Blocks for Create new audit: set ActiveTS, add an ActiveAuditHeader row and copy all template items](/assets/2025-06-21/040.png)
 
 We use `TS` (timestamp) as a database key to build a relationship between headers and items.
 
@@ -74,11 +74,11 @@ We copy the template header into the new audit header. And we copy all the templ
 
 The load-existing-audit screen shows a list of existing audits. The user can select the *Open Audits* and *Completed Audits* button, in order to change what type of audits are displayed. These buttons change the `{AuditFilter}` variable to either `A` (active) or `D` (done).
 
-![image](/assets/2025-06-21/050.png)
+![Peakboard Designer screen LoadAudit titled Load audit with Open Audits and Completed Audits toggle buttons above the list](/assets/2025-06-21/050.png)
 
 Here is the Building Blocks script:
 
-![image](/assets/2025-06-21/060.png)
+![Peakboard Building Blocks reloading ActiveAuditHeader and ActiveAuditItems, setting ActiveStep to 0 and running ActivateStep](/assets/2025-06-21/060.png)
 
 It reloads `ActiveAuditHeader` and `ActiveAuditItems`.
 
@@ -90,20 +90,20 @@ The `ActivateStep` function loads a single audit step. This is how the app switc
 
 The script is based on an if-statement that checks if the step is valid or not. If the step is not valid (step number is higher than the number of steps in the active audit), then this is what happens:
 
-![image](/assets/2025-06-21/070.png)
+![Peakboard Building Blocks for an invalid step: show No more screens found, open Home and set the audit State to D if all done](/assets/2025-06-21/070.png)
 
 1. Send an error message.
 2. Check if all the steps of the active audit are completed. If all the steps are completed, set the `State` of the audit to `D` (done).
 
 If the step is valid, this is what happens:
 
-![image](/assets/2025-06-21/071.png)
+![Peakboard Building Blocks else branch checking Layout FT01, ENTRY01 or CHOICE01 and filling the controls of that screen](/assets/2025-06-21/071.png)
 
 The script gets the `Layout` of the step. Then, it sets all the appropriate variables, and displays the screen for the step. The exact details of how this works depends on which layout the step uses.
 
 Here's a screen with the `FT01` layout. As you can see, it displays the text from `Var1` and `Var2`. It also displays an image, using the URL from `Var3`.
 
-![image](/assets/2025-06-21/080.png)
+![Peakboard screen ContentFT01 in the designer with placeholders txtVar01 as title, txtVar02 as text and a 600 x 400 image](/assets/2025-06-21/080.png)
 
 ## Mark as done button
 
@@ -111,11 +111,11 @@ Let's discuss the script behind the *Mark as Done* button. Each layout screen ha
 
 Let's use the `ENTRY01` layout as an example. This layout lets the user enter text:
 
-![image](/assets/2025-06-21/090.png)
+![Peakboard Designer screen ContentENTRY01 with txtVar01, txtVar02, an image placeholder and a marked text box for input](/assets/2025-06-21/090.png)
 
 Here's the script for the *Mark as Done* button for the `ENTRY01` layout:
 
-![image](/assets/2025-06-21/100.png)
+![Peakboard Building Blocks for Mark as done on ENTRY01 writing txtEntry to Input01, State D and TSDone to ActiveAuditItems](/assets/2025-06-21/100.png)
 
 The script adds a row to our `ActiveAuditItems` table, in Peakboard Hub (you may be using a different storage solution). It sets the following columns of the row:
 * Set `Input01` to the text that the user entered into the text field for this step.
@@ -132,4 +132,4 @@ The following video shows what our audit app looks like. First, we select the CN
 
 It's important to note that we only gave a small demonstration of what's possible with this architecture. It's easy to use our architecture to build highly complex auditing apps with many different layouts and much more user input.
 
-![image](/assets/2025-06-21/result.gif)
+![Animated Peakboard audit app run: starting the CNC safety audit and marking each step as done, two of them with user input](/assets/2025-06-21/result.gif)

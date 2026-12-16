@@ -42,7 +42,7 @@ Als Nächstes legen wir eine Zugriffsrichtlinie an, damit sich unsere Peakboard-
 1. In der Seitenleiste gehen wir zu *Settings > Shared access policies.* 
 1. Wir legen eine neue Zugriffsrichtlinie an und aktivieren die Berechtigung *Manage*.
 1. Wir kopieren den Connection String. Unsere Anwendung braucht ihn später.
-![Zugriffsrichtlinie des Azure Event Hub](/assets/2026-01-06/azure-event-hub-access-policy.png)
+![Azure-Event-Hub-Richtlinie MyPolicy mit den Claims Manage, Send und Listen und primärer Verbindungszeichenfolge für Peakboard](/assets/2026-01-06/azure-event-hub-access-policy.png)
 
 ## Speicherkonto einrichten
 Als Nächstes [legen wir ein Azure-Speicherkonto an](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create?tabs=azure-portal).

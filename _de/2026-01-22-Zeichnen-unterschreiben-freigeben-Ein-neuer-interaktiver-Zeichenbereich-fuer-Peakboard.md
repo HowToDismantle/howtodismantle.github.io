@@ -29,13 +29,13 @@ Das Control bringt eine Reihe von Einstellungen mit. Über eingebaute Buttons k�
 
 In unserem Beispiel blenden wir alle diese Buttons aus und bieten dem Endanwender für seine Unterschrift nur eine schwarze Zeichenlinie an.
 
-![Eigenschaften des Drawing-Area-Controls](/assets/2026-01-22/010.png)
+![Peakboard Designer mit Zeichenbereich für Auftrag 47110815 und hervorgehobenen Optionen für Farbe, Strichstärke und Toolbar](/assets/2026-01-22/010.png)
 
 ## Den Bildschirm vorbereiten
 
 Für unser Beispiel nehmen wir an, dass der Benutzer einen Auftrag unterschreiben muss. Die Auftragsnummer ist in einer Variablen gespeichert. Um die Unterschrift weiterverarbeiten zu können, müssen wir das Drawing-Area-Control in eine Gruppe legen und diese Gruppe `SignGroup` nennen. 
 
-![Das Drawing-Area-Control in der Gruppe SignGroup](/assets/2026-01-22/020.png)
+![Peakboard-Designer-Explorer mit Variable OrderNo und der Gruppe SignGroup, die den Zeichenbereich MySignatureBoard enthält](/assets/2026-01-22/020.png)
 
 ## Die Zeichnung verarbeiten
 
@@ -43,17 +43,17 @@ Zum Verarbeiten einer Zeichnung verwenden wir eine Universal Function. Peakboard
 
 In unserem Beispiel wird die Unterschrift in einem eigenen Ordner im Dateisystem des Hub gespeichert, mit einem Zeitstempel und der Auftragsnummer im Dateinamen. Danach wird der Bereich für die nächste Unterschrift geleert.
 
-![Building Blocks zum Speichern der Unterschrift im Peakboard Hub](/assets/2026-01-22/030.png)
+![Peakboard-Bausteine speichern einen Screenshot von SignGroup im Ordner OrderSignatures, benannt nach Auftrag und Zeitstempel](/assets/2026-01-22/030.png)
 
 ## Ergebnis
 
 Für unseren Test unterschreiben wir den Auftrag ...
 
-![Unterschrift auf dem Zeichenbereich](/assets/2026-01-22/040.png)
+![Peakboard-App für Auftrag 47110815 mit handschriftlicher Unterschrift im Zeichenbereich und Button Confirm and Submit to Hub](/assets/2026-01-22/040.png)
 
 ... und prüfen im Dateisystem des Peakboard Hub, ob die Unterschrift erfolgreich gespeichert wurde.
 
-![Die gespeicherte Unterschrift im Dateisystem des Peakboard Hub](/assets/2026-01-22/050.png)
+![Peakboard-Hub-Dateiansicht mit dem Ordner OrderSignatures, einer Liste von Unterschrift-PNGs und Vorschau der neuesten](/assets/2026-01-22/050.png)
 
 
 

@@ -25,11 +25,11 @@ Angenommen, eine Klimaanlage schreibt alle paar Sekunden einen Log-Eintrag in ei
 
 So sieht der Inhalt der Log-Dateien aus:
 
-![Inhalt einer Log-Datei der Klimaanlage](/assets/2024-02-21/020.png)
+![Klimaanlagen-Log ACLog 2023-09-16 1700.csv im Texteditor mit den Spalten TS, Temperature und Power für Peakboard](/assets/2024-02-21/020.png)
 
 Der Haken: Die Klimaanlage beginnt jede Stunde eine neue Log-Datei und gibt ihr einen dynamischen Namen, der das aktuelle Datum und die Uhrzeit enthält. Im Lauf des Tages liegen also mehrere Log-Dateien im Verzeichnis, etwa so:
 
-![Mehrere Log-Dateien im freigegebenen Verzeichnis](/assets/2024-02-21/010.png)
+![Netzwerkordner ACLogs mit stündlichen CSV-Dateien ACLog 2023-09-16 1200 bis 1700, die Peakboard dynamisch laden soll](/assets/2024-02-21/010.png)
 
 Nehmen wir nun an, wir möchten eine Liste aller Log-Einträge der letzten 60 Minuten erhalten. Diese Einträge verteilen sich fast immer auf zwei Log-Dateien. (Die einzige Ausnahme ist, wenn die Uhrzeit genau `XX:00:00` ist.)
 
@@ -48,17 +48,17 @@ Wir gehen in folgenden Schritten vor:
 
 Damit Peakboard alle Log-Dateien im freigegebenen Verzeichnis abfragen kann, installieren wir die [Network-Files-Extension](https://templates.peakboard.com/extensions/Network-Files/index).
 
-![Installation der Network-Files-Extension](/assets/2024-02-21/030.png)
+![Peakboard-Dialog Manage extensions, markiert ist die installierte Erweiterung Network Files neben Microsoft Graph API](/assets/2024-02-21/030.png)
 
 Die Konfiguration der Netzwerk-Dateiliste benötigt die Zugangsdaten für den Ordner (Domäne, Benutzername und Passwort) sowie den eigentlichen UNC-Pfad.
 
 Wir lösen das Laden der Daten aus, um zu prüfen, ob alles funktioniert.
 
-![Konfiguration der Netzwerk-Dateiliste mit Datenvorschau](/assets/2024-02-21/040.png)
+![Peakboard-Custom-List MyFileList aus Network Files mit Domain, User, Password, UNCFolder und Vorschau von sechs ACLog-Dateien](/assets/2024-02-21/040.png)
 
 Jetzt müssen wir dafür sorgen, dass die Dateiliste richtig sortiert ist. Dazu fügen wir der Datenquelle einen Dataflow hinzu. Der Dataflow hat nur einen einzigen Schritt, der die Liste absteigend sortiert.
 
-![Dataflow, der die Dateiliste absteigend sortiert](/assets/2024-02-21/050.png)
+![Peakboard-Dataflow ReorderFiles mit Sort-Schritt, der die Spalte Name absteigend sortiert, ACLog 1700.csv steht ganz oben](/assets/2024-02-21/050.png)
 
 ## Die Datenquellen einrichten
 
@@ -66,22 +66,22 @@ Wir brauchen zwei CSV-Datenquellen, die sich sehr ähnlich sehen. Die erste, `AC
 
 Der Trick besteht darin, keinen statischen Dateinamen zu verwenden, sondern ein einzeiliges LUA-Skript. Dieses Skript holt den Dateinamen von Position 0 aus dem Dataflow `ReorderFiles`, den wir im letzten Schritt angelegt haben.
 
-![CSV-Datenquelle ACListCurrent mit LUA-Skript für den Dateinamen](/assets/2024-02-21/060.png)
+![Peakboard-Dialog Edit CSV data für ACListCurrent im lokalen Netzwerk, das Pfad-Skript liefert Path aus ReorderFiles Zeile 0](/assets/2024-02-21/060.png)
 
 Für die Datenquelle `ACListLast` machen wir dasselbe, verweisen aber auf Position 1, also den zweiten Eintrag der Dateiliste.
 
-![CSV-Datenquelle ACListLast mit Verweis auf Position 1](/assets/2024-02-21/070.png)
+![Peakboard-CSV-Datenquelle ACListLast, der Skripteditor liefert Path aus Zeile 1 von ReorderFiles für die Datei der Vorstunde](/assets/2024-02-21/070.png)
 
 ## Die Datenquellen zusammenführen
 
 Im nächsten Schritt führen wir die Datenquellen aus den letzten beiden Schritten zusammen.
 Das erledigen wir mit einem Dataflow unterhalb der Datenquelle `ACListLast`. Der erste Schritt verbindet `ACListLast` mit `ACListCurrent`. In der Datenbank-Terminologie würde man das einen "Union Join" nennen.
 
-![Dataflow-Schritt, der ACListLast und ACListCurrent zusammenführt](/assets/2024-02-21/080.png)
+![Peakboard-Dataflow JoinACLists unter ACListLast mit Union-Schritt, im Union-Dialog ist ACListCurrent als Other list gewählt](/assets/2024-02-21/080.png)
 
 Nach dem Zusammenführen sortieren wir die Daten absteigend nach der Zeitstempel-Spalte `TS`. So stehen die neuesten Einträge oben.
 
-![Dataflow-Schritt, der absteigend nach TS sortiert](/assets/2024-02-21/090.png)
+![Peakboard-Dialog Sort Columns im Dataflow JoinACLists sortiert die Zeitstempelspalte TS nach dem Union absteigend](/assets/2024-02-21/090.png)
 
 ## Die richtige Reihenfolge mit einem Reload Flow sicherstellen
 
@@ -89,7 +89,7 @@ Für das korrekte Endergebnis müssen wir sicherstellen, dass die oben beschrieb
 
 Um die richtige Reihenfolge zu garantieren, verwenden wir einen Reload Flow. So werden die Dataflows nicht unabhängig voneinander ausgelöst, sondern über den Reload Flow. Dazu setzen wir den **Reload state** auf **On reload flow**.
 
-![Reload state auf On reload flow gesetzt](/assets/2024-02-21/095.png)
+![Reload-Bereich einer Peakboard-Datenquelle mit Reload state On Reload Flow und MasterFlow als ausgelöstem Reload-Flow](/assets/2024-02-21/095.png)
 
 Im Design des Reload Flows (nennen wir ihn `MasterFlow`) legen wir fest, dass alles in dieser Reihenfolge passiert:
 
@@ -98,7 +98,7 @@ Im Design des Reload Flows (nennen wir ihn `MasterFlow`) legen wir fest, dass al
 
 Die Dataflows unterhalb einer Datenquelle werden automatisch als Teil der ursprünglichen Datenquelle ausgelöst. Deshalb ist nur die Datenquelle Teil von `MasterFlow`, nicht aber die Dataflows.
 
-![Aufbau des Reload Flows MasterFlow](/assets/2024-02-21/100.png)
+![Peakboard-Dialog Manage reload flows für MasterFlow, ausgelöst von MyFileList alle 90 s, lädt ACListCurrent und ACListLast](/assets/2024-02-21/100.png)
 
 ## Ergebnis und Fazit
 
@@ -106,4 +106,4 @@ Der folgende Screenshot zeigt das Ergebnis des beschriebenen Ablaufs. Die erste 
 
 Rechts ist das endgültige Ergebnis zu sehen, das Einträge aus beiden Stunden enthält - ab 17:00 Uhr (aus der aktuellen Log-Datei) und ab 16:00 Uhr (aus der vorherigen Log-Datei).
 
-![Ergebnis mit Dateiliste, beiden Log-Dateien und zusammengeführten Einträgen](/assets/2024-02-21/110.png)
+![Peakboard-Board mit den Tabellen Sorted File List, Current ACList und ACListLast sowie Final List von 17:01 bis 16:58](/assets/2024-02-21/110.png)

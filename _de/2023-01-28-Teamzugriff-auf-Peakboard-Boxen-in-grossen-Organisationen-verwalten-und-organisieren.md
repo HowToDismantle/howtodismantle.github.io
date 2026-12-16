@@ -32,15 +32,15 @@ Jede Gruppe hat einen Gruppenschlüssel (Group Key). Die französischen und die 
 
 So sieht eine Gruppe im Hub-Portal aus. Die Gruppe enthält eine einzige Box, und der Gruppenschlüssel ist oben rechts zu sehen.
 
-![Bild](/assets/2023-01-28/010.png)
+![Peakboard-Hub-Gruppe China mit Gruppenschlüssel oben rechts und der Box pb0000pt mit Benutzer pbadmin und IP 192.168.0.66](/assets/2023-01-28/010.png)
 
 So verbinden die Content-Ersteller ihre Designer-Instanz mit dem Hub, mit ihrem Gruppenschlüssel und der Hub-URL:
 
-![Bild](/assets/2023-01-28/020.png)
+![Peakboard-Hub-Verbindungsdialog im Designer mit Typ OnPremise, Hub-URL, maskiertem Gruppenschlüssel und Synchronize-Button](/assets/2023-01-28/020.png)
 
 Danach haben sie Zugriff auf die Boxen ihrer Gruppe:
 
-![Bild](/assets/2023-01-28/030.png)
+![Peakboard Designer mit den Box-Einstellungen der Box PB0000PT in My Group, Vorschau und Aktionen wie Upload visualization](/assets/2023-01-28/030.png)
 
 ## Mit Active Directory
 

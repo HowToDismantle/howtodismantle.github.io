@@ -43,7 +43,7 @@ Next, we create an access policy, in order to authorize our Peakboard app to con
 1. From the sidebar, we go to *Settings > Shared access policies.* 
 1. We create a new access policy and enable the *Manage* permission.
 1. We copy the connection string. Our app will need it later.
-![image](/assets/2026-01-06/azure-event-hub-access-policy.png)
+![Azure Event Hub shared access policy MyPolicy with Manage, Send and Listen claims and the primary connection for Peakboard](/assets/2026-01-06/azure-event-hub-access-policy.png)
 
 ## Configure a storage account
 Next, we [create an Azure storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create?tabs=azure-portal).

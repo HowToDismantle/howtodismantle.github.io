@@ -55,7 +55,7 @@ In this case, the JPath expression is `order_header.order_no`. The JPath block e
 
 The third parameter of this JPath block is a string that is returned by the block if the JPath expression points to a non-exiting data point. This handles the situation where the JSON doesn't look like what you expect.
 
-![image](/assets/2024-03-07/010.png)
+![Peakboard Building Blocks reading order_header.order_no from a JSON string with the Get value from path block and #ERROR#](/assets/2024-03-07/010.png)
 
 For users who prefer LUA scripting to Building Blocks, here is the same script in LUA:
 
@@ -108,11 +108,11 @@ The following example shows a loop. We use a counter variable `i` to build a dyn
 
 So `i` contains the index of the array entries. That's the basic pattern for iterating array entries without knowing how many entries the array has. If you want to summarize some values, it works exactly the same. Just loop and do something for each entry, until the JPath returns an error string.
 
-![image](/assets/2024-03-07/020.png)
+![Peakboard Building Blocks with a repeat while loop counting order_items entries via JPath until the result is #ERROR#](/assets/2024-03-07/020.png)
 
 ## Conclusion
 
 JPath is easy to understand and much more practical than doing basic string operations with JSON strings. Feel free to download the attached pbmx and play around with it. All the examples in this article can be tested straight away.
 
-![image](/assets/2024-03-07/result.gif)
+![Peakboard app with order JSON on the left and buttons for JPath expressions like order_items filters that show the result](/assets/2024-03-07/result.gif)
 

@@ -45,7 +45,7 @@ We add three columns, which correspond to the data we will get from the air cond
 * `IsCooling` (boolean): whether the air conditioner is actively cooling or not.
 * `Quality` (string): the air quality.
 
-![image](/assets/2023-09-20/020.png)
+![Peakboard Hub Create New Variable List dialog for AirConditionerLogs with Temperature, IsCooling and Quality columns](/assets/2023-09-20/020.png)
 
 
 ## Create a data source for our sensor data
@@ -60,13 +60,13 @@ We subscribe to these three nodes:
 
 Finally, we change the polling rate to 5 seconds, to slow it down a bit.
 
-![image](/assets/2023-09-20/010.png)
+![Peakboard Designer Edit OPC UA data dialog with three air conditioner subscriptions and a 5000 ms publishing interval](/assets/2023-09-20/010.png)
 
 ## Create a data source for our PBHO list
 
 In Peakboard Designer, we add a new PBHO list data source. We call it `AirConditionerLogs`. Our Peakboard Box will use this data source to read from the PBHO list.
 
-![image](/assets/2023-09-20/030.png)
+![Peakboard Designer Data context menu with Add data source opened and Peakboard Hub List highlighted in the data source list](/assets/2023-09-20/030.png)
 
 Here's how we set up this data source:
 
@@ -77,7 +77,7 @@ Here's how we set up this data source:
 5. We set 5 as the maximum number of rows to fetch, since we'll only display 5 at a time in our table control.
 6. We press *Load data* to see a preview of our list.
 
-![image](/assets/2023-09-20/040.png)
+![Peakboard Add Peakboard Hub list dialog for AirConditionerLogs with On Startup reload, sort by ID and max rows set to 5](/assets/2023-09-20/040.png)
 
 
 ## Create a script that writes to our PBHO list
@@ -86,11 +86,11 @@ We have a data source for both our sensor data and our list. Now, we can create 
 
 First, we create a new refreshed script for `AirConditionerData`. This script will automatically execute each time `AirConditionerData` gets new data from the OPC UA server.
 
-![image](/assets/2023-09-20/050.png)
+![Peakboard Designer context menu of the AirConditionerData OPC UA data source with the Edit refreshed script entry highlighted](/assets/2023-09-20/050.png)
 
 Here is the script that we create:
 
-![image](/assets/2023-09-20/060.png)
+![Peakboard block script adding a row with IsCooling, Quality and Temperature to the Hub list AirConditionerLogs](/assets/2023-09-20/060.png)
 
 Each time new sensor data comes in, this script will add a new row to the PBHO list. The columns for this new row come from the columns of the new sensor data. Note that we get `IsCooling` by converting `PowerConsumption` into a boolean.
 
@@ -98,7 +98,7 @@ This script also reloads the PBHO list data source at the end, so that our table
 
 We will also uncheck the *Execute only if data changed* box. That's because we want to record all sensor data, regardless of if it changes from the last sensor data we got.
 
-![image](/assets/2023-09-20/070.png)
+![Peakboard Designer script editor for the AirConditionerData refreshed script with Execute only if data changed left unchecked](/assets/2023-09-20/070.png)
 
 And with that, we have a dashboard that writes the sensor data to the PBHO list, and also reads from that list. But before we add controls to visualize everything, let's try to do some data aggregation.
 
@@ -109,7 +109,7 @@ Now, we add two table controls: one for `AirConditionerData`, and one for `AirCo
 
 We can see that as new data comes in, it gets written to our list, and we read the updated list.
 
-![image](/assets/2023-09-20/080.gif)
+![Animated Peakboard dashboard with OPC UA air conditioner values on the left and new rows filling the AirConditionerLogs list](/assets/2023-09-20/080.gif)
 {% endcomment %}
 
 ## Use SQL on PBHO lists
@@ -143,7 +143,7 @@ FROM
 
 The table name is the name of our PBHO list: `AirConditionerLogs`.
 
-![image](/assets/2023-09-20/090.png)
+![Peakboard Add Peakboard Hub list dialog for AirConditionerLogsAnalysis with Load lists and Select with SQL highlighted](/assets/2023-09-20/090.png)
 
 In our script from before, we also need to append a block that reloads `AirConditionerLogsAnalysis`.
 
@@ -152,4 +152,4 @@ In our script from before, we also need to append a block that reloads `AirCondi
 
 After adding some table controls, here's what the final product looks like:
 
-![image](/assets/2023-09-20/100.png)
+![Final Peakboard dashboard with OPC UA data, the AirConditionerLogs list and AvgTemp, MaxTemp and MinTemp from SQL](/assets/2023-09-20/100.png)

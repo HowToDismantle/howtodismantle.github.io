@@ -25,7 +25,7 @@ In diesem Artikel geht es darum, wie wir ein unternehmensweites Peakboard-Templa
 
 **Project Colors** speichert die Farben, die in der aktuellen Anwendung verwendet werden. Jedes neue Control greift auf diesen Farbsatz zurück. Die Hintergrundfarben bestimmen den Gesamteindruck - also ob es ein helles oder ein dunkles Theme ist. Die Primär-, Hervorhebungs- und Signalfarben wirken sich auf alles andere aus und werden in der Regel aus den Vorgaben des Corporate Designs übernommen.
 
-![Dialog Project Colors mit den Farben des Projekts](/assets/2024-10-01/010.png)
+![Peakboard-Designer-Dialog Project Colors im Theme Custom mit Hex-Werten für Hintergrund, Primär-, Highlight- und Signalfarben](/assets/2024-10-01/010.png)
 
 ## Schriftarten
 
@@ -33,7 +33,7 @@ Corporate-Design-Richtlinien legen meist eine oder zwei Schriftarten fest. Alle 
 
 Was aber, wenn die Schriftart des Unternehmens in Peakboard standardmäßig nicht verfügbar ist? Dann muss eine eigene Schriftart als Ressource (TTF-Datei) zum Projekt hinzugefügt werden. So wird die TTF-Datei als Teil des Projekts auf die Peakboard Box übertragen.
 
-![Dialog mit den Schriftdefinitionen und einer eigenen Schriftart als Ressource](/assets/2024-10-01/020.png)
+![Peakboard-Designer-Font-Manager mit Stil header1 in Roboto-Black aus eigenen TTF-Ressourcen, Größe 70 und Farbe White](/assets/2024-10-01/020.png)
 
 ## Den Master-Bildschirm bauen
 
@@ -43,7 +43,7 @@ Nachdem diese Elemente platziert sind, gruppieren wir sie und sperren sie mit ei
 
 Wenn wir einen neuen Bildschirm anlegen wollen, klicken wir mit der rechten Maustaste auf den Template-Bildschirm und wählen **Duplicate (only locked controls)**. Der neue Bildschirm enthält dann nur die gesperrten Template-Controls.
 
-![Kontextmenü mit der Option Duplicate (only locked controls)](/assets/2024-10-01/030.png)
+![Peakboard-Designer-Screen Mastertemplate mit Header-Controls für Logo, Datum, Uhrzeit und Headline, alle im Explorer gesperrt](/assets/2024-10-01/030.png)
 
 ## UI-Komponenten
 
@@ -53,7 +53,7 @@ Anschließend kann sich der Benutzer ein UI-Control aus dem Template aussuchen u
 
 Das Template dient außerdem als Leitfaden für die richtigen Abstände. Es zeigt Abstände von 20px und 40px und erklärt, wann welcher verwendet wird. Natürlich lassen sich bei Bedarf weitere Erklärungen und Hinweise ergänzen.
 
-![Template-Bildschirm mit vorgefertigten UI-Controls und Abstandsregeln](/assets/2024-10-01/040.png)
+![Peakboard-Designer-Screen UI_Components: Buttons, Schalter, Tabelle, Kacheln, Gauge und Legende zu 20px- und 40px-Abstand](/assets/2024-10-01/040.png)
 
 ## Raster
 
@@ -61,10 +61,10 @@ Ein häufig genutztes Muster ist, Controls in eigene Bereiche zu gruppieren. Der
 
 Ein solches Raster lässt das Endergebnis professioneller aussehen und vermittelt den Benutzern des Boards außerdem ein Gefühl dafür, welche Controls zusammengehören. Das macht das ganze Board einfacher zu bedienen.
 
-![Vorbereitete Rasterbereiche zum Gruppieren von Controls](/assets/2024-10-01/050.png)
+![Peakboard-Designer-Screen Grid mit Reihen blauer Rechtecke, aufgeteilt in eine bis sechs gleich breite Spalten als Raster](/assets/2024-10-01/050.png)
 
 ## Endergebnis
 
 Der folgende Screenshot zeigt einen Bildschirm, der alle besprochenen Techniken nutzt. Wir verwenden vordefinierte Farben und Schriftarten sowie das Master-Template mit seiner Kopfzeile. Die UI-Controls sind vom Template-Bildschirm kopiert und auf einem vordefinierten Raster platziert.
 
-![Fertiger Bildschirm auf Basis des Enterprise-Templates](/assets/2024-10-01/060.png)
+![Peakboard-Designer-Screen Example mit Template-Header, Gauges, Ampeln, Texteingabe, Dropdown und Confirm-Button im Raster](/assets/2024-10-01/060.png)

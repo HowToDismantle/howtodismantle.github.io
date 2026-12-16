@@ -33,11 +33,11 @@ A [version control](https://about.gitlab.com/topics/version-control/) system let
 
 Normally, in Peakboard Designer, we save our project locally, to our computer. In order to version control our projects with Peakboard Hub, all we need to do is save the projects to Peakboard Hub instead:
 
-![image](/assets/2025-09-09/020.png)
+![Peakboard Designer toolbar with the save menu open showing Save, Save as and the highlighted option Save to Peakboard Hub](/assets/2025-09-09/020.png)
 
 We select a folder within Peakboard Hub to store the project file and then click *OK*:
 
-![image](/assets/2025-09-09/025.png)
+![Peakboard Designer Select file dialog with the Hub folder Misc Projects selected, its PBMX files and file name My Project](/assets/2025-09-09/025.png)
 
 This uploads the project file (PBMX for applications and PFX for Flows) to the specified folder in Peakboard Hub, where it is automatically version controlled. 
 
@@ -45,13 +45,13 @@ This uploads the project file (PBMX for applications and PFX for Flows) to the s
 
 In order to load a project from Peakboard Hub, we click on *Open from Peakboard Hub*:
 
-![image](/assets/2025-09-09/027.png)
+![Peakboard Designer toolbar with the open menu expanded showing Open and the highlighted option Open from Peakboard Hub](/assets/2025-09-09/027.png)
 
 ## Manage project files in Peakboard Hub
 
 To see all the project files we uploaded to Peakboard Hub, we open Peakboard Hub and go to the *Files* tab. We're using Peakboard Hub Online here, but it works the same way with the on-prem version.
 
-![image](/assets/2025-09-09/010.png)
+![Peakboard Hub Online Files tab with the folder Misc Projects open and a list of PBMX and PBFX files with dates and sizes](/assets/2025-09-09/010.png)
 
 You can organize your files however you like, by creating folders. For example, you might have a folder for Peakboard applications that run in the factory floor, and a folder for Peakboard applications that run in the office. Within those folders, you might have additional subfolders. For example, you might have `/office/sap/` for Peakboard apps that integrate with SAP.
 
@@ -60,10 +60,10 @@ You can organize your files however you like, by creating folders. For example, 
 
 All files stored in Peakboard Hub are automatically versioned. To revert to a previous version of a file, right-click on the file and select *Manage Versions*:
 
-![image](/assets/2025-09-09/030.png)
+![Peakboard Hub file list with the context menu of TemperatureFlow.pbfx open and the cursor on the entry Manage versions](/assets/2025-09-09/030.png)
 
 You can restore any previous version of the file:
-![image](/assets/2025-09-09/040.png)
+![Peakboard Hub dialog Manage versions for TemperatureFlow.pbfx with dated versions, sizes and a Set active version button](/assets/2025-09-09/040.png)
 
 ## Permissions
 
@@ -71,13 +71,13 @@ It's a good security practice to restrict access---especially write access---to 
 
 In the following screenshot, we configure the permissions for the `Misc Projects` folder. We allow everyone to read and download the files. But we only let developers write to the directory and change files.
 
-![image](/assets/2025-09-09/050.png)
+![Peakboard Hub Manage permissions for folder Misc Projects with Default allowed to read and Developers to read and write](/assets/2025-09-09/050.png)
 
 ## Deployment
 
 You can deploy an application directly from Peakboard Hub to a Peakboard Box. Right click on the PBMX file and select *Upload to box*. Note that the target Box must be [connected to Peakboard Hub](/peakboard-hub/peakboard-hub-online-boxes/).
 
-![image](/assets/2025-09-09/060.png)
+![Peakboard Hub file list with the context menu of BeckhoffBoiler.pbmx open and the cursor on the entry Upload to box](/assets/2025-09-09/060.png)
 
 However, you can always use the traditional way of deploying projects from Peakboard Designer to the Box or BYOD instance.
 

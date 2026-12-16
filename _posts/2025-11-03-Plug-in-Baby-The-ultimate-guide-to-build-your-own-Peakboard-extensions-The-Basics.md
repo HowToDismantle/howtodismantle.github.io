@@ -187,21 +187,21 @@ The compiled binaries must all be put into one single ZIP file. In our example t
 
 All files that are contained in the ZIP are deployed to the Designer and then later deployed to the Peakboard Box or BYOD instance when the application that uses the extension is deployed to its destination.
 
-![image](/assets/2025-11-03/peakboard-extension-zip-contents.png)
+![Windows Explorer showing MeowExtension.zip for Peakboard with extension.xml, Meow.dll and Meow.pdb inside the binary folder](/assets/2025-11-03/peakboard-extension-zip-contents.png)
 
 ## Using the extension in Peakboard Designer
 
 To install the extension in the Peakboard Designer we just add it in the data source / extension dialog, making sure we point to the freshly created ZIP package.
 
-![image](/assets/2025-11-03/peakboard-designer-install-extension-dialog.png)
+![Peakboard Designer Add data source dialog with the Extensions category and the Add custom extension button highlighted](/assets/2025-11-03/peakboard-designer-install-extension-dialog.png)
 
 After restarting the Designer we can add our custom list as data source. All available lists of the extension are listed in the drop-down, so you can immediately select the new list without additional configuration.
 
-![image](/assets/2025-11-03/peakboard-designer-custom-list-selection.png)
+![Peakboard Designer Add data source dialog with the installed Meow Extension 1.2.0 and the Cat List entry in its Add menu](/assets/2025-11-03/peakboard-designer-custom-list-selection.png)
 
 The last screenshot shows the preview mode of the data source based on our example extension after hitting the refresh button. So far the extension doesn't offer any parameters for the user. This is what we will discuss in the [next article of the series](/development/extensions/parameters/), where we will extend the foundation with interactive options.
 
-![image](/assets/2025-11-03/peakboard-designer-data-preview.png)
+![Peakboard Designer custom list data dialog MyCats with a preview of cats and columns ID, Name, Breed and Age](/assets/2025-11-03/peakboard-designer-data-preview.png)
 
 
 

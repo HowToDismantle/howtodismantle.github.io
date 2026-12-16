@@ -44,7 +44,7 @@ Wir fügen drei Spalten hinzu, die den Daten entsprechen, die wir von der Klimaa
 * `IsCooling` (Boolean): ob die Klimaanlage gerade aktiv kühlt oder nicht.
 * `Quality` (String): die Luftqualität.
 
-![Neue Liste AirConditionerLogs mit drei Spalten in PBHO](/assets/2023-09-20/020.png)
+![Dialog Create New Variable List im Peakboard Hub für AirConditionerLogs mit den Spalten Temperature, IsCooling, Quality](/assets/2023-09-20/020.png)
 
 
 ## Eine Datenquelle für die Sensordaten anlegen
@@ -59,13 +59,13 @@ Wir abonnieren diese drei Nodes:
 
 Zum Schluss setzen wir die Abfragerate auf 5 Sekunden, um das Ganze etwas zu verlangsamen.
 
-![OPC-UA-Datenquelle AirConditionerData mit drei abonnierten Nodes](/assets/2023-09-20/010.png)
+![Peakboard-Designer-Dialog Edit OPC UA data mit drei Klimaanlagen-Subscriptions und einem Publishing Interval von 5000 ms](/assets/2023-09-20/010.png)
 
 ## Eine Datenquelle für unsere PBHO-Liste anlegen
 
 Im Peakboard Designer fügen wir eine neue PBHO-Listen-Datenquelle hinzu. Wir nennen sie `AirConditionerLogs`. Über diese Datenquelle liest unsere Peakboard Box aus der PBHO-Liste.
 
-![Neue PBHO-Listen-Datenquelle im Peakboard Designer](/assets/2023-09-20/030.png)
+![Kontextmenü Data im Peakboard Designer mit geöffnetem Add data source, der Eintrag Peakboard Hub List ist markiert](/assets/2023-09-20/030.png)
 
 So richten wir die Datenquelle ein:
 
@@ -76,7 +76,7 @@ So richten wir die Datenquelle ein:
 5. Wir setzen die maximale Anzahl abzurufender Zeilen auf 5, da wir im Tabellen-Control ohnehin nur 5 auf einmal anzeigen.
 6. Wir klicken auf *Load data*, um eine Vorschau unserer Liste zu sehen.
 
-![Einstellungen der Datenquelle AirConditionerLogs mit Datenvorschau](/assets/2023-09-20/040.png)
+![Peakboard-Dialog Add Peakboard Hub list für AirConditionerLogs mit Reload On Startup, Sortierung nach ID und 5 Max. rows](/assets/2023-09-20/040.png)
 
 
 ## Ein Skript anlegen, das in unsere PBHO-Liste schreibt
@@ -85,11 +85,11 @@ Wir haben jetzt sowohl für die Sensordaten als auch für die Liste eine Datenqu
 
 Zuerst legen wir ein neues Refreshed-Skript für `AirConditionerData` an. Dieses Skript wird automatisch jedes Mal ausgeführt, wenn `AirConditionerData` neue Daten vom OPC-UA-Server bekommt.
 
-![Neues Refreshed-Skript für AirConditionerData anlegen](/assets/2023-09-20/050.png)
+![Kontextmenü der OPC-UA-Datenquelle AirConditionerData im Peakboard Designer, der Eintrag Edit refreshed script ist markiert](/assets/2023-09-20/050.png)
 
 Das ist das Skript, das wir erstellen:
 
-![Skript, das eine neue Zeile in die PBHO-Liste schreibt](/assets/2023-09-20/060.png)
+![Peakboard-Blockskript fügt der Hub-Liste AirConditionerLogs eine Zeile mit IsCooling, Quality und Temperature hinzu](/assets/2023-09-20/060.png)
 
 Jedes Mal, wenn neue Sensordaten eintreffen, fügt dieses Skript der PBHO-Liste eine neue Zeile hinzu. Die Spaltenwerte der neuen Zeile stammen aus den Spalten der neuen Sensordaten. `IsCooling` ermitteln wir dabei, indem wir `PowerConsumption` in einen Boolean umwandeln.
 
@@ -97,7 +97,7 @@ Am Ende lädt das Skript außerdem die PBHO-Listen-Datenquelle neu, damit das Ta
 
 Zusätzlich entfernen wir den Haken bei *Execute only if data changed*. Wir wollen nämlich alle Sensordaten aufzeichnen, unabhängig davon, ob sie sich gegenüber den letzten Sensordaten geändert haben.
 
-![Option Execute only if data changed deaktiviert](/assets/2023-09-20/070.png)
+![Peakboard-Skripteditor für das Refreshed-Skript von AirConditionerData, Execute only if data changed ist deaktiviert](/assets/2023-09-20/070.png)
 
 Damit haben wir ein Dashboard, das die Sensordaten in die PBHO-Liste schreibt und diese Liste auch wieder ausliest. Bevor wir aber Controls zur Visualisierung hinzufügen, probieren wir noch etwas Datenaggregation aus.
 
@@ -108,7 +108,7 @@ Jetzt fügen wir zwei Tabellen-Controls hinzu: eines für `AirConditionerData` u
 
 Wir sehen, dass neue Daten beim Eintreffen in unsere Liste geschrieben werden und wir die aktualisierte Liste lesen.
 
-![Neue Sensordaten werden in die Liste geschrieben und wieder gelesen](/assets/2023-09-20/080.gif)
+![Animiertes Peakboard-Dashboard mit OPC-UA-Werten der Klimaanlage und neuen Zeilen in der Liste AirConditionerLogs](/assets/2023-09-20/080.gif)
 {% endcomment %}
 
 ## SQL auf PBHO-Listen anwenden
@@ -142,7 +142,7 @@ FROM
 
 Der Tabellenname ist der Name unserer PBHO-Liste: `AirConditionerLogs`.
 
-![Datenquelle AirConditionerLogsAnalysis mit SQL-Abfrage](/assets/2023-09-20/090.png)
+![Peakboard-Dialog Add Peakboard Hub list für AirConditionerLogsAnalysis, Load lists und Select with SQL sind markiert](/assets/2023-09-20/090.png)
 
 In unserem Skript von vorhin müssen wir außerdem einen Block anhängen, der `AirConditionerLogsAnalysis` neu lädt.
 
@@ -151,4 +151,4 @@ In unserem Skript von vorhin müssen wir außerdem einen Block anhängen, der `A
 
 Nachdem wir einige Tabellen-Controls hinzugefügt haben, sieht das fertige Ergebnis so aus:
 
-![Fertiges Dashboard mit Tabellen-Controls für alle drei Datenquellen](/assets/2023-09-20/100.png)
+![Fertiges Peakboard-Dashboard mit OPC-UA-Daten, der Liste AirConditionerLogs und AvgTemp, MaxTemp, MinTemp per SQL](/assets/2023-09-20/100.png)

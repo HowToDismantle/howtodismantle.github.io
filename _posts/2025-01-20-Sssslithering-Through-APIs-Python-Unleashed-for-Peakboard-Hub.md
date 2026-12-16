@@ -23,7 +23,7 @@ Python talks to the Peakboard Hub API with plain HTTP requests: it exchanges the
 
 A couple of weeks ago, we gave an [introduction to the Peakboard Hub API](/peakboard-hub/hub-api/getting-started/). We also have a guide for using the API to [manage lists in Peakboard Hub](/peakboard-hub/hub-api/lists/). This article is all about using the Peakboard Hub API in Python. Let's get started.
 
-![image](/assets/2025-01-20/005.png)
+![Peakboard Hub Lists page with the StockInfo list open, showing the columns ID, MaterialNo, Quantity and Locked](/assets/2025-01-20/005.png)
 
 ## Authentication
 
@@ -74,7 +74,7 @@ for item in response.json():
     print(f"Table found: {item['name']}")
 {% endhighlight %}
 
-![image](/assets/2025-01-20/010.png)
+![Python console output after Peakboard Hub API authorization with expiry time and the found tables Booking and StockInfo](/assets/2025-01-20/010.png)
 
 ## Get list data
 
@@ -97,7 +97,7 @@ items = [{entry['column']: entry['value'] for entry in item} for item in respons
 print(pandas.DataFrame(items, columns=columns))
 {% endhighlight %}
 
-![image](/assets/2025-01-20/020.png)
+![Pandas DataFrame in the Python console with the four rows of the Peakboard Hub list StockInfo and columns ID to Locked](/assets/2025-01-20/020.png)
 
 ## Create a record
 
@@ -202,4 +202,4 @@ print(pandas.DataFrame(items, columns=columns))
 
 Here's what the output looks like:
 
-![image](/assets/2025-01-20/030.png)
+![Python console output of a SQL query on the Peakboard Hub list StockInfo counting rows per Locked value, False 1, True 3](/assets/2025-01-20/030.png)

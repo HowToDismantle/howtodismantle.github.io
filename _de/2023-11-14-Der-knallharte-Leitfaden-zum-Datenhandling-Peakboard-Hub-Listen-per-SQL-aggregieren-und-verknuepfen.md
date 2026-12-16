@@ -41,7 +41,7 @@ Grundlage des Beispiels ist eine einfache Tabelle mit Sensordaten, genauer gesag
 * **TS** - Datum und Uhrzeit, zu der die Temperatur gemessen wurde
 * **Temperature** - die eigentliche Temperatur
 
-![Tabelle mit Temperaturwerten im Peakboard Hub](/assets/2023-11-14/010.png)
+![Peakboard-Hub-Liste TemperatureData mit den Spalten TS und Temperature und Messwerten im Sechs-Sekunden-Takt](/assets/2023-11-14/010.png)
 
 Nehmen wir an, uns interessieren nicht alle Daten. Wir wollen nur wissen (und später auf unserem Dashboard anzeigen), welche Höchst- und welche Tiefsttemperatur heute gemessen wurde. Dazu übergeben wir dem Hub diese SQL-Anweisung:
 
@@ -55,11 +55,11 @@ where cast(TS as date) = cast(getdate() as date)
 
 Um in der Peakboard-Hub-List-Datenquelle direktes, reines SQL zu verwenden, aktivieren wir den SQL-Modus mit einem Klick auf den Button "Select with SQL":
 
-![Button Select with SQL in der Peakboard-Hub-List-Datenquelle](/assets/2023-11-14/020.png)
+![Peakboard-Dialog Edit data der Hub-Listen-Datenquelle TemperatureAggregation mit eingekreistem Select with SQL](/assets/2023-11-14/020.png)
 
 Dann können wir die obige Anweisung eintragen und das Ergebnis auf der rechten Seite prüfen. Damit haben wir tausende Zeilen auf genau die zwei Zahlen verdichtet, die uns interessieren:
 
-![Ergebnis der Abfrage mit Minimal- und Maximaltemperatur](/assets/2023-11-14/030.png)
+![Peakboard-Hub-Listen-Datenquelle im SQL-Modus mit Min- und Max-Abfrage auf temperaturedata und Vorschau mit 14.97 und 28.21](/assets/2023-11-14/030.png)
 
 ## Peakboard-Hub-Listen verknüpfen
 
@@ -73,11 +73,11 @@ In diesem Beispiel gibt es eine sehr einfache relationale Beziehung zwischen zwe
 
 Das ist die Tabelle "Products":
 
-![Tabelle Products im Peakboard Hub](/assets/2023-11-14/040.png)
+![Peakboard-Hub-Liste Products mit den Spalten Quantity und ProductNo und drei Zeilen für die Produkte P01, P02, P03](/assets/2023-11-14/040.png)
 
 Und das ist die Tabelle "ProductTexts":
 
-![Tabelle ProductTexts im Peakboard Hub](/assets/2023-11-14/050.png)
+![Peakboard-Hub-Liste ProductTexts mit ProductNo, Language und ProductText sowie EN-, DE- und CN-Texten für drei Produkte](/assets/2023-11-14/050.png)
 
 In unserer Peakboard-Anwendung wollen wir eine einzige Tabelle, die die aktuellen Lagermengen jedes Produkts **und** die deutschen Beschreibungstexte enthält. Das erreichen wir mit dieser SQL-Anweisung:
 
@@ -91,7 +91,7 @@ where Language = 'DE'
 
 Und so sieht das Ergebnis aus:
 
-![Ergebnis des Joins mit Mengen und deutschen Produkttexten](/assets/2023-11-14/060.png)
+![Peakboard-Hub-Listen-Datenquelle ProductTextJoin mit Inner Join von Products und ProductTexts, gefiltert auf DE](/assets/2023-11-14/060.png)
 
 ## Fazit
 

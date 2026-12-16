@@ -82,7 +82,7 @@ end
 
 And here's the result in the final Peakboard app:
 
-![image](/assets/2024-06-11/010.png)
+![Peakboard app showing a caught SYS:SqlException with the message that the SQL Server was not found or was not accessible](/assets/2024-06-11/010.png)
 
 Let's check out another example that generates a `LUA` and not a `SYS` exception by accessing a non-existent data artifact.
 
@@ -101,7 +101,7 @@ end
 
 And the result:
 
-![image](/assets/2024-06-11/020.png)
+![Peakboard app showing a caught Lua error of type LUA: cannot access field of PeakboardListElementUserData userdata](/assets/2024-06-11/020.png)
 
 ## Lua exceptions and pcall in standard Lua
 
@@ -123,7 +123,7 @@ end
 
 The following screenshot shows the same example from earlier, but made with Building Blocks instead. The actual code is put into the try/catch frame (marked with **1**). There are two branches---one for success and one for failure. There are also three generated variables that can be used in case of a failure (marked with **2**). **Error message** and **type** is the same as the Lua example above. **Code** is only used in an SAP context.
 
-![image](/assets/2024-06-11/030.png)
+![Peakboard Building Blocks try-catch frame running an SQL INSERT into Machines, with errmsg, errtype and errcode on failure](/assets/2024-06-11/030.png)
 
 ## Conclusion
 

@@ -186,18 +186,18 @@ Die kompilierten Binärdateien müssen alle in eine einzige ZIP-Datei gepackt we
 
 Alle Dateien in der ZIP-Datei werden in den Designer übernommen und später auf die Peakboard Box oder BYOD-Instanz verteilt, sobald die Anwendung, die die Extension nutzt, an ihr Ziel deployt wird.
 
-![Inhalt der ZIP-Datei einer Peakboard-Extension](/assets/2025-11-03/peakboard-extension-zip-contents.png)
+![Windows Explorer zeigt MeowExtension.zip für Peakboard mit extension.xml, Meow.dll und Meow.pdb im Ordner binary](/assets/2025-11-03/peakboard-extension-zip-contents.png)
 
 ## Die Extension im Peakboard Designer verwenden
 
 Um die Extension im Peakboard Designer zu installieren, fügen wir sie einfach im Dialog für Datenquellen bzw. Extensions hinzu und verweisen dabei auf das frisch erstellte ZIP-Paket.
 
-![Dialog zum Installieren einer Extension im Peakboard Designer](/assets/2025-11-03/peakboard-designer-install-extension-dialog.png)
+![Peakboard Designer mit Dialog Add data source, Kategorie Extensions und hervorgehobenem Button Add custom extension](/assets/2025-11-03/peakboard-designer-install-extension-dialog.png)
 
 Nach einem Neustart des Designers können wir unsere eigene Liste als Datenquelle hinzufügen. Alle verfügbaren Listen der Extension erscheinen im Dropdown, sodass sich die neue Liste sofort und ohne weitere Konfiguration auswählen lässt.
 
-![Auswahl der eigenen Liste im Peakboard Designer](/assets/2025-11-03/peakboard-designer-custom-list-selection.png)
+![Peakboard Designer mit Dialog Add data source, installierter Meow Extension 1.2.0 und dem Eintrag Cat List im Add-Menü](/assets/2025-11-03/peakboard-designer-custom-list-selection.png)
 
 Der letzte Screenshot zeigt die Vorschau der Datenquelle auf Basis unserer Beispiel-Extension nach einem Klick auf den Refresh-Button. Bisher bietet die Extension dem Benutzer noch keine Parameter an. Genau darum geht es im [nächsten Artikel der Serie](/de/entwicklung/extensions/parameter/), in dem wir das Fundament um interaktive Optionen erweitern.
 
-![Datenvorschau der Extension-Datenquelle im Peakboard Designer](/assets/2025-11-03/peakboard-designer-data-preview.png)
+![Peakboard Designer mit Datendialog der Custom List MyCats und einer Vorschau von Katzen mit Spalten ID, Name, Breed und Age](/assets/2025-11-03/peakboard-designer-data-preview.png)

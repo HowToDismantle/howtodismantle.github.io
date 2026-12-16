@@ -41,9 +41,9 @@ First, we need to collect the necessary data in our ERP system (SAP). For this e
 
 The main method for retrieving workplace capacity data is the well-known transaction `COOIS`. We have an [article on `COOIS`](/sap/coois/), if you need a refresher. The following screenshots show the selection screen and the output in the SAP GUI. We store our selection (layout and plant) in a variant that we can use later.
 
-![image](/assets/2025-08-08/010.png)
+![SAP GUI selection screen of COOIS with list Capacities and production plant 1000, the selection later reused by Peakboard](/assets/2025-08-08/010.png)
 
-![image](/assets/2025-08-08/020.png)
+![SAP GUI output Order Info System Capacities with orders, operations, work centers and setup times, read later by Peakboard](/assets/2025-08-08/020.png)
 
 ## Create the data source
 
@@ -54,21 +54,21 @@ We use an XQL statement to execute the report `PPIO_ENTRY`, with the previously 
 EXECUTE REPORT 'PPIO_ENTRY' USING 'CAPPERWP'
 ```
 
-![image](/assets/2025-08-08/030.png)
+![Peakboard Edit SAP data dialog for CapacityPerWorkcenterRaw with the XQL statement EXECUTE REPORT PPIO_ENTRY and its preview](/assets/2025-08-08/030.png)
 
 This report gives us every operation at every workplace within a given plant. However, it only gives us the workplace name. What we want is the user-friendly description. To get the description, we query the view `CRHD_V1`. This gives us the description texts for a given language, for each workplace name.
 
-![image](/assets/2025-08-08/040.png)
+![Peakboard SAP data source WorkcenterNames selecting from CRHD_V1 for language EN and plant 1000, preview with ARBPL and KTEXT](/assets/2025-08-08/040.png)
 
 The next step is to join the output of the `COOIS` transaction with the description texts. We use a data flow to do this. The field that serves as the join key is the name of the workplace.
 
-![image](/assets/2025-08-08/050.png)
+![Peakboard dataflow CapacityPerWorkcenter with a Join step that inner joins WorkcenterNames on Work_cntr_ and ARBPL](/assets/2025-08-08/050.png)
 
 Finally, we add two more steps to the data flow:
 1. Remove the unused columns.
 2. Rename the remaining columns to make them more readable.
 
-![image](/assets/2025-08-08/060.png)
+![Peakboard dataflow Rename column step mapping Oper__Act_ to Operation and Work_cntr_ to Workcenter for CapacityPerWorkcenter](/assets/2025-08-08/060.png)
 
 ## Build the Hub Flow
 
@@ -79,27 +79,27 @@ Now, we build the Hub Flow. The goal is to put all the data artifacts together, 
 1. Execute the data flow that joins the data.
 1. Add the output of the previous step to an automatically created Hub list. (We explained how this works in our [previous article](/peakboard-hub/hub-flows/historize-mqtt-messages/).)
 
-![image](/assets/2025-08-08/070.png)
+![Peakboard Hub Flow UploadCapacity with a 90 second periodic trigger, three Load list steps and an Output step set to Override](/assets/2025-08-08/070.png)
 
 ## Deploy and monitor
 
 Next, we deploy our Hub Flow. It executes automatically, every 90 seconds.
 
-![image](/assets/2025-08-08/080.png)
+![Peakboard Hub Flows page for UploadCapacity with a 90 sec periodic trigger, three green LoadList steps and an output step](/assets/2025-08-08/080.png)
 
 As you can see, the Hub lists stay up to date:
 
-![image](/assets/2025-08-08/090.png)
+![Peakboard Hub list CapacityPerWorkcenter with Order, Operation, Workcenter, TgtSetup, TgtProc and WorkcenterText, 213 items](/assets/2025-08-08/090.png)
 
 ## Consume the data
 
 Now, a Peakboard instance in a workplace can query the data from the Hub list, and then filter it based on their workplace name:
 
-![image](/assets/2025-08-08/100.png)
+![Peakboard Hub list data source MyWorkplaceCapacity with an advanced filter Workcenter equals 1904 and the filtered preview](/assets/2025-08-08/100.png)
 
 And a Peakboard instance running a plant monitoring dashboard can also query the data from the Hub list. In this case, it doesn't want every single operation. So, it aggregates all the capacity values and groups them by workplace.
 
-![image](/assets/2025-08-08/110.png)
+![Peakboard dataflow WorkplaceSum with an Aggregate step summing RemProc into SumRemProc, grouped by WorkcenterText](/assets/2025-08-08/110.png)
 
 As long as the raw data is refreshed on a regular basis, all kinds of clients can consume and process it. That's the core idea behind what we've built.
 

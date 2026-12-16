@@ -82,7 +82,7 @@ end
 
 Und so sieht das Ergebnis in der fertigen Peakboard-Anwendung aus:
 
-![Anzeige einer SYS:SqlException in der Peakboard-Anwendung](/assets/2024-06-11/010.png)
+![Peakboard-App zeigt eine abgefangene SYS:SqlException mit der Meldung, dass der SQL Server nicht gefunden wurde](/assets/2024-06-11/010.png)
 
 Sehen wir uns noch ein Beispiel an, das keine `SYS`-, sondern eine `LUA`-Exception erzeugt, indem es auf ein nicht vorhandenes Datenelement zugreift.
 
@@ -101,7 +101,7 @@ end
 
 Und das Ergebnis:
 
-![Anzeige einer LUA-Exception in der Peakboard-Anwendung](/assets/2024-06-11/020.png)
+![Peakboard-App zeigt einen abgefangenen Lua-Fehler vom Typ LUA: cannot access field of PeakboardListElementUserData](/assets/2024-06-11/020.png)
 
 ## Lua-Exceptions und pcall in Standard-Lua
 
@@ -123,7 +123,7 @@ end
 
 Der folgende Screenshot zeigt dasselbe Beispiel wie oben, diesmal aber mit Building Blocks gebaut. Der eigentliche Code steckt im try/catch-Rahmen (markiert mit **1**). Es gibt zwei Zweige: einen für den Erfolg und einen für den Fehlerfall. Außerdem gibt es drei generierte Variablen, die im Fehlerfall verwendet werden können (markiert mit **2**). **Error message** und **type** entsprechen dem Lua-Beispiel oben. **Code** wird nur im SAP-Kontext verwendet.
 
-![Der try/catch-Rahmen in den Building Blocks mit den generierten Fehlervariablen](/assets/2024-06-11/030.png)
+![Peakboard-Bausteine mit Try-catch-Rahmen für ein SQL-INSERT in Machines, bei Fehlern mit errmsg, errtype und errcode](/assets/2024-06-11/030.png)
 
 ## Fazit
 

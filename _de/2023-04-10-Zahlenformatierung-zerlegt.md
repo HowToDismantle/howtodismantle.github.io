@@ -23,21 +23,21 @@ Neben der Standardformatierung aus dem Kombinationsfeld gibt es die Möglichkeit
 
 Beginnen wir mit einem einfachen Beispiel. Das Muster `##.##` besagt, dass wir zwei Stellen vor und zwei Stellen nach dem Dezimaltrennzeichen haben wollen.
 
-![Bild](/assets/2023-04-10/010.png)
+![Peakboard-Dialog Edit format mit Custom Number Format, Ausgabeformat ##.## und Ausgabe-Locale en-US für eine Temperatur](/assets/2023-04-10/010.png)
 
 Ist das Gebietsschema `de-DE` für Deutschland, ergibt sich also `12,34`. Ist es `en-US` für die USA, ergibt sich `12.34`.
 
 Das nächste Formatierungszeichen, das wir verstehen sollten, ist `0`. `0` verhält sich fast wie `#`, gibt aber eine `0` aus, wenn die ursprüngliche Zahl nicht genug Stellen hat. Die Zahl `12` wird mit `###` zu `12`, mit `000` dagegen zu `012`. So lassen sich ganz einfach führende Nullen erzeugen, wenn sie gebraucht werden.
 
-![Bild](/assets/2023-04-10/020.png)
+![Peakboard-Board zeigt 56.25 mit ##.## und en-US, 56,25 mit de-DE sowie 056.25 mit dem Muster 000.## für führende Nullen](/assets/2023-04-10/020.png)
 
 In vielen Fällen muss zusammen mit der Zahl auch eine Einheit angezeigt werden. Die kann einfach mit ins Muster geschrieben werden. Das funktioniert sogar mit Unicode-Zeichen wie dem Gradzeichen.
 
-![Bild](/assets/2023-04-10/030.png)
+![Peakboard-Dialog Edit format mit Ausgabeformat ##.## °F, das Text-Control zeigt die Temperatur als 56.25 °F mit Einheit](/assets/2023-04-10/030.png)
 
 Hier ist unser Beispiel in Aktion. Übrigens: Die Quelle ist ein öffentlicher OPC-UA-Server; die Beispiel-pbmx eignet sich also gut, um selbst ein wenig damit herumzuspielen...
 
-![Bild](/assets/2023-04-10/title.png)
+![Peakboard-Board Format like a Pro zeigt eine OPC-UA-Temperatur von 21.85 in fünf Formaten, von en-US und de-DE bis °F](/assets/2023-04-10/title.png)
 
 ## Gibt es noch mehr Formatierungswahnsinn?
 

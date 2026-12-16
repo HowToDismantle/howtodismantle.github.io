@@ -29,11 +29,11 @@ Der Startbildschirm unserer App ist einfach gehalten. Er hat zwei Buttons:
 * Einen, um ein neues Audit aus einer Vorlage anzulegen.
 * Einen, um ein bestehendes Audit zu laden.
 
-![Bild](/assets/2025-06-21/010.png)
+![Peakboard Designer mit MyAudit.pbmx, der Hauptscreen Peakboard Audit hat die Buttons Load and continue und Generate new audit](/assets/2025-06-21/010.png)
 
 ## Datenquellen und Variablen vorbereiten
 
-![Bild](/assets/2025-06-21/020.png)
+![Peakboard-Dialog Edit data für die Hub-Liste AuditTemplateHeader, im Explorer sind Datenquellen und Variablen markiert](/assets/2025-06-21/020.png)
 
 Diese Datenquellen brauchen wir:
 
@@ -59,11 +59,11 @@ Weitere Details stecken in der [PBMX zum Herunterladen](/assets/2025-06-13/MyAud
 
 Der Bildschirm für neue Audits zeigt alle möglichen Audits an (aus der Tabelle `AuditTemplateHeader`). Mit *Create new audit* startet der Benutzer ein neues Audit.
 
-![Bild](/assets/2025-06-21/030.png)
+![Peakboard-Screen NewAudit mit Titel Generate new audit from template listet CNCSA1, WMC01 und WMC02 mit Create-Buttons](/assets/2025-06-21/030.png)
 
 Das ist das Building-Blocks-Skript für die Buttons *Create new audit*:
 
-![Bild](/assets/2025-06-21/040.png)
+![Peakboard Building Blocks für Create new audit: ActiveTS setzen, Zeile in ActiveAuditHeader anlegen, Template-Items kopieren](/assets/2025-06-21/040.png)
 
 Wir verwenden `TS` (Zeitstempel) als Datenbankschlüssel, um die Beziehung zwischen Kopfdaten und Positionen herzustellen.
 
@@ -73,11 +73,11 @@ Wir kopieren den Vorlagenkopf in den Kopf des neuen Audits. Und wir kopieren all
 
 Der Bildschirm zum Laden bestehender Audits zeigt eine Liste der vorhandenen Audits. Über die Buttons *Open Audits* und *Completed Audits* wählt der Benutzer aus, welche Art von Audits angezeigt wird. Diese Buttons setzen die Variable `{AuditFilter}` entweder auf `A` (aktiv) oder auf `D` (erledigt).
 
-![Bild](/assets/2025-06-21/050.png)
+![Peakboard-Designer-Screen LoadAudit mit Titel Load audit und den Umschaltbuttons Open Audits und Completed Audits](/assets/2025-06-21/050.png)
 
 Das ist das Building-Blocks-Skript:
 
-![Bild](/assets/2025-06-21/060.png)
+![Peakboard Building Blocks laden ActiveAuditHeader und ActiveAuditItems neu, setzen ActiveStep auf 0, starten ActivateStep](/assets/2025-06-21/060.png)
 
 Es lädt `ActiveAuditHeader` und `ActiveAuditItems` neu.
 
@@ -89,20 +89,20 @@ Die Funktion `ActivateStep` lädt einen einzelnen Audit-Schritt. Auf diese Weise
 
 Das Skript basiert auf einer If-Anweisung, die prüft, ob der Schritt gültig ist. Ist der Schritt nicht gültig (die Schrittnummer ist höher als die Anzahl der Schritte im aktiven Audit), passiert Folgendes:
 
-![Bild](/assets/2025-06-21/070.png)
+![Peakboard Building Blocks für ungültigen Schritt: Meldung No more screens found, Screen Home, State D wenn alles erledigt](/assets/2025-06-21/070.png)
 
 1. Eine Fehlermeldung ausgeben.
 2. Prüfen, ob alle Schritte des aktiven Audits erledigt sind. Wenn ja, den `State` des Audits auf `D` (erledigt) setzen.
 
 Ist der Schritt gültig, passiert Folgendes:
 
-![Bild](/assets/2025-06-21/071.png)
+![Peakboard Building Blocks im else-Zweig prüfen Layout FT01, ENTRY01 oder CHOICE01 und befüllen die Controls des Screens](/assets/2025-06-21/071.png)
 
 Das Skript ermittelt das `Layout` des Schritts. Dann setzt es alle passenden Variablen und zeigt den Bildschirm für den Schritt an. Wie das im Einzelnen abläuft, hängt davon ab, welches Layout der Schritt verwendet.
 
 Hier ein Bildschirm mit dem Layout `FT01`. Er zeigt den Text aus `Var1` und `Var2` an und außerdem ein Bild, dessen URL aus `Var3` stammt.
 
-![Bild](/assets/2025-06-21/080.png)
+![Peakboard-Screen ContentFT01 im Designer mit Platzhaltern txtVar01 als Titel, txtVar02 als Text und Bild 600 x 400](/assets/2025-06-21/080.png)
 
 ## Der Button Mark as Done
 
@@ -110,11 +110,11 @@ Sehen wir uns das Skript hinter dem Button *Mark as Done* an. Jeder Layout-Bilds
 
 Als Beispiel nehmen wir das Layout `ENTRY01`. In diesem Layout kann der Benutzer Text eingeben:
 
-![Bild](/assets/2025-06-21/090.png)
+![Peakboard-Designer-Screen ContentENTRY01 mit txtVar01, txtVar02, Bildplatzhalter und markiertem Textfeld für Eingaben](/assets/2025-06-21/090.png)
 
 Das ist das Skript für den Button *Mark as Done* im Layout `ENTRY01`:
 
-![Bild](/assets/2025-06-21/100.png)
+![Peakboard Building Blocks für Mark as done bei ENTRY01 schreiben txtEntry, State D und TSDone in die Liste ActiveAuditItems](/assets/2025-06-21/100.png)
 
 Das Skript fügt unserer Tabelle `ActiveAuditItems` im Peakboard Hub eine Zeile hinzu (je nach Setup kann das auch eine andere Speicherlösung sein). Dabei setzt es folgende Spalten der Zeile:
 * `Input01` auf den Text, den der Benutzer für diesen Schritt in das Textfeld eingegeben hat.
@@ -131,4 +131,4 @@ Das folgende Video zeigt, wie unsere Audit-App aussieht. Zuerst wählen wir das 
 
 Dabei ist wichtig: Wir haben nur einen kleinen Ausschnitt dessen gezeigt, was mit dieser Architektur möglich ist. Auf ihrer Grundlage lassen sich problemlos hochkomplexe Audit-Apps mit vielen verschiedenen Layouts und deutlich mehr Benutzereingaben bauen.
 
-![Bild](/assets/2025-06-21/result.gif)
+![Animierter Ablauf der Peakboard-Audit-App: CNC-Sicherheitsaudit starten und jeden Schritt abhaken, zwei davon mit Eingaben](/assets/2025-06-21/result.gif)

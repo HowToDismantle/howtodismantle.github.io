@@ -64,7 +64,7 @@ However, for simplicity, we won't actually use the German PDFs in our demo app.
 ### Add the PDFs
 
 Now, we add all our PDFs into the appropriate sub-folders:
-![image](/assets/2025-11-27/peakboard-hub-category-folder-structure.png)
+![Peakboard Hub Files page with Template_Company_Information_PDF sub-folders and three PDF files in the Announcements folder](/assets/2025-11-27/peakboard-hub-category-folder-structure.png)
 
 We try to name our PDFs like this:
 ```
@@ -79,14 +79,14 @@ Now, let's create the Peakboard app.
 ### Add a Hub files data source
 First, we add a Hub files data source. We set the data source's *Path* to the main PDF folder that we created in Peakboard Hub, `Template_Company_Information_PDF/`. Then, we enable *Check subfolders*, so that the data source includes all our sub-folders, where the PDFs are actually stored.
 
-![image](/assets/2025-11-27/peakboard-hub-files-data-source.png)
+![Peakboard Hub files data source Hub_PDF_Files with path /Template_Company_Information_PDF, Check subfolders and a PDF preview](/assets/2025-11-27/peakboard-hub-files-data-source.png)
 
 
 ### Add a data flow
 
 Next, we create a data flow to process the data source's output. We use the data flow to clean up the data, sort the rows, and get the titles. Here's what the finished data flow looks like:
 
-![image](/assets/2025-11-27/peakboard-data-flow-cleanup.png)
+![Peakboard dataflow DF_PDF_Files with Filter, Sort, Remove columns, Add column, Update column and Replace column text steps](/assets/2025-11-27/peakboard-data-flow-cleanup.png)
 
 The first few steps of the flow are pretty basic. ([Download the template](https://templates.peakboard.com/Company_Information_PDF/en) to see how they work.) So, let's skip to the step where we get the PDF's title from the file name.
 
@@ -94,18 +94,18 @@ The first few steps of the flow are pretty basic. ([Download the template](https
 
 In the *Update column* step, we get the title from the file name and put it in the `Name` column. For example, we get `My Announcement` from the file name `2025-05-MyAnnouncement.pdf` file. We do this by trimming the start and end of the file name to remove the date (`2025-05-`) and file extension (`.pdf`).  Note that we use an `if` block to see if the file name actually has a date at the start. If it has no date, then we only need to remove the file extension.
 
-![image](/assets/2025-11-27/peakboard-update-column-extract-month.png)
+![Peakboard Update column step for Name with an if block that trims the date prefix and the .pdf extension from the file name](/assets/2025-11-27/peakboard-update-column-extract-month.png)
 
 
 This results in nice, human-readable titles:
 
-![image](/assets/2025-11-27/peakboard-human-readable-file-names.png)
+![Peakboard dataflow preview after Replace column text with readable names like Lunch Week 22 and Christmas Charity Event](/assets/2025-11-27/peakboard-human-readable-file-names.png)
 
 #### Add category data flows
 
 Nested under the main data flow, we add an additional data flow for each PDF category. These data flows filter the output of the main data flow and return only the files for their respective category. For example, in our lunch data flow, we filter for rows where the `Path` column equals `Lunch`.
 
-![image](/assets/2025-11-27/peakboard-lunch-data-flow-filter.png)
+![Peakboard dataflow DF_Lunch with an advanced filter where Path contains Lunch, the preview listing Lunch Week 22 to 25](/assets/2025-11-27/peakboard-lunch-data-flow-filter.png)
 
 ## Build the dashboard
 
@@ -115,7 +115,7 @@ In the left pane of the dashboard, we add three styled lists to show the availab
 
 In the right pane of our dashboard, we add a PDF control to display the PDF that the user selects. We set the default PDF to `placeholder.pdf`, which is an empty PDF file that we added to our main directory. That way, nothing appears by default.
 
-![image](/assets/2025-11-27/peakboard-infoboard-layout-preview.png)
+![Peakboard Designer canvas with a Company News sidebar for Shift plan, Lunch and Announcements and an empty PDF area](/assets/2025-11-27/peakboard-infoboard-layout-preview.png)
 
 ## Handle the styled list tapped events
 
@@ -123,11 +123,11 @@ Finally, we need to handle the tapped events of our styled lists. We want to dis
 
 We also store the index of the document ID. That way, we can change the color of the PDF title to indicate that the user selected it. This is optional, but it's a nice quality-of-life improvement.
 
-![image](/assets/2025-11-27/peakboard-tapped-event-conditional-formatting.png)
+![Peakboard Tapped script of a template button setting the PDF_Viewer source, VarS_Selected_DocumentID and VarN_Current_Index](/assets/2025-11-27/peakboard-tapped-event-conditional-formatting.png)
 
 ## Result
 
 When building Peakboard apps that use Hub files, remember to name the Hub files according to some consistent pattern. This lets the app read metadata directly from the file name. It also significantly reduces the complexity in maintaining the files.
 
 Here's what the final app looks like:
-![image](/assets/2025-11-27/result.gif)
+![Animated Peakboard infoboard Company News switching between shift, lunch and announcement PDFs such as Works Council Election](/assets/2025-11-27/result.gif)

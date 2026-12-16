@@ -41,7 +41,7 @@ Gebaut wird ein Hub Flow im Peakboard Designer. Gehostet und ausgeführt wird er
 
 Ab Version 4 des Peakboard Designers gibt es einen neuen Projekttyp, das *Flow-Projekt*:
 
-![Neuer Projekttyp Flow-Projekt im Peakboard Designer](/assets/2025-07-07/005.png)
+![Startbildschirm des Peakboard Designers mit den Schaltflächen New design project, New Flow project und Open file](/assets/2025-07-07/005.png)
 
 Ein Flow-Projekt hat keine Screens, denn Hub Flows haben keine Benutzeroberfläche. Trotzdem haben Flow-Projekte viel mit normalen Designer-Projekten gemeinsam:
 * Flow-Projekte nutzen Datenquellen und Dataflows, um Daten aus angebundenen Systemen abzurufen und zu verarbeiten.
@@ -60,7 +60,7 @@ Zuerst legen wir eine MQTT-Datenquelle an, die einen Temperaturwert entgegennimm
 
 Wie zu sehen ist, abonniert unsere MQTT-Datenquelle einen einzelnen MQTT-Knoten, der die Temperatur liefert:
 
-![MQTT-Datenquelle im Flow-Projekt, die den Temperaturwert abonniert](/assets/2025-07-07/010.png)
+![Peakboard-Dialog Edit MQTT data für MyTemperature auf test.mosquitto.org mit Shelly-Temperatur-Topic, Tester zeigt 28.6](/assets/2025-07-07/010.png)
 
 ### Der Zeitstempel-Dataflow
 
@@ -68,7 +68,7 @@ Wir wollen unseren Temperaturwert mit einem Zeitstempel versehen. Dazu hängen w
 1. Eine Spalte mit dem aktuellen Zeitstempel hinzufügen.
 2. Die Reihenfolge der Spalten ändern, sodass der Zeitstempel vor der Temperatur steht. Das sieht etwas schöner aus.
 
-![Dataflow, der einen Zeitstempel hinzufügt und die Spalten umsortiert](/assets/2025-07-07/020.png)
+![Peakboard-Dataflow MyTemperatureWithTS fügt eine TS-Spalte aus DateTime im Format yyyy.MM.dd HH:mm:ss hinzu](/assets/2025-07-07/020.png)
 
 ### Den Hub Flow bauen
 
@@ -79,21 +79,21 @@ Zum Schluss bauen wir unseren Hub Flow:
     1. Unseren Zeitstempel-Dataflow laden. In Flow-Projekten werden Dataflows nicht automatisch ausgelöst. Deshalb müssen wir den Dataflow hier im Hub Flow selbst ausführen. Dieser Schritt liefert uns Temperatur und Zeitstempel.
     2. Die Ausgabe des Dataflows in einer Hub-Liste speichern. Mehr ist in diesem Schritt nicht zu tun, denn der Hub Flow legt die Hub-Liste anhand der Metadaten automatisch an und benennt sie.
 
-![Hub Flow mit Trigger und Schritten zum Speichern in einer Hub-Liste](/assets/2025-07-07/030.png)
+![Peakboard-Hub-Flow UploadTemperature mit List-Trigger auf MyTemperature, Load-list-Schritt und Output-Schritt mit Append](/assets/2025-07-07/030.png)
 
 ## Den Hub Flow deployen und überwachen
 
 Um unseren Hub Flow zu deployen und zu aktivieren, klicken wir auf den Button **Upload**:
 
-![Upload-Button zum Deployen des Hub Flows](/assets/2025-07-07/040.png)
+![Peakboard-Designer-Dialog nach Klick auf Upload mit der Meldung Flow successfully deployed und orangem Fortschrittsbalken](/assets/2025-07-07/040.png)
 
 Zur Überwachung öffnen wir das Peakboard-Hub-Portal. Dort klicken wir auf den Tab *Hub Flows* und wählen unseren Hub Flow aus. Wir sehen die Ergebnisse der letzten Ausführung und können außerdem die Logeinträge durchsehen. Die grünen Statussymbole bedeuten, dass unsere letzte eingehende MQTT-Nachricht erfolgreich verarbeitet wurde:
 
-![Hub-Flow-Übersicht im Peakboard Hub mit Ausführungsstatus und Log](/assets/2025-07-07/050.png)
+![Flows-Seite im Peakboard Hub für UploadTemperature mit den grünen Schritten List, LoadList und OutputToList und Logs](/assets/2025-07-07/050.png)
 
 Um unsere Temperaturdaten anzusehen, klicken wir auf den Tab *Lists*. Dort sehen wir die automatisch erzeugte Liste mit allen Daten, die bisher hochgeladen wurden. Das zeigt: Mit Hub Flows müssen wir keine Listen von Hand anlegen, um unsere Daten zu speichern - das erledigt der Hub Flow automatisch für uns.
 
-![Automatisch erzeugte Hub-Liste mit historisierten Temperaturdaten](/assets/2025-07-07/060.png)
+![Listenseite im Peakboard Hub mit der automatisch erstellten Flow-Liste MyTemperatureWithTS mit zwei Messwerten](/assets/2025-07-07/060.png)
 
 ## Ergebnis und Fazit
 

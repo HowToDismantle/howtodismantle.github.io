@@ -30,7 +30,7 @@ Im Peakboard Designer bauen wir ein modales Fenster in Form eines *eigenen Dialo
 Die Grundidee: Wir setzen einen eigenen Dialog aus mehreren Controls zusammen. Diese Controls machen wir unsichtbar, sodass der Benutzer sie nicht sieht. Soll der Dialog erscheinen, machen wir die Controls sichtbar. Gehen wir das Schritt für Schritt an einem Beispiel durch.
 
 Wir bauen eine einfache App, die den Benutzer nach seinem Namen fragt. So sieht die fertige App aus:
-![Fertige App, die per Dialog den Namen des Benutzers abfragt](/assets/2025-08-24/result.gif)
+![Peakboard-App, in der der Button Call me by my name einen eigenen Namensdialog mit Textfeld und OK öffnet und dann grüßt](/assets/2025-08-24/result.gif)
 
 So funktioniert sie:
 1. Der Benutzer klickt auf den Button *Call me by my name*.
@@ -51,7 +51,7 @@ Zuerst fügen wir der App die folgenden Controls hinzu:
   * Ein Texteingabefeld, in das der Benutzer seinen Namen eingibt.
   * Einen Button mit der Beschriftung *OK*, mit dem der Benutzer seinen Namen absendet.
 
-![Controls der App im Peakboard Designer](/assets/2025-08-24/010.png)
+![Peakboard-Designer-Canvas mit Button Call me by my name und einem Dialog aus Beschriftung, Textfeld und OK-Button](/assets/2025-08-24/010.png)
 
 Als Nächstes fassen wir die Dialog-Controls zu einer Gruppe zusammen:
 1. Wir ziehen im Control-Baum auf der linken Seite ein Control per Drag-and-drop auf ein anderes. Dadurch entsteht automatisch eine neue Control-Gruppe.
@@ -60,11 +60,11 @@ Als Nächstes fassen wir die Dialog-Controls zu einer Gruppe zusammen:
 
 Jetzt lässt sich der gesamte Dialog ganz einfach ein- und ausblenden.
 
-![Control-Gruppe MyDialogGroup im Control-Baum](/assets/2025-08-24/020.png)
+![Peakboard-Designer-Explorer mit der Steuerelementgruppe MyDialogGroup aus Button OK, txtUserName, Text und Rechteck](/assets/2025-08-24/020.png)
 
 Anschließend klicken wir mit der rechten Maustaste auf die Control-Gruppe und wählen *Hide*.
 
-![Kontextmenü der Control-Gruppe mit dem Eintrag Hide](/assets/2025-08-24/030.png)
+![Peakboard-Designer-Explorer mit allen Steuerelementen von MyDialogGroup per Augensymbol ausgeblendet, nur Call me bleibt](/assets/2025-08-24/030.png)
 
 Damit ist der Dialog standardmäßig unsichtbar. Sichtbar machen wir ihn mit Building Blocks.
 
@@ -76,7 +76,7 @@ Wir legen zwei Building-Blocks-Skripte an - eines für jeden Button.
 
 Der Button *Call me by my name* öffnet den modalen Dialog. Wir verwenden also einen Building Block, der `MyDialogGroup` beim Klick auf den Button sichtbar macht:
 
-![Building Block, der MyDialogGroup sichtbar macht](/assets/2025-08-24/040.png)
+![Peakboard-Skripteditor für das Tapped-Ereignis des Buttons Call me by my name mit dem Baustein Run Show of MyDialogGroup](/assets/2025-08-24/040.png)
 
 ### Der Button *OK*
 
@@ -85,10 +85,10 @@ Der Button *OK* erledigt zwei Dinge:
 1. Er blendet den modalen Dialog wieder aus.
 
 So sehen die Building Blocks dafür aus:
-![Building Blocks des OK-Buttons](/assets/2025-08-24/050.png)
+![Peakboard-Skripteditor für den OK-Button mit Hi-Benachrichtigung samt Text von txtUserName und Run Hide of MyDialogGroup](/assets/2025-08-24/050.png)
 
 ## Ergebnis
 
 Werfen wir noch einmal einen Blick auf das Endergebnis. Mit den Techniken aus diesem Artikel lassen sich in Peakboard ganz einfach alle möglichen Eingabe- und Hinweisdialoge bauen!
 
-![Fertige App, die per Dialog den Namen des Benutzers abfragt](/assets/2025-08-24/result.gif)
+![Peakboard-App, in der der Button Call me by my name einen eigenen Namensdialog mit Textfeld und OK öffnet und dann grüßt](/assets/2025-08-24/result.gif)

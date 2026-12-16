@@ -34,7 +34,7 @@ Another difference is that Peakboard Hub Online is included in a Peakboard Box s
 
 Take a look at this chart from [Peakboard's website](https://peakboard.com/en/product/peakboard-hub/) for more information:
 
-![image](/assets/2023-09-05/010.png)
+![Comparison table of Peakboard Hub on-premise and online by infrastructure, installation, data limits and licensing](/assets/2023-09-05/010.png)
 {% endcomment %}
 
 
@@ -43,10 +43,10 @@ Take a look at this chart from [Peakboard's website](https://peakboard.com/en/pr
 1. Go to [hub.peakboard.com](https://hub.peakboard.com/) and log in.
 
 2. Get your user group key.
-![image](/assets/2023-09-05/020.png)
+![Peakboard Hub Online Boxes Overview with the user menu open and the Show Group Key entry highlighted above Profile](/assets/2023-09-05/020.png)
 
 3. Open Peakboard Designer. Click the Peakboard Hub button on the menu bar. Then, set the type to *Online*. Enter your user group key. Finally, click *Connect*.
-![image](/assets/2023-09-05/021.png)
+![Peakboard Designer with the Peakboard Hub dialog, connection type Online, a masked group key and the Connect button](/assets/2023-09-05/021.png)
 
 4. Click *Synchronize*.
 
@@ -61,7 +61,7 @@ You can connect **Peakboard Boxes** to Peakboard Hub Online. This lets you manag
 
 With a connected Peakboard Box, you can do things like change its network settings, view its current dashboard, monitor its resource usage, and much more.
 
-![image](/assets/2023-09-05/024.png)
+![Peakboard Hub Online Boxes Overview with three Peakboard Boxes in the Office group, previews and Restart buttons](/assets/2023-09-05/024.png)
 
 Check out [this article](/peakboard-hub/peakboard-hub-online-boxes/) to learn how to add a Box to Peakboard Hub Online.
 
@@ -76,7 +76,7 @@ Connections make it convenient to create multiple data sources that rely on the 
 
 Here, I use a connection to fill out information for an SAP data source, in Peakboard Designer:
 
-![image](/assets/2023-09-05/022.png)
+![Before and after view of a Peakboard SAP data source, the reused connection EC5 fills in server and logon data](/assets/2023-09-05/022.png)
 
 
 ## Lists
@@ -89,7 +89,7 @@ A Peakboard Box can modify a list by adding a script that modifies the list.
 
 Here's what a list looks like in Peakboard Hub Online:
 
-![image](/assets/2023-09-05/025.png)
+![Peakboard Hub Online list FridgePowerConsumption with TS and Power columns and a toolbar with Save, Add and Delete](/assets/2023-09-05/025.png)
 
 Check out [this article](/peakboard-hub/hub-lists/sensor-data/) for a more in-depth look at lists in Peakboard Hub Online.
 
@@ -100,7 +100,7 @@ Peakboard Boxes can send **alerts** to Peakboard Hub Online. An alert is a notif
 
 Peakboard Boxes can send alerts with a script. In Peakboard Hub Online, you can view all your alerts. You can also choose to receive new alerts by email.
 
-![image](/assets/2023-09-05/023.png)
+![Peakboard Hub Online Alerts page with warning, problem and info alerts next to Alert Settings for email alerts](/assets/2023-09-05/023.png)
 
 
 ## Organizations and user groups
@@ -113,4 +113,4 @@ For example, let's say John Doe works for Acme Corporation, on the American team
 
 The purpose of user groups is to provide access control for Peakboard Boxes, connections, and lists.
 
-![image](/assets/2023-09-05/030.png)
+![Diagram of the Acme Corporation organization in Peakboard Hub with American, French and Chinese Team as separate user groups](/assets/2023-09-05/030.png)

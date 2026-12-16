@@ -23,21 +23,21 @@ Besides the standard formatting from the combo box, there is an option to build 
 
 Let's start with a simple example. The pattern `##.##` says that we want two digits before and two digits after the decimal separator.
 
-![image](/assets/2023-04-10/010.png)
+![Peakboard Edit format dialog with Custom Number Format, output format ##.## and output locale en-US for a temperature](/assets/2023-04-10/010.png)
 
 So if the locale is `de-DE` for Germany, it will generate `12,34`. If the locale is `en-US` for American, it will generate `12.34`.
 
 The next formatting character to understand is `0`. `0` is almost the same as `#`, but it will print a `0` if the original number doesn't have enough digits. The number `12` will be turned into `12` when applying `###`, but it will be turned into `012` when applying `000`. So you can easily get leading zeros, if you want some.
 
-![image](/assets/2023-04-10/020.png)
+![Peakboard board showing 56.25 with ##.## and en-US, 56,25 with de-DE, and 056.25 with the leading-zero pattern 000.##](/assets/2023-04-10/020.png)
 
 In lots of cases, it may be necessary to provide a unit along with the number. Feel free to just add it to the pattern. You can do this even with Unicode characters like a degree symbol.
 
-![image](/assets/2023-04-10/030.png)
+![Peakboard Edit format dialog with output format ##.## °F, so the text control shows the temperature as 56.25 °F with its unit](/assets/2023-04-10/030.png)
 
 Here is our sample in action. BTW: the source is a public OPC UA server; feel free to download the sample pbmx and play around with it yourself....
 
-![image](/assets/2023-04-10/title.png)
+![Peakboard board Format like a Pro listing an OPC UA temperature of 21.85 in five formats, from en-US and de-DE to °F](/assets/2023-04-10/title.png)
 
 ## Is there even more formatting madness?
 

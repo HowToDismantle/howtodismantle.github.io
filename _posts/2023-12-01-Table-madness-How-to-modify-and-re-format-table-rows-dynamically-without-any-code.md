@@ -28,17 +28,17 @@ In [our example](/assets/2023-12-01/TableRowFormatting.pbmx), we use a list of o
 
 2. When the weight of a delivery is more than 3 kg, there should be a biceps icon next to the weight, to advise the end user that this delivery is especially heavy.
 
-![image](/assets/2023-12-01/060.png)
+![Peakboard table control Outbound Deliveries with orange rows for High priority and a biceps icon next to weights above 3 kg](/assets/2023-12-01/060.png)
 
 ## Preparing the data
 
 This example is based on a simple CSV data file. It's included in the project file, and it shows a couple of outbound deliveries, including the recipient's name, weight of the delivery, priority etc.
 
-![image](/assets/2023-12-01/010.png)
+![Peakboard Edit CSV data dialog for OutboundDeliveries.txt with a preview of customer, city, weight, packages and priority](/assets/2023-12-01/010.png)
 
 To make it easier to handle the data later, we add a dataflow to the data source. As you can see in the screenshot, we change the data type for the `Weight` and `NumberOfPackages` columns to `Number`. We have to do this manually, because every column of a CSV file is treated as a string by default.
 
-![image](/assets/2023-12-01/020.png)
+![Peakboard dataflow step Change column data type setting Weight_kg_ and NumberOfPackages from String to Number with default 0](/assets/2023-12-01/020.png)
 
 ## Setting up the table control
 
@@ -48,23 +48,23 @@ The most important part is the *Datarow loaded event*. It's triggered every time
 
 All the manipulation can be done within this event. The manipulation can change attributes like the cell color or even to the data values that are displayed. Let's learn more about these manipulations.
 
-![image](/assets/2023-12-01/030.png)
+![Peakboard Designer table control Outbound Deliveries on the canvas and the property grid with the DataRow loaded event marked](/assets/2023-12-01/030.png)
 
 Within the event editor, there are several blocks we can use for the *Datarow loaded event*. Let's assume we want to know the content of the `Priority` column of the data row that is currently being painted. Then, we just use the block *Row value*.
 
 This script shows how you can get the value of a column and use it in an if statement. It checks if the priority of the delivery is high, and if so, it changes the background color to red.
 
-![image](/assets/2023-12-01/040.png)
+![Peakboard Building Blocks: if column Priority equals High, color row background orange, with the This Event block list marked](/assets/2023-12-01/040.png)
 
 This script shows how you can manipulate the data that's displayed in a cell. In this case, we check if the weight column content is greater than 3 kg. If so, we add a Unicode character representing the flexed biceps muscle: 💪.
 
 In Peakboard, these Unicode characters are always monochrome. Please note: We are manipulating the contents of the cell in the table, and not the actual data. That's why we use the *Set table cell* block to paint our adjusted content.
 
-![image](/assets/2023-12-01/050.png)
+![Peakboard Building Blocks with a second if: when Weight_kg_ is above 3, set the cell text of column 2 to weight plus biceps](/assets/2023-12-01/050.png)
 
 Here's the final result, which shows the red priority rows and the muscle icon:
 
-![image](/assets/2023-12-01/060.png)
+![Peakboard table control Outbound Deliveries with orange rows for High priority and a biceps icon next to weights above 3 kg](/assets/2023-12-01/060.png)
 
 ## Conclusion
 

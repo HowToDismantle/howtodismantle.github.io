@@ -83,6 +83,6 @@ To all our readers out there, enjoy the holidays and see you next year!
 
 Love, Michelle
 
-![image](/assets/2025-12-21/title.png)
+![Smiling woman in a black band T-shirt holding a Peakboard sign in front of a lit Christmas tree for the 2025 year in review](/assets/2025-12-21/title.png)
 
 

@@ -37,7 +37,7 @@ Die Peakboard-Anwendung ist einfach. In der Mitte des Bildschirms befindet sich 
 
 Mit der Integer-Variable `SecondsLeft` halten wir fest, wie viele Sekunden der Alarm noch weiterläuft.
 
-![Bild](/assets/2025-01-04/010.png)
+![Peakboard Designer mit Variable SecondsLeft, Timer1, Funktionen SubmitAlarm und IsAlarmActive und Textfeld txtAlarmText](/assets/2025-01-04/010.png)
 
 Sehen wir uns die erste Funktion an, `SubmitAlarm`. Sie nimmt zwei Parameter entgegen:
 * `AlarmTime`, die Anzahl der Sekunden, für die die Alarmmeldung angezeigt wird.
@@ -45,21 +45,21 @@ Sehen wir uns die erste Funktion an, `SubmitAlarm`. Sie nimmt zwei Parameter ent
 
 Wird `SubmitAlarm` aufgerufen, zeigt die Textbox die Alarmmeldung an, und die Anzahl der Sekunden wird in der Variable `SecondsLeft` gespeichert.
 
-![Bild](/assets/2025-01-04/020.png)
+![Peakboard-Funktion SubmitAlarm mit den Parametern AlarmTime und AlarmMessage und aktivierter Option Shared function](/assets/2025-01-04/020.png)
 
 Die zweite Funktion, `IsAlarmActive`, nimmt keine Parameter entgegen. Sie liefert einen Boolean zurück, der angibt, ob die verbleibende Alarmzeit größer als 0 ist (Alarm aktiv) oder nicht (Alarm inaktiv).
 
-![Bild](/assets/2025-01-04/030.png)
+![Peakboard-Funktion IsAlarmActive mit Rückgabetyp Boolean, aktivierter Shared function und If-Block auf SecondsLeft](/assets/2025-01-04/030.png)
 
 Die Funktion im Timer-Event zählt die verbleibende Zeit herunter und setzt den Text wieder auf "N/A", sobald die Zeit abgelaufen ist.
 
-![Bild](/assets/2025-01-04/040.png)
+![Peakboard-Skripteditor für Timer1 mit 1000 ms Intervall, der SecondsLeft herunterzählt und den Text auf N/A setzt](/assets/2025-01-04/040.png)
 
 ## Die API aufrufen
 
 Wir gehen davon aus, dass die Anwendung auf einer Box läuft und die Box mit dem Hub verbunden ist. Dieser Screenshot zeigt die Box im Hub-Portal:
 
-![Bild](/assets/2025-01-04/050.png)
+![Gruppe Dismantle im Peakboard-Hub-Portal mit der Box PB0000PT online mit N/A und der Box PBR1017 im Status querying](/assets/2025-01-04/050.png)
 
 Als Erstes müssen wir uns mit dem Hub verbinden und den API-Key gegen ein Access Token eintauschen, das wir später für die eigentlichen Aufrufe brauchen.
 
@@ -102,7 +102,7 @@ for item in response.json():
 
 Die Ausgabe des Codes sieht so aus:
 
-![Bild](/assets/2025-01-04/060.png)
+![Konsolenausgabe des Peakboard-Hub-API-Skripts, das die Funktionen SubmitAlarm und IsAlarmActive findet und den Alarm setzt](/assets/2025-01-04/060.png)
 
 Hier die komplette JSON-Antwort mit allen Metadaten. Darin sind die beiden Funktionen mit ihren jeweiligen Ein- und Ausgabeparametern zu sehen:
 
@@ -182,8 +182,8 @@ print(f"Is alarm set? -> {response.text}")
 
 Hier das Ergebnis in der Konsolenausgabe:
 
-![Bild](/assets/2025-01-04/070.png)
+![Konsolenausgabe des Peakboard-Hub-API-Aufrufs der Funktion IsAlarmActive auf der Box mit dem Ergebnis Is alarm set? True](/assets/2025-01-04/070.png)
 
 Und so sieht der eigentliche Alarm auf der Box aus, betrachtet im Peakboard-Hub-Portal:
 
-![Bild](/assets/2025-01-04/080.png)
+![Ansicht der Box PB0000PT im Peakboard-Hub-Portal mit AlarmScreen.pbmx und dem roten Alarmtext We have a serious problem here](/assets/2025-01-04/080.png)

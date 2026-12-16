@@ -31,15 +31,15 @@ Ein API-Key gehört zu einer Benutzergruppe. Ein Key kann also nur auf die Liste
 
 Um einen neuen API-Key anzulegen, gehen wir zu den Benutzergruppen einer Organisation und suchen dort die Liste der Keys. Dann klicken wir auf **Add**.
 
-![Bild](/assets/2024-11-17/010.png)
+![Organization-Seite im Peakboard Hub mit Listen wie StockInfo und Booking, der Link Add unter API KEYS ist eingekreist](/assets/2024-11-17/010.png)
 
 Wir legen den Scope des Keys fest (z. B. beschränkt auf das reine Lesen von Listen) und dazu die Gültigkeitsdauer. Es ist zwar möglich, einen Key zu erzeugen, der nie abläuft, aber Best Practice ist ein Ablaufdatum und eine regelmäßige Erneuerung des Keys.
 
-![Bild](/assets/2024-11-17/020.png)
+![Dialog Add Api Key im Peakboard Hub mit allen sechs Scopes von read:lists bis write:box und einer Laufzeit von 90 Tagen](/assets/2024-11-17/020.png)
 
 Nachdem der neue Key angelegt ist, kopieren wir ihn.
 
-![Bild](/assets/2024-11-17/030.png)
+![Tabelle API KEYS im Peakboard Hub mit neuem Schlüssel mit 6 Scopes, Ablauf in 90 Tagen und Aktionen zum Kopieren](/assets/2024-11-17/030.png)
 
 ## Basis-URL
 
@@ -49,7 +49,7 @@ Für den Peakboard Hub Online lautet die Basis-URL `https://api.peakboard.com`.
 
 Beim Peakboard Hub on premises hängt die Basis-URL von der Konfiguration ab. Sie lässt sich in der IIS-Konsole nachsehen. Der folgende Screenshot zeigt die Standardkonfiguration, in der die Hub API als eigene Site unter Port 20688 läuft. Die Basis-URL lautet also `http://<MyHubSerer>:20688`.
 
-![Bild](/assets/2024-11-17/035.png)
+![IIS-Manager mit ausgewählter Site PeakboardHubApi eines lokalen Peakboard Hubs, Browse *:20688 (http) ist rot eingekreist](/assets/2024-11-17/035.png)
 
 ## Authentifizierung
 
@@ -118,7 +118,7 @@ else
 
 Die Konsolenausgabe sollte so aussehen. Wie zu sehen ist, sind alle Boxen bis auf eine offline.
 
-![Bild](/assets/2024-11-17/040.png)
+![Konsolenausgabe des Peakboard-Hub-API-Beispiels mit 10 Boxen samt Name, ID und Version, alle Querying außer einer mit Running](/assets/2024-11-17/040.png)
 
 ## Liste der Hub-API-Endpunkte
 

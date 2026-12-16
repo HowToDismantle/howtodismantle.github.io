@@ -55,7 +55,7 @@ In diesem Fall lautet der JPath-Ausdruck `order_header.order_no`. Der JPath-Bloc
 
 Der dritte Parameter des JPath-Blocks ist ein String, den der Block zurückgibt, wenn der JPath-Ausdruck auf einen nicht existierenden Datenpunkt zeigt. Damit ist der Fall abgedeckt, dass das JSON anders aussieht als erwartet.
 
-![Bild](/assets/2024-03-07/010.png)
+![Peakboard-Bausteine lesen order_header.order_no aus einem JSON-String mit dem Baustein Get value from path und #ERROR#](/assets/2024-03-07/010.png)
 
 Für alle, die LUA-Skripte den Building Blocks vorziehen, hier dasselbe Skript in LUA:
 
@@ -108,10 +108,10 @@ Das folgende Beispiel zeigt eine Schleife. Mit einer Zählervariablen `i` bauen 
 
 `i` enthält also den Index der Array-Einträge. Das ist das Grundmuster, um über Array-Einträge zu iterieren, ohne zu wissen, wie viele Einträge das Array hat. Wenn wir Werte aufsummieren wollen, funktioniert das genauso: Wir durchlaufen die Schleife und tun für jeden Eintrag etwas, bis der JPath einen Fehler-String liefert.
 
-![Bild](/assets/2024-03-07/020.png)
+![Peakboard-Bausteine mit einer repeat-while-Schleife, die per JPath Einträge in order_items zählt, bis #ERROR# zurückkommt](/assets/2024-03-07/020.png)
 
 ## Fazit
 
 JPath ist leicht zu verstehen und viel praktischer als einfache String-Operationen auf JSON-Strings. Die angehängte pbmx steht zum Download bereit und lädt zum Experimentieren ein. Alle Beispiele aus diesem Artikel lassen sich damit direkt ausprobieren.
 
-![Bild](/assets/2024-03-07/result.gif)
+![Peakboard-App mit Auftrags-JSON links und Buttons für JPath-Ausdrücke wie Filter auf order_items, die das Ergebnis anzeigen](/assets/2024-03-07/result.gif)

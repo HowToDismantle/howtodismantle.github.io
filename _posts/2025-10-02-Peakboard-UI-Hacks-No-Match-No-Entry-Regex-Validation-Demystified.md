@@ -109,4 +109,4 @@ But what if you want to reject any input that does not match the regex? We can d
 
 This video shows what a Peakboard app that uses regex to validate user input might look like. The text box accepts a Peakboard Box serial number. So the regex is `^PB\d{4,5}$`. We submit an invalid entry with two missing digits, and the text box shakes. Then, we submit a correct entry, and the entry is accepted.
 
-![image](/assets/2025-10-02/result.gif)
+![Peakboard app with a regex-validated text box and Do Something button, shaking on an invalid serial number like PB12](/assets/2025-10-02/result.gif)

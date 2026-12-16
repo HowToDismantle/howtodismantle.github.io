@@ -32,15 +32,15 @@ An API key is related to a user group, so a key can only access the lists, boxes
 
 To add a new API key, we go to the user groups of an organization and look for the key list. Then, we click **Add**.
 
-![image](/assets/2024-11-17/010.png)
+![Peakboard Hub Organization page with the lists StockInfo, Booking and others and the Add link under API KEYS circled](/assets/2024-11-17/010.png)
 
 We define the scope of the key (e.g. restricted to only reading lists), along with the expiration period. Although it's possible to generate a key that never expires, it's best practice to have an expiration date and renew the key on a regular basis.
 
-![image](/assets/2024-11-17/020.png)
+![Peakboard Hub Add Api Key dialog with all six scopes from read:lists to write:box selected and an expiry of 90 days](/assets/2024-11-17/020.png)
 
 After creating the new key, we copy it.
 
-![image](/assets/2024-11-17/030.png)
+![Peakboard Hub API KEYS table with a new key of 6 selected scopes, expiring in 90 days, and copy, show and delete actions](/assets/2024-11-17/030.png)
 
 ## Base URL
 
@@ -50,7 +50,7 @@ For Peakboard Hub Online, the base URL is `https://api.peakboard.com`.
 
 For Peakboard Hub on premises, the base URL depends on the configuration. You can find it in the IIS console. The following screenshot shows the default configuration with the Hub API as its own site, under port 20688. So, the base URL is `http://<MyHubSerer>:20688`.
 
-![image](/assets/2024-11-17/035.png)
+![IIS Manager with the PeakboardHubApi site of an on-premises Peakboard Hub selected and Browse *:20688 (http) circled in red](/assets/2024-11-17/035.png)
 
 ## Authentication
 
@@ -119,7 +119,7 @@ else
 
 The console output should look like this. We note that all boxes except one are offline.
 
-![image](/assets/2024-11-17/040.png)
+![Console output of the Peakboard Hub API sample listing 10 boxes with name, ID and version, all Querying except one Running](/assets/2024-11-17/040.png)
 
 ## List of Hub API endpoints
 

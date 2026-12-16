@@ -107,4 +107,4 @@ Was aber, wenn jede Eingabe, die nicht auf den Regex passt, abgewiesen werden so
 
 Das Video zeigt, wie eine Peakboard-Anwendung aussehen kann, die Benutzereingaben per Regex validiert. Die Textbox nimmt eine Seriennummer einer Peakboard Box entgegen, der Regex lautet also `^PB\d{4,5}$`. Wir senden zunächst eine ungültige Eingabe, bei der zwei Ziffern fehlen, und die Textbox wackelt. Danach senden wir eine korrekte Eingabe, und sie wird angenommen.
 
-![Bild](/assets/2025-10-02/result.gif)
+![Peakboard-App mit per Regex geprüftem Textfeld und Button Do Something, das bei ungültiger Seriennummer wie PB12 wackelt](/assets/2025-10-02/result.gif)

@@ -37,7 +37,7 @@ On the operating system, the [ASP.NET Core 3.1 Runtime (v3.1.32) - Windows Hosti
 
 The setup itself is straightforward and offers the option to launch the runtime on startup. Usually, this is the desired behavior:
 
-![image](/assets/2023-10-19/010.png)
+![Peakboard Runtime setup on the Choose Components page with the checkboxes Start menu shortcuts and Run Peakboard on startup](/assets/2023-10-19/010.png)
 
 The setup will come with the regular desktop runtime application, plus the management service and web server service. We will discuss more about the runtime components in another article.
 
@@ -46,11 +46,11 @@ The setup will come with the regular desktop runtime application, plus the manag
 
 Make sure that the runtime instance is running properly. Then, you can add the instance to the designer. In the initial stage the password is just empty and the user name is 'PeakboardAdmin'.
 
-![image](/assets/2023-10-19/050.png)
+![Peakboard Designer dialog Select Peakboard Box with TheCube, user PeakboardAdmin, empty password and a prompt to set one](/assets/2023-10-19/050.png)
 
 Press on 'Set' to set a new password for this box. Of course it's no problem to change it later or add new users to the box.
 
-![image](/assets/2023-10-19/055.png)
+![Peakboard Designer dialog Set Peakboard Box password with masked New password and Confirm password fields, OK and Cancel](/assets/2023-10-19/055.png)
 
 After having added the box to the designer it is still unlicensed, so the following dialog is popping up to apply the license.
 
@@ -58,7 +58,7 @@ To request a license from the Peakboard sales team, please send the hardware key
 
 Feel free to skip this step and leave the instance unlicensed if you only want to test it. An unlicensed Peakboard BYOD instance will work without any restrictions. There will just be a banner that mentions the missing license.
 
-![image](/assets/2023-10-19/030.png)
+![Peakboard dialog Initialize Peakboard Box showing the hardware key and empty fields for Peakboard Box ID and box license](/assets/2023-10-19/030.png)
 
 
 ## Automatic logon

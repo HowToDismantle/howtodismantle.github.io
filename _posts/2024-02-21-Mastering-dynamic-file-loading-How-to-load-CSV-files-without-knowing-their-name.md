@@ -26,11 +26,11 @@ Let's say that every couple of seconds, an air conditioner writes a log entry to
 
 Here's what the contents of the log files look like:
 
-![image](/assets/2024-02-21/020.png)
+![Air conditioner log ACLog 2023-09-16 1700.csv in a text editor with columns TS, Temperature and Power for Peakboard](/assets/2024-02-21/020.png)
 
 The tricky thing is, the AC starts a new log file every hour, and it gives it a dynamic name that contains the current date and time. So throughout the day, there will be multiple log files in the directory, like this:
 
-![image](/assets/2024-02-21/010.png)
+![Network share folder ACLogs with hourly CSV files ACLog 2023-09-16 1200 to 1700, the log files Peakboard needs to load](/assets/2024-02-21/010.png)
 
 Now, let's say we want to get a list of all log entries in the last 60 minutes. These entries will almost certainly span two log files. (The only time it wouldn't is if the time is exactly `XX:00:00`.)
 
@@ -49,17 +49,17 @@ Here are the steps we will follow:
 
 For Peakboard to query all the log files in the shared directory, we need to install the [Network Files extension](https://templates.peakboard.com/extensions/Network-Files/index).
 
-![image](/assets/2024-02-21/030.png)
+![Peakboard Designer Manage extensions dialog with the installed Network Files extension highlighted next to Microsoft Graph](/assets/2024-02-21/030.png)
 
 The configuration for the network file list needs the credentials to access the folder (domain, username, and password), as well as the actual UNC path.
 
 We trigger the data load to make sure it works.
 
-![image](/assets/2024-02-21/040.png)
+![Peakboard custom list MyFileList from Network Files with Domain, User, Password, UNCFolder and a preview of six ACLog files](/assets/2024-02-21/040.png)
 
 Now, we need to make sure the file list is ordered correctly. So we add a data flow to the data source. The data flow has only one step, which sorts the list in descending order.
 
-![image](/assets/2024-02-21/050.png)
+![Peakboard dataflow ReorderFiles with a Sort step ordering the Name column descending, so ACLog 1700.csv is in the first row](/assets/2024-02-21/050.png)
 
 ## Setting up the data sources
 
@@ -67,22 +67,22 @@ We need two CSV data sources that look very similar. The first one, `ACListCurre
 
 The trick here is to not have a static file name, but rather use a one-line LUA script. This script gets the file name from position 0 from the `ReorderFiles` data flow we created in the last step.
 
-![image](/assets/2024-02-21/060.png)
+![Peakboard Edit CSV data dialog for ACListCurrent on Local network with a file path script returning ReorderFiles row 0 Path](/assets/2024-02-21/060.png)
 
 We do the same thing for the `ACListLast` data source, except we point to position 1, which is the second entry of the file list.
 
-![image](/assets/2024-02-21/070.png)
+![Peakboard CSV data source ACListLast with the script editor returning ReorderFiles row 1 Path for the previous hour file](/assets/2024-02-21/070.png)
 
 ## Joining the data sources
 
 The next step is to join the data sources from the last two steps.
 We do this with a data flow below the `ACListLast` data source. The first step is to join `ACListLast` with `ACListCurrent`. In database terminology, it would be called a "union join."
 
-![image](/assets/2024-02-21/080.png)
+![Peakboard dataflow JoinACLists below ACListLast with a Union step whose Other list is set to ACListCurrent in the dialog](/assets/2024-02-21/080.png)
 
 After joining, we need to sort the data by the timestamp column, `TS`, in descending order. That way, the latest entries are on top.
 
-![image](/assets/2024-02-21/090.png)
+![Peakboard Sort Columns dialog in the JoinACLists dataflow sorting the timestamp column TS in descending order after the union](/assets/2024-02-21/090.png)
 
 ## Ensuring the right order with a reload data flow
 
@@ -90,7 +90,7 @@ To get the correct final result, we must make sure that the steps outlined above
 
 To ensure the correct order, we use a reload data flow. This way, the data flows are not triggered independently, but rather through the reload flow. To do this, we set the **Reload state** to **On reload flow**.
 
-![image](/assets/2024-02-21/095.png)
+![Peakboard data source Reload section with Reload state set to On Reload Flow and MasterFlow as the triggered reload flow](/assets/2024-02-21/095.png)
 
 After accessing the design of the reload flow (let's call it `MasterFlow`), we can ensure that everything happens in this order:
 
@@ -99,7 +99,7 @@ After accessing the design of the reload flow (let's call it `MasterFlow`), we c
 
 The data flows below a data source are triggered automatically as part of the original data source. That's why only the data source, but not the data flows, is a part of `MasterFlow`.
 
-![image](/assets/2024-02-21/100.png)
+![Peakboard Manage reload flows dialog: MasterFlow, triggered by MyFileList every 90 s, reloads ACListCurrent and ACListLast](/assets/2024-02-21/100.png)
 
 ## Result and conclusion
 
@@ -107,4 +107,4 @@ The following screenshot shows the result of the process explained earlier. The 
 
 On the right side is the final result set, which contains entries from both hours---one starting from 17:00 (the current log file) and one starting from 16:00 (the previous log file).
 
-![image](/assets/2024-02-21/110.png)
+![Peakboard board with tables Sorted File List, Current ACList and ACListLast plus a Final List from 17:01 back to 16:58](/assets/2024-02-21/110.png)

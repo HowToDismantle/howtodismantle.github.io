@@ -83,6 +83,6 @@ Allen Leserinnen und Lesern da draußen schöne Feiertage - wir sehen uns im nä
 
 Alles Liebe, Michelle
 
-![Bild](/assets/2025-12-21/title.png)
+![Lächelnde Frau im schwarzen Band-T-Shirt hält ein Peakboard-Schild vor einem beleuchteten Weihnachtsbaum, Rückblick 2025](/assets/2025-12-21/title.png)
 
 

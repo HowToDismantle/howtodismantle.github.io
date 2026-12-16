@@ -42,7 +42,7 @@ The basis of this example is a simple table of sensor data. Specifically, it's a
 * **TS** - the date and time when the temperature was taken
 * **Temperature** - the actual temperature
 
-![image](/assets/2023-11-14/010.png)
+![Peakboard Hub list TemperatureData with the columns TS and Temperature holding readings taken every six seconds on 2023-10-21](/assets/2023-11-14/010.png)
 
 Let's assume we are not interested in all the data. The only thing we want to know (and present on our dashboard later) is the maximum and the minimum temperature that was recorded today. To do that, we can give this SQL statement to the Hub:
 
@@ -56,11 +56,11 @@ where cast(TS as date) = cast(getdate() as date)
 
 To use direct, plain SQL in the Peakboard Hub List data source, you need to activate the SQL mode by clicking on the "Select with SQL" button:
 
-![image](/assets/2023-11-14/020.png)
+![Peakboard Edit data dialog for the TemperatureAggregation Hub list data source with the Select with SQL button circled in red](/assets/2023-11-14/020.png)
 
 Then, you can use the above statement and check your result on the right side. Now, you have condensed thousands of rows down to the two numbers you're interested in:
 
-![image](/assets/2023-11-14/030.png)
+![Peakboard Hub list data source in SQL mode with a min and max query on temperaturedata and a preview of 14.97 and 28.21](/assets/2023-11-14/030.png)
 
 ## Joining Peakboard Hub lists
 
@@ -74,11 +74,11 @@ In this example, we have a very simple relational connection between two tables:
 
 Here's the "Products" table:
 
-![image](/assets/2023-11-14/040.png)
+![Peakboard Hub list Products with the columns Quantity and ProductNo containing three rows for the products P01, P02 and P03](/assets/2023-11-14/040.png)
 
 And here's the "ProductTexts" table:
 
-![image](/assets/2023-11-14/050.png)
+![Peakboard Hub list ProductTexts with ProductNo, Language and ProductText holding EN, DE and CN texts for three products](/assets/2023-11-14/050.png)
 
 In our Peakboard application, we want a single table that contains our current stock quantities for each product **and** the German description texts. We can do that with this SQL statement:
 
@@ -92,7 +92,7 @@ where Language = 'DE'
 
 and here is the result:
 
-![image](/assets/2023-11-14/060.png)
+![Peakboard Hub list data source ProductTextJoin with an inner join of Products and ProductTexts filtered to DE and its preview](/assets/2023-11-14/060.png)
 
 ## Conclusion
 

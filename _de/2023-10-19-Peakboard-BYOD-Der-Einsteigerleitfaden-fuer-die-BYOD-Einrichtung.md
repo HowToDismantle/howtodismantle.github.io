@@ -36,7 +36,7 @@ Auf dem Betriebssystem muss das [ASP.NET Core 3.1 Runtime (v3.1.32) - Windows Ho
 
 Das Setup selbst ist unkompliziert und bietet die Option, die Runtime beim Systemstart zu starten. In der Regel ist genau das gewünscht:
 
-![Setup von Peakboard BYOD mit der Option, die Runtime beim Systemstart zu starten](/assets/2023-10-19/010.png)
+![Setup der Peakboard Runtime auf der Seite Choose Components mit den Optionen für Startmenü-Verknüpfungen und Autostart](/assets/2023-10-19/010.png)
 
 Das Setup bringt die normale Desktop-Runtime-Anwendung mit, dazu den Management Service und den Webserver-Dienst. Auf die einzelnen Runtime-Komponenten gehen wir in einem anderen Artikel näher ein.
 
@@ -45,11 +45,11 @@ Das Setup bringt die normale Desktop-Runtime-Anwendung mit, dazu den Management 
 
 Zuerst stellen wir sicher, dass die Runtime-Instanz ordnungsgemäß läuft. Dann können wir die Instanz im Designer hinzufügen. Im Ausgangszustand ist das Passwort leer und der Benutzername lautet 'PeakboardAdmin'.
 
-![Hinzufügen der BYOD-Instanz im Designer mit dem Benutzer PeakboardAdmin](/assets/2023-10-19/050.png)
+![Peakboard-Designer-Dialog Select Peakboard Box mit TheCube, Benutzer PeakboardAdmin, leerem Passwort und Hinweis zum Setzen](/assets/2023-10-19/050.png)
 
 Über 'Set' vergeben wir ein neues Passwort für diese Box. Es lässt sich später natürlich problemlos ändern, und es können auch weitere Benutzer für die Box angelegt werden.
 
-![Dialog zum Setzen eines neuen Passworts für die Box](/assets/2023-10-19/055.png)
+![Peakboard-Designer-Dialog Set Peakboard Box password mit maskierten Feldern New password und Confirm password, OK und Cancel](/assets/2023-10-19/055.png)
 
 Nachdem die Box im Designer hinzugefügt wurde, ist sie noch nicht lizenziert. Deshalb erscheint der folgende Dialog, um die Lizenz einzuspielen.
 
@@ -57,7 +57,7 @@ Für eine Lizenz wird der Hardware-Key per E-Mail an das Peakboard-Vertriebsteam
 
 Wer die Instanz nur testen möchte, kann diesen Schritt auch überspringen und sie unlizenziert lassen. Eine unlizenzierte Peakboard-BYOD-Instanz funktioniert ohne jede Einschränkung. Es erscheint lediglich ein Banner, das auf die fehlende Lizenz hinweist.
 
-![Dialog zum Einspielen der Lizenz für die BYOD-Instanz](/assets/2023-10-19/030.png)
+![Peakboard-Dialog Initialize Peakboard Box mit Hardware-Schlüssel und leeren Feldern für Peakboard Box ID und Box-Lizenz](/assets/2023-10-19/030.png)
 
 
 ## Automatische Anmeldung

@@ -38,7 +38,7 @@ The Peakboard application is simple. In the center of the screen, we have a text
 
 We use the integer variable `SecondsLeft` to track the number of seconds the alarm will continue running for.
 
-![image](/assets/2025-01-04/010.png)
+![Peakboard Designer with variable SecondsLeft, Timer1, functions SubmitAlarm and IsAlarmActive and text box txtAlarmText](/assets/2025-01-04/010.png)
 
 Let's take a look at the first function, `SubmitAlarm`. It takes two parameters:
 * `AlarmTime`, the number of seconds to display the alarm message.
@@ -46,21 +46,21 @@ Let's take a look at the first function, `SubmitAlarm`. It takes two parameters:
 
 When `SubmitAlarm` is called, the text box shows the alarm message, and the number of seconds is stored in the `SecondsLeft` variable.
 
-![image](/assets/2025-01-04/020.png)
+![Peakboard function SubmitAlarm with the parameters AlarmTime and AlarmMessage and the Shared function option enabled](/assets/2025-01-04/020.png)
 
 The second function, `IsAlarmActive`, doesn't take any parameters. It returns a boolean that specifies if the number of seconds remaining on the alarm is greater than 0 (alarm is active) or not (alarm is inactive).
 
-![image](/assets/2025-01-04/030.png)
+![Peakboard function IsAlarmActive with return type Boolean, Shared function enabled and an if block on SecondsLeft](/assets/2025-01-04/030.png)
 
 The function in the timer event is used to count the time that's left, and to set the text back to "N/A" once the time is up.
 
-![image](/assets/2025-01-04/040.png)
+![Peakboard script editor for Timer1 with a 1000 ms interval that counts SecondsLeft down and resets the text to N/A](/assets/2025-01-04/040.png)
 
 ## Call the API
 
 Let's assume the application is actively running on a box and that the box is connected to the Hub. This screenshot shows the box in the Hub portal:
 
-![image](/assets/2025-01-04/050.png)
+![Peakboard Hub portal Dismantle group with the online Box PB0000PT showing N/A and the querying Box PBR1017](/assets/2025-01-04/050.png)
 
 The first thing we need to do is connect to the Hub and exchange the API key with an access token that we will need for the real calls later.
 
@@ -103,7 +103,7 @@ for item in response.json():
 
 The output of the code looks like this:
 
-![image](/assets/2025-01-04/060.png)
+![Console output of the Peakboard Hub API script finding the functions SubmitAlarm and IsAlarmActive and setting the alarm](/assets/2025-01-04/060.png)
 
 Here's the entire JSON response with all the metadata. You can see the two functions with their corresponding in and out parameters:
 
@@ -183,8 +183,8 @@ print(f"Is alarm set? -> {response.text}")
 
 Here's the result in the console output:
 
-![image](/assets/2025-01-04/070.png)
+![Console output of the Peakboard Hub API call to the IsAlarmActive function on the Box, printing Is alarm set? True](/assets/2025-01-04/070.png)
 
 And here's what the actual alarm looks like on the box, as seen from the Peakboard Hub portal:
 
-![image](/assets/2025-01-04/080.png)
+![Peakboard Hub portal view of the Box PB0000PT running AlarmScreen.pbmx with the red alarm text We have a serious problem here](/assets/2025-01-04/080.png)
