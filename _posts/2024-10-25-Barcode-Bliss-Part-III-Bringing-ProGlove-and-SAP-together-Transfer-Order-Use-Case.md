@@ -46,33 +46,33 @@ The overall progress is displayed on the Peakboard screen. So in case something 
 
 The following screenshot shows an order where the first two line items have already been retrieved. The third line item is currently being retrieved. The remaining line items are still in the pending state.
 
-![image](/assets/2024-10-25/010.png)
+![Peakboard Transfer Order Management screen with two picked line items, one active bin 03-03-05 and pending items plus QR code](/assets/2024-10-25/010.png)
 
 ## The data sources
 
 Let's take a look at the necessary data connections. The following screenshot shows a simple SAP connection. To get the line items for a transfer order, we use a query for the LTAP table. In a real world scenario, it might be useful to put the logic into an RFC function module to determine the next active transfer order.
 
-![image](/assets/2024-10-25/020.png)
+![Peakboard SAP data source MyTransferOrderLines with an XQL query on table LTAP and a preview of eight transfer order items](/assets/2024-10-25/020.png)
 
 For the ProGlove connectivity, we use a standard MQTT connection along with some data paths. That way, we can extract the useful information from the JSON string that's sent from ProGlove. We need the following information:
 * The scanned code.
 * The serial number (to send back information to the display of the same scanner).
 * Information about if the user double-clicked.
 
-![image](/assets/2024-10-25/030.png)
+![Peakboard MQTT data source ProGlove_MQTT with data paths for scan_code, device_serial, gateway_serial and doubleclick](/assets/2024-10-25/030.png)
 
 The last thing we need is a table-like variable to store the order items. We need a separate list from the original SAP data source data, because we need to add a `Status` column. This column specifies the status of an item:
 * "O" - Already open
 * "A" - Active
 * "D" - Done
 
-![image](/assets/2024-10-25/040.png)
+![Peakboard list variable ActiveOrder with string columns State, MaterialNo, MaterialText, Bin and Quantity for order items](/assets/2024-10-25/040.png)
 
 ## The UI 
 
 The UI is pretty simple. We use a QR code with a fixed value, `$Order_Start$`, and a styled list. To learn how the color and icon change according to the item state, see [the PBMX](/assets/2024-10-25/SAPProGloveTransferOrder.pbmx).
 
-![image](/assets/2024-10-25/050.png)
+![Peakboard Designer Transfer Order Management screen with a QR code and a styled list bound to the ActiveOrder variable](/assets/2024-10-25/050.png)
 
 ## The application logic
 
@@ -88,7 +88,7 @@ It doesn't make sense to go through any single command in detail, but the follow
 
 We use three different functions to send the MQTT message to the display and the lights of the scanner. The purpose is to encapsulate the JSON and make the main function easier to understand. How the JSON works is explained in [part two](/hardware/proglove/scanner-feedback/) of this article series.
 
-![image](/assets/2024-10-25/055.png)
+![Peakboard function PG1 publishing the ProGlove display JSON via MQTT with gateway, scanner, header and body placeholders](/assets/2024-10-25/055.png)
 
 #### The order is started
 
@@ -99,19 +99,19 @@ If we receive a scan of the string `$order_started$`, that means the user wants 
 4. Set the first column to "A" for active.
 5. Send the bin information to the display.
 
-![image](/assets/2024-10-25/060.png)
+![Peakboard Building Blocks for the Order Started scan reloading SAP items into ActiveOrder and showing the first storage bin](/assets/2024-10-25/060.png)
 
 #### The bin is scanned
 
 If the bin is scanned, we check if the bin is correct by comparing it to the bin of the active line item. This action is necessary to check if the worker is about to pick from the correct bin. If that is the case, we send the worker the quantity to pick. If not, we send an error message.
 
-![image](/assets/2024-10-25/070.png)
+![Peakboard Building Blocks comparing the scanned bin with the active item and sending quantity or negative scanner feedback](/assets/2024-10-25/070.png)
 
 #### Confirm the pick
 
 When the worker has finished picking up the goods, they confirm this by double-clicking the ProGlove button. The current line item is set to "D" for "Done," and we send the worker the next bin on the list.
 
-![image](/assets/2024-10-25/080.png)
+![Peakboard Building Blocks for a ProGlove double-click setting the item to D, activating the next bin and sending feedback](/assets/2024-10-25/080.png)
 
 ## Result and conclusion
 

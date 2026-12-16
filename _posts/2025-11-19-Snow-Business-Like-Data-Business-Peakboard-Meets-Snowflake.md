@@ -55,7 +55,7 @@ performance improvements.
 
 In the Snowflake backend, we manually create a new table called `ACLOG`, which
 our example app will use:
-![image](/assets/2025-11-19/snowflake-temperature-table-sample.png)
+![Snowflake Database Explorer with table DISMANTLEDB.PUBLIC.ACLOG defined with TS, TEMPERATURE and COOLING for Peakboard](/assets/2025-11-19/snowflake-temperature-table-sample.png)
 
 The table contains time series data from an air conditioning system. It has the
 following columns:
@@ -94,7 +94,7 @@ driver and documenting your setup!
 Now, the hard part is over. Next, we add a new the ODBC data source in Peakboard
 Designer:
 
-![image](/assets/2025-11-19/snowflake-odbc-connection-setup.png)
+![Peakboard Add ODBC data dialog for MySnowflakeACLog with SnowflakeDSIIDriver connection string and select from ACLOG preview](/assets/2025-11-19/snowflake-odbc-connection-setup.png)
 
 In the **Connection string** box, we enter our connection string.
 
@@ -151,7 +151,7 @@ VALUES    ('#[TS]#', #[Temperature]#, #[Cooling]#);
 The following screenshot shows how to run the SQL statement and use a
 placeholder Building Block to fill the placeholders with actual values:
 
-![image](/assets/2025-11-19/snowflake-sql-insert-building-block.png)
+![Peakboard Building Blocks Run SQL query on the ODBC connection inserting TS, Temperature 23.8 and Cooling TRUE into ACLOG](/assets/2025-11-19/snowflake-sql-insert-building-block.png)
 
 You can also enhance the workflow by adding pre-validation logic to check for
 duplicate timestamps---or by wrapping the execution in a simple retry block, to

@@ -27,7 +27,7 @@ The following screenshot shows a standard document library in a typical Office 3
 
 Let's pretend our company produces three different products, named P01-P03. So we create a technical drawing for each product and name the PDF accordingly. The file `x.pdf` just contains a red cross, and it is used as a placeholder, for when no useful data is presented.
 
-![image](/assets/2023-11-24/010.png)
+![SharePoint document library TechnicalDrawings with folder Current holding p01.pdf to p03.pdf and x.pdf for Peakboard](/assets/2023-11-24/010.png)
 
 ## Linking the Peakboard project to SharePoint
 
@@ -35,25 +35,25 @@ After creating a new Peakboard project, we add a new resource to the project (ri
 
 The hierarchical storage might get complicated in large organisations with many SharePoint sites or OneDrive instances. As you can see in the screenshot, if you dig deep enough, you will find the desired document library. You can select  `x.pdf` as the placeholder file for the project.
 
-![image](/assets/2023-11-24/020.png)
+![Peakboard Select file dialog for a SharePoint cloud resource, navigated to TechnicalDrawings, Current with x.pdf selected](/assets/2023-11-24/020.png)
 
 Now we just drag and drop the PDF resource into the canvas.
 
-![image](/assets/2023-11-24/030.png)
+![Peakboard Designer with the x.pdf SharePoint resource dragged onto the canvas, showing a red cross placeholder PDF](/assets/2023-11-24/030.png)
 
 ## Building the data structure for dynamic loading
 
 Let's assume we want to let the factory worker choose the PDF from a list of document numbers. Therefore, we create a simple list, with those numbers as a "List" data type in the project explorer.
 
-![image](/assets/2023-11-24/040.png)
+![Peakboard list variable Products with the String column ProductNr containing the values P01, P02 and P03](/assets/2023-11-24/040.png)
 
 Now, we need to give the user the ability to choose a product number from the list. We bind it to a combo box that we place above the PDF control.
 
-![image](/assets/2023-11-24/050.png)
+![Peakboard combo box showing P01 above the PDF control, with its data source bound to Products, ProductNr](/assets/2023-11-24/050.png)
 
 To use the combo box in the script, we need to give it a proper name.
 
-![image](/assets/2023-11-24/060.png)
+![Peakboard combo box Logic settings with Used in scripting enabled, control name MyCombo and the Selection changed event](/assets/2023-11-24/060.png)
 
 ## The script for dynamic loading
 
@@ -63,11 +63,11 @@ All the magic happens in the "Selection changed" event. The logic is super simpl
 2. Set the source of the PDF control to the newly created file path.
 3. This triggers a reload and lets the PDF control download and display the document from SharePoint.
 
-![image](/assets/2023-11-24/070.png)
+![Peakboard Building Blocks building FileName from /current/, the MyCombo selection and .pdf, then setting MyPDFControl source](/assets/2023-11-24/070.png)
 
 Here's an animated sequence of the result. Every time the value in the combo box is changed, the reload process is triggered and the PDF changes. Of course, we have a fixed list of products here. In real life, the list of products might be fetched dynamically from an ERP system like SAP.
 
-![image](/assets/2023-11-24/080.gif)
+![Peakboard app with the P01 combo box and a technical drawing PDF from SharePoint that reloads when the product changes](/assets/2023-11-24/080.gif)
 
 ## Conclusion
 

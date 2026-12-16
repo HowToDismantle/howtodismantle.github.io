@@ -38,7 +38,7 @@ The Bixolon SRP-Q300 printer we're using today is a super lightweight 80mm POS p
 
 The Bixolon printer doesn't come with a web interface, but it can be easily configured using the function keys. To learn how to do that, see the [user manual](https://www.bixolon.com/_upload/manual/Manual_User_SRP-Q300302_ENG_V2.00.pdf). Initially, the printer gets the IP address from the network's DHCP server. So in most situations, no manual configuration is necessary.
 
-![image](/assets/2025-03-17/010.png)
+![Bixolon SRP-Q300 compact black 80 mm receipt printer with front paper cover, used for coffee shop receipts from Peakboard](/assets/2025-03-17/010.png)
 
 ## Print a table
 
@@ -80,7 +80,7 @@ Here's how it works:
 
 Here's what the result looks like:
 
-![image](/assets/2025-03-17/020.png)
+![Printed receipt with a three-column table of Item, Price and Quantity for Apple and Banana, sent from Peakboard via PosTable](/assets/2025-03-17/020.png)
 
 ## Printing pure ESC/POS commands
 
@@ -143,7 +143,7 @@ Here's how it works:
 
 Here's the result on paper, which already comes pretty close to a professional label:
 
-![image](/assets/2025-03-17/030.png)
+![Printed Starpeak Coffee receipt with order items, subtotal, tax and total, created by Peakboard with raw ESC/POS commands](/assets/2025-03-17/030.png)
 
 ## Result and conclusion
 

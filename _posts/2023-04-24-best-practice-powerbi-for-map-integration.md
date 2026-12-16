@@ -25,15 +25,15 @@ A lot of people use Peakboard as a medium to integrate Power BI dashboards with 
 
 Our sample report contains a table of Asia's 10 largest economies, along with their GPD. Beside the table is a map representing the data. Each bubble represents one country. Feel free to download the PBIX [here](/assets/2023-04-24/GDPPerCountry.pbix).
 
-![image](/assets/2023-04-24/010.png)
+![Power BI Desktop report with a GDP table of ten Asian countries and a bubble map, later embedded in Peakboard](/assets/2023-04-24/010.png)
 
 Go ahead and upload this report to a Power BI workspace. Along with that, create a new, empty dashboard there.
 
-![image](/assets/2023-04-24/020.png)
+![Power BI workspace DismantleWorkspace listing the DismantleDashboard dashboard and GDPPerCountry report for Peakboard](/assets/2023-04-24/020.png)
 
 Open the report from the workspace overview and click on the pin in the top-right corner of the map visual. Then, pin it to the dashboard. That's it! We only need the visual to be pinned somewhere on a dashboard in order to pick it out later in Peakboard. In this case, it's called a _Tile_ in the language of Power BI.
 
-![image](/assets/2023-04-24/025.png)
+![Power BI Pin to dashboard dialog pinning the map visual to the existing DismantleDashboard for use in Peakboard](/assets/2023-04-24/025.png)
 
 ## Requirements for embedding Power BI artifacts
 
@@ -46,17 +46,17 @@ You need a real user beside the app registration. It's doesn't make much sense, 
 
 Let's begin on the Peakboard side by dragging a new Power BI control onto the canvas. The control asks you for the IDs you collected during the setup process of the app registration. It also asks you for a user with enough permissions to access the workspace. After entering all the information, log in.
 
-![image](/assets/2023-04-24/030.png)
+![Peakboard Power BI control Authentication tab with client ID, tenant ID, username and password fields and Log in button](/assets/2023-04-24/030.png)
 
 On the next pane, you can select the name of the shared workspace. If the user who created the workspace is the same as the user here, it might be a _private_ workspace instead of a _shared_ workspace.
 
 Peakboard lets you embed two types of objects: reports or dashboard tiles. In the real world, most people prefer to embed a single dashboard's tile rather than a whole report, because it's cleaner and simpler. But the decision depends on the use case. We're sticking to our sample dashboard, as shown in the screenshot.
 
-![image](/assets/2023-04-24/040.png)
+![Peakboard Power BI control settings with shared workspace, Dashboard Tile option, DismantleDashboard and tile Sum of GDP](/assets/2023-04-24/040.png)
 
 And now we're all set to enjoy our dashboard tile as part of the Peakboard canvas.
 
-![image](/assets/2023-04-24/050.png)
+![Peakboard Designer canvas titled Asian Country's GDP showing the embedded Power BI bubble map tile of Asian economies](/assets/2023-04-24/050.png)
 
 ## Troubleshooting and tips
 

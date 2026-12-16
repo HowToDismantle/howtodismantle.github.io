@@ -27,17 +27,17 @@ Wenn wir per MQTT auf I/O-Module zugreifen, brauchen wir immer eine Art MQTT-Bro
 
 Einen Nachteil gibt es allerdings zu bedenken: Ein OPC-UA-Gerät hat in der Regel eine natürliche Obergrenze für die Anzahl der Clients. Wenn ein Eingangsereignis an mehr als 4 oder 5 Clients verteilt werden muss, kann der OPC-UA-Host unterdimensioniert sein. Das führt zu unzuverlässigem Verhalten. In diesem Fall ist MQTT womöglich die klügere Wahl.
 
-![Bild](/assets/2024-08-22/010.png)
+![ICP-DAS-I/O-Modul U-7560M mit PoE, sechs Digitaleingängen IN0 bis IN5 und sechs Relaisausgängen RL0 bis RL5 für Peakboard](/assets/2024-08-22/010.png)
 
 ## Den U-7560 konfigurieren
 
 Wie andere Produkte von ICP DAS bringt auch der U-7560 eine Weboberfläche mit. Da wir uns auf OPC UA konzentrieren wollen, müssen wir sicherstellen, dass der OPC-UA-Zugriff aktiviert ist. Der folgende Screenshot zeigt, dass sich anonymer Login, Login per Zertifikat und Login mit Benutzer und Passwort aktivieren lassen:
 
-![Bild](/assets/2024-08-22/020.png)
+![OPC-UA-Einstellungen im ICP-DAS-Webinterface UA I/O mit Port 48010, anonymem Login und Benutzer-Login für Peakboard](/assets/2024-08-22/020.png)
 
 Im Tab **Module Setting** können wir die 6 digitalen Eingänge und 6 Relaisausgänge feinjustieren. Die OPC-UA-Beschreibung erscheint in den OPC-UA-Metadaten und macht es dem OPC-UA-Client leichter, den richtigen Ein- oder Ausgang zu finden.
 
-![Bild](/assets/2024-08-22/030.png)
+![ICP DAS I/O Setting mit Digitaleingang IN0, OPC-UA-Beschreibung Light Barrier und Counter Preset 0 für Peakboard](/assets/2024-08-22/030.png)
 
 ## Die Peakboard-Datenquelle einrichten
 
@@ -47,21 +47,21 @@ Auf der rechten Seite ist die Struktur der OPC-UA-Metadaten zu sehen. In unserem
 
 In unserem Beispiel gehen wir davon aus, dass wir die Ereignisse einer Lichtschranke verarbeiten. Deshalb nutzen wir den eingebauten Zähler als einfachen Weg zu einer Zählfunktion. Einen eigenen Zähler müssen wir nicht von Grund auf implementieren.
 
-![Bild](/assets/2024-08-22/040.png)
+![Peakboard-Dialog Edit OPC UA data für opc.tcp://192.168.20.81:48010, anonym, Knoten IN0 mit Beschreibung Light Barrier](/assets/2024-08-22/040.png)
 
 Der folgende Screenshot zeigt eine Test-App, die den Zustand des Eingangskanals und den aktuellen Wert des Zählers anzeigt. Der Eingangswert hat den Datentyp Boolean.
 
-![Bild](/assets/2024-08-22/050.png)
+![Peakboard-Designer-Testcockpit IPC DAS U-7560M mit Eingangskanal 0 auf False, Zähler 1127 und einem Button Reset Counter](/assets/2024-08-22/050.png)
 
 Um den Zähler auf seinen vordefinierten Anfangswert (meist 0) zurückzusetzen, schreiben wir mit Building Blocks auf einen speziellen OPC-UA-Knoten. Das I/O-Modul bietet dafür einen Knoten namens `ns=2;s=U-7560M.IN0_CounterClear`. Wird dieser Knoten auf `true` gesetzt, wird der Zähler zurückgesetzt. Um die ID eines Knotens herauszufinden, können wir den Dialog zum Abonnieren von Knoten im Fenster der Datenquelle verwenden. Dort werden sämtliche Metadaten der OPC-UA-Knoten angezeigt.
 
-![Bild](/assets/2024-08-22/060.png)
+![Peakboard-OPC-UA-Baustein write value setzt NodeID ns=2;s=U-7560M.IN0_CounterClear auf True, um den Zähler zurückzusetzen](/assets/2024-08-22/060.png)
 
 ## Den Ausgang setzen
 
 Einen Ausgangskanal zu setzen funktioniert ähnlich wie das Zurücksetzen eines Zählers: Wir schreiben auf einen Knoten. Für Ausgang 0 verwenden wir den Knoten `ns=2;s=U-7560M.RL0`. Mit 1 schalten wir den Kanal ein, mit 0 schalten wir ihn aus.
 
-![Bild](/assets/2024-08-22/070.png)
+![Peakboard-Skript des Buttons Set Output to ON schreibt 1 in den OPC-UA-Knoten ns=2;s=U-7560M.RL0 und schaltet Relaisausgang 0](/assets/2024-08-22/070.png)
 
 ## Fazit
 

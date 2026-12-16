@@ -27,7 +27,7 @@ Für die API-Aufrufe brauchen wir ein API-Token. Um eines auszustellen, sind Adm
 
 Im Matomo-Backend navigieren wir zu *Administration* -> *Personal* -> *Security* und scrollen ganz nach unten. Hier lässt sich mit einer kurzen Beschreibung ein neues Token ausstellen. Das Token heben wir für später auf.
 
-![Neues API-Token im Matomo-Backend ausstellen](/assets/2023-08-29/010.png)
+![Matomo-Seite Auth tokens in den Sicherheitseinstellungen mit dem Button Create New Token für die Peakboard-API-Verbindung](/assets/2023-08-29/010.png)
 
 Am einfachsten verschaffen wir uns einen Überblick über die API-Seite im Administrations-Backend: *Platform* -> *API*. Dort sind mehrere Module installiert, die jeweils unterschiedliche Themen in Matomo abdecken (z. B. Ziele, Formulare, Seiten).
 
@@ -36,7 +36,7 @@ Am einfachsten verschaffen wir uns einen Überblick über die API-Seite im Admin
 
 Zum Einstieg sehen wir uns ein sehr einfaches API-Modul an. Es heißt **Live** und liefert die Zahl der Besucher und Seiten der letzten `X` Minuten. Damit lassen sich grundlegende Echtzeit-Informationen zum Traffic der Website abrufen.
 
-![Das API-Modul Live in der API-Übersicht von Matomo](/assets/2023-08-29/020.png)
+![Matomo-API-Übersicht zu Module Live, die Methode Live.getCounters ist als erster Aufruf für das Peakboard-Board markiert](/assets/2023-08-29/020.png)
 
 Hier ist der Aufruf für die Zähler der letzten 30 Minuten. Zur Authentifizierung übergeben wir das API-Token aus dem vorherigen Schritt (`MyToken` wird durch das eigene Token ersetzt). Weitere Authentifizierung ist nicht nötig, was sehr bequem ist. Über die Links auf der API-Übersichtsseite lässt sich mit den API-Aufrufen gut experimentieren.
 
@@ -89,24 +89,24 @@ Im Peakboard Designer verarbeiten wir die Daten mit einer einfachen XML-Datenque
 
 Der folgende Screenshot zeigt den ersten Aufruf. Der Trick besteht darin, im XML den Pfad zu finden, der die gewünschten Daten angibt. Dazu genügt ein Klick auf den Wertehilfe-Button beim Pfad. Dort lässt sich die XML-Hierarchie durchsuchen und der gewünschte Zweig samt Werten auswählen.
 
-![XML-Datenquelle für den ersten Aufruf im Peakboard Designer](/assets/2023-08-29/030.png)
+![Peakboard-XML-Datenquelle ruft Live.getCounters auf, Dialog Select XML element mit Pfad ./result/row und vier Spalten](/assets/2023-08-29/030.png)
 
 Damit erhalten wir eine Tabelle mit einer einzigen Zeile:
 
-![Ergebnistabelle mit einer Zeile](/assets/2023-08-29/040.png)
+![Vorschau der Peakboard-XML-Datenquelle mit einer Zeile Matomo-Zähler: visits 5, actions 9, visitors 5, visitsConverted 0](/assets/2023-08-29/040.png)
 
 Dasselbe machen wir für den zweiten Aufruf:
 
-![XML-Datenquelle für den zweiten Aufruf im Peakboard Designer](/assets/2023-08-29/050.png)
+![Peakboard-XML-Datenquelle für VisitsSummary.getVisits mit Pfad ./results/result, Attribut date und Element result als Spalten](/assets/2023-08-29/050.png)
 
 Das XML ist hier allerdings etwas anders aufgebaut, deshalb bekommen wir eine Tabelle zurück. Wichtig ist, dass wir den Datentyp der Besucherzahl von *String* (der Standardeinstellung) auf *Number* ändern. Später verwenden wir diese Tabelle direkt in einem Diagramm, und für die y-Achse sind nur Zahlen zulässig.
 
-![Datentyp der Spalte auf Number ändern](/assets/2023-08-29/060.png)
+![Vorschau der Peakboard-XML-Datenquelle mit täglichen Matomo-Besuchen, Spalte result von String auf Number umgestellt](/assets/2023-08-29/060.png)
 
 Das Canvas ist schnell vorbereitet. Die Zahl der Echtzeit-Besucher zeigt ein einfaches Textfeld mit Titel und Untertitel (oben links). Das Diagramm ist ein einfaches Spline-Diagramm, das direkt an die zweite Datenquelle gebunden ist. Wer sich für weitere Details interessiert, kann die PBMX-Datei herunterladen (siehe unten auf der Seite).
 
-![Aufbau des Canvas im Peakboard Designer](/assets/2023-08-29/070.png)
+![Peakboard-Designer-Dialog Edit chart series bindet eine Spline-Reihe an DailyVisits mit X-Achse date und Y-Achse result](/assets/2023-08-29/070.png)
 
 Und so sieht das Endergebnis aus:
 
-![Fertiges Dashboard mit Echtzeit-Besuchern und Besucherverlauf](/assets/2023-08-29/080.png)
+![Fertiges Peakboard-Matomo-Dashboard mit Besuchern der letzten 60 Minuten und Spline-Diagramm der täglichen Besuche](/assets/2023-08-29/080.png)

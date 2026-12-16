@@ -47,7 +47,7 @@ Dann setzen wir die Einstellung *Retrieve messages from*. Es gibt drei Modi zur 
 
 Für unser Beispiel wählen wir die erste Option. So sehen die Werker alle Nachrichten im Kanal, einschließlich der Antworten.
 
-![Einstellungen der Teams-Datenquelle im Peakboard Designer](/assets/2025-07-15/010.png)
+![Peakboard-Dialog Edit Teams data mit Team Dismantle Team, Kanal Frontline Operations und Retrieve messages from auf All](/assets/2025-07-15/010.png)
 
 ## Die Dataflows bauen
 
@@ -60,19 +60,19 @@ Zuerst bauen wir einen Dataflow, der die Rohdaten der Datenquelle bereinigt:
 1. Alle Zeilen mit leeren Nachrichten herausfiltern.
 1. Eine neue Spalte anlegen, mit der wir die Nachrichten später in einer Styled List anzeigen.
 
-![Dataflow, der die Ausgabe der Teams-Datenquelle bereinigt](/assets/2025-07-15/020.png)
+![Peakboard-Dataflow DF_AllMessages mit Datumsformat, Filter und Schritt Add column, der UserDate aus User und Date bildet](/assets/2025-07-15/020.png)
 
 ### Nachrichten der obersten Ebene abrufen
 
 Wir wollen auch nur die Nachrichten der obersten Ebene anzeigen können. Dafür legen wir einen weiteren Dataflow an. Dieser Dataflow filtert alle Antworten heraus, indem er jede Nachricht entfernt, die ein übergeordnetes Element hat.
 
-![Dataflow, der nur die Nachrichten der obersten Ebene liefert](/assets/2025-07-15/030.png)
+![Peakboard-Dataflow DF_ChannelMessages mit Filter-Schritt, der nur Teams-Nachrichten mit leerer Spalte Parent behält](/assets/2025-07-15/030.png)
 
 ### Antworten auf eine Nachricht abrufen
 
 Außerdem wollen wir die Antworten auf eine Nachricht anzeigen können. Dafür legen wir eine Variable namens `ActiveChannelMessageID` an. Sobald der Benutzer auf den Button klickt, um die Antworten auf eine Nachricht der obersten Ebene anzusehen, wird diese Variable mit der ID der Nachricht gefüllt. Unser Dataflow sucht dann mit einem Filter die Nachrichten, deren Wert in `Parent` dieser Nachrichten-ID entspricht.
 
-![Dataflow, der die Antworten auf die aktive Nachricht filtert](/assets/2025-07-15/040.png)
+![Peakboard-Dataflow DF_ActiveReplies filtert Nachrichten, deren Parent der Variable ActiveChannelMessageID entspricht](/assets/2025-07-15/040.png)
 
 ## Die Oberfläche bauen
 
@@ -81,7 +81,7 @@ Jetzt bauen wir die Oberfläche.
 ### Nachrichten der obersten Ebene anzeigen
 Für die Nachrichten der obersten Ebene verwenden wir eine Styled List. Wir binden sie an den Dataflow mit den Nachrichten der obersten Ebene.
 
-![Styled List mit den Nachrichten der obersten Ebene](/assets/2025-07-15/050.png)
+![Peakboard-Styled-List mit Datenquelle DF_ChannelMessages und Edit template für eine Teams-Nachrichtenkarte](/assets/2025-07-15/050.png)
 
 ### Der Button für die Antworten
 Als Nächstes erstellen wir ein Building-Blocks-Skript für den Button *view replies*. So funktioniert es:
@@ -91,20 +91,20 @@ Als Nächstes erstellen wir ein Building-Blocks-Skript für den Button *view rep
 ### Antworten anzeigen
 Für die Antworten verwenden wir eine zweite Styled List. Sie macht sich automatisch sichtbar, sobald die Variable `ActiveChannelMessageID` gesetzt ist. Das erledigt eine bedingte Formatierung. Weitere Details stecken in der [PBMX](/assets/2025-07-15/TeamsDemo.pbmx) zu diesem Beispiel.
 
-![Zweite Styled List mit den Antworten auf eine Nachricht](/assets/2025-07-15/055.png)
+![Peakboard-Bausteine setzen ActiveChannelMessageID auf die Nachrichten-Id und führen reload and await für DF_ActiveReplies aus](/assets/2025-07-15/055.png)
 
 ### Nachricht senden
 Sobald der Benutzer auf den Button *New post* klickt, wird eine Gruppe von Controls sichtbar. Sie funktionieren wie ein Pop-up-Fenster. Über diese Controls sendet der Benutzer seine Nachricht.
 
-![Controls zum Verfassen einer neuen Nachricht](/assets/2025-07-15/060.png)
+![Peakboard-Teams-Bildschirm mit der Gruppe PostPopUp aus Textfeldern für Betreff und Text sowie Post- und Cancel-Buttons](/assets/2025-07-15/060.png)
 
 Um die neue Nachricht an Teams weiterzuleiten, verwenden wir einen Building Block, den die Datenquelle bereitstellt (zu finden unter *Controls > Teams*). Der Benutzer kann eine Nachricht der obersten Ebene senden (wie im folgenden Screenshot) oder eine Antwort. Für eine Antwort muss die ID der Kanalnachricht angegeben werden.
 
-![Building Block, der eine Nachricht an Teams sendet](/assets/2025-07-15/065.png)
+![Peakboard-Skript des Post-Buttons sendet eine Teams-Nachricht mit Betreff, lädt neu und blendet PostPopUp aus](/assets/2025-07-15/065.png)
 
 ## Ergebnis
 
 Das folgende Video zeigt das fertige Ergebnis in Aktion. Der Benutzer klickt auf den Antworten-Button, und der Thread öffnet sich auf der rechten Seite des Bildschirms. Danach sendet der Benutzer eine Antwort, die die Anwendung an Teams weiterleitet.
 
-![Die fertige Teams-Chat-Anwendung in Aktion](/assets/2025-07-15/result.gif)
+![Peakboard-Chat-Client für Microsoft Teams mit Kanalbeiträgen, öffnet rechts einen Thread und sendet eine Antwort](/assets/2025-07-15/result.gif)
 

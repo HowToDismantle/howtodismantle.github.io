@@ -42,7 +42,7 @@ https://graph.microsoft.com/v1.0/groups
 
 Here's the response from the Graph Explorer. The ID is the first element of each list entry.
 
-![image](/assets/2023-07-11/010.png)
+![Graph Explorer GET call to the groups endpoint with the group id of the Dismantle Team highlighted, used later in Peakboard](/assets/2023-07-11/010.png)
 
 ### Channel ID
 
@@ -52,7 +52,7 @@ With the help of the group ID, we can build another call to list the channels of
 https://graph.microsoft.com/v1.0/teams/f2f256ca-7d65-410f-8b57-2fa0499e087a/allChannels
 {% endhighlight %}
 
-![image](/assets/2023-07-11/020.png)
+![Graph Explorer GET call to allChannels of the team with the channel id of MyChannel highlighted for the Peakboard function](/assets/2023-07-11/020.png)
 
 ## Which permission does sending a Teams message need?
 
@@ -82,21 +82,21 @@ The actual message is sent in a JSON formatted body. It must look like this samp
 
 However, we want to make a dynamic message that is defined by the end user. That's why we replace the actual message with a variable `$s_message$`. In the next step, we learn how to use this variable.
 
-![image](/assets/2023-07-11/030.png)
+![Peakboard MS Graph User Function settings with ChannelMessage.Send permission and SendMessage function using $s_message$ body](/assets/2023-07-11/030.png)
 
 ## Build the actual call
 
 Finally, we place a text box and a _Send_ button on the canvas. Don't forget to give the text box a proper name (e.g. `MyMessage`). Otherwise, we can't address it in our code.
 
-![image](/assets/2023-07-11/040.png)
+![Peakboard canvas titled Send Message to Teams channel with a message text box and a Send Message to Teams button](/assets/2023-07-11/040.png)
 
 Here are the Building Blocks behind the button. The Graph function can be found on the right side and dragged onto the BB canvas. Because of the variable we placed in the JSON body of the Graph call earlier, the signature of the function can be easily accessed. Just drag and drop the text box to the `message` parameter of the function call. That's it.
 
-![image](/assets/2023-07-11/050.png)
+![Peakboard Building Blocks running the SendMessage function with the text of MyMessageText as message parameter](/assets/2023-07-11/050.png)
 
 Here's the final result:
 
-![image](/assets/2023-07-11/060.gif)
+![Peakboard app next to the Teams channel MyChannel, where clicking Send Message to Teams posts the typed text as a new message](/assets/2023-07-11/060.gif)
 
 ## More Graph API use cases
 

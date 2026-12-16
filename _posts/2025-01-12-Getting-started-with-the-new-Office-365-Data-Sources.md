@@ -31,13 +31,13 @@ The first method is multi-tenant application. With this method, Peakboard uses a
 
 The second method, and the one recommended by Microsoft, is to go through a single-tenant application by using a registered app. The main advantage of this is that it gives the Office 365 admin full control over which permissions are granted. This lets the admin give only the necessary permissions. The admin can also withdraw the permissions from the app at any time, for all users, without impacting any other activity within the company. So when it comes to a large enterprise solution, this might be the way to go.
 
-![image](/assets/2025-01-12/005.png)
+![Peakboard Office 365 data source Connection with Use multi-tenant Application, Authorize and Use single-tenant Application](/assets/2025-01-12/005.png)
 
 ## Multi-tenant access
 
 For multi-tenant access, the only thing we need to do is the typical Office 365 authorization process. This is usually with 2FA or other steps, depending on the configuration of the security backend. 
 
-![image](/assets/2025-01-12/006.png)
+![Peakboard Office 365 data source with multi-tenant selected and the Authorization window showing the Microsoft Sign in page](/assets/2025-01-12/006.png)
 
 After granting Peakboard the appropriate permissions, the data source can be used immediately.
 
@@ -47,27 +47,27 @@ The single-tenant application method is a bit trickier and requires us to set up
 
 We can find the app registration on the menu on the left and create a new entry:
 
-![image](/assets/2025-01-12/010.png)
+![Microsoft Entra ID App registrations page with App registrations in the menu and New registration marked for Peakboard](/assets/2025-01-12/010.png)
 
 We give the new registration a nice name and leave all values to default (unless otherwise stated):
 
-![image](/assets/2025-01-12/020.png)
+![Entra ID Register an application form with name MyDismantleApp and single tenant account type for Peakboard data sources](/assets/2025-01-12/020.png)
 
 The most important step is to give the registered app the necessary permissions. The following screenshot shows a typical API permission. `Tasks` refers to the to-do items in Office, and `ReadWrite` refers to the permissions for reading and modifying the tasks. All potential permissions can be accessed through a tree of permissions that becomes visible when adding a new permission.
 
 Besides the Graph API permissions, which are the basis for the Office 365 data source in Peakboard, there are other permissions available, like access to Power BI.
 
-![image](/assets/2025-01-12/030.png)
+![Entra ID API permissions of MyDismantleApp with Add a permission and delegated Tasks.ReadWrite and User.Read for Peakboard](/assets/2025-01-12/030.png)
 
 The last thing we need to do is allow "public client flows" during the authentication process. This is mandatory for any external desktop applications like Peakboard Designer.
 
-![image](/assets/2025-01-12/040.png)
+![Entra ID Authentication page of MyDismantleApp with Allow public client flows set to Yes, required for Peakboard Designer](/assets/2025-01-12/040.png)
 
 We need to put the Application ID and Client ID of the registered app into the data source and then go through the authorization process.
 
-![image](/assets/2025-01-12/050.png)
+![Entra ID overview of MyDismantleApp with the Application client ID and Directory tenant ID marked for use in Peakboard](/assets/2025-01-12/050.png)
 
-![image](/assets/2025-01-12/060.png)
+![Peakboard Office 365 data source with Use single-tenant Application selected, client and tenant ID filled, Authorize](/assets/2025-01-12/060.png)
 
 ## Result and conclusion
 

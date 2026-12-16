@@ -42,7 +42,7 @@ https://graph.microsoft.com/v1.0/groups
 
 Hier die Antwort aus dem Graph Explorer. Die ID ist jeweils das erste Element jedes Listeneintrags.
 
-![Bild](/assets/2023-07-11/010.png)
+![Graph-Explorer-GET-Aufruf auf den Endpunkt groups mit markierter Gruppen-ID des Dismantle Teams für Peakboard](/assets/2023-07-11/010.png)
 
 ### Kanal-ID
 
@@ -52,7 +52,7 @@ Mit Hilfe der Gruppen-ID bauen wir einen weiteren Aufruf, der die Kanäle einer 
 https://graph.microsoft.com/v1.0/teams/f2f256ca-7d65-410f-8b57-2fa0499e087a/allChannels
 {% endhighlight %}
 
-![Bild](/assets/2023-07-11/020.png)
+![Graph-Explorer-GET-Aufruf auf allChannels des Teams mit markierter Kanal-ID von MyChannel für die Peakboard-Funktion](/assets/2023-07-11/020.png)
 
 ## Welche Berechtigung braucht das Senden einer Teams-Nachricht?
 
@@ -82,21 +82,21 @@ Die eigentliche Nachricht wird in einem JSON-formatierten Body gesendet. Er muss
 
 Wir wollen aber eine dynamische Nachricht senden, die der Endanwender selbst festlegt. Deshalb ersetzen wir die eigentliche Nachricht durch eine Variable `$s_message$`. Im nächsten Schritt sehen wir, wie diese Variable verwendet wird.
 
-![Bild](/assets/2023-07-11/030.png)
+![Peakboard-MS-Graph-User-Function mit Berechtigung ChannelMessage.Send und Funktion SendMessage mit Body-Variable $s_message$](/assets/2023-07-11/030.png)
 
 ## Den eigentlichen Aufruf bauen
 
 Zum Schluss platzieren wir eine Textbox und einen _Send_-Button auf der Arbeitsfläche. Die Textbox braucht einen sinnvollen Namen (z. B. `MyMessage`), sonst können wir sie in unserem Code nicht ansprechen.
 
-![Bild](/assets/2023-07-11/040.png)
+![Peakboard-Canvas mit Titel Send Message to Teams channel, Textfeld für die Nachricht und Button Send Message to Teams](/assets/2023-07-11/040.png)
 
 Hier die Building Blocks hinter dem Button. Die Graph-Funktion findet sich auf der rechten Seite und lässt sich auf die Building-Blocks-Arbeitsfläche ziehen. Dank der Variable, die wir vorhin im JSON-Body des Graph-Aufrufs platziert haben, ist die Signatur der Funktion leicht zugänglich. Wir ziehen einfach die Textbox auf den Parameter `message` des Funktionsaufrufs. Das war's.
 
-![Bild](/assets/2023-07-11/050.png)
+![Peakboard-Bausteine führen die Funktion SendMessage aus und übergeben den Text von MyMessageText als Parameter message](/assets/2023-07-11/050.png)
 
 Hier das Endergebnis:
 
-![Bild](/assets/2023-07-11/060.gif)
+![Peakboard-App neben dem Teams-Kanal MyChannel, ein Klick auf Send Message to Teams postet den eingegebenen Text als Nachricht](/assets/2023-07-11/060.gif)
 
 ## Weitere Anwendungsfälle der Graph API
 

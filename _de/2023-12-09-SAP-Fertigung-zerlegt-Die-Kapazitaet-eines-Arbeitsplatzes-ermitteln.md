@@ -41,29 +41,29 @@ Noch ein Hinweis: Der RFC-Funktionsbaustein, den wir in diesem Artikel bauen, fo
 
 Für den Austausch der Kapazitätsinformationen verwenden wir eine DDIC-Struktur. Diese Struktur lässt sich mit der Transaktion SE11 anlegen.
 
-![Bild](/assets/2023-12-09/010.png)
+![SAP-ABAP-Dictionary-Einstiegsbild in SE11 mit gewähltem Datentyp und dem neuen Namen ZPBWORKPLACE für Peakboard](/assets/2023-12-09/010.png)
 
 Die Struktur enthält nur gängige Standard-Komponententypen. Nachdem wir den Beschreibungstext und die Komponenten hinzugefügt haben, dürfen wir nicht vergessen, die Struktur zu aktivieren, damit sie verfügbar ist.
 
-![Bild](/assets/2023-12-09/020.png)
+![SE11-Struktur ZPBWORKPLACE für Peakboard mit den Komponenten ARBPL, WERKS, OPTIME, CAPACITY, STARTTIME und ENDTIME](/assets/2023-12-09/020.png)
 
 Im nächsten Schritt legen wir den eigentlichen Funktionsbaustein an. Ganz wichtig ist, ihn als *Remote-Enabled* zu kennzeichnen, weil wir die Funktion später von außen aufrufen wollen.
 
 Entwicklungspaket und Funktionsgruppe sind Pflichtangaben. Welche davon verwendet werden, hängt von den Gepflogenheiten im jeweiligen SAP-System ab. Es empfiehlt sich, eine eigene Funktionsgruppe und ein eigenes Paket für dieses und alle künftigen Peakboard-Entwicklungsobjekte anzulegen.
 
-![Bild](/assets/2023-12-09/030.png)
+![Function Builder mit Z_PB_GET_WORKPLACE in der Gruppe ZPBPRODUCTION, Peakboard Production RFCs, als Remote-Enabled markiert](/assets/2023-12-09/030.png)
 
 Dieser Screenshot zeigt alle Importparameter. Um die Kapazität des Arbeitsplatzes zu bestimmen, brauchen wir das Startdatum, das Enddatum, den Arbeitsplatz und das Werk. Alle vier Parameter sind Importparameter.
 
-![Bild](/assets/2023-12-09/040.png)
+![Import-Reiter des Peakboard-RFC Z_PB_GET_WORKPLACE mit I_STARTDATE, I_ENDDATE, Vorschlag SY-DATUM, sowie I_ARBPL und I_WERKS](/assets/2023-12-09/040.png)
 
 Zum Schluss definieren wir eine Tabelle. Wie im Screenshot zu sehen ist, verweist der Typ der Tabelle auf die DDIC-Struktur, die wir vorher angelegt haben.
 
-![Bild](/assets/2023-12-09/050.png)
+![Tabellen-Reiter des Peakboard-RFC-Bausteins Z_PB_GET_WORKPLACE mit der optionalen Tabelle T_WORKPLACE LIKE ZPBWORKPLACE](/assets/2023-12-09/050.png)
 
 Nachdem alle diese Schritte erledigt sind, kopieren wir den ABAP-Code in den Quelltexteditor:
 
-![Bild](/assets/2023-12-09/060.png)
+![Quelltext-Reiter von Z_PB_GET_WORKPLACE für Peakboard mit lokaler Schnittstelle und DATA-Deklarationen für Kapazität, Zeiten](/assets/2023-12-09/060.png)
 
 Und schließlich sichern und aktivieren wir den gesamten Funktionsbaustein.
 
@@ -73,15 +73,15 @@ Sehen wir uns jetzt an, wie der ABAP-Code eigentlich funktioniert.
 
 Im ersten Teil wird der Name des Arbeitsplatzes in die Kapazitäts-ID übersetzt, indem sie in den Tabellen CRHD und KAKO nachgeschlagen wird.
 
-![Bild](/assets/2023-12-09/070.png)
+![ABAP-Code des Peakboard-RFC liest per SELECT SINGLE den Arbeitsplatz aus Tabelle CRHD und die Kapazitäts-ID aus Tabelle KAKO](/assets/2023-12-09/070.png)
 
 Dann rufen wir den eigentlichen Funktionsbaustein `CR_CAPACITY_AVAILABLE` auf.
 
-![Bild](/assets/2023-12-09/080.png)
+![ABAP-Aufruf CALL FUNCTION CR_CAPACITY_AVAILABLE im Peakboard-RFC mit datuv, datub und kapid, Rückgabe von optime und value](/assets/2023-12-09/080.png)
 
 Die Rückgabewerte werden in die Elemente der Rückgabestruktur übertragen. Dabei ist zu beachten, dass die Kapazität in Sekunden zurückgeliefert wird. Wir rechnen die Sekunden schon in Minuten um, bevor wir die Werte an den Aufrufer zurückgeben. Je nach Anwendungsfall kann es sinnvoller sein, hier Stunden zu verwenden.
 
-![Bild](/assets/2023-12-09/090.png)
+![ABAP-Code des Peakboard-RFC füllt optime, capacity, starttime und endtime von t_workplace vor dem APPEND t_workplace](/assets/2023-12-09/090.png)
 
 Neben der Kapazität werden auch die Einsatzzeit sowie die tägliche Start- und Endzeit berechnet.
 
@@ -102,11 +102,11 @@ EXECUTE FUNCTION 'Z_PB_GET_WORKPLACE'
 
 Und so sieht das Ganze beim Bearbeiten der Datenquelle aus.
 
-![Bild](/assets/2023-12-09/100.png)
+![Peakboard-SAP-Datenquelle ruft Z_PB_GET_WORKPLACE für Arbeitsplatz 1320, Werk 1000 auf, Vorschau OPTIME 2100, CAPACITY 8400](/assets/2023-12-09/100.png)
 
 In unserer Beispielanwendung können wir Textfelder ganz einfach an die Datenquelle binden. Außerdem verwenden wir ein benutzerdefiniertes Format, um die Werte für den Endanwender aufzubereiten (z. B. Einheit für die Kapazität, Zeitformat usw.). Die Beispiel-PBMX steht zum Download bereit.
 
-![Bild](/assets/2023-12-09/110.png)
+![Peakboard-Designer-Bildschirm mit an WorkplaceCapacity gebundenen Textfeldern, Kapazität 8.400 min mit eigenem Format](/assets/2023-12-09/110.png)
 
 ## Der Code
 

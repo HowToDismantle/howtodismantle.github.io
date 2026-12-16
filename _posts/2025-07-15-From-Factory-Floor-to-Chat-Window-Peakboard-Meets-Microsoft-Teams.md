@@ -48,7 +48,7 @@ Then, we set the *Retrieve messages from* setting. There are three modes that we
 
 For our example, we choose the first option. That way, the factory workers can see all the messages in the channel, including the replies.
 
-![image](/assets/2025-07-15/010.png)
+![Peakboard Edit Teams data dialog with team Dismantle Team, channel Frontline Operations and Retrieve messages from set to All](/assets/2025-07-15/010.png)
 
 ## Build the data flows
 
@@ -61,19 +61,19 @@ First, we build a data flow that cleans up the raw output from the data source:
 1. Filter out all message rows with empty messages.
 1. Create a new column that we can use later to display the messages in a styled list.
 
-![image](/assets/2025-07-15/020.png)
+![Peakboard dataflow DF_AllMessages with date format, Filter and Add column step creating UserDate from User and Date](/assets/2025-07-15/020.png)
 
 ### Get top-level messages
 
 We want to be able to view only the top-level messages. To do this, we create another data flow. This data flow filters out all the replies, by removing any message that contains a parent.
 
-![image](/assets/2025-07-15/030.png)
+![Peakboard dataflow DF_ChannelMessages with a Filter step keeping only Teams messages whose Parent column is empty](/assets/2025-07-15/030.png)
 
 ### Get replies to a message
 
 We also want to be able to view the replies to a message. To do this, we create a variable called `ActiveChannelMessageID`. Whenever the user clicks the button to view the replies of a top-level message, this variable is filled with the message's ID. Our data flow uses a filter to find the messages that have this message ID as their `Parent` value.
 
-![image](/assets/2025-07-15/040.png)
+![Peakboard dataflow DF_ActiveReplies filtering messages whose Parent equals the ActiveChannelMessageID variable](/assets/2025-07-15/040.png)
 
 ## Build the UI
 
@@ -82,7 +82,7 @@ Now, let's build the UI.
 ### View top-level messages
 To show the top-level messages, we use a styled list. We bind it to the data flow for the top-level messages.
 
-![image](/assets/2025-07-15/050.png)
+![Peakboard styled list bound to DF_ChannelMessages with Edit template showing a Teams message card, subject and reply count](/assets/2025-07-15/050.png)
 
 ### View replies button
 Next, we create a Building Blocks script for the *view replies* button. Here's how it works:
@@ -92,20 +92,20 @@ Next, we create a Building Blocks script for the *view replies* button. Here's h
 ### Display replies
 To display the replies, we use a second styled list. It automatically makes itself visible when the `ActiveChannelMessageID` variable is set. It does this by using conditional formatting. For more details, check out the [PBMX](/assets/2025-07-15/TeamsDemo.pbmx) for this example.
 
-![image](/assets/2025-07-15/055.png)
+![Peakboard Building Blocks setting ActiveChannelMessageID to the message Id and running reload and await on DF_ActiveReplies](/assets/2025-07-15/055.png)
 
 ### Send message
 As soon as the user clicks the *New post* button, a group of controls make themselves visible. They function like a pop-up window. The user uses these controls to send their message.
 
-![image](/assets/2025-07-15/060.png)
+![Peakboard Teams screen with the PostPopUp group of subject and body text boxes plus Post and Cancel buttons for a new post](/assets/2025-07-15/060.png)
 
 To forward the new message to Teams, we use a Building Block that's provided by the data source (listed under *Controls > Teams*). The user can send a top-level message (as in the following screenshot), or they can send a reply. If they want to send a reply, they need to provide the channel message ID.
 
-![image](/assets/2025-07-15/065.png)
+![Peakboard Post button script sending a Teams message with subject from Teams_DemoChannel, reloading and hiding PostPopUp](/assets/2025-07-15/065.png)
 
 ## Result
 
 The following video shows the final product in action. The user clicks on the replies button and the thread opens up on the right side of the screen. Afterwards, the user sends a reply, which the app forwards to Teams.
 
-![image](/assets/2025-07-15/result.gif)
+![Peakboard Microsoft Teams chat client listing channel posts with reply counts, opening a thread and sending a reply](/assets/2025-07-15/result.gif)
 

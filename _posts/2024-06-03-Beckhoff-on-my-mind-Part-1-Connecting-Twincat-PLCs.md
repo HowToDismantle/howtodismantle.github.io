@@ -37,7 +37,7 @@ Let's assume we run the PLC instance on a remote machine, and the development en
 
 To access the routes for both the dev machine and the PLC machine, we can use the task tray icon (see the following screenshot). If the PLC machine is a Linux-based machine or a physical Beckhoff device, it comes with a web interface where you can do the same thing.
 
-![image](/assets/2024-06-03/010.png)
+![TwinCAT task tray menu with Router and Edit Routes selected, used to set up the ADS route between Peakboard and the PLC](/assets/2024-06-03/010.png)
 
 Let's start with the local dev machine. When we add a route and click on **Broadcast Search**, it's supposed to find our remote PLC in the network. (The name of the remote PLC starts with "Desktop," but it's actually a remote machine. Sorry for the bad naming.)
 
@@ -45,27 +45,27 @@ If the broadcast search cannot find it, then we help it by providing the IP addr
 
 We also copy down the AMS ID that's displayed, because we'll need it later.
 
-![image](/assets/2024-06-03/020.png)
+![TwinCAT Add Route Dialog on the Peakboard dev machine finding the PLC at 192.168.132.254 with Remote Route None / Server](/assets/2024-06-03/020.png)
 
 After having added the route, we can see it in the list. If it's not there, hitting **Refresh Status** will help. As you can see, the **Connected** column is empty.
 
-![image](/assets/2024-06-03/021.png)
+![TwinCAT Static Routes on the Peakboard dev machine listing the PLC route with AmsNetId 192.168.132.254.1.1, not yet connected](/assets/2024-06-03/021.png)
 
 Now let's switch to the remote PLC side and add a route there that points to our dev machine.
 
-![image](/assets/2024-06-03/030.png)
+![TwinCAT Add Route Dialog on the PLC, static route to the Peakboard machine 192.168.132.126, AmsNetId 172.27.20.124.1.1](/assets/2024-06-03/030.png)
 
 After having added the second route, the route entry should to jump to **Connected** on both sides. That's the sign that both machines know each other and can interact. The following two screenshots show the router after having added the router on both machines:
 
-![image](/assets/2024-06-03/031.png)
+![TwinCAT Static Routes on the PLC showing the route to the Peakboard dev machine at 192.168.132.126 marked as connected](/assets/2024-06-03/031.png)
 
-![image](/assets/2024-06-03/040.png)
+![TwinCAT Static Routes on the Peakboard dev machine showing the PLC route at 192.168.132.254 now marked as connected](/assets/2024-06-03/040.png)
 
 ## The program on the PLC
 
 For our example, we use a very simple program that runs on the remote PLC. It has two variables: A simple counter and a static string. The screenshot shows what the program looks like in debugging mode. The counter constantly changes when the program is running.
 
-![image](/assets/2024-06-03/050.gif)
+![TwinCAT XAE online view of HelloWorld MAIN with iMyCounter counting up in steps of 12 and sMyString for Peakboard to read](/assets/2024-06-03/050.gif)
 
 ## Set up the Peakboard data source
 
@@ -75,11 +75,11 @@ Let's switch to Peakboard Designer and create a Beckhoff TwinCAT 3 data source. 
 
 After providing these attributes, we can load the modules of the program we're accessing. The variables we're interested in are available in the MAIN program. Hitting the refresh button lists the variables as columns of the result set. 
 
-![image](/assets/2024-06-03/060.png)
+![Peakboard TwinCAT data source with AMS NetID 192.168.132.254.1.1, ADS port 851, program MAIN and iMyCounter and sMyString](/assets/2024-06-03/060.png)
 
 Here are the final results when using a simple table to show the result set:
 
-![image](/assets/2024-06-03/061.gif)
+![Peakboard table titled My Twincat remote PLC showing iMyCounter 1128 counting up and sMyString Hello? It's me!](/assets/2024-06-03/061.gif)
 
 ## Dynamic local router
 
@@ -93,7 +93,7 @@ The following screenshot shows how it works. To use the dynamic router, we need 
 
 Then, Peakboard starts the temporary router before the connection is established. 
 
-![image](/assets/2024-06-03/070.png)
+![Peakboard TwinCAT connection with Router enabled, local AMS NetID 172.27.20.124.1.1 and remote IPv4 192.168.132.254](/assets/2024-06-03/070.png)
 
 ### Attention!
 Here are three things we need to do, to make sure the temporary router works. If these things are not done, the router won't work:

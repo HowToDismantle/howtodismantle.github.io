@@ -28,7 +28,7 @@ Wie die Authentifizierung gegenüber dem Office-365-Backend funktioniert, ist im
 
 Die Office-365-To-Do-Anwendung erreichen wir über [diesen Link](https://to-do.office.com/). Für unser CI-Board legen wir eine eigene CI-Liste an:
 
-![Eigene CI-Liste in Microsoft To Do](/assets/2025-02-13/010.png)
+![Microsoft To Do mit der neuen Liste Factory CI voller Verbesserungsaufgaben mit Fälligkeitsdatum als Backend für Peakboard](/assets/2025-02-13/010.png)
 
 ## Die Datenquelle einrichten
 
@@ -36,42 +36,42 @@ Nachdem wir eine neue Instanz der To-Do-Datenquelle angelegt haben, [authentifiz
 
 Die To-Do-Liste selbst ist eine einfache Tabelle mit allen üblichen Attributen wie Titel, Beschreibung, Fälligkeitsdatum, Priorität, Status usw.
 
-![To-Do-Datenquelle mit den Attributen der Liste](/assets/2025-02-13/020.png)
+![Peakboard-Dialog Edit To Do data für MyTodoList mit autorisierter Multi-Tenant-Verbindung, Aufgabenliste Factory CI, Vorschau](/assets/2025-02-13/020.png)
 
 Später wollen wir dem Anwender alle offenen Aufgaben unserer Liste anzeigen. Dazu legen wir einen einfachen Dataflow an, der nach Aufgaben mit dem Status `notStarted` filtert.
 
-![Dataflow, der nach Aufgaben mit dem Status notStarted filtert](/assets/2025-02-13/030.png)
+![Peakboard-Dataflow OpenTasks mit Filter-Schritt, dessen erweiterter Filter nur Aufgaben mit Status gleich notStarted behält](/assets/2025-02-13/030.png)
 
 ## Den Hauptbildschirm bauen
 
 Für den Hauptbildschirm verwenden wir eine Styled List, um die Aufgaben darzustellen. Wir binden diese Liste an den Dataflow `OpenTasks`.
 
-![Styled List, gebunden an den Dataflow OpenTasks](/assets/2025-02-13/040.png)
+![Peakboard-Styled-List mit Datenquelle OpenTasks auf dem Los Pollos Hermanos Continuous Improvement Board mit Done-Buttons](/assets/2025-02-13/040.png)
 
 Im Editor für die Listeneinträge wählen wir die Attribute aus, die angezeigt werden sollen. In unserem Fall fügen wir nur den Titel und das Fälligkeitsdatum hinzu. Außerdem platzieren wir einen Button auf dem Eintrag, mit dem der Anwender einen Listeneintrag auf "Done" setzen kann.
 
-![Editor für die Listeneinträge mit Titel, Fälligkeitsdatum und Done-Button](/assets/2025-02-13/050.png)
+![Peakboard-Vorlageneditor der Styled List mit Textfeldern für Aufgabentitel, Due by und Fälligkeit sowie Done-Button](/assets/2025-02-13/050.png)
 
 Sehen wir uns an, was hinter dem Button **Done** steckt. In den Building Blocks gibt es mehrere Blöcke, die Einträge einer To-Do-Liste bearbeiten. In unserem Fall setzen wir "task completed" auf true. Die ID der Aufgabe ist über das Menü erreichbar; sie bezieht sich auf die aktuelle Instanz des Styled-List-Eintrags. Wir verbinden also diese beiden Blöcke und fassen sie zu einem einzigen Befehl zusammen, gefolgt von einer Aktualisierung der Liste.
 
-![Building Blocks des Done-Buttons](/assets/2025-02-13/060.png)
+![Peakboard-Bausteine für den Done-Button setzen die To-Do-Aufgabe per Id des Styled-List-Eintrags auf erledigt, dann Reload](/assets/2025-02-13/060.png)
 
 ## Eine neue Aufgabe anlegen
 
 Damit der Anwender eine neue Aufgabe anlegen kann, bauen wir einen neuen Bildschirm und lassen den Anwender zu diesem Bildschirm springen.
 
-![Button, der zum Bildschirm für neue Aufgaben springt](/assets/2025-02-13/070.png)
+![Peakboard-Tapped-Skript des Buttons Create new Task öffnet mit dem Baustein show screen den Bildschirm NewTask](/assets/2025-02-13/070.png)
 
 Der Bildschirm enthält Textboxen für Titel, Beschreibung und Fälligkeitsdatum der neuen Aufgabe.
 
-![Bildschirm mit Textboxen für Titel, Beschreibung und Fälligkeitsdatum](/assets/2025-02-13/080.png)
+![Peakboard-Bildschirm NewTask des Continuous-Improvement-Boards mit Go Back, Feldern Title, Description und Create Task](/assets/2025-02-13/080.png)
 
 Werfen wir einen Blick auf die Building Blocks des Buttons **Create Task**. Der Button ruft eine Funktion auf, die von der To-Do-Datenquelle bereitgestellt wird. Nachdem die Aufgabe angelegt ist, aktualisieren wir die Datenquelle und springen zurück zum Übersichtsbildschirm.
 
-![Building Blocks des Buttons Create Task](/assets/2025-02-13/090.png)
+![Peakboard-Bausteine legen aus txtTitle und txtDescription eine To-Do-Aufgabe an, laden MyTodoList neu und zeigen Overview](/assets/2025-02-13/090.png)
 
 ## Ergebnis
 
 Dieses kurze Video zeigt das Endergebnis. Wir legen eine neue Aufgabe an und setzen sie anschließend auf erledigt.
 
-![Animation: neue Aufgabe anlegen und auf erledigt setzen](/assets/2025-02-13/result.gif)
+![Peakboard-Continuous-Improvement-Board mit offenen To-Do-Aufgaben, eine neue Aufgabe wird angelegt und erledigt](/assets/2025-02-13/result.gif)

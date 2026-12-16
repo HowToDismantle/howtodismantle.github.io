@@ -51,41 +51,41 @@ dienen dazu, Befehle zum Ein- und Ausschalten des Stroms zu senden.
 
 Wir bereiten das Canvas mit einem Gauge, einem großen, dicken Toggle-Button und einem Textfeld vor, das den formatierten Wert des Stromverbrauchs ausgibt.
 
-![Bild](/assets/2023-02-09/010.png)
+![Peakboard-Designer-Canvas mit kreisförmiger Leistungsanzeige bei 0,00 W über einem großen Kippschalter MyToggleButton](/assets/2023-02-09/010.png)
 
 ## Den Anfangszustand des Toggle-Buttons setzen
 
 Wir beginnen mit einer einfachen JSON-Datenquelle, die auf die Status-API zeigt.
 
-![Bild](/assets/2023-02-09/020.png)
+![Peakboard-JSON-Datenquelle lädt beim Start von http://192.168.0.88 mit URL-Pfad /status, Vorschau zeigt Spalte ison True](/assets/2023-02-09/020.png)
 
 Diese Datenquelle läuft nur einmal, um den Zustand des Toggle-Buttons zu setzen. Dazu fügen wir dem _Refreshed_-Skript dieser Datenquelle einen einfachen Befehl hinzu, der das Attribut _active_ des Toggle-Buttons setzt.
 
-![Bild](/assets/2023-02-09/030.png)
+![Peakboard-Building-Blocks-Skript setzt MyToggleButton aktiv, wenn die Spalte ison der Liste Status gleich True ist](/assets/2023-02-09/030.png)
 
 ## Den Stromverbrauch verarbeiten
 
 Die zweite Datenquelle wird einmal pro Sekunde ausgeführt und ruft dieselbe API auf wie die erste. Allerdings verwenden wir hier einen Pfad, um tiefer in das JSON-Ergebnis zu gehen und den Stromverbrauch so auszulesen, wie es in der API-Dokumentation beschrieben ist.
 
-![Bild](/assets/2023-02-09/040.png)
+![Peakboard-JSON-Datenquelle für die Status-API des Shelly Plug S, Pfad auf ersten meters-Eintrag, Vorschau der Spalte power](/assets/2023-02-09/040.png)
 
 Bevor wir den Stromwert verwenden können, müssen wir ihn von einem String in eine Zahl umwandeln. Das erledigt ein kleiner Dataflow für uns:
 
-![Bild](/assets/2023-02-09/060.png)
+![Peakboard-Dataflow PowerToNumber wandelt die Spalte power von PowerConsumption per Datentyp-Schritt in eine Zahl um](/assets/2023-02-09/060.png)
 
 Jetzt können wir das Textfeld und das Gauge an die Ausgabe des Dataflows binden:
 
-![Bild](/assets/2023-02-09/050.png)
+![Peakboard-Designer mit ausgewählter Kreisanzeige, Data / Value ist an die Spalte power von PowerToNumber gebunden](/assets/2023-02-09/050.png)
 
 ## Ein-/Aus-Befehle senden
 
 Für die Ein-/Aus-Befehle bereiten wir zwei einfache JSON-Datenquellen vor, die auf die beiden entsprechenden API-Aufrufe zeigen. Da sie nicht ausgelöst werden sollen, ohne dass jemand den Toggle-Button drückt, setzen wir beide auf nicht aktiviert.
 
-![Bild](/assets/2023-02-09/070.png)
+![Peakboard-JSON-Datenquellen SwitchOn und SwitchOff deaktiviert, SwitchOn ruft GET /relay/0?turn=on an 192.168.0.88 auf](/assets/2023-02-09/070.png)
 
 Zum Schluss hat der Toggle-Button zwei Events, die für uns relevant sind: eines für das Aktivieren und eines für das Deaktivieren. In beiden laden wir einfach die JSON-Datenquelle zum Ein- bzw. Ausschalten neu:
 
-![Bild](/assets/2023-02-09/080.png)
+![Peakboard-Kippschalter mit Ereignissen Checked und Unchecked und einem Skriptblock, der die Liste SwitchOn neu lädt](/assets/2023-02-09/080.png)
 
 ## Das Ergebnis
 

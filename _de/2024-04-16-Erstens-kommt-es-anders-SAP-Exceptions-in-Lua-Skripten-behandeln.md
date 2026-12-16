@@ -35,13 +35,13 @@ Der folgende Screenshot zeigt einen einfachen Standard-RFC-Funktionsbaustein nam
 * `NOTHING_SPECIFIED` wird geworfen, wenn der Aufrufer keine brauchbaren Importparameter übergibt.
 * `NO_RECORD_FOUND` wird geworfen, wenn das Suchmuster zu keinen Datenzeilen in der Ergebnismenge führt.
 
-![Der Reiter Exceptions des Funktionsbausteins SD_RFC_CUSTOMER_GET in der Transaktion SE37](/assets/2024-04-16/010.png)
+![SAP-SE37-Reiter Ausnahmen von SD_RFC_CUSTOMER_GET mit NOTHING_SPECIFIED und NO_RECORD_FOUND, abgefangen in Peakboard-Lua](/assets/2024-04-16/010.png)
 
 ## Exceptions in Lua behandeln
 
 Der Aufruf der Funktion `SD_RFC_CUSTOMER_GET` ist unkompliziert. Unsere Peakboard-Anwendung hat eine schlichte Oberfläche, die den Benutzer nach seiner Eingabe fragt. Der eigentliche SAP-Aufruf erfolgt, sobald der Button gedrückt wird. Für den Aufruf verwenden wir Lua.
 
-![Die Peakboard-Anwendung mit Eingabefeld für das Suchmuster und Button](/assets/2024-04-16/020.png)
+![Peakboard-Designer-Bildschirm mit Kundensuchfeld mit dem Muster Th* und der Schaltfläche Look up customers samt Eigenschaften](/assets/2024-04-16/020.png)
 
 Hier der grundlegende Lua-Code für den Aufruf. Das XQL hat einen dynamischen Anteil, der über einen Platzhalter befüllt wird. Das XQL liefert eine Tabelle zurück, die sich leicht weiterverarbeiten lässt.
 

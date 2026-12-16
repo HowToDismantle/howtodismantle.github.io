@@ -44,15 +44,15 @@ We need to get an API key and token from Trello. That way, our Peakboard Box can
 
 The first step is to create a new Power-Up in Trello. We can do this in the [Power-Ups admin portal](https://trello.com/power-ups/admin).
 
-![image](/assets/2023-10-04/010.png)
+![Trello Power-Ups and Integrations admin page with the New button highlighted to create a Power-Up for Peakboard access](/assets/2023-10-04/010.png)
 
 Once our Power-Up is created, we can generate an API key for it.
 
-![image](/assets/2023-10-04/020.png)
+![Trello MyPowerUp settings with the API key menu entry and the Generate a new API key button marked for Peakboard](/assets/2023-10-04/020.png)
 
 We copy down our API key. Then, we generate a token for our Power-Up and copy it down too.
 
-![image](/assets/2023-10-04/030.png)
+![Trello API key page with the masked API key field and the Token link marked for generating a Peakboard user token](/assets/2023-10-04/030.png)
 
 See [Trello's documentation](https://developer.atlassian.com/cloud/trello/guides/rest-api/api-introduction/#managing-your-api-key) for more information about these steps.
 
@@ -61,7 +61,7 @@ See [Trello's documentation](https://developer.atlassian.com/cloud/trello/guides
 
 Here's what our sample Trello board looks like:
 
-![image](/assets/2023-10-04/040.png)
+![Trello board Go-to-Market Drillingmachine 2000 with To Do, Work in Progress and Done lists used as Peakboard data source](/assets/2023-10-04/040.png)
 
 We will add one data source for each of the lists in our board, giving us three data sources in total.
 
@@ -71,7 +71,7 @@ Let's add the data source for our *To Do* list. The process is similar for the o
 
 First, we create a new *Trello Cards* data source.
 
-![image](/assets/2023-10-04/060.png)
+![Peakboard Designer Add data source menu opened to Extensions, Trello and the Trello Cards TrelloCustomList data source](/assets/2023-10-04/060.png)
 
 Then, we fill out the properties of the data source:
 
@@ -80,7 +80,7 @@ Then, we fill out the properties of the data source:
 * `BoardName` is the name of our Trello board
 * `ListName` is the name of our Trello list.
 
-![image](/assets/2023-10-04/050.png)
+![Peakboard Trello Cards data source MyTrelloToDo with AppKey, UserToken, BoardName and ListName To Do and a card preview](/assets/2023-10-04/050.png)
 
 After this, we repeat the process to add a data source for the other two lists.
 
@@ -89,7 +89,7 @@ After this, we repeat the process to add a data source for the other two lists.
 
 The dashboard that we are going to create is a little complicated. So, let's take a look at the finished product now, to see how it all fits together.
 
-![image](/assets/2023-10-04/070.png)
+![Finished Peakboard Trello dashboard with To Do, WiP and Done lists, move and Delete buttons and the Create New card screen](/assets/2023-10-04/070.png)
 
 {% comment %}
 Maybe actually just put the GIF here.
@@ -115,13 +115,13 @@ Let's take a look at each of these in turn.
 
 For our card name, we use a text control. We set the text to the *Name* column of our data source.
 
-![image](/assets/2023-10-04/073.png)
+![Peakboard Designer Edit template dialog binding the card text control to the Name column of the MyTrelloToDo data source](/assets/2023-10-04/073.png)
 
 ### Add label color indicator
 
 For our label color indicator, we use an ellipse control. To make it functional, we add conditional formatting to the ellipse.
 
-![image](/assets/2023-10-04/075.png)
+![Peakboard Designer Edit template dialog with the green ellipse label indicator selected and its Conditional formatting button](/assets/2023-10-04/075.png)
 
 {% comment %}
 Change to checking color directly in future if possible.
@@ -131,14 +131,14 @@ We add a rule that checks a card's label, and changes the indicator to the color
 
 For example, we know that in Trello, our "Offline" label is green. So, we add a conditional formatting rule that says, "If the label is 'Offline', then turn the indicator green."
 
-![image](/assets/2023-10-04/080.png)
+![Peakboard Conditional formatting rule Offline setting the ellipse background color to green when Labels equals Offline](/assets/2023-10-04/080.png)
 
 
 ### Add move and delete buttons
 
 We use a button control for our move and delete buttons. We make our buttons functional by adding a tapped event.
 
-![image](/assets/2023-10-04/090.png)
+![Peakboard Designer Edit template dialog with the move button selected and its Tapped event script editor icon marked](/assets/2023-10-04/090.png)
 
 Here is the script for the move button:
 
@@ -180,10 +180,10 @@ This script first stores the ID of the card to be deleted. Then, it calls the `d
 We use a button control for our *Refresh All* button. We add a simple tapped event that reloads all three data sources.
 
 {% comment %}
-![image](/assets/2023-10-04/110.png)
+![Peakboard Designer with the Refresh All button selected below the Trello lists and its Tapped event script icon marked](/assets/2023-10-04/110.png)
 {% endcomment %}
 
-![image](/assets/2023-10-04/100.png)
+![Peakboard Building Blocks script for the Refresh All button with reload list for MyTrelloDone, MyTrelloToDo and MyTrelloWiP](/assets/2023-10-04/100.png)
 
 
 ## Add *Create New* button
@@ -192,9 +192,9 @@ Our *Create New* button will switch the user to a secondary screen, in order to 
 
 Then, we add a button control with a tapped event that just switches the screen to `CreateNew`.
 
-![image](/assets/2023-10-04/120.png)
+![Peakboard Designer Screens context menu with Add screen marked and the Create New button with its Tapped event icon](/assets/2023-10-04/120.png)
 
-![image](/assets/2023-10-04/130.png)
+![Peakboard Building Blocks show screen block with title CreateNew used in the Tapped event of the Create New button](/assets/2023-10-04/130.png)
 
 
 ## Make the *Create new* screen
@@ -203,16 +203,16 @@ Now, lets make `CreateNew`. We add two text box controls: one for the new card's
 
 For both text boxes, we select the *Used in scripting* option, and we give it a control name. We will use these control names in our script.
 
-![image](/assets/2023-10-04/140.png)
+![Peakboard Designer CreateNew screen with Subject and Description text boxes, Used in scripting and control name txtSubject](/assets/2023-10-04/140.png)
 
 
 Here is the script for the *Create Card* button. It first runs the `addcard` function. It takes the name and description from our text boxes, and uses our first Trello list as the target list. Then, it switches screens and reloads the affected list.
 
-![image](/assets/2023-10-04/150.png)
+![Peakboard Building Blocks script running addcard with txtSubject, txtBody and target list To Do, then showing Screen1](/assets/2023-10-04/150.png)
 
 Our cancel button has a simple tapped event that just switches the Peakboard Box back to the main screen.
 
-![image](/assets/2023-10-04/160.png)
+![Peakboard Building Blocks show screen block with title Screen1 used by the Cancel button to return to the main screen](/assets/2023-10-04/160.png)
 
 
 ## Conclusion
@@ -226,5 +226,5 @@ Once again, here's the [completed dashboard](/assets/2023-10-04/trello.pbmx) wit
 
 Here's a video that demonstrates all the features of this dashboard:
 
-![image](/assets/2023-10-04/foo.gif)
+![Peakboard Trello dashboard demo moving cards between To Do, WiP and Done, deleting cards and creating a new Trello card](/assets/2023-10-04/foo.gif)
 {% endcomment %}

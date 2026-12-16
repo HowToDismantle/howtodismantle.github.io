@@ -23,21 +23,21 @@ In den letzten Wochen haben wir uns zwei I/O-Module von ICP DAS angesehen: das [
 
 Wir sehen uns den klassischen Kommunikationsweg über MQTT an und zusätzlich eine Alternative: den REST-Webservice. Je nach Anwendungsfall kann REST die bessere Wahl gegenüber MQTT sein, weil kein MQTT-Broker nötig ist.
 
-![Bild](/assets/2024-10-17/010.png)
+![Advantech WISE-4012 WLAN-I/O-Modul mit vier Universaleingängen und zwei Digitalausgängen, von Peakboard per MQTT gelesen](/assets/2024-10-17/010.png)
 
 ## Konfiguration des Moduls
 
 Das Wise-4012 bringt eine typische Oberfläche zur Konfiguration des Moduls mit. Auf dem Tab **Cloud** lässt sich die MQTT-Anbindung aktivieren und ein Broker angeben, über den Nachrichten gesendet und empfangen werden. Die eigentliche Nachricht besteht aus einem einzigen JSON-String, der alle Ein- und Ausgänge abdeckt.
 
-![Bild](/assets/2024-10-17/020.png)
+![WISE-4012 Cloud-Konfiguration nutzt den Peakboard-MQTT-Broker templates.peakboard.rocks auf Port 1883 ohne SSL](/assets/2024-10-17/020.png)
 
 Unter **I/O Status** können wir die vier analogen/digitalen Eingänge jeweils auf analog oder digital stellen. In unserem Fall nutzen wir Kanal 1 als analogen Eingang.
 
-![Bild](/assets/2024-10-17/030.png)
+![WISE-4012 IO Status, Reiter UI Setting: Kanal 1 im Modus AI, Kanäle 0, 2 und 3 als DI, vorbereitet für Peakboard](/assets/2024-10-17/030.png)
 
 Der Tab **AI** zeigt uns, ob am analogen Eingang bereits ein echter Wert anliegt. So sehen wir, welcher Strom am Eingang gerade gemessen wird.
 
-![Bild](/assets/2024-10-17/040.png)
+![WISE-4012 AI-Status mit Zeigerinstrument für Kanal 1 bei 7,1590 V im Bereich +/- 10 V, später von Peakboard gelesen](/assets/2024-10-17/040.png)
 
 ## Zugriff per MQTT
 
@@ -61,11 +61,11 @@ So sieht das eingehende JSON aus:
 
 Der folgende Screenshot zeigt, wie die MQTT-Datenquelle auf der Peakboard-Seite konfiguriert wird. Über einen Datenpfad greifen wir auf die Informationen im JSON zu. Die eigentlichen Werte landen direkt in den Spalten der Ausgabetabelle, das JSON muss also nicht weiterverarbeitet werden. Das erledigt die Datenquelle automatisch.
 
-![Bild](/assets/2024-10-17/050.png)
+![Peakboard-MQTT-Datenquelle AdvantechMQTT mit Abos und Datenpfaden t, ai2, di1 und do1, der MQTT Tester zeigt die Werte](/assets/2024-10-17/050.png)
 
 Kommen wir zur anderen Richtung. In unserem [Test-Board](/assets/2024-10-17/Wise4012TestBoard.pbmx) gibt es zwei Buttons, mit denen der Ausgang ein- und ausgeschaltet wird.
 
-![Bild](/assets/2024-10-17/060.png)
+![Peakboard Designer mit Wise 4012 Test Board, Zeitstempel, Werten AI2, DI1 und DO1 sowie Buttons Switch DO1 on und off](/assets/2024-10-17/060.png)
 
 Sehen wir uns an, wie die MQTT-Nachricht verschickt wird. Dafür verwenden wir die MQTT-Verbindung der Datenquelle wieder.
 
@@ -75,7 +75,7 @@ Das JSON, das wir senden, ist ziemlich einfach:
 * `{"v":true}`, um den Ausgang einzuschalten.
 * `{"v":false}`, um den Ausgang auszuschalten.
 
-![Bild](/assets/2024-10-17/070.png)
+![Peakboard-Baustein veröffentlicht das JSON v true auf dem MQTT-Topic Advantech/74FE488E8B86/ctl/do1 zum Schalten](/assets/2024-10-17/070.png)
 
 ## Webservice und JSON
 
@@ -83,15 +83,15 @@ Neben der klassischen MQTT-Anbindung bietet das Wise-4012 auch REST-Endpunkte, u
 
 Für den digitalen Eingang nutzen wir den Endpunkt `http://<MyServer>/di_value/slot_0`. Der folgende Screenshot zeigt die JSON-Datenquelle und die zurückgelieferte Struktur. Über den Pfad `DIVal[0]` greifen wir auf den ersten Kanal zu und erhalten seinen Wert.
 
-![Bild](/assets/2024-10-17/080.png)
+![Peakboard-JSON-Datenquelle ruft /di_value/slot_0 am WISE-4012 auf, im Dialog Select JSON path ist DIVal 0 gewählt](/assets/2024-10-17/080.png)
 
 Die Endpunkte für die analogen Eingänge enthalten `/ai_value/` statt `/di_value/`. `http://<MyServer>/ai_value/slot_0` liefert also das JSON mit den Daten der analogen Eingänge.
 
-![Bild](/assets/2024-10-17/090.png)
+![Peakboard-JSON-Datenquelle ruft /ai_value/slot_0 mit dem Pfad AIVal 1 auf, die Vorschau zeigt Werte des Analogkanals 1](/assets/2024-10-17/090.png)
 
 Um den Wert eines Ausgangs zu setzen, verwenden wir den Endpunkt `http://<MyServer>/do_value/slot_0` und übergeben den JSON-String `{"DOVal":[{"Ch":0,"Val":1}]}`. Das ähnelt der MQTT-Nachricht von vorhin. Ganz wichtig ist, die Nachricht mit dem Verb `PATCH` zu senden. Ein normales `PUT` funktioniert hier nicht. Das folgende Building-Block-Skript führt den Aufruf aus:
 
-![Bild](/assets/2024-10-17/100.png)
+![Peakboard-Baustein sendet einen PATCH-Request an den Endpunkt do_value mit Body DOVal Ch 0 Val 1 über AdvantechREST](/assets/2024-10-17/100.png)
 
 ## Ergebnis und Fazit
 
@@ -99,4 +99,4 @@ Dass sich sowohl MQTT als auch REST nutzen lassen, ist eine große Stärke des W
 
 Beim Abfragen der Eingangswerte per REST wird dagegen alle paar Sekunden eine Pull-Anfrage geschickt. Wenn es also auf präzise Eingangswerte in Echtzeit ankommt, ist MQTT die bessere Wahl. Ist eine Verzögerung von ein paar Sekunden vertretbar, kann REST einfacher sein, weil kein MQTT-Broker nötig ist.
 
-![Bild](/assets/2024-10-17/result.gif)
+![Peakboard Wise 4012 Test Board vergleicht MQTT- und REST-Bereich mit Werten AI2 und DI1 und Buttons Switch DO1 on und off](/assets/2024-10-17/result.gif)

@@ -25,7 +25,7 @@ Den Sensor aus diesem Artikel gibt es bei [Amazon](https://www.amazon.de/Feuchte
 
 So sieht der Sensor nach dem Auspacken aus:
 
-![Der Feuchte- und Temperatursensor nach dem Auspacken](/assets/2023-08-21/010.jpg)
+![Analoger Bodentemperatur- und Feuchtesensor 3001-TH mit Anleitung und grünen Klemmsteckern für die Peakboard Edge 2](/assets/2023-08-21/010.jpg)
 
 ## Sensor an die Edge 2 anschließen
 
@@ -41,7 +41,7 @@ Da der Sensor zwei Ausgänge hat (Temperatur und Feuchte), schließen wir den er
 
 Achtung: Die Dokumentation ist an dieser Stelle falsch. Laut ihr steht ein graues Kabel für die Temperatur. Tatsächlich ist das Kabel grün.
 
-![Verkabelung des Sensors an den I/O-Ports der Edge 2 Box](/assets/2023-08-21/020.jpg)
+![Sensorverkabelung an den Peakboard-Edge-2-Ports I/O 1 und I/O 2: braun plus, grün Temperatur, schwarz minus, weiß Feuchte](/assets/2023-08-21/020.jpg)
 
 Danach sind wir im Grunde fertig und können die Box hochfahren und mit einem Netzwerk verbinden.
 
@@ -51,15 +51,15 @@ Danach sind wir im Grunde fertig und können die Box hochfahren und mit einem Ne
 
 Im Peakboard Designer gibt es einen eigenen Dialog zur Verwaltung aller Edge Boxen. Dort fügen wir die Box einfach mit ihrer IP-Adresse und den Zugangsdaten zur Box-Sammlung hinzu. Über den Tab *Connections* lässt sie sich bei Bedarf auch mit einem WLAN verbinden.
 
-![Dialog zur Verwaltung der Edge Boxen im Peakboard Designer](/assets/2023-08-21/030.png)
+![Peakboard-Edge-Settings-Dialog im Designer mit der Box PeakboardEdge unter 192.168.0.185, Edge-Version 2.0.0.0 und Aktionen](/assets/2023-08-21/030.png)
 
 Jetzt kommt der wichtigste Teil: die Konfiguration der Ports. Laut Sensordokumentation deckt der Temperatursensor einen Bereich von -45 bis 115 Grad Celsius ab, der durch eine Spannung von 0-10 V abgebildet wird. Genau das tragen wir in die Umrechnungstabelle ein.
 
-![Umrechnungstabelle für den Temperaturport](/assets/2023-08-21/040.png)
+![Peakboard-Edge-Porteinstellungen für Port 1 mit Spannungszuordnung 0 V zu -45 und 10 V zu 115 Grad für die Temperatur](/assets/2023-08-21/040.png)
 
 Dasselbe machen wir für die Feuchte. Hier besagt die Dokumentation, dass die maximale Feuchte 10 V entspricht. Als wir den ganzen Sensor jedoch tatsächlich in ein Glas Wasser stellen, steigt der Wert nur bis 4,92 V. Deshalb lassen wir 5 V einer Feuchte von 100 % entsprechen. Vielleicht berechnet der chinesische Hersteller des Sensors die Feuchte auf eine andere Art. Wer weiß?
 
-![Umrechnungstabelle für den Feuchteport](/assets/2023-08-21/050.png)
+![Peakboard-Edge-Porteinstellungen für Port 2 mit 0,81909 V und Spannungszuordnung 0 V zu 0 und 5 V zu 100 Prozent Feuchte](/assets/2023-08-21/050.png)
 
 ### Das Dashboard erstellen
 
@@ -67,12 +67,12 @@ Zum Schluss müssen wir noch eine Edge-Datenquelle hinzufügen.
 
 Der vorherige Schritt diente nur dazu, die Edge Box selbst einzurichten. Das müssen wir nur ein einziges Mal tun. Jedes Mal, wenn wir die Edge Box dann tatsächlich verwenden, fügen wir einfach eine Datenquelle für die Box hinzu. Das war's. Die gesamte Konfiguration ist bereits erledigt.
 
-![Edge-Datenquelle im Peakboard Designer](/assets/2023-08-21/055.png)
+![Peakboard-Edge-Datenquelle MyEdge vom Typ Peakboard Edge 2.0, zugeordnet zur Box PeakboardEdge, Vorschau mit 192.168.0.185](/assets/2023-08-21/055.png)
 
 Die Peakboard-Oberfläche selbst besteht aus ein paar Icon-Controls und Textfeldern, die an die Edge-Datenquelle gebunden sind. Erwähnenswert ist hier nur, dass Einheit und Format der Werte sorgfältig geprüft werden sollten:
 
-![Einheit und Format der gebundenen Werte](/assets/2023-08-21/060.png)
+![Peakboard-Designer-Canvas mit Pflanzen-, Tropfen- und Thermometer-Icons, Dialog Custom format mit 1 Nachkommastelle und °C](/assets/2023-08-21/060.png)
 
 Und schon sind wir fertig. So sieht das Board im echten Einsatz aus:
 
-![Das fertige Board mit Bodenfeuchte und Temperatur im echten Einsatz](/assets/2023-08-21/070.jpg)
+![Topfpflanze mit Bodensensor an einer Peakboard Edge, dazu Peakboard Box und Fujitsu-Monitor mit 34 % Feuchte und 21,0 °C](/assets/2023-08-21/070.jpg)

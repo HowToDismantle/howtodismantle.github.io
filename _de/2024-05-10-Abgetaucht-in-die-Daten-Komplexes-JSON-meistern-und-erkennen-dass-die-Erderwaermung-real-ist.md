@@ -39,20 +39,20 @@ Die Daten sind ein JSON-Array, in dem jedes Objekt die Temperaturdaten für ein 
 
 So sieht das erste Element des Arrays aus. Dieses Objekt enthält die Temperaturdaten für 1940 (der Screenshot zeigt nur die ersten Tage bis Tag vier).
 
-![Bild](/assets/2024-05-10/011.png)
+![Climate-Reanalyzer-JSON für Peakboard, das erste Array-Objekt enthält data_source ERA5, name 1940 und tägliche Datenwerte](/assets/2024-05-10/011.png)
 
 
 Und hier die Rohdaten:
 
-![Bild](/assets/2024-05-10/010.png)
+![Rohes Climate-Reanalyzer-JSON für Peakboard mit einem Objekt pro Jahr ab 1940 und Arrays täglicher Oberflächentemperaturen](/assets/2024-05-10/010.png)
 
 Erwähnenswert ist, dass das `data`-Array für das aktuelle Jahr (2024) trotzdem 365 Einträge hat; die Tage, die noch in der Zukunft liegen, sind jedoch `null`:
 
-![Bild](/assets/2024-05-10/020.png)
+![Climate-Reanalyzer-JSON-Objekt für das Jahr 2024 in Peakboard mit Tagestemperaturen, gefolgt von null für zukünftige Tage](/assets/2024-05-10/020.png)
 
 Hier ein Objekt, das die durchschnittlichen Wetterdaten zwischen 1990 und 2020 enthält:
 
-![Bild](/assets/2024-05-10/030.png)
+![Climate-Reanalyzer-JSON für Peakboard mit markiertem Objekt 1991-2020 avg, das die mittleren Tagestemperaturen enthält](/assets/2024-05-10/030.png)
 
 ## Die Datenquelle bauen
 
@@ -66,7 +66,7 @@ Weil jedes Jahr ein Array-Eintrag ist und die Daten 1940 mit Index 0 beginnen, l
 
 Die eigentliche Ausgabe ist das Temperatur-Array.
 
-![Bild](/assets/2024-05-10/040.png)
+![Peakboard-JSON-Datenquelle MyClimate2024 liest era5_world_t2_day.json mit dem Datenpfad von Index 84 und Temperaturvorschau](/assets/2024-05-10/040.png)
 
 Um die Daten in einem Diagramm zu verwenden, müssen wir sie mit einem Dataflow etwas aufhübschen.
 
@@ -74,15 +74,15 @@ Zuerst geben wir der unbekannten Spalte einen besseren Namen: `Temperature`.
 
 Als Nächstes fügen wir eine Spalte für das eigentliche Datum hinzu. Hinter der Spaltenerzeugung steckt ein kleines Lua-Skript. Um das Datum zu berechnen, nimmt es den `1. Januar 2023` und addiert den Index der Zeile. Zurückgegeben werden nur Tag und Monat. Das Jahr ergibt sich ja bereits aus der Datenquelle selbst.
 
-![Bild](/assets/2024-05-10/050.png)
+![Peakboard-Dataflow Temperature2024 mit Dialog Add column für Date, ein Lua-Skript addiert den Zeilenindex zum 1. Januar 2023](/assets/2024-05-10/050.png)
 
 Danach wandeln wir den Datentyp der Temperatur in eine Zahl um.
 
-![Bild](/assets/2024-05-10/060.png)
+![Peakboard-Dataflow-Dialog Change column data type wandelt die Spalte Temperature von String in Number mit Standardwert 0 um](/assets/2024-05-10/060.png)
 
 Außerdem filtern wir die `0`-Werte heraus. Die brauchen wir nicht mehr.
 
-![Bild](/assets/2024-05-10/070.png)
+![Peakboard-Dataflow-Schritt Filter mit erweitertem Filter, der nur Zeilen mit einem Temperature-Wert größer als 0 behält](/assets/2024-05-10/070.png)
 
 ## Das Diagramm bauen
 
@@ -96,7 +96,7 @@ Die Dataflows sind immer gleich. Das Einzige, was sich ändert, ist der Pfad der
 
 Zur Visualisierung verwenden wir ein Liniendiagramm mit drei Datenreihen. Jede davon zeigt auf eine andere Datenquelle. Wenn die Daten gut vorbereitet sind, ist das Binden des Diagramms an die Daten ganz einfach.
 
-![Bild](/assets/2024-05-10/050.png)
+![Peakboard-Dataflow Temperature2024 mit Dialog Add column für Date, ein Lua-Skript addiert den Zeilenindex zum 1. Januar 2023](/assets/2024-05-10/050.png)
 
 ## Ergebnis und Fazit
 
@@ -105,4 +105,4 @@ Der folgende Screenshot zeigt das Ergebnis unseres Projekts. Zwei Punkte haben w
 1. Auch wenn das ursprüngliche JSON unübersichtlich aussieht, lassen sich die Daten leicht in eine Form bringen, mit der man gut arbeiten kann. Auch wenn es verlockend ist, die Rohdaten direkt an ein Diagramm zu binden, ist es wichtig, sie vorher aufzuräumen: den Spalten ordentliche Namen geben, die Werte in passende Datentypen umwandeln und so weiter. Diese Arbeit zahlt sich am Ende aus.
 2. Klimawandel und Erderwärmung sind real. Die PBMX steht zum Download bereit, und es lohnt sich, selbst mit den Daten zu experimentieren. Die Art, wie sich die Oberflächentemperatur verändert, ist so offensichtlich und eindeutig, dass es eigentlich keine Diskussionen geben dürfte. [Climate Reanalyzer](https://climatereanalyzer.org/) bietet noch viele weitere Daten zum Ausprobieren.
 
-![Bild](/assets/2024-05-10/result.png)
+![Peakboard-Liniendiagramm Daily Average Temperature vergleicht das Mittel 1991-2020 mit 2023 und 2024, beide deutlich höher](/assets/2024-05-10/result.png)

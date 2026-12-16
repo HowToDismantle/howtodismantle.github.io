@@ -30,7 +30,7 @@ First, we build a simple Peakboard application that can show a notification to t
 
 The following video shows what the finished app looks like, when an external application sends a notification, and the user taps on the button to dismiss the notification:
 
-![image](/assets/2025-10-10/result.gif)
+![Peakboard app receiving a remote notification via shared function SubmitNotification and dismissing it with a button tap](/assets/2025-10-10/result.gif)
 
 ### Add controls
 We add a large text control, which we use to display the notification messages. Then, we add a button that the user can tap, which the user can tap to dismiss the notification.
@@ -139,4 +139,4 @@ if __name__ == "__main__":
 
 Now, when we run our C# application, which calls the `SubmitNotification` function, we can see that the notification appears on screen:
 
-![image](/assets/2025-10-10/result.gif)
+![Peakboard app receiving a remote notification via shared function SubmitNotification and dismissing it with a button tap](/assets/2025-10-10/result.gif)

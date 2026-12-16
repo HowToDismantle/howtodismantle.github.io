@@ -23,7 +23,7 @@ ProGlove-Scanner sind Barcodescanner, die auf dem Handrücken getragen werden, u
 
 ProGlove baut Barcode-Scanner der nächsten Generation, die in einen Handschuh integriert sind. Der Werker kann damit Barcodes scannen, ohne einen herkömmlichen Scanner jedes Mal in die Hand nehmen und wieder ablegen zu müssen. Der Scanner ist immer "zur Hand". Für alle, die noch nie einen ProGlove-Scanner gesehen haben, so sieht er aus:
 
-![Bild](/assets/2024-08-14/010.png)
+![Orangefarbener ProGlove-Barcodescanner auf einem Handrückenband mit Index Trigger, angebunden an Peakboard](/assets/2024-08-14/010.png)
 
 In diesem Artikel sehen wir uns an, wie sich ein ProGlove-Scanner konfigurieren und das Scan-Ereignis in eine Peakboard-Anwendung einbinden lässt.
 
@@ -46,21 +46,21 @@ Es gibt zwei Betriebsmodi, die sich mit Peakboard nutzen lassen:
 
 Der USB-Modus ist schnell eingerichtet. Der folgende Screenshot zeigt die Konfiguration im Insight Portal. Wir müssen ihn nur einschalten. Das war's.
 
-![Bild](/assets/2024-08-14/020.png)
+![ProGlove-Insight-Portal, Integrationseinstellungen mit Pfad USB und Modus USB CDC für ein Gateway an der Peakboard Box](/assets/2024-08-14/020.png)
 
 Jetzt können wir das Gateway direkt an den USB-Port unserer Peakboard Box anschließen:
 
-![Bild](/assets/2024-08-14/030.jpg)
+![Orangefarbenes ProGlove-Gateway am USB-Anschluss einer Peakboard Box vor einem Fujitsu-Monitor auf einem Holztisch](/assets/2024-08-14/030.jpg)
 
 Im Peakboard Designer verwenden wir das globale Event **KeyInput**. Den gescannten Code erhalten wir über den Baustein **get string parameter**. Das Event wird bei jedem Scan eines Codes ausgelöst.
 
-![Bild](/assets/2024-08-14/040.png)
+![Peakboard-Global-Event KeyInput setzt den Text von txtSerialNo in Screen1 auf den Wert get string parameter Text des Scans](/assets/2024-08-14/040.png)
 
 ## Der MQTT-Modus
 
 Der MQTT-Modus macht deutlich mehr Spaß als der USB-Modus. Auch die Konfiguration ist nicht besonders kompliziert. Wir müssen nur den Broker und das Haupt-Topic festlegen. Das war's.
 
-![Bild](/assets/2024-08-14/050.png)
+![MQTT-Konfiguration im ProGlove Insight Portal aktiviert mit Broker test.mosquitto.org, Port 1883 und Topic-Präfix Peakboard/](/assets/2024-08-14/050.png)
 
 Bei jedem Scan sendet das Gateway einen JSON-String an den MQTT-Broker. Hier ein Beispiel. Neben dem gescannten Code enthält er noch einige weitere Attribute zum Scan.
 
@@ -82,11 +82,11 @@ Configured main topic + "Gateway" + Serial number of the Gateway + "scan" event
 
 Die Peakboard-Datenquelle bietet die Möglichkeit, das JSON über Datenpfade direkt zu verarbeiten. Aus dem Beispiel-JSON wissen wir, dass `scan_code` den gescannten Code enthält und `device_serial` die Seriennummer. Also konfigurieren wir die beiden Subscriptions so, dass das JSON in die skalaren Werte übersetzt wird, die wir später verarbeiten wollen.
 
-![Bild](/assets/2024-08-14/060.png)
+![Peakboard-MQTT-Datenquelle mit Datenpfaden und den Abonnements SerialNo und ScanCode auf dem Scan-Topic des ProGlove-Gateways](/assets/2024-08-14/060.png)
 
 Zum Schluss bereiten wir einige Textfelder vor, die den gescannten Code per Data Binding anzeigen:
 
-![Bild](/assets/2024-08-14/070.png)
+![Peakboard-Designer-Bildschirm PROGLOVE Test Center mit Textfeldern, gebunden an SerialNo und ScanCode aus ProGloveScan](/assets/2024-08-14/070.png)
 
 Soll unsere Peakboard-App direkt nach einem Scan reagieren, müssen wir unser Skript oder unsere Building Blocks in das Refreshed-Event dieser Datenquelle legen. Es wird jedes Mal ausgelöst, wenn ein Scan auf dem MQTT-Topic eingeht.
 

@@ -30,7 +30,7 @@ Es dauert eine Weile, MDX vollständig zu verstehen, daher lohnt sich eine Suche
 
 Wer Zugriff auf ein SAP-BW-Testsystem hat, lernt MDX am besten mit der Transaktion `MDXTEST`. Dort lassen sich MDX-Anweisungen eingeben und direkt ausführen, und es gibt Hilfe zu den Metadaten (Dimensionen) des abzufragenden Cubes. Der Screenshot zeigt `MDXTEST` mit dem Cube `0D_DECU` (Metadaten im linken Bereich). Das ist ein Vertriebs-Demo-Cube von SAP, der sich ideal zum Ausprobieren eignet.
 
-![Bild](/assets/2023-01-10/010.png)
+![SAP-Transaktion MDXTEST für Peakboard mit dem Metadatenbaum des Cubes 0D_DECU und einer MDX-Abfrage auf drei Kennzahlen](/assets/2023-01-10/010.png)
 
 Der grundlegende Aufbau einer MDX-Anweisung ähnelt dem einer SQL-Anweisung. Hier das allgemeine Format:
 
@@ -73,7 +73,7 @@ FROM
 
 So sieht das im Ergebnisfenster von `MDXTEST` aus. In den Zeilen stehen nicht nur die einzelnen Buchungskreise, sondern auch die Summe über alle Buchungskreise (erste Zeile). Außerdem gibt es eine Zeile mit den Verkaufsvorgängen ohne Buchungskreis (gekennzeichnet durch `#`; die Summe ist in diesem Fall 0).
 
-![Bild](/assets/2023-01-10/020.png)
+![MDXTEST-Ergebnis für Peakboard mit Kosten, Nettowert und fakturierter Menge für alle Buchungskreise, IDES, Century Inc. usw.](/assets/2023-01-10/020.png)
 
 Probieren wir eine kleine Variante aus. Wie im Abschnitt `ON ROWS` zu sehen ist, wählen wir nur ein Datentupel aus - nämlich die beiden Buchungskreise 1000 und 2000.
 
@@ -93,7 +93,7 @@ FROM
 
 Damit beschränkt sich die Ergebnismenge auf diese beiden Zeilen:
 
-![Bild](/assets/2023-01-10/030.png)
+![MDXTEST-Ergebnis für Peakboard, beschränkt auf die Buchungskreise 1000 und 2000, mit Kosten, Nettowert und Menge](/assets/2023-01-10/030.png)
 
 ## MDX in Peakboard verwenden
 
@@ -117,12 +117,12 @@ FROM
   [$0D_DECU] |;
 {% endhighlight %}
 
-![Bild](/assets/2023-01-10/040.png)
+![Peakboard-SAP-Datenquelle mit EXECUTE-MDX-Anweisung für die Buchungskreise 1000 und 2000 und Vorschau der beiden Zeilen](/assets/2023-01-10/040.png)
 
 Für dynamische MDX-Anweisungen lassen sich problemlos Variablen verwenden. Dieses Beispiel zeigt, wie ein Buchungskreis dynamisch eingesetzt wird.
 
-![Bild](/assets/2023-01-10/050.png)
+![Peakboard-SAP-Datenquelle MDX02 setzt die String-Variable MyCompanyCode in die MDX-Zeilenachse ein, Vorschau zeigt nur IDES](/assets/2023-01-10/050.png)
 
 Zum Schluss das Ergebnis der beiden Beispielanweisungen (eine für alle Buchungskreise und eine, die über eine Variable auf einen Buchungskreis eingeschränkt ist). Spaltenüberschriften und Formatierung sorgen dafür, dass die Tabellen schöner aussehen.
 
-![Bild](/assets/2023-01-10/060.png)
+![Peakboard Runtime mit zwei formatierten Tabellen zu Kosten, Nettowert und Menge je Buchungskreis, einmal alle, einmal IDES](/assets/2023-01-10/060.png)

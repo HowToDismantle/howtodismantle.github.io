@@ -30,7 +30,7 @@ It takes some time to fully understand MDX, so please feel free to google for ad
 
 If you have access to a SAP BW test system, the best thing to use when learning MDX is the transaction `MDXTEST`. Here, you can type in your MDX statements, execute them right away, and get help for the metadata (dimensions) of the cube you want to query. This screenshot shows `MDXTEST` with the cube `0D_DECU` (see metadata on the left pane). It's a sales demo cube provided by SAP and it is ideal for playing around.
 
-![image](/assets/2023-01-10/010.png)
+![SAP transaction MDXTEST for Peakboard with the 0D_DECU cube metadata tree and an MDX statement selecting three measures](/assets/2023-01-10/010.png)
 
 The basic structure of an MDX statement is similar to a SQL statement. Here is the general format:
 
@@ -73,7 +73,7 @@ FROM
 
 This is what it looks like in the result window of `MDXTEST`. As you can see, not only are the individual company codes shown in the rows, but so is the sum of all the company codes (first row). And there is also a row that shows the sales transactions without a company code (indicated by the `#`; the sum is 0 in that case).
 
-![image](/assets/2023-01-10/020.png)
+![MDXTEST result for Peakboard with costs, net value and billed quantity for all company codes, IDES, Century Inc. and more](/assets/2023-01-10/020.png)
 
 Let's try a small variation. As you can see in the `ON ROWS` section, we only select a data tuple—just two company codes, 1000 and 2000.
 
@@ -93,7 +93,7 @@ FROM
 
 This limits the result set to these two rows:
 
-![image](/assets/2023-01-10/030.png)
+![MDXTEST result for Peakboard limited to company codes 1000 and 2000 with costs, net value and quantity of IDES and Century](/assets/2023-01-10/030.png)
 
 ## Using MDX in Peakboard
 
@@ -117,12 +117,12 @@ FROM
   [$0D_DECU] |;
 {% endhighlight %}
 
-![image](/assets/2023-01-10/040.png)
+![Peakboard SAP data source with an EXECUTE MDX statement for company codes 1000 and 2000 and a preview of the two result rows](/assets/2023-01-10/040.png)
 
 For creating dynamic MDX statements, feel free to use variables. This examples shows how to inject dynamic company code.
 
-![image](/assets/2023-01-10/050.png)
+![Peakboard SAP data source MDX02 injecting the string variable MyCompanyCode into the MDX row set, preview showing only IDES](/assets/2023-01-10/050.png)
 
 Finally, here's the result of the two sample statements (one for all company codes, and one limited to one company code through a variable). The column captions and the formatting is applied to make the tables to look nicer.
 
-![image](/assets/2023-01-10/060.png)
+![Peakboard Runtime with two formatted tables of cost, net value and quantity per company code, one for all and one for IDES](/assets/2023-01-10/060.png)

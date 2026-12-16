@@ -22,7 +22,7 @@ Peakboard-Anwendungen kommen häufig in papierlosen Umgebungen zum Einsatz. Was 
 
 In diesem Artikel zeigen wir, wie Daten aus einer Peakboard-Anwendung auf ein [Woutex E-Ink-Display](https://woutex-paperless.de/) übertragen werden. Und um das Ganze noch etwas schicker zu machen, verwenden wir keine beliebigen Informationen, sondern eine Auslieferung aus SAP als logische Grundlage für die Anzeige.
 
-![Woutex E-Ink-Display mit Daten einer SAP-Auslieferung](/assets/2024-10-09/010.png)
+![Drei Woutex-E-Ink-Displays mit Messwertdiagramm, Kundenauftragsetikett und Bestandsanzeige, befüllt aus Peakboard](/assets/2024-10-09/010.png)
 
 Die meisten Woutex E-Ink-Displays sind auf geringen Energieverbrauch ausgelegt. Dadurch halten die Batterien im Display jahrelang. Um das zu erreichen, verbraucht das Display nur dann Energie, wenn sich das Bild ändert. Außerdem nutzt das Display kein WLAN, sondern eine energiesparende Funkverbindung zu einer Basisstation bzw. einem zentralen Hub. Dieser Hub ist mit einem regulären Server im Firmennetz verbunden, der JSON/REST-Endpunkte bereitstellt. Über diese Endpunkte wird der Inhalt der Displays angepasst.
 
@@ -30,7 +30,7 @@ Die meisten Woutex E-Ink-Displays sind auf geringen Energieverbrauch ausgelegt. 
 
 Über die [Anbindung an SAP](/de/sap/) haben wir in diesem Blog schon oft geschrieben. Für unser Dashboard lassen wir den Benutzer eine Lieferungsnummer eingeben (zum Beispiel durch Scannen eines Barcodes). Per Knopfdruck werden die Lieferdaten dann aus SAP abgefragt.
 
-![Bildschirm mit Eingabefeld für die Lieferungsnummer und den Lieferdaten](/assets/2024-10-09/020.png)
+![Peakboard-Designer-Bildschirm Woutex Demoboard mit Feld für die Lieferungsnummer, Get-Delivery-Button und Kundenfeldern](/assets/2024-10-09/020.png)
 
 Der folgende LUA-Code holt die Daten aus SAP. Er liest zwei Tabellen:
 1. LIKP, die Kopfdaten der Lieferung, mit der eingegebenen Lieferungsnummer.
@@ -60,11 +60,11 @@ screens['Screen1'].txtCustomerName.text = vals.MyKNA1[0].NAME1
 
 Am einfachsten verbinden wir uns mit dem Woutex-Server über die Woutex-Extension, die im Extension-Dialog verfügbar ist. Wie eine Extension installiert wird, ist in der Dokumentation unter [Manage extensions](https://help.peakboard.com/data_sources/Extension/en-ManageExtension.html) beschrieben.
 
-![Woutex-Extension im Extension-Dialog](/assets/2024-10-09/030.png)
+![Peakboard-Designer-Dialog der Datenquellen-Erweiterungen mit hervorgehobener Woutex-Erweiterung neben ChatGPT API und DB2](/assets/2024-10-09/030.png)
 
 Die Datenquelle ist einfach zu bedienen. Es genügt, die URL des Woutex-Servers und die Zugangsdaten einzutragen. Grundsätzlich muss eine Datenquelle eine Ausgabe liefern, auch wenn wir sie gar nicht brauchen. Deshalb klicken wir auf den Button zum Laden der Daten, um eine Dummy-Spalte zu laden. Andernfalls lässt sich die Datenquelle nicht speichern.
 
-![Konfiguration der Woutex-Datenquelle](/assets/2024-10-09/040.png)
+![Peakboard-Woutex-Datenquelle MyWoutexDisplays mit BaseURL, UserName und Password sowie Neu-laden-Knopf für eine Dummy-Spalte](/assets/2024-10-09/040.png)
 
 ## Die Woutex-Anbindung bauen
 
@@ -90,16 +90,16 @@ Hier ein Beispiel für einen JSON-String, den wir senden:
 
 Damit der JSON-String gut wartbar bleibt, setzen wir Platzhalter in den String und ersetzen sie mit dem Building Block Placeholder Text durch die tatsächlichen Werte. Diese Werte stammen aus den Textfeldern, in denen wir die Daten aus SAP abgelegt haben. Und das war's schon. Mehr als diesen Aufruf braucht es nicht, um ein Template auf das Display zu bringen.
 
-![Building Blocks zum Senden des Inhalts an das Display](/assets/2024-10-09/050.png)
+![Peakboard-Bausteine rufen ChangeContent auf MyWoutexDisplays mit einer JSON-Vorlage auf, Platzhalter kommen aus Textfeldern](/assets/2024-10-09/050.png)
 
 Um ein Display zurückzusetzen, verwenden wir die Funktion `ResetContent`:
 
-![Building Blocks zum Zurücksetzen des Displays](/assets/2024-10-09/060.png)
+![Peakboard-Baustein ruft die Woutex-Funktion ResetContent auf der Datenquelle MyWoutexDisplays für eine Display-ID auf](/assets/2024-10-09/060.png)
 
 ## Ergebnis
 
 Daten aus SAP zu holen und an ein Woutex E-Ink-Display zu schicken, ist unkompliziert und mit wenigen Schritten erledigt. Zu beachten ist, dass die Übertragung der Daten auf das Display in der Regel zwischen 5 und 20 Sekunden dauert. Der Grund dafür ist, dass die Funkverbindung zur Basisstation darauf ausgelegt ist, so viel Energie wie möglich zu sparen.
 
-![Animation: Daten werden an das Display übertragen](/assets/2024-10-09/result2.gif)
+![Animiertes Peakboard Woutex Demoboard lädt die SAP-Lieferung 0080016955 und sendet Kunde, Gewicht, Versandstelle ans Display](/assets/2024-10-09/result2.gif)
 
-![Woutex E-Ink-Display mit den Lieferdaten aus SAP](/assets/2024-10-09/result.jpg)
+![E-Ink-Display zeigt Order 0080016955 mit Kundennummer, Gewicht 5.313 kg, Versandstelle 0001 und QR-Code aus Peakboard](/assets/2024-10-09/result.jpg)

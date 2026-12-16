@@ -36,17 +36,17 @@ You can view the complete process in the video at the bottom of this page.
 
 The LED strips are mounted onto the warehouse racks and wired to a control unit, as shown in the following photo. The control unit can handle up to four strips.
 
-![image](/assets/2025-03-01/010.png)
+![Captron SEH200-EU pick-by-light control unit on a wooden board with four LED strip ports, strip 1 wired, used with Peakboard](/assets/2025-03-01/010.png)
 
 As soon as the control unit is connected to the local network, a simple web-based configuration page can be accessed through the browser. The only thing we need to configure is the connection to an MQTT broker. We also need to copy the Unique ID. We'll need it later for the MQTT exchange.
 
-![image](/assets/2025-03-01/020.png)
+![Captron web configuration with Unique ID EU-CravenWealthyFruit and the Peakboard MQTT broker templates.peakboard.rocks, 1883](/assets/2025-03-01/020.png)
 
 ## Prepare the application
 
 The first table we need contains the order lines, as shown in the following screenshot:
 
-![image](/assets/2025-03-01/030.png)
+![Peakboard list variable ActiveOrder with columns Bin, State, Quantity, MaterialNo and MaterialText and one row for bin L01-02](/assets/2025-03-01/030.png)
 
 There are the typical columns, like material number, quantity, and the warehouse location or bin where the items are stored. Let's assume this data structure has been filled by an ERP system. We won't go through that process here, because we've covered it in previous articles (e.g. [getting a transfer order from SAP](/hardware/proglove/sap-transfer-order/)).
 
@@ -56,7 +56,7 @@ The second table we need contains the metadata of our warehouse rack. Each wareh
 
 After this table is created during the set-up of the rack, it doesn't need to be modified. There's also the option of maintaining this metadata together with warehouse master data of the ERP system (like SAP or Business Central). But this depends on your use case and your ERP system.
 
-![image](/assets/2025-03-01/040.png)
+![Peakboard list variable WarehouseBins mapping bins L01-01 to L01-05 to StartLED and EndLED ranges like 0 to 10 and 11 to 20](/assets/2025-03-01/040.png)
 
 Our application has only one data source, which is the connection to the MQTT broker. We need this connection to send the command to switch the lights on and off. So, we subscribe to a dedicated MQTT node that represents the health status of the Captron PBL controller. This is the topic we subscribe to:
 
@@ -66,7 +66,7 @@ captron.com/SEH200/nd/EU-CravenWealthyFruit/Pub/MAM
 
 The literal `EU-CravenWealthyFruit` is the Unique ID that we copied from the web interface. The health status is submitted in a JSON string, as described in the Captron PBL manual.
 
-![image](/assets/2025-03-01/050.png)
+![Peakboard MQTT data source CaptronMQTT on templates.peakboard.rocks port 1883 subscribed to the Captron SEH200 Metainfo topic](/assets/2025-03-01/050.png)
 
 ## Build and send the light commands
 
@@ -103,7 +103,7 @@ Because `Segments` is an array, we can add additional segments by adding element
 
 Here's the Building Blocks script that puts the JSON file together:
 
-![image](/assets/2025-03-01/060.png)
+![Peakboard SyncLights function in Building Blocks creating LED segments from active ActiveOrder items, sent via MQTT](/assets/2025-03-01/060.png)
 
 Here's how it works:
 1. Begin the MQTT message with some static text.
@@ -126,7 +126,7 @@ Here's the JSON with the placeholders in it:
 
 The last thing we need to add is the **Done** button. In the list of order items, the user can hit **Done** to indicate that the item has been picked. In that case, we set the state of the item to `D`:
 
-![image](/assets/2025-03-01/070.png)
+![Peakboard script editor for the Mark as Done button setting the ActiveOrder state to D and running the SyncLights function](/assets/2025-03-01/070.png)
 
 ## Result
 

@@ -56,29 +56,29 @@ Der folgende Screenshot zeigt den Flow, den wir verwenden. Er macht Folgendes:
 
 Außerdem fügen wir Debug-Nodes hinzu, damit wir den Ablauf bei der Ausführung im Debug-Fenster verfolgen können.
 
-![Bild](/assets/2024-03-23/010.png)
+![Node-RED-Flow für Peakboard mit HTTP-In-Knoten post /Add, Funktion Add X and Y, JSON-Template und HTTP-Response-Knoten](/assets/2024-03-23/010.png)
 
 Der `HTTP In`-Node lauscht auf der URL `/Add`:
 
-![Bild](/assets/2024-03-23/020.png)
+![Node-RED-Dialog Edit http in node mit Methode POST und URL /Add als Endpunkt, den die Peakboard-Rechner-App aufruft](/assets/2024-03-23/020.png)
 
 Der Function-Node addiert die beiden Zahlen `X` und `Y`. Er legt im Payload ein drittes Attribut an, `result`, das das Ergebnis aufnimmt:
 
-![Bild](/assets/2024-03-23/021.png)
+![Node-RED-Funktionsknoten Add X and Y mit On-Message-Code, der payload X und Y für Peakboard in payload.result addiert](/assets/2024-03-23/021.png)
 
 Die eigentliche Antwort entsteht in einem Template-Node. Es ist ein einfaches JSON-Objekt mit einer Eigenschaft `Result`, die auf das Ergebnis aus dem vorigen Schritt verweist:
 
-![Bild](/assets/2024-03-23/022.png)
+![Node-RED-Template-Knoten Turn Result into JSon erzeugt für die Peakboard-App ein JSON-Objekt mit der Eigenschaft Result](/assets/2024-03-23/022.png)
 
 Der `HTTP Response`-Node braucht keine weitere Konfiguration. Er gibt den Payload einfach an den Aufrufer zurück:
 
-![Bild](/assets/2024-03-23/023.png)
+![Node-RED-Knoten Edit http response namens Return HTTP Response ohne Statuscode und Header, der Daten an Peakboard zurückgibt](/assets/2024-03-23/023.png)
 
 ## Die Peakboard-Anwendung bauen
 
 Die Peakboard-Anwendung ist denkbar einfach. Es gibt zwei Textfelder für die Eingabe, einen Button, der die Anfrage sendet, und ein Textfeld für die Ausgabe. Dabei achten wir darauf, den Textfeldern sinnvolle Namen zu geben, damit wir sie im Skript verwenden können.
 
-![Bild](/assets/2024-03-23/030.png)
+![Peakboard-Designer-Bildschirm Node-RED Calculator mit Textfeldern für X und Y, Add-Button und Ergebnisfeld namens txtResult](/assets/2024-03-23/030.png)
 
 Das eigentliche Skript besteht aus zwei Schritten:
 
@@ -106,13 +106,13 @@ Der Aufruf liefert die JSON-Antwort zurück. Sie sieht so aus:
 
 Um das Ergebnis aus der Antwort zu holen, verwenden wir einen JSON-Path-Baustein und sprechen das Attribut `Result` an. Der Wert landet in dem Textfeld, das wir vorher vorbereitet haben.
 
-![Bild](/assets/2024-03-23/040.png)
+![Peakboard-Building-Blocks-Skript sendet txtX und txtY als JSON per POST an die Node-RED-URL /Add und liest Result aus](/assets/2024-03-23/040.png)
 
 ## Fazit
 
 So sieht die Anwendung in Aktion aus, zusammen mit dem Debug-Fenster in Node-RED:
 
-![Bild](/assets/2024-03-23/result.gif)
+![Peakboard-Rechner für Node-RED in Aktion: Number 1 mit Wert 36 und Number 2 mit Wert 42 werden zum Ergebnis 78 addiert](/assets/2024-03-23/result.gif)
 
-![Bild](/assets/2024-03-23/050.png)
+![Node-RED-Debug-Fenster mit drei Payload-Meldungen für X 36, Y 42 und Result 78 nach dem Aufruf aus der Peakboard-App](/assets/2024-03-23/050.png)
 

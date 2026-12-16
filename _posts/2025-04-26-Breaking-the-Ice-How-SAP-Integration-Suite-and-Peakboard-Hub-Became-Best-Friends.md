@@ -52,7 +52,7 @@ In this article, we use Cloud Integration. An integration flow is modeled in the
 
 First, we create a simple table in Peakboard Hub to store our transfer orders:
 
-![image](/assets/2025-04-26/010.png)
+![Empty Peakboard Hub table TransferOrder with columns ID, FromLocation, ToLocation, MaterialNo, Quantity and Done](/assets/2025-04-26/010.png)
 
 Next, we get an API key. You can learn how to do this in our [Peakboard Hub API getting started](/peakboard-hub/hub-api/getting-started/) article. We also need a valid SAP BTP account.  And finally, we create a new package and a new integration flow. 
 
@@ -69,13 +69,13 @@ We will build an integration flow that does the following:
 
 Here's what the complete integration flow looks like:
 
-![image](/assets/2025-04-26/020.png)
+![SAP Integration Suite iFlow from HTTPS sender via auth/token, Convert To XML and Prepare Call to Peakboard Hub lists/items](/assets/2025-04-26/020.png)
 
 ### Add a header with our API key
 
 For our first step, we add an `apiKey` header that contains our API key.  We need this header in order to get our access token in the next step.
 
-![image](/assets/2025-04-26/030.png)
+![Content Modifier Set APIKey to Header in the SAP iFlow creating a constant apiKey message header for the Peakboard Hub API](/assets/2025-04-26/030.png)
 
 ## Call Peakboard Hub to get an access token
 
@@ -87,25 +87,25 @@ https://api.peakboard.com/public-api/v1/auth/token
 
 This Peakboard Hub API call returns an access token.
 
-![image](/assets/2025-04-26/040.png)
+![HTTP receiver in the SAP iFlow with address api.peakboard.com/public-api/v1/auth/token and method GET for a Peakboard token](/assets/2025-04-26/040.png)
 
 ## Convert the response from the access token request into XML
 
 We need to get the token from the API response. But processing JSON in an SAP integration flow is tricky. So instead, we will use XPath get the token. In order to use XPath, we first need to convert the response body into XML:
 
-![image](/assets/2025-04-26/050.png)
+![JSON To XML Converter in the SAP iFlow with colon prefix separator and XML root element root for the Peakboard Hub reply](/assets/2025-04-26/050.png)
 
 ## Use XPath to extract the access token from the XML body and store it in a property
 
 We apply the XPath command `//AccessToken` to the XML body in order to get the access token and store it in an internal property.
 
-![image](/assets/2025-04-26/060.png)
+![Content Modifier Get Token from Response creating exchange property AccessToken via XPath from the Peakboard Hub reply](/assets/2025-04-26/060.png)
 
 ## Add a header with our access token
 
 We add an `Authorization` header, in order to authenticate our API calls. We set the header to `Bearer`, combined with our access token.
 
-![image](/assets/2025-04-26/070.png)
+![Content Modifier Prepare Call adding header Authorization with expression Bearer and property AccessToken for Peakboard Hub](/assets/2025-04-26/070.png)
 
 ## Set request body
 
@@ -117,7 +117,7 @@ Our request body needs to be a JSON string with the data that we want to store i
 
 We get these values from the headers of the request sent to our integration flow. This means that the caller of this integration flow can submit their values by putting them into the query string of their API call.
 
-![image](/assets/2025-04-26/080.png)
+![Prepare Call message body with JSON for Peakboard Hub list TransferOrder with FromLocation, ToLocation, MaterialNo, Quantity](/assets/2025-04-26/080.png)
 
 ## Call the Peakboard Hub API to store the values of the transfer order into the table
 
@@ -128,7 +128,7 @@ https://api.peakboard.com/public-api/v1/lists/items
 
 In this case, it's a `POST` call. We set the authentication method to **None**, because we're using our header from earlier to authenticate ourselves.
 
-![image](/assets/2025-04-26/090.png)
+![HTTP receiver in the SAP iFlow posting to the Peakboard Hub API address lists/items with method POST and authentication None](/assets/2025-04-26/090.png)
 
 After completing all these steps, we save and deploy the service.
 
@@ -136,11 +136,11 @@ After completing all these steps, we save and deploy the service.
 
 The following screenshot shows our service handling a call sent from Postman. The values to be stored are submitted as query parameters. They are mapped to the JSON during the process. As you can see, our integration service returns the response body of the Peakboard Hub API. This is done automatically, because this call is last one to be processed in the flow.
 
-![image](/assets/2025-04-26/100.png)
+![Postman call of iFlow TransferOrderToPeakboardHub with FromLocation, ToLocation, MaterialNo and Quantity, response 200 OK](/assets/2025-04-26/100.png)
 
 And here's what the data looks like in the Peakboard Hub table:
 
-![image](/assets/2025-04-26/110.png)
+![Peakboard Hub table TransferOrder with a new row from X45-01-01 to DeliveryZone for material 4711 and quantity 15](/assets/2025-04-26/110.png)
 
 ## More SAP Integration Suite articles
 

@@ -38,7 +38,7 @@ https://graph.microsoft.com/v1.0/groups
 
 As it's not necessary to repeat this call, we can just call the API with the Graph Explorer and copy the ID.
 
-![image](/assets/2023-08-12/010.png)
+![Graph Explorer GET call to the groups endpoint with the id of the group calendar highlighted, copied for use in Peakboard](/assets/2023-08-12/010.png)
 
 Now, we use the ID to form the second call, which gives us the calendar events:
 
@@ -64,7 +64,7 @@ We set "Permissions" to `user.read offline_access Calendars.Read Group.Read.All`
 
 Then, we set "Custom Call" to the API call we created earlier.
 
- ![image](/assets/2023-08-12/020.png)
+ ![Peakboard Designer adding a Microsoft Graph UserAuth List with Calendars.Read, Group.Read.All and a group events custom call](/assets/2023-08-12/020.png)
 
 ### Adding the data flow
 
@@ -72,11 +72,11 @@ Next, we add a data flow to our data source. This data flow will clean, format, 
 
 First, we create a new data flow for our data source.
 
-![image](/assets/2023-08-12/030.png)
+![Peakboard data source context menu with Process data with a dataflow, opening the new ExtendedEvents dataflow editor](/assets/2023-08-12/030.png)
 
 Then, we add a "Remove columns" step to remove all the columns we don't want. In this case, the only columns we are keeping are the subject, the start time, and the end time.
 
-![image](/assets/2023-08-12/040.png)
+![Peakboard Remove columns dialog in the ExtendedEvents dataflow, keeping root_subject and the start and end dateTime columns](/assets/2023-08-12/040.png)
 
 Next, we add a step that duplicates the `root_start_dateTime`  column. We call this column `SortDate`.
 
@@ -88,21 +88,21 @@ So, we add an "Add column" step and insert the following line of code:
 return item.root_start_dateTime
 {% endhighlight %}
 
-![image](/assets/2023-08-12/050.png)
+![Peakboard Add column editor in Script Mode creating the String column SortDate with return item.root_start_dateTime](/assets/2023-08-12/050.png)
 
 Now, we change the format of the `SortDate` column into `yyyy-MM-dd`. This will allow us to use this column to sort the data later.
 
 So, we add a "Set date/time format (as string)" step. We select `SortDate` as the column we want to change. Then, we click on the three dots, in order to set a custom format.
 
-![image](/assets/2023-08-12/060.png)
+![Peakboard Set date/time format step with string column SortDate, format Custom Format and the three-dot button marked](/assets/2023-08-12/060.png)
 
 We set the output format to `yyyy-MM-dd`. The input can be detected automatically, so we don't need to worry about that.
 
-![image](/assets/2023-08-12/070.png)
+![Peakboard Custom format dialog on Date/Time with output format yyyy-MM-dd, sample 2023-08-03 and input detected automatically](/assets/2023-08-12/070.png)
 
 Finally, we add a "Sort" step and select `SortDate`. This will sort our data in ascending chronological order.
 
-![image](/assets/2023-08-12/080.png)
+![Peakboard Sort Columns dialog in the dataflow with SortDate marked as the column for chronological ascending sorting](/assets/2023-08-12/080.png)
 
 ### Adding the table
 
@@ -110,12 +110,12 @@ Now, we add a table control to visualize our data.
 
 We add a new table control to our workspace. For the data source, we use our data flow from earlier.
 
-![image](/assets/2023-08-12/090.png)
+![Peakboard table control Connect control with data source dialog selecting the ExtendedEvents dataflow as data source](/assets/2023-08-12/090.png)
 
 Finally, we add some formatting to the table.
 
-![image](/assets/2023-08-12/100.png)
+![Peakboard table properties with size 1400 by 780, border and header color #FF283593, header font header3 and Max Rows 40](/assets/2023-08-12/100.png)
 
 This is what the finished product looks like:
 
-![image](/assets/2023-08-12/110.png)
+![Peakboard dashboard Group Calendar with a dark blue table of upcoming group events showing Subject, Start and End columns](/assets/2023-08-12/110.png)

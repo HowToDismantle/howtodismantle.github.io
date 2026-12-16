@@ -42,21 +42,21 @@ The status values to chose here depends heavily on the customizations of the SAP
 
 We must also take care of the layout. The layout determines which columns are selected. Under certain circumstances, it makes sense to create an individual layout only for use with Peakboard. All the columns we need later in the application should be covered.
 
-![image](/assets/2024-01-03/010.png)
+![SAP COOIS Production Order Information System for Peakboard with list Order Headers, layout 000000000002 and plant 1710](/assets/2024-01-03/010.png)
 
-![image](/assets/2024-01-03/015.png)
+![COOIS selection at operation level for Peakboard with work center Z_ASM3 entered and empty plant and status profile fields](/assets/2024-01-03/015.png)
 
 Let's try out the selection and check the result.
 
 Side note: It might be necessary to apply additional filters on the result *after* the selection. If you want to do this, you must save these filters together with the layout. Then, you must apply the layout in the selection screen.
 
-![image](/assets/2024-01-03/020.png)
+![COOIS result Order Info System Order Headers for Peakboard with three YBM1 orders for material MZ-FG-C990 in plant 1710](/assets/2024-01-03/020.png)
 
 After having checked the result, we go back to the selection and save the selection as a variant. A good practice is to use the workplace in the selection as part of the name of the variant.
 
-![image](/assets/2024-01-03/030.png)
+![COOIS selection screen for Peakboard with the Save as Variant button highlighted above list Order Headers and layout](/assets/2024-01-03/030.png)
 
-![image](/assets/2024-01-03/035.png)
+![SAP variant dialog with variant name and description PB_Z_ASM3 for the COOIS selection used by the Peakboard data source](/assets/2024-01-03/035.png)
 
 ## Call the report from Peakboard
 
@@ -70,15 +70,15 @@ The following screenshot shows the data source together with the preview. This s
 
 Note: The name of the report columns are language-dependent. So if we change the login language, it will change the column names and mess up all your metadata.
 
-![image](/assets/2024-01-03/040.png)
+![Peakboard SAP data source running EXECUTE REPORT PPIO_ENTRY USING PB_Z_ASM3 with three production orders in the preview](/assets/2024-01-03/040.png)
 
 ## Final result
 
 If we use a regular table and adjust the column width, format, and naming of the columns, we can easily create a cool table with the workplace's operations. These screenshots show the table in design and at runtime.
 
-![image](/assets/2024-01-03/050.png)
+![Peakboard Designer table bound to WorkplaceOperations with the Edit table columns dialog setting captions and widths](/assets/2024-01-03/050.png)
 
-![image](/assets/2024-01-03/060.png)
+![Peakboard runtime table Workplace ASM_90 Bike Assembly Station listing next production orders for material MZ-FG-C990](/assets/2024-01-03/060.png)
 
 ## Additional hints
 

@@ -51,41 +51,41 @@ are used to send commands to turn the power on and off.
 
 We prepare the canvas with a gauge; a big, fat toggle button; and a text box that prints out the formatted power consumption value.
 
-![image](/assets/2023-02-09/010.png)
+![Peakboard Designer canvas with a circular power gauge showing 0,00 W above a large toggle switch named MyToggleButton](/assets/2023-02-09/010.png)
 
 ## Setting the initial state of the toggle button
 
 We start with a simple JSON data source that points to the status API.
 
-![image](/assets/2023-02-09/020.png)
+![Peakboard JSON data source loading on startup from http://192.168.0.88 with URL path /status, preview with ison column True](/assets/2023-02-09/020.png)
 
 This data source only runs once to set the state of the toggle button. So we add a simple command to the _Refreshed_ script of this data source, to set the _active_ attribute of the toggle button.
 
-![image](/assets/2023-02-09/030.png)
+![Peakboard Building Blocks script setting MyToggleButton active when the ison column of the Status list equals True](/assets/2023-02-09/030.png)
 
 ## Processing the power consumption
 
 The second data source is executed once per second and calls the same API as the last one. However, we use a path to go deeper into the JSON result in order to read the power consumption according to the API documentation.
 
-![image](/assets/2023-02-09/040.png)
+![Peakboard JSON data source for the Shelly Plug S status API with a path to the first meters entry, preview of power column](/assets/2023-02-09/040.png)
 
 Before we can use the power value, we need to re-format it from a string to a number. A small data flow will do that for us:
 
-![image](/assets/2023-02-09/060.png)
+![Peakboard dataflow PowerToNumber, Change column data type step converting the power column of PowerConsumption to a number](/assets/2023-02-09/060.png)
 
 And now we can bind the text box and gauge to the output of the dataflow:
 
-![image](/assets/2023-02-09/050.png)
+![Peakboard Designer circular gauge selected on the canvas, its Data / Value bound to the power column of PowerToNumber](/assets/2023-02-09/050.png)
 
 ## Sending on / off commands
 
 For sending the on / off commands, we prepare two simple JSON sources that point to the two corresponding API calls. As we don't want to fire them without anyone pressing the toggle button, we set both to not enabled.
 
-![image](/assets/2023-02-09/070.png)
+![Peakboard JSON data sources SwitchOn and SwitchOff disabled, SwitchOn calling GET /relay/0?turn=on on http://192.168.0.88](/assets/2023-02-09/070.png)
 
 Finally, the toggle button has two events that are relevant for us. One for checking, and one for unchecking. In both, we just reload the JSON source for switching on / off:
 
-![image](/assets/2023-02-09/080.png)
+![Peakboard toggle switch with defined Checked and Unchecked events and a script block that reloads the SwitchOn list](/assets/2023-02-09/080.png)
 
 ## The result
 

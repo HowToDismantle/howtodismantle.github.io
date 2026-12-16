@@ -21,7 +21,7 @@ Stand Juni 2023 unterstützt Peakboard Graph-Aufrufe nicht nativ, es gibt aber e
 
 Nach der Installation der Extension stehen drei Arten von Listen zur Verfügung.
 
-![Bild](/assets/2023-06-09/010.png)
+![Peakboard-Designer-Menü Extensions mit Microsoft-Graph-Listen User-Delegated Access, App-Only Access und User Functions](/assets/2023-06-09/010.png)
 
 Hier die Unterschiede zwischen diesen drei Listen.
 
@@ -48,15 +48,15 @@ Für jede der drei Zugriffsarten muss sich der Aufrufer identifizieren. Dafür i
 2. Client ID
 3. Client Secret (bei Verwendung der App-Only-Liste)
 
-![Bild](/assets/2023-06-09/020.png)
+![Übersicht der Azure-App-Registrierung für Peakboard mit Pfeilen auf Client-ID, Tenant-ID und den Link zu Client Credentials](/assets/2023-06-09/020.png)
 
 Wichtig ist, dass Public Client Flows erlaubt sind.
 
-![Bild](/assets/2023-06-09/030.png)
+![Azure-App-Registrierung, Seite Authentication für Peakboard mit dem Schalter Allow public client flows auf Yes gestellt](/assets/2023-06-09/030.png)
 
 Außerdem sollte der Bereich API-Berechtigungen geprüft werden. Im Screenshot ist zu sehen, dass der App sehr viele Berechtigungen erteilt wurden. Welche Berechtigungen für einen Aufruf nötig sind, steht jeweils in der Dokumentation des entsprechenden Graph-Aufrufs.
 
-![Bild](/assets/2023-06-09/040.png)
+![Azure-API-Berechtigungen für Peakboard mit erteilten Microsoft-Graph-Rechten wie Calendars.Read und Reports.Read.All](/assets/2023-06-09/040.png)
 
 ## Der erste Aufruf
 
@@ -64,8 +64,8 @@ Wir wechseln zurück in den Peakboard Designer und fügen den Datenquellen eine 
 
 In der Combobox stehen bereits einige nützliche Aufrufe zur Verfügung, sodass für den ersten Schritt keine URL für den Graph-Aufruf angegeben werden muss. Wir wählen einfach `Users` und aktualisieren die Daten.
 
-![Bild](/assets/2023-06-09/050.png)
+![Peakboard-Dialog der MS-Graph-App-Only-Liste mit Request Data Users und Vorschau von Spalten wie root_displayName](/assets/2023-06-09/050.png)
 
 Wer sich nicht auf die vorgefertigten Aufrufe der Combobox verlassen möchte, verwendet einfach die Option `Custom Call`, wie im nächsten Screenshot zu sehen. In den meisten Artikeln dieses Blogs nutzen wir diese Option. Die HTTP-Aufrufe lassen sich direkt aus dem Graph Explorer dorthin kopieren und dann verwenden.
 
-![Bild](/assets/2023-06-09/060.png)
+![Peakboard-MS-Graph-Liste mit aktivierter Checkbox Custom Call, Graph-URL für Users, Check-Button und leerem Request Body](/assets/2023-06-09/060.png)

@@ -35,11 +35,11 @@ In the modern world of label printing, there are two main protocols that are use
 
 To make things as easy as possible, we'll use a Peakboard extension called "POS Printer." For more information about this extension, see the [POS Printer GitHub](https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter) or the [POS Printer extension page](https://templates.peakboard.com/extensions/POSPrinter/index).
 
-![image](/assets/2025-01-28/010.png)
+![Peakboard Add data source dialog in the Extensions section with the POS Printer extension next to Wheel.me and ChatGPT API](/assets/2025-01-28/010.png)
 
 In the data source, we enter the IP address and port on which the printer is listening. Our Seiko printer doesn't provide any web interface for configuration. So, we check the manual to find the network configuration.
 
-![image](/assets/2025-01-28/020.png)
+![Peakboard POS Printer data source MyPrinter with IP 192.168.0.122 and port 9100 for the Seiko SLP720RT and a Dummy preview](/assets/2025-01-28/020.png)
 
 ## Prepare the Peakboard application
 
@@ -47,7 +47,7 @@ The actual Peakboard application is pretty simple. Besides the data source for t
 
 Our example application is for a coffee shop, where an order is taken, and then a label is printed with all the details about the order. The options for the three combo boxes are taken from three variable lists containing the products, sizes, and additions. The actual magic happens behind the button. 
 
-![image](/assets/2025-01-28/030.png)
+![Peakboard Designer Starpeak Coffee Label Printing screen with Product, Size and Addition combo boxes and a Print It button](/assets/2025-01-28/030.png)
 
 ## Create the script
 
@@ -79,7 +79,7 @@ The whole label is created using the POS Printer extension's high level language
 
 The following screenshot shows the Building Blocks for sending the command. We use the placeholder replacement block to replace the three literals in our command string with dynamic values from the user input.
 
-![image](/assets/2025-01-28/040.png)
+![Peakboard Building Block running the MyPrinter print function with a label template plus Product, Size, Addition placeholders](/assets/2025-01-28/040.png)
 
 For LUA lovers, here's the equivalent LUA code:
 

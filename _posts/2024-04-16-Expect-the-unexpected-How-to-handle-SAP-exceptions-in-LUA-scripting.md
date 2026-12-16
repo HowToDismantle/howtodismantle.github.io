@@ -35,13 +35,13 @@ The following screenshot shows a simple, standard RFC function module called `SD
 * `NOTHING_SPECIFIED` is thrown when the caller fails to submit any useful import parameters.
 * `NO_RECORD_FOUND` is thrown when the search pattern doesn't lead to any data rows in the result set.
 
-![image](/assets/2024-04-16/010.png)
+![SAP SE37 Exceptions tab of SD_RFC_CUSTOMER_GET with NOTHING_SPECIFIED and NO_RECORD_FOUND, both caught in Peakboard Lua](/assets/2024-04-16/010.png)
 
 ## Handling exceptions in LUA
 
 Calling the `SD_RFC_CUSTOMER_GET` function is straightforward. Our Peakboard app has a simple canvas that asks the user for their input. The actual SAP call happens once the button is pressed. We use LUA to make the call.
 
-![image](/assets/2024-04-16/020.png)
+![Peakboard Designer canvas with a customer search text box containing Th* and a Look up customers button with its properties](/assets/2024-04-16/020.png)
 
 The following is the basic LUA for the call. As you can see, the XQL has a dynamic component that is filled with a placeholder. The XQL returns one table, which can be easily processed.
 

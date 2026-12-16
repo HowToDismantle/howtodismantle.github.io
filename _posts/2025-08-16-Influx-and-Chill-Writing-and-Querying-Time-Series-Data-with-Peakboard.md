@@ -53,11 +53,11 @@ Then, [create an organization](https://docs.influxdata.com/influxdb/v2/admin/org
 
 Then, create a bucket to store data in:
 
-![image](/assets/2025-08-16/010.png)
+![InfluxDB Load Data page on the Buckets tab with the Create Bucket button and the new DismantleBucket for Peakboard data](/assets/2025-08-16/010.png)
 
 Next, click the *API TOKENS* tab and [generate a new API token](https://docs.influxdata.com/influxdb/v2/admin/tokens/create-token/) for external reads and writes.
 
-![image](/assets/2025-08-16/020.png)
+![InfluxDB Load Data page on the API Tokens tab with the Generate API Token button and MyToken for the Peakboard app](/assets/2025-08-16/020.png)
 
 Now, you can write data to your InfluxDB database.
 
@@ -90,10 +90,10 @@ temperature,sensor=lab value=26.3
 
 In our Peakboard app, the user enters the temperature value they want to store:
 
-![image](/assets/2025-08-16/030.png)
+![Peakboard Designer Influx Test Board with a Temperature Value text box containing 26.3 and the Write to Influx button](/assets/2025-08-16/030.png)
 
 Here are the Building Blocks behind the submit button:
-![image](/assets/2025-08-16/040.png)
+![Peakboard Building Blocks script posting line protocol to localhost:8086/api/v2/write with Authorization Token header](/assets/2025-08-16/040.png)
 
 We use a placeholder in the request body and replace it with the user's actual value. We also add two headers:
 - `Content-Type`, which is set to `text/plain`
@@ -101,7 +101,7 @@ We use a placeholder in the request body and replace it with the user's actual v
 
 After sending the request, we can see the submitted value in the Influx Data Explorer:
 
-![image](/assets/2025-08-16/050.png)
+![InfluxDB Data Explorer filtering DismantleBucket by temperature, value and lab and showing the value 26.3 sent by Peakboard](/assets/2025-08-16/050.png)
 
 ## Query data
 
@@ -134,7 +134,7 @@ It does the following:
 
 The following screenshot shows the response to our query. There are two timestamps for the start and end of the query period. And the actual value appears in the `_value` column. Our example outputs a single row---but additional fields or sensors would produce multiple rows.
 
-![image](/assets/2025-08-16/060.png)
+![Peakboard InfluxDbQueryCustomList data source MyInfluxQuery with URL, Token and FluxQuery and a _value of 26.3 in the preview](/assets/2025-08-16/060.png)
 
 ## Result
 

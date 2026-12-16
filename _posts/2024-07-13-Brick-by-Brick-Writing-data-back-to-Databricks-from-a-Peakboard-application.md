@@ -45,7 +45,7 @@ CREATE TABLE sensor_data (
 
 And here's the empty table after having created it in the Databricks workbench:
 
-![image](/assets/2024-07-13/010.png)
+![Databricks SQL editor with the empty sensor_data table and columns timestamp, sensorid, temperature, humidity for Peakboard](/assets/2024-07-13/010.png)
 
 ## The call
 
@@ -78,13 +78,13 @@ We're using Building Blocks to create the call. The actual project is quite simp
 
 The script generates sockets for each placeholder where the dynamic values can be plugged in. Of course, in our example, we still use fixed values to replace the placeholders. This is only to showcase how dynamic placeholders work.
 
-![image](/assets/2024-07-13/020.png)
+![Peakboard placeholder replacement block with warehouse_id and INSERT, filling sensorid 4, temperature 5.1, humidity 80.9](/assets/2024-07-13/020.png)
 
 In part 1, we submit the JSON string to the HTTP endpoint. We plug in the endpoint URL, as well as the access token.
 
 In part 2, we process the HTTP response by using a JPath. The actual response from Databricks contains a lot of information about the call and potential errors. But if the call succeeded, the path `status.state` will be `SUCCEEDED`.
 
-![image](/assets/2024-07-13/030.png)
+![Peakboard Building Blocks script posting the INSERT JSON to Databricks with a Bearer token and logging the status.state path](/assets/2024-07-13/030.png)
 
 ## Result
 
@@ -92,10 +92,10 @@ Here's the final result. On the right side, in the log, we can see the Databrick
 
 A good exercise would be to implement the error case. Let's assume the `status.state` string is `FAILED`. Then, we can use the same JPath method from before to get the error message from the JSON string. Take a look at this article on [how to use JPath in Peakboard scripts](/development/lua/jpath/).
 
-![image](/assets/2024-07-13/040.png)
+![Peakboard app with the Insert Sensor Data button and a log showing the Databricks JSON response and the state SUCCEEDED](/assets/2024-07-13/040.png)
 
 Finally, we can find the inserted data in the Databricks table. Yay!
 
-![image](/assets/2024-07-13/050.png)
+![Databricks query on sensor_data showing the row inserted by Peakboard with date 2024-03-30, sensorid 4, 5.1 and 80.9](/assets/2024-07-13/050.png)
 
 

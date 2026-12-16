@@ -31,7 +31,7 @@ https://dbf.finalrewind.org/<xxx>.json
 ```
 Wir ersetzen `<xxx>` durch den Namen des Bahnhofs. Den richtigen Bahnhofsnamen finden wir über die Suche auf der [DBF-Website](https://dbf.finalrewind.org/):
 
-![Bild](/assets/2025-05-28/010.png)
+![DBF-Stationssuche mit eingegebenem stuttgart und ausgewähltem Stuttgart Hbf, um den Stationsnamen für Peakboard zu ermitteln](/assets/2025-05-28/010.png)
 
 Enthält der Bahnhofsname ein Leerzeichen, ersetzen wir es im Endpunkt durch `%20`. Der Endpunkt für den Stuttgarter Hauptbahnhof, "Stuttgart Hbf", sieht also so aus:
 ```url
@@ -40,34 +40,34 @@ https://dbf.finalrewind.org/Stuttgart%20Hbf.json
 
 In Peakboard legen wir für unseren Endpunkt eine neue JSON-Datenquelle an. Den Bahnhofsnamen setzen wir dynamisch über eine Variable:
 
-![Bild](/assets/2025-05-28/020.png)
+![Peakboard-JSON-Datenquelle Departures auf dbf.finalrewind.org mit per Code definiertem URL-Pfad und Vorschau der Züge](/assets/2025-05-28/020.png)
 
 ## Die Daten verarbeiten
 
 Um die Daten der API zu verarbeiten, verwenden wir einen Dataflow. Zuerst filtern wir alle ausgefallenen Züge heraus, indem wir prüfen, ob die Spalte `isCancelled` gleich 0 ist:
 
-![Bild](/assets/2025-05-28/030.png)
+![Peakboard-Dataflow DF_Departures mit Filter-Schritt, der nur Züge mit isCancelled gleich 0 behält und Ausfälle entfernt](/assets/2025-05-28/030.png)
 
 Dann entfernen wir alle Spalten, die wir nicht brauchen. Außerdem benennen wir die letzte Spalte von "Unknown" in "train" um, weil sie die Namen der Züge enthält.
 
-![Bild](/assets/2025-05-28/040.png)
+![Peakboard-Dataflow DF_Departures nach Remove columns und Rename column mit Ziel, Gleis, Abfahrtszeit und Zugnamen in train](/assets/2025-05-28/040.png)
 
 Zum Schluss filtern wir alle Züge heraus, die keine planmäßige Abfahrtszeit haben. Dazu prüfen wir, ob die Spalte `scheduleDeparture` ungleich dem leeren String ist.
 
-![Bild](/assets/2025-05-28/050.png)
+![Peakboard-Dataflow DF_Departures mit zweitem Filter-Schritt, der Zeilen mit leerem Wert in scheduledDeparture entfernt](/assets/2025-05-28/050.png)
 
 ## Die Anzeige bauen
 
 Für die eigentliche Anzeige verwenden wir eine Styled List mit einigen Textboxen und Bildern. Mehr Details stecken im [PBMX](/assets/2025-05-28/DBDepartures.pbmx) zum Download.
 
-![Bild](/assets/2025-05-28/060.png)
+![Peakboard-Designer-Styled-List Departures Stuttgart Hbf mit Datenquelle DF_Departures und Dialog Edit template für eine Zeile](/assets/2025-05-28/060.png)
 
 Der größte Teil der Logik steckt in der bedingten Formatierung. Dieser Screenshot zeigt, wie wir für Fernzüge und Nahverkehrszüge unterschiedliche Symbole verwenden:
 
-![Bild](/assets/2025-05-28/070.png)
+![Peakboard-Regel S in der bedingten Formatierung des Zugsymbols setzt Data / Resource auf S_Bahn_png, wenn Type gleich S ist](/assets/2025-05-28/070.png)
 
 ## Ergebnis
 
 Der folgende Screenshot zeigt das fertige Ergebnis mit all den verschiedenen Farben und weiteren Funktionen zur Darstellung der Informationen. Ein schönes Beispiel dafür, wie sich Daten formatieren lassen, ohne eine einzige Zeile Code zu schreiben!
 
-![Bild](/assets/2025-05-28/080.png)
+![Fertige Peakboard-Abfahrtstafel Departures Stuttgart Hbf mit Zeiten, Verspätungen, S-Bahn-Linienfarben, Zugsymbolen, Gleisen](/assets/2025-05-28/080.png)

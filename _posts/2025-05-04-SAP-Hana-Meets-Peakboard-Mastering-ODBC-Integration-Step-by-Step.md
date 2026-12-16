@@ -34,7 +34,7 @@ The following screenshot shows our Hana instance, as it appears in our Hana admi
 1. Open the context menu for our endpoint.
 2. Select **Copy SQL Endpoint**.
 
-![image](/assets/2025-05-04/010.png)
+![SAP HANA Cloud Central with running instance dismantlehana and the context menu entry Copy SQL Endpoint for Peakboard ODBC](/assets/2025-05-04/010.png)
 
 ## Set up client tools
 
@@ -44,7 +44,7 @@ We will use the Hana ODBC driver to access the database. To install it, we follo
 2. Unzip the file.
 3. Launch `dbinst.exe` to install all necessary client libraries, which includes the ODBC driver.
 
-![image](/assets/2025-05-04/010.png)
+![SAP HANA Cloud Central with running instance dismantlehana and the context menu entry Copy SQL Endpoint for Peakboard ODBC](/assets/2025-05-04/010.png)
 
 ## Add an ODBC data source
 
@@ -75,7 +75,7 @@ To get the data from the table, we use this SQL statement:
 select * from stock_information
 {% endhighlight %}
 
-![image](/assets/2025-05-04/030.png)
+![Peakboard ODBC data source SAPHanaDBStockInfo with HDBODBC connection string, select from stock_information and stock preview](/assets/2025-05-04/030.png)
 
 ## Install the ODBC driver on the Peakboard Box
 
@@ -92,4 +92,4 @@ It's straightforward to use ODBC to access databases that are not natively suppo
 
 This screenshot shows our demo application, running directly on a Box:
 
-![image](/assets/2025-05-04/040.png)
+![Peakboard Box app My SAP Hana Warehouse listing products P1001 to P1010 with vendor, quantity, price and last movement](/assets/2025-05-04/040.png)

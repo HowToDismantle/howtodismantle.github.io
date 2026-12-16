@@ -38,7 +38,7 @@ For our demo, we'll use the [Bixolon XD5-40](https://bixoloneu.com/product/xd5-4
 
 We connect our printer to the same network that our Peakboard application runs on. Then, we write down the IP address of our printer, within the local network (we will need this later). With the Peakboard printer extension, we don't need any additional drivers.
 
-![image](/assets/2025-05-12/010.png)
+![Bixolon XD5-40 desktop label printer with a shipping label coming out of the front, printing ZPL labels sent by Peakboard](/assets/2025-05-12/010.png)
 
 ## ZPL
 
@@ -69,17 +69,17 @@ The perfect tool for working with ZPL is the [Labelary ZPL designer](https://lab
 
 Later on, in Peakboard, we will use Building Blocks to replace the placeholders with our actual data.
 
-![image](/assets/2025-05-12/020.png)
+![Labelary online viewer with ZPL code on the left and a rendered 4 x 6 inch shipping label with barcode, base for Peakboard](/assets/2025-05-12/020.png)
 
 ## The Peakboard application
 
 In our Peakboard application, we add a data source to connect to our printer, using the POS printer extension:
 
-![image](/assets/2025-05-12/030.png)
+![Peakboard ZPLPrintCustomList data source MyPrinter with IP 192.168.2.89 and port 9100 for the Bixolon XD5-40 label printer](/assets/2025-05-12/030.png)
 
 We create a simple UI that lets the user enter a delivery number, package size, and package weight:
 
-![image](/assets/2025-05-12/040.png)
+![Peakboard Designer screen with Peakcoffee Logistics logo, Delivery No, Size and Weight inputs and a Print Label button](/assets/2025-05-12/040.png)
 
 Out shipping label contains a couple of elements, like the sender address, receiver address, a base-64-encoded company logo, and three Peakboard placeholders: `#[DeliveryNumber]#`, `#[Size]#` and, `#[Weight]#`.
 Here's the ZPL code for our label:
@@ -126,7 +126,7 @@ Here's the ZPL code for our label:
 
 Here's the Building Blocks code that executes when the user presses the **Print Label** button:
 
-![image](/assets/2025-05-12/050.png)
+![Peakboard Building Block sending ZPL code to MyPrinter with DeliveryNumber, Size and Weight placeholders from screen inputs](/assets/2025-05-12/050.png)
 
 It takes our ZPL code and replaces the three placeholders with the values entered by the user. Then, it sends the resulting string to the printer.
 
@@ -138,4 +138,4 @@ This video shows our application printing a label on a Bixolon XD5-40:
 
 {% include youtube.html id="XDnLkoAyqEw" %}
 
-![image](/assets/2025-05-12/060.png)
+![Printed Peakcoffee Logistics shipping label with sender, recipient, permit box, barcode, size XL and weight from Peakboard](/assets/2025-05-12/060.png)

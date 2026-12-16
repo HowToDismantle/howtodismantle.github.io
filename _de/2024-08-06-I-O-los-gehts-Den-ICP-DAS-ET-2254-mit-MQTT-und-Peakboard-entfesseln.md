@@ -23,11 +23,11 @@ Die meisten Kunden nutzen den ET-2254, um Peakboard an einfache Sensoren anzubin
 
 So sieht der ET-2254 aus:
 
-![Das I/O-Modul ICP DAS ET-2254](/assets/2024-08-06/010.png)
+![ICP-DAS-Ethernet-I/O-Modul ET-2254 mit 16 digitalen I/O-Kanälen und orangefarbenen Klemmen, genutzt mit MQTT und Peakboard](/assets/2024-08-06/010.png)
 
 Und so sieht der Aufbau für das Beispiel aus, das wir in diesem Artikel bauen. An einem der Pins, den wir später als Eingangskanal verwenden, ist ein Taster angeschlossen.
 
-![Aufbau mit einem Taster an einem Eingangspin des ET-2254](/assets/2024-08-06/015.jpg)
+![ICP DAS PET-2254 auf einer Hutschiene mit rotem Taster an einem Eingangskanal, der Testaufbau für die Peakboard-App](/assets/2024-08-06/015.jpg)
 
 ## Die Konfiguration
 
@@ -38,25 +38,25 @@ Der ET-2254 bringt eine Weboberfläche mit, über die wir das Verhalten und die 
 
 Zuerst wechseln wir in den Tab **I/O Settings**. Dort legen wir fest, welche Pins Eingänge und welche Ausgänge sind. Für unser Beispiel teilen wir halbe-halbe auf. Wir definieren also die Pins `D0` bis `D7` als Ausgänge und den Rest als Eingänge.
 
-![Tab I/O Settings in der Weboberfläche des ET-2254](/assets/2024-08-06/020.png)
+![I/O Settings im ICP-DAS-Webinterface, Force DI/DO Mode 0xff00 setzt die Kanäle 8 bis 15 als Eingänge für die Peakboard-Demo](/assets/2024-08-06/020.png)
 
 Als Nächstes wechseln wir in den Tab **MQTT** und verbinden das Gerät mit einem MQTT-Broker. Als Broker tragen wir `test.mosquitto.org` ein und als Haupt-Topic `dismantle/`. Der gesamte MQTT-Nachrichtenaustausch läuft unterhalb dieses Haupt-Topics.
 
-![Tab MQTT in der Weboberfläche des ET-2254](/assets/2024-08-06/030.png)
+![MQTT-Einstellungen des ICP DAS ET-2254 mit Broker test.mosquitto.org, Port 1883 und Main Topic dismantle/ für Peakboard](/assets/2024-08-06/030.png)
 
 Danach wechseln wir in den Tab **DI** zu den Eingangspins. Damit jede Zustandsänderung eine MQTT-Nachricht erzeugt, aktivieren wir **State-Change-Publish** für jeden Eingangspin.
 
-![Tab DI in der Weboberfläche des ET-2254](/assets/2024-08-06/040.png)
+![DI-Einstellungen von ICP DAS mit State-Change Publish für DI8 bis DI15 und den Sub-Topics di08 bis di15 für Peakboard](/assets/2024-08-06/040.png)
 
 Anschließend wechseln wir in den Tab **DO** zu den Ausgangspins. Das Gerät soll auf bestimmte Topics hören und den Zustand des Ausgangs entsprechend der empfangenen Nachricht ändern. Deshalb aktivieren wir **Subscribe** für jeden Ausgangspin.
 
-![Tab DO in der Weboberfläche des ET-2254](/assets/2024-08-06/050.png)
+![ICP-DAS-Einstellungen MQTT Digital Outputs mit Subscribe für DO0 bis DO7 auf den Sub-Topics do00 bis do07 für Peakboard](/assets/2024-08-06/050.png)
 
 ## Die Peakboard-Anwendung für den Eingang bauen
 
 Die MQTT-Konfiguration ist ziemlich einfach. Wir abonnieren das Topic für den digitalen Eingang `DI08`.
 
-![MQTT-Datenquelle mit dem abonnierten Topic für DI08](/assets/2024-08-06/060.png)
+![Peakboard-Dialog Edit MQTT data mit Broker test.mosquitto.org, Port 1883 und Abonnement von dismantle/di08 als di08](/assets/2024-08-06/060.png)
 
 Im *Refreshed*-Skript prüfen wir die eingehende Nachricht.
 * Ist sie `1`, hat sich der Zustand des Eingangs von "kein Signal" auf "Signal" geändert.
@@ -64,15 +64,15 @@ Im *Refreshed*-Skript prüfen wir die eingehende Nachricht.
 
 Jedes Mal, wenn eine `1` übermittelt wird, erhöhen wir also unsere Zählervariable `CounterDI08` um 1.
 
-![Refreshed-Skript, das die Zählervariable erhöht](/assets/2024-08-06/070.png)
+![Peakboard-Skripteditor mit dem Refresh-Skript von di08, das die Variable CounterDI08 bei der Nachricht 1 um 1 erhöht](/assets/2024-08-06/070.png)
 
 Als Nächstes setzen wir ein graues Symbol-Icon auf die Arbeitsfläche. Mit etwas bedingter Formatierung färben wir das Icon grün, wenn die MQTT-Nachricht `1` lautet, also wenn der Taster gedrückt oder das Eingangssignal auf "an" gesetzt ist. Andernfalls kehrt das Symbol in seinen grauen Standardzustand zurück.
 
-![Bedingte Formatierung des Symbol-Icons](/assets/2024-08-06/080.png)
+![Peakboard-Regel für bedingte Formatierung färbt das Power-Icon orange, wenn di08 gleich 1 ist, neben dem Zähler DI 08](/assets/2024-08-06/080.png)
 
 Hier das Ergebnis, wenn der physische Taster gedrückt wird und dabei die MQTT-Nachricht erzeugt. Im Video fällt auf, dass unsere Peakboard-Anwendung (rechts) deutlich schneller reagiert als die Weboberfläche (links), die etwa eine Sekunde hinterherhinkt.
 
-![Peakboard-Anwendung und Weboberfläche reagieren auf den gedrückten Taster](/assets/2024-08-06/result1.gif)
+![ICP-DAS-Webinterface mit DI-Kanälen neben der Peakboard-App ET-2254, Power-Icon und Zähler DI 08 reagieren auf den Taster](/assets/2024-08-06/result1.gif)
 
 ## Die Peakboard-Anwendung für den Ausgang bauen
 
@@ -80,8 +80,8 @@ Das Ausgangssignal auf dem Kanal `DO08` lässt sich setzen, indem wir eine Nachr
 
 Der folgende Screenshot zeigt, wie im **Toggled event** des Controls eine MQTT-Nachricht über den MQTT-Building-Block verschickt wird. Für alle LUA-Fans ist unten auch der LUA-Code zu sehen.
 
-![MQTT-Building-Block im Toggled-Event mit dem zugehörigen LUA-Code](/assets/2024-08-06/090.png)
+![Peakboard-Ereignis Toggled von ToggleDO0 sendet 1 oder 0 an das MQTT-Topic dismantle/do00, darunter der passende LUA-Code](/assets/2024-08-06/090.png)
 
 Und hier ein Video des Ergebnisses. Rechts ist unser Toggle-Button, links der Zustand des Ausgangs, wie ihn die Weboberfläche des Geräts darstellt. Auch hier gibt es eine Verzögerung zwischen dem Senden der Nachricht und der tatsächlichen Reaktion in der Weboberfläche. Das ist aber ein reines Problem der Weboberfläche. Der eigentliche Ausgangskanal wird ohne nennenswerte Latenz entsprechend der MQTT-Nachricht geschaltet.
 
-![Toggle-Button schaltet den Ausgang, die Weboberfläche zeigt den Zustand](/assets/2024-08-06/result2.gif)
+![Peakboard-Schalter DO 0 schaltet den ICP-DAS-Ausgang, links leuchtet die Anzeige DO0 im Webinterface rot auf](/assets/2024-08-06/result2.gif)

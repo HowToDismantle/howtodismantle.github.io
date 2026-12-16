@@ -65,7 +65,7 @@ There are two important attributes within the JSON:
 
 In our demo environment, we place two buttons to showcase the feedback function:
 
-![image](/assets/2024-08-30/010.png)
+![Peakboard Designer ProGlove Test Center screen with serial number and scan code fields plus Positive and Negative buttons](/assets/2024-08-30/010.png)
 
 The MQTT message is sent with a single MQTT publish command. In the following screenshot, we send the JSON string to the topic from before, by using the existing MQTT connection, which refers to the data source we created in the [first part of this series](/hardware/proglove/scanner-integration/).
 
@@ -73,7 +73,7 @@ Then, we use a multiline string with placeholders. We exchange the placeholder `
 
 The second button works exactly the same, but uses `FEEDBACK_NEGATIVE` in the JSON.
 
-![image](/assets/2024-08-30/020.png)
+![Peakboard Building Blocks publishing the ProGlove feedback JSON via MQTT with the SerialNo placeholder from the last scan](/assets/2024-08-30/020.png)
 
 The following video shows how the scan of the canned tomatoes is presented on the screen. And then a positive and negative feedback is sent back to the scanner to light up the LEDs. 
 
@@ -112,11 +112,11 @@ The following JSON string shows an example of the `display!` command. Besides th
 
 Let's switch to Peakboard Designer. In our test app, we use two dynamic text fields to define the values, and a button to initiate the process.
 
-![image](/assets/2024-08-30/030.png)
+![Peakboard Designer with Header and Text fields for a ZeXT lamp, a Send to Display button and the txtBodyText control settings](/assets/2024-08-30/030.png)
 
 What happens behind the button is quite similar to our first example, but we now have three placeholders instead of one. These dynamically create the JSON string with the serial number and two dynamic display texts.
 
-![image](/assets/2024-08-30/040.png)
+![Peakboard Building Blocks sending the ProGlove display JSON via MQTT with SerialNo, HeaderText and BodyText placeholders](/assets/2024-08-30/040.png)
 
 In the following video, you can see the final result. A barcode is scanned and the feedback is sent back to the scanner, to show it on the display.
 

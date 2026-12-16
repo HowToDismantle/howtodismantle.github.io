@@ -40,20 +40,20 @@ The data is a JSON array, where each object in the array contains the temperatur
 
 The following is what the first element of the array looks like. This object contains the temperature data for 1940 (the screenshot only shows up to day four).
 
-![image](/assets/2024-05-10/011.png)
+![Climate Reanalyzer JSON for Peakboard with the first array object holding data_source ERA5, name 1940 and daily data values](/assets/2024-05-10/011.png)
 
 
 And here's the raw data:
 
-![image](/assets/2024-05-10/010.png)
+![Raw Climate Reanalyzer JSON for Peakboard with one object per year from 1940 and long arrays of daily surface temperatures](/assets/2024-05-10/010.png)
 
 It's worth mentioning that the `data` array for the current year (2024) still has 365 entries, but the days in the future are `null`:
 
-![image](/assets/2024-05-10/020.png)
+![Climate Reanalyzer JSON object for the year 2024 loaded in Peakboard with daily temperatures followed by null for future days](/assets/2024-05-10/020.png)
 
 Here's an object that contains the average weather data between 1990 and 2020:
 
-![image](/assets/2024-05-10/030.png)
+![Climate Reanalyzer JSON for Peakboard with the object named 1991-2020 avg marked, holding the average daily temperatures](/assets/2024-05-10/030.png)
 
 ## Build the data source
 
@@ -67,7 +67,7 @@ You can also use the button with the 3 dots to have Peakboard Designer show a hi
 
 The actual output is the temperature array.
 
-![image](/assets/2024-05-10/040.png)
+![Peakboard JSON data source MyClimate2024 reading era5_world_t2_day.json with the data path of index 84 and a preview](/assets/2024-05-10/040.png)
 
 To use the data in a chart, we need to beautify it a bit by using a data flow.
 
@@ -75,15 +75,15 @@ First, we give the unknown column a better name: `Temperature`.
 
 Next, we add a column for the actual data. There's a small Lua script behind the column generation. To calculate the date, it takes `January 1, 2023` and adds the index of the row. It returns only the day and month. The year is already determined by the data source itself.
 
-![image](/assets/2024-05-10/050.png)
+![Peakboard dataflow Temperature2024 with Add column dialog for Date, a Lua script adding the row index to January 1, 2023](/assets/2024-05-10/050.png)
 
 Next, we turn the data type of the temperature into a number.
 
-![image](/assets/2024-05-10/060.png)
+![Peakboard dataflow Change column data type dialog converting the Temperature column from String to Number with default 0](/assets/2024-05-10/060.png)
 
 We also filter out the `0` values. We don't need them anymore.
 
-![image](/assets/2024-05-10/070.png)
+![Peakboard dataflow Filter step with an advanced filter keeping only rows where Temperature is greater than 0](/assets/2024-05-10/070.png)
 
 ## Building the chart
 
@@ -97,7 +97,7 @@ The data flows are always the same. The only thing that changes is the path of t
 
 To visualize the data, we use a line chart with three series. Each of them point to a different data source. If the data was prepared well, binding the chart to the data is straightforward.
 
-![image](/assets/2024-05-10/050.png)
+![Peakboard dataflow Temperature2024 with Add column dialog for Date, a Lua script adding the row index to January 1, 2023](/assets/2024-05-10/050.png)
 
 ## Result and conclusion
 
@@ -106,6 +106,6 @@ The following screenshot shows the result of the project we built. We learned tw
 1. Even if the initial JSON looks messy, it's easy to get the data into a shape where it can be easily handled. Even if it's tempting to bind the raw data directly to a chart, it's important to clean it first: give the column proper names, turn the values into proper data types, etc. All that work pays off in the end.
 2. Climate change and global warming are real. Everyone is encouraged to download the PBMX and play around with the data. The way the surface temperature is changing is so obvious and clear that there should be no discussions. [Climate Reanalyzer](https://climatereanalyzer.org/) offers a wide variety of other data to play around with.
 
-![image](/assets/2024-05-10/result.png)
+![Peakboard line chart Daily Average Temperature comparing the 1991-2020 average with 2023 and 2024, both clearly higher](/assets/2024-05-10/result.png)
 
 

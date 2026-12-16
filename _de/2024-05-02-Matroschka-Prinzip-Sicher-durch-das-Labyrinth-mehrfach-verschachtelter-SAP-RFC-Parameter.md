@@ -34,19 +34,19 @@ Für diesen Artikel sehen wir uns einen Beispiel-RFC mit einem Importparameter n
 
 Das bedeutet, dass jede Zeile eine Zelle haben kann, die selbst wieder eine Tabelle ist. Der häufigste Anwendungsfall dafür sind Tabellen für eine dynamische Datenselektion. Jede Zeile bezieht sich auf ein bestimmtes Feld, und die Tabelle in der jeweiligen Zeile enthält eine Menge von Selektionsoptionen. Mehrfach verschachtelte Tabellen ermöglichen so eine vollständig generische Selektion, ohne dass die Importparameter geändert werden müssen, wenn ein weiteres Filterfeld nötig wird.
 
-![Der Importparameter I_SELOPT des Funktionsbausteins in SAP](/assets/2024-05-02/010.png)
+![Import-Reiter des SAP-Funktionsbausteins Z_PB_MAT_SELECTION mit Tabellenparameter I_SELOPTS vom Typ ZTABRANGE für Peakboard](/assets/2024-05-02/010.png)
 
 Sehen wir uns den zugehörigen Typ `ZTABRANGE` genauer an. Er verweist auf die Struktur `ZSINGLERANGE`.
 
-![Der Tabellentyp ZTABRANGE mit Verweis auf die Struktur ZSINGLERANGE](/assets/2024-05-02/020.png)
+![SAP-Tabellentyp ZTABRANGE mit Zeilentyp ZSINGLERANGE als Teil des verschachtelten Selektionsparameters für Peakboard-XQL](/assets/2024-05-02/020.png)
 
 Im Zeilentyp `ZSINGLERANGE` finden wir das skalare Feld `FIELDNAME` für den Feldnamen und außerdem die Tabelle `SELOP` für den generischen Filter.
 
-![Der Zeilentyp ZSINGLERANGE mit den Komponenten FIELDNAME und SELOP](/assets/2024-05-02/030.png)
+![SAP-Struktur ZSINGLERANGE mit FIELDNAME und der verschachtelten Tabelle SELOP vom Typ ZTRSDSSELOPT, befüllt per Peakboard-XQL](/assets/2024-05-02/030.png)
 
 Der Tabellentyp `ZTRSDSSELOPT` verweist auf den Zeilentyp `RSDSSELOPT`.
 
-![Der Tabellentyp ZTRSDSSELOPT mit dem Zeilentyp RSDSSELOPT](/assets/2024-05-02/040.png)
+![SAP-Tabellentyp ZTRSDSSELOPT, Table of Select Options, mit Zeilentyp RSDSSELOPT für die innere Filtertabelle in Peakboard-XQL](/assets/2024-05-02/040.png)
 
 Der Standard-Zeilentyp `RSDSSELOPT` enthält vier Einzelwerte, die zusammen eine Filterzeile bilden:
 - `SIGN`: `I` für *include* (einschließen), `E` für *exclude* (ausschließen).
@@ -54,7 +54,7 @@ Der Standard-Zeilentyp `RSDSSELOPT` enthält vier Einzelwerte, die zusammen eine
 - `LOW`: der untere Wert.
 - `HIGH`: der optionale obere Wert.
 
-![Die vier Felder SIGN, OPTION, LOW und HIGH des Zeilentyps RSDSSELOPT](/assets/2024-05-02/050.png)
+![SAP-Struktur RSDSSELOPT mit den Komponenten SIGN, OPTION, LOW und HIGH, aus denen jede Filterzeile der Peakboard-XQL besteht](/assets/2024-05-02/050.png)
 
 ## So bauen wir das XQL
 

@@ -38,17 +38,17 @@ The example list we'll use in today's article is called StockInfo, as shown in t
 
 The Power BI solution we will build is generic. You can take our finished command, change the name of the table, and it'll work perfectly with any other table.
 
-![image](/assets/2025-04-18/010.png)
+![Peakboard Hub list StockInfo with columns ID, MaterialNo, Quantity and a Locked checkbox column for four materials](/assets/2025-04-18/010.png)
 
 ## Set up the Power BI table
 
 In Power BI, we create a new table with a blank query:
 
-![image](/assets/2025-04-18/020.png)
+![Power BI Get Data dialog in the Other category with the Blank Query connector marked for reading Peakboard Hub data](/assets/2025-04-18/020.png)
 
 In the query, we switch to the advanced editor in order to edit the underlying command. This script contains exactly one command that must be modified for the API call. If you're not familiar with these Power BI M queries, see this [video about M queries](https://www.youtube.com/watch?v=N8qYRSqRz84&ab_channel=DhruvinShah).
 
-![image](/assets/2025-04-18/030.png)
+![Power Query View tab with the Advanced Editor button opening Query1 with an empty Source, before the Peakboard Hub call](/assets/2025-04-18/030.png)
 
 The command we are building will consist of 3 steps:
 
@@ -58,7 +58,7 @@ The command we are building will consist of 3 steps:
 
 We will discuss each of the 3 parts separately.
 
-![image](/assets/2025-04-18/040.png)
+![Power Query Advanced Editor with the StockInfo M script in three parts for token, Peakboard Hub list call and table](/assets/2025-04-18/040.png)
 
 ## Turn the API key into an access token
 
@@ -192,7 +192,7 @@ in
 
 And here's the final result in the Power BI preview:
 
-![image](/assets/2025-04-18/050.png)
+![Power Query preview of the StockInfo table from Peakboard Hub with ID, MaterialNo, Quantity, Locked and all applied steps](/assets/2025-04-18/050.png)
 
 
 

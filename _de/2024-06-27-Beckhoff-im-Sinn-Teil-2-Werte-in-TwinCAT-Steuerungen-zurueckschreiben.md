@@ -31,24 +31,24 @@ In diesem Artikel bauen wir einen Taschenrechner. So funktioniert er:
 
 Der folgende Screenshot zeigt das TwinCAT-Programm: drei Integer-Variablen und genau eine Zeile echter Code, die sie addiert.
 
-![Das TwinCAT-Programm mit drei Integer-Variablen und einer Additionszeile](/assets/2024-06-27/010.png)
+![TwinCAT-Programm MAIN von MyCalculator für Peakboard mit INT-Variablen iInput1, iInput2 und iResult, addiert in einer Zeile](/assets/2024-06-27/010.png)
 
 ## Die Peakboard-Seite
 
 Wir wechseln in den Peakboard Designer. Wir richten die Datenquelle ein und können problemlos auf die drei Variablen zugreifen. Obwohl wir nur `iResult` brauchen, wählen wir der Übersichtlichkeit und des Loggings wegen alle drei aus.
 
-![Die TwinCAT-Datenquelle mit den drei Variablen im Peakboard Designer](/assets/2024-06-27/020.png)
+![Peakboard-Dialog Edit Beckhoff data source mit AMS NetID 192.168.132.254.1.1, ADS-Port 852, Programm MAIN, drei INT-Variablen](/assets/2024-06-27/020.png)
 
 Der folgende Screenshot zeigt die Arbeitsfläche. Wir haben drei Text-Controls: zwei für die Eingabe und eines für das Ergebnis. Das Ergebnisfeld ist direkt an die entsprechende Spalte der Datenquelle gebunden. Die Tabelle darunter dient nur dazu, das Verhalten der Rohdaten zu prüfen. Für unser Beispiel ist sie eigentlich nicht nötig. Die ganze Magie steckt hinter dem Button **Calculate**.
 
-![Die Arbeitsfläche mit Eingabefeldern, Ergebnisfeld und Tabelle](/assets/2024-06-27/030.png)
+![Peakboard-Designer-Rechner mit Input 1, Input 2, Ergebnisfeld gebunden an MyTwincatSource iResult und einer Rohdatentabelle](/assets/2024-06-27/030.png)
 
 Sehen wir uns jetzt den Prozess an, der tatsächlich schreibt. Wir verwenden dafür einen Building Block **Beckhoff Write variable**. Er erwartet drei Argumente:
 * Die Verbindung.
 * Den Namen der Zielvariable.
 * Den eigentlichen Wert, der direkt aus dem Textfeld kommt.
 
-![Der Building Block Beckhoff Write variable hinter dem Button Calculate](/assets/2024-06-27/040.png)
+![Peakboard-Bausteine Beckhoff Write variable schreiben txtInput1 und txtInput2 in iInput1 und iInput2 des Programms MAIN](/assets/2024-06-27/040.png)
 
 Wer lieber mit LUA arbeitet, findet hier dieselbe Funktion als reine LUA-Anweisungen:
 
@@ -61,4 +61,4 @@ connections.getfromid('fgl8+PJgAZEtwwxF/W6yR7VW7aI=').writevariable('MAIN', 'iIn
 
 Das folgende GIF zeigt die Anwendung zur Laufzeit. Die Benutzereingabe wird an TwinCAT gesendet, dort berechnet und beim nächsten Aktualisieren der Datenquelle angezeigt.
 
-![Der Taschenrechner zur Laufzeit](/assets/2024-06-27/result.gif)
+![Peakboard-Rechner-App sendet Input 1 und Input 2 an die TwinCAT-SPS und zeigt die berechnete Summe sowie die Rohdatentabelle](/assets/2024-06-27/result.gif)

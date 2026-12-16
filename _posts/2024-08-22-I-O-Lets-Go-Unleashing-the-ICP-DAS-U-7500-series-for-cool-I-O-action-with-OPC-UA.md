@@ -28,17 +28,17 @@ When we use MQTT to access I/O modules, we always need some kind of MQTT broker 
 
 But there is one disadvantage to consider: The OPC UA device usually comes with a natural limit for the number of clients. When an input event needs to be distributed over more than 4 or 5 clients, the OPC UA host could be undersized. This results in unreliable behavior. In this case, MQTT might be the smarter choice.
 
-![image](/assets/2024-08-22/010.png)
+![ICP DAS U-7560M Ethernet I/O module with PoE, six digital inputs IN0 to IN5 and six relay outputs RL0 to RL5 for Peakboard](/assets/2024-08-22/010.png)
 
 ## Configure the U-7560
 
 The U-7560 comes with a web interface, like other ICP DAS products. Because we want to focus on OPC UA, we need to make sure that OPC UA access is enabled. The following screenshot shows that you can enable anonymous login, certificate login, and user/password login:
 
-![image](/assets/2024-08-22/020.png)
+![ICP DAS UA I/O web interface OPC UA Setting with port 48010, anonymous and username password login enabled for Peakboard](/assets/2024-08-22/020.png)
 
 In the **Module Setting** tab, we can fine tune the 6 digital inputs and 6 relay outputs. The OPC UA description is shown in the OPC UA metadata and can make it easier for the OPC UA client to find the right input and output.
 
-![image](/assets/2024-08-22/030.png)
+![ICP DAS I/O Setting with digital input IN0 given the OPC UA description Light Barrier and counter preset 0 for Peakboard](/assets/2024-08-22/030.png)
 
 ## Set up Peakbard data source
 
@@ -48,21 +48,21 @@ On the right side, you can see the OPC UA metadata structure. In our case, we su
 
 In our example, we assume we're processing the events of a light barrier. So we use the built-in counter as an easy way to get counting functionality. We don't need to implement a counter from scratch.
 
-![image](/assets/2024-08-22/040.png)
+![Peakboard Edit OPC UA data for opc.tcp://192.168.20.81:48010, anonymous login, node IN0 with description Light Barrier](/assets/2024-08-22/040.png)
 
 The following screenshot shows a test app that displays the state of the input channel and the current value of the counter. The input value has a boolean data type.
 
-![image](/assets/2024-08-22/050.png)
+![Peakboard Designer IPC DAS U-7560M Test Cockpit with input channel 0 value False, counter 1127 and a Reset Counter button](/assets/2024-08-22/050.png)
 
 To reset the counter to its predefined initial value (usually 0), we write to a special OPC UA node with Building Blocks. The I/O module offers a node called `ns=2;s=U-7560M.IN0_CounterClear`. If this node is set to `true`, then the counter is reset. To find the ID of a node, we can use the node subscription dialog from the data source windows. All the OPC UA node metadata is shown there.
 
-![image](/assets/2024-08-22/060.png)
+![Peakboard OPC UA write value building block setting NodeID ns=2;s=U-7560M.IN0_CounterClear to True to reset the counter](/assets/2024-08-22/060.png)
 
 ## Set the output
 
 Setting an output channel works similarly to resetting a counter: We write to a node. For output 0, we use the node `ns=2;s=U-7560M.RL0`. We set it to 1 to turn the channel on, and we set it to 0 to turn it off.
 
-![image](/assets/2024-08-22/070.png)
+![Peakboard Set Output to ON button script writing 1 to the OPC UA node ns=2;s=U-7560M.RL0 to switch relay output channel 0](/assets/2024-08-22/070.png)
 
 ## Conclusion
 

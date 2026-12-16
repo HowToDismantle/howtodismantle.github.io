@@ -24,16 +24,16 @@ Für das Grundmuster brauchen wir zwei Tabellen.
 
 Die erste Tabelle ist `Machines`, in der wir die Maschineninformationen speichern. Sie hat eine Zeile pro Maschine und enthält zum Beispiel den Maschinennamen und den aktuellen Zustand. Die übrigen Spalten in diesem Screenshot können wir ignorieren, sie gehören zu einem anderen Beispiel.
 
-![Die Tabelle Machines](/assets/2023-05-01/title.png)
+![SQL-Server-Tabelle Machines für einen Peakboard-Data-Historian mit den Spalten MachineName, State, OKQuantity und Locked](/assets/2023-05-01/title.png)
 
 
 Hier ein paar Beispieldaten. Wir beschreiben drei Maschinen, von denen eine gerade läuft.
 
-![](/assets/2023-05-01/011.png)
+![SQL-Server-Abfrageergebnis der Tabelle Machines für Peakboard, DRILLING01 im Zustand RUN, DRILLING02 und 03 auf STOP](/assets/2023-05-01/011.png)
 
 Die zweite Tabelle ist `MachineStateHistory`, in der wir die Zustandswechsel speichern. Wie im Screenshot zu sehen, gibt es eine abstrakte Identity-Spalte `ID`, die als abstrakter Primärschlüssel dient. `TS` ist der Zeitstempel, zu dem ein neuer Zustand gesetzt wird, `MachineName` ist der Name der Maschine, deren Zustand sich ändert, und `State` ist der neue Zustand selbst.
 
-![](/assets/2023-05-01/020.png)
+![SQL-Server-Tabelle MachineStateHistory für Peakboard mit Identitätsspalte ID, datetime-Spalte TS, MachineName und State](/assets/2023-05-01/020.png)
 
 ## Wie wird ein neuer Zustand gesetzt?
 
@@ -67,16 +67,16 @@ SPs haben viele Vorteile gegenüber direkten Updates:
 
 Nachdem der Datenbankteil steht, sehen wir uns den Peakboard-Teil an. Ein typisches Muster ist, die Tabelle `Machines` über eine Datenquelle abzurufen. Die Daten werden für die Visualisierung ohnehin meist gebraucht.
 
-![](/assets/2023-05-01/030.png)
+![Peakboard-SQL-Server-Datenquelle MyMachines mit der Abfrage Select * from machines und einer Vorschau dreier Bohrmaschinen](/assets/2023-05-01/030.png)
 
 Hier ein Beispiel, in dem wir unsere SP mit einem Start-/Stopp-Button aufrufen. Für den Aufruf von SPs gibt es einen eigenen Block. Wir wählen einfach die SP aus und geben dann den Maschinennamen und den neuen Zustand ein (der Start-Button sendet den Zustand RUN, der Stopp-Button den Zustand STOP).
 Nach dem Aufruf der SP aktualisieren wir die Datenquelle, damit der neue Zustand erneut aus der Datenbank geholt wird:
 
-![](/assets/2023-05-01/032.png)
+![Peakboard-Skripteditor des Start-Buttons ruft die Stored Procedure SetNewState mit Drilling01 und RUN auf, danach reload list](/assets/2023-05-01/032.png)
 
 Nachdem wir ein wenig mit Start und Stopp herumgespielt und unsere SP ein paarmal aufgerufen haben, füllt sich die Historientabelle mit Daten wie diesen:
 
-![](/assets/2023-05-01/035.png)
+![SQL-Server-Abfrage auf MachineStateHistory mit von Peakboard geschriebenen Zeitstempeln und RUN- und STOP-Wechseln](/assets/2023-05-01/035.png)
 
 ## Fazit
 

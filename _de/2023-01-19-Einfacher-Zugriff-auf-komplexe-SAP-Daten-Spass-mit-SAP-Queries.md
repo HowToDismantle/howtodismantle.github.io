@@ -34,15 +34,15 @@ Die Query selbst wird in der Transaktion `SQ01` angelegt und gepflegt. Grundlage
 
 Eine logische Datenbank ist eine Art hierarchischer, vordefinierter Tabellen-Join zu einem bestimmten Thema (z. B. Materialbewegungen). Die meisten Queries basieren auf Tabellen-Joins. In der Transaktion `SQ01` lässt sich eine Query auswählen und direkt im SAP GUI ausführen. Bevor wir sie in Peakboard verwenden, ist es wichtig, genau zu verstehen, was die Query tut und wie die Selektion funktioniert.
 
-![Bild](/assets/2023-01-19/010.png)
+![SAP-Einstiegsbild SQ01 für Peakboard mit den Queries der Benutzergruppe /SAPQUERY/MB, markiert ist MEVL31 samt InfoSet](/assets/2023-01-19/010.png)
 
 Beim Ausführen einer Query erscheint zunächst ein Selektionsbild, ähnlich wie bei einem klassischen SAP-Report. Wir füllen einige sinnvolle Selektionswerte aus und führen die Query dann aus. Es lohnt sich, die Selektion als Variante zu speichern (das kann uns später auf der Peakboard-Seite das Leben erleichtern).
 
-![Bild](/assets/2023-01-19/020.png)
+![Selektionsbild der SAP-Query Purchasing Documents mit Werk 1000, bevor eine Variante für Peakboard gespeichert wird](/assets/2023-01-19/020.png)
 
 Die Ergebnismenge sieht aus wie eine klassische ALV-Grid-Ausgabe mit Spalten und Zeilen.
 
-![Bild](/assets/2023-01-19/030.png)
+![ALV-Ausgabe der SAP-Query Purchasing Documents mit Belegart NB, Einkaufsbelegen und Material 100-310 für Peakboard](/assets/2023-01-19/030.png)
 
 ## SQ01, SQ02, SQ03 und SQVI
 
@@ -61,7 +61,7 @@ Ein QuickView in `SQVI` funktioniert wie eine Query, kommt aber ohne InfoSets un
 
 Bevor wir weitermachen, müssen wir einige Begriffe verstehen. Wie schon im ersten Screenshot zu sehen war, gibt es einige Container, mit denen Queries organisiert und strukturiert werden.
 
-![Bild](/assets/2023-01-19/040.png)
+![SQ01 mit markiertem Query-Bereich Global Area, Benutzergruppe /SAPQUERY/MB und InfoSet-Spalte zur Erklärung für Peakboard](/assets/2023-01-19/040.png)
 
 ### Benutzergruppen
 
@@ -95,7 +95,7 @@ USING 'PLANT1000'
 
 Hier der Screenshot mit unseren Beispieldaten:
 
-![Bild](/assets/2023-01-19/050.png)
+![Peakboard-SAP-Datenquelle liest Query MEVL31 der Gruppe /SAPQUERY/MB mit Variante PLANT1000, Vorschau mit EKKO-Spalten](/assets/2023-01-19/050.png)
 
 Für komplexe Selektionen ist es eine sehr gute Idee, Varianten zu verwenden, weil sich die XQL-Anweisung dadurch super einfach aufbauen und verstehen lässt. In manchen Situationen kann es aber sinnvoll sein, KEINE Variante zu verwenden und die Selektionsoption stattdessen so direkt in der Anweisung zu füllen:
 
@@ -105,7 +105,7 @@ SELECT * FROM QUERY 'A|B|C' WHERE CRIT1, CRIT2
 
 Das Kriterium `CRIT` bezieht sich auf den Namen der Selektionsoption. Um diesen Namen herauszufinden, gehen wir ins Selektionsbild, setzen den Cursor in das Feld, drücken `F1` und klicken dann auf `Technical Information`. Im Dialog wird dann der Name der Selektionsoption angezeigt. Das Suffix `-LOW` gehört dabei nicht zum Namen. In diesem Beispiel lautet der Name also einfach `SP$00023`.
 
-![Bild](/assets/2023-01-19/060.png)
+![SAP-Dialog Technische Info zum Feld Werk der Query mit dem Dynprofeld SP$00023-LOW für die XQL-Abfrage in Peakboard](/assets/2023-01-19/060.png)
 
 Mit dieser Information können wir jetzt das Kriterium aufbauen. Zum Vergleichen können wir `=` oder einfach die üblichen SAP-Operatoren verwenden. In unserem Fall ist das `EQ` für "gleich". Um das Werk auf 1000 einzuschränken, sieht das XQL also so aus:
 
@@ -124,7 +124,7 @@ SP$00023 EQ '1000',
 SP$00018 MP '100*'
 {% endhighlight %}
 
-![Bild](/assets/2023-01-19/070.png)
+![Peakboard-SAP-Datenquelle fragt MEVL31 mit WHERE SP$00023 EQ 1000 und SP$00018 MP 100* ab, Vorschau mit Bestellungen](/assets/2023-01-19/070.png)
 
 ## Fazit
 

@@ -26,17 +26,17 @@ Some of the screens commonly seen in these environments are the BlackLine Panel 
 
 In this article, you'll learn how to let Peakboard applications interact with these buttons. If you're a proud owner of a BlackLine PC, feel free to download [the showcase](/assets/2024-11-02/GettBlackLineShowcase.pbmx) and try it out on your own.
 
-![image](/assets/2024-11-02/010.jpeg)
+![Finger pressing a green lit function button on a GETT BlackLine Smart Panel PC next to an emergency stop, used with Peakboard](/assets/2024-11-02/010.jpeg)
 
 ## Get the button press event
 
 GETT designed their buttons to simulate a normal keyboard press. This makes it super easy to catch the event within the Peakboard application by using the global "Key pressed" event.
 
-![image](/assets/2024-11-02/020.png)
+![Peakboard Designer Global events context menu with Key pressed highlighted among swipe, screen clicked and error events](/assets/2024-11-02/020.png)
 
 Within the "Key pressed" event, we check if the pressed key is one of the function keys (`F1` to `F6`), and then show the corresponding screen. That's all!
 
-![image](/assets/2024-11-02/030.png)
+![Peakboard Building Blocks in the Key pressed event mapping the function keys F1 to F6 to screens B, I, J, O, P and Q](/assets/2024-11-02/030.png)
 
 ## Make the keys light up
 
@@ -44,13 +44,13 @@ The GETT BlackLine offers more than a simple button press. The buttons also have
 
 For Peakboard to be able to use the button lights, we need the "Gett HMI Keys" extension. It can be installed like any other extension, in the **Extensions** section of the data sources.
 
-![image](/assets/2024-11-02/040.png)
+![Peakboard Add data source dialog in the Extensions section with the Gett HMI Keys extension selected next to Databricks](/assets/2024-11-02/040.png)
 
 To control the lights, we need exactly one instance of the data source in the project. So we add the data source and refresh the data.
 
 You can see this as a fake data source without any real data. The only reason we need it is to give us access to the built-in functions, in Building Blocks.
 
-![image](/assets/2024-11-02/050.png)
+![Peakboard custom list data source GETT_Extension of GettKeyConfigExtensionList with a refreshed preview showing Dummy True](/assets/2024-11-02/050.png)
 
 Let's say we want to give the buttons a white light. And we want the button to turn orange when the corresponding screen is activated. The following screenshot shows how we do this.
 
@@ -58,13 +58,13 @@ We use the `SetMultipleKeyColor` function. We set the five inactive buttons to w
 
 Also, here's a website for [converting hex codes and RGB values](https://www.rapidtables.com/convert/color/hex-to-rgb.html).
 
-![image](/assets/2024-11-02/060.png)
+![Peakboard Building Block calling SetMultipleKeysColor on GETT_Extension with key 3 set to FFA500 and the other keys FFFFFF](/assets/2024-11-02/060.png)
 
 In our script, we don't change the colors at the exact same time that we change the screen. We use the activation event of a screen to start a timer of 300ms. Once that timer expires, we change the colors.
 
 The reason for this is that it always takes some factions of a second before the screen loads. The added delay makes the screen show up at the exact same time that the buttons change color.
 
-![image](/assets/2024-11-02/070.png)
+![Peakboard Building Block Start timer with TimerB, used in the screen activation event to delay the GETT button colour change](/assets/2024-11-02/070.png)
 
 ## One more thing
 
@@ -76,7 +76,7 @@ Setting the colors of the buttons as explained above is by far the most common u
 
 Whether the feature makes sense is usually determined by the use case. Most customers use customized buttons, not just `F1` to `F6` like in our example.
 
-![image](/assets/2024-11-02/080.png)
+![Peakboard Building Block for GETT_Extension with the function dropdown listing SetKeyColor, blink, switch and delay options](/assets/2024-11-02/080.png)
 
 ## Result
 

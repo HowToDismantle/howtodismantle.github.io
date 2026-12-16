@@ -64,7 +64,7 @@ Im JSON gibt es zwei wichtige Attribute:
 
 In unserer Demo-Umgebung platzieren wir zwei Buttons, um die Rückmeldefunktion zu zeigen:
 
-![Bild](/assets/2024-08-30/010.png)
+![Peakboard-Designer-Bildschirm ProGlove Test Center mit Seriennummer, Scancode sowie den Buttons Positive und Negative](/assets/2024-08-30/010.png)
 
 Die MQTT-Nachricht wird mit einem einzigen MQTT-Publish-Befehl gesendet. Im folgenden Screenshot senden wir den JSON-String an das oben genannte Topic und nutzen dafür die bestehende MQTT-Verbindung, also die Datenquelle, die wir im [ersten Teil dieser Serie](/de/hardware/proglove/scanner-einbinden/) angelegt haben.
 
@@ -72,7 +72,7 @@ Dann verwenden wir einen mehrzeiligen String mit Platzhaltern. Den Platzhalter `
 
 Der zweite Button funktioniert genauso, verwendet im JSON aber `FEEDBACK_NEGATIVE`.
 
-![Bild](/assets/2024-08-30/020.png)
+![Peakboard-Bausteine senden das ProGlove-Feedback-JSON per MQTT, der Platzhalter SerialNo stammt aus dem letzten Scan](/assets/2024-08-30/020.png)
 
 Das folgende Video zeigt, wie der Scan der Dosentomaten auf dem Bildschirm dargestellt wird. Anschließend wird eine positive und eine negative Rückmeldung an den Scanner zurückgeschickt, die die LEDs aufleuchten lässt.
 
@@ -111,11 +111,11 @@ Der folgende JSON-String zeigt ein Beispiel für den Befehl `display!`. Neben de
 
 Wechseln wir in den Peakboard Designer. In unserer Test-App verwenden wir zwei dynamische Textfelder, um die Werte festzulegen, und einen Button, um den Vorgang zu starten.
 
-![Bild](/assets/2024-08-30/030.png)
+![Peakboard Designer mit Feldern Header und Text für eine ZeXT-Lampe, Button Send to Display und Einstellungen von txtBodyText](/assets/2024-08-30/030.png)
 
 Was hinter dem Button passiert, ähnelt stark unserem ersten Beispiel, nur haben wir jetzt drei Platzhalter statt einem. Damit wird der JSON-String mit der Seriennummer und den zwei dynamischen Display-Texten erzeugt.
 
-![Bild](/assets/2024-08-30/040.png)
+![Peakboard-Bausteine senden das ProGlove-Display-JSON per MQTT mit den Platzhaltern SerialNo, HeaderText und BodyText](/assets/2024-08-30/040.png)
 
 Im folgenden Video ist das Endergebnis zu sehen. Ein Barcode wird gescannt, und die Rückmeldung wird an den Scanner zurückgeschickt und dort auf dem Display angezeigt.
 

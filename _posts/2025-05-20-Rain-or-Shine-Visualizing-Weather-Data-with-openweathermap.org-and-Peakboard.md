@@ -28,7 +28,7 @@ OpenWeatherMap offers a weather API with free endpoints for the current weather 
 
 In this article, we'll explain how to use the OpenWeatherMap API for the current weather, and how to build a weather forecast for the next few days. We will also discuss how to handle time formatting, and how to dynamically set an image, with LUA. Here's a preview of the final result:
 
-![image](/assets/2025-05-20/010.png)
+![Peakboard weather dashboard with clear sky today, min and max temperature, wind, sunrise, sunset and a seven-day forecast](/assets/2025-05-20/010.png)
 
 ## Account setup
 
@@ -36,13 +36,13 @@ We first create an account at [openweathermap.org](https://openweathermap.org). 
 * **Current Weather Data**
 * **Daily Forecast 16 days**
 
-![image](/assets/2025-05-20/015.png)
+![OpenWeatherMap API page with Subscribe buttons for Current Weather Data and Daily Forecast 16 days used in Peakboard](/assets/2025-05-20/015.png)
 
 Next, we go to the **API Keys** tab. We generate a new API key and copy it down.
 
-![image](/assets/2025-05-20/020.png)
+![OpenWeatherMap account Services tab listing the free Weather plan for current weather and forecast with its Peakboard limits](/assets/2025-05-20/020.png)
 
-![image](/assets/2025-05-20/030.png)
+![OpenWeatherMap API keys tab with a masked active key and the Create key form with the Generate button for Peakboard](/assets/2025-05-20/030.png)
 
 ## Prepare the current-weather data source
 
@@ -65,7 +65,7 @@ Here is our API call. It generates a table with exactly one row. That row contai
 http://api.openweathermap.org/data/2.5/weather?q=Taipei&units=metric&appid=59067774c1363255
 ```
 
-![image](/assets/2025-05-20/040.png)
+![Peakboard JSON data source WeatherActual calling the OpenWeatherMap weather endpoint for Taipei with a one-row preview](/assets/2025-05-20/040.png)
 
 ## Transform sunrise and sunset time
 
@@ -77,13 +77,13 @@ return os.date('%H:%M', item.sunrise + item.timezone)
 
 It's a single line of LUA code. We convert the sunrise time to our desired timezone, and we format it as `HH:MM`. Then, we do the same for the sunset time.
 
-![image](/assets/2025-05-20/050.png)
+![Peakboard dataflow WeatherActualWithTime with Update column steps converting sunrise and sunset via os.date to HH:MM](/assets/2025-05-20/050.png)
 
 ## Add controls
 
 To display the weather data to the user, we add icons and text boxes. We also set the appropriate suffixes, like the Celsius sign for temperatures.
 
-![image](/assets/2025-05-20/060.png)
+![Peakboard Designer weather screen with the min temperature text box and Custom format dialog using one decimal and suffix °C](/assets/2025-05-20/060.png)
 
 Finally, we add the dynamic weather icons with an image control. The API returns a field called `icon`, which contains an [icon code](https://openweathermap.org/weather-conditions). We use that image code to get the appropriate icon, by plugging it into this URL:
 ```url
@@ -97,7 +97,7 @@ https://openweathermap.org/img/wn/10d@2x.png
 
 We add building blocks for the refreshed event of the data source. This generates the icon URL and then sets the source of the image control to it:
 
-![image](/assets/2025-05-20/080.png)
+![Peakboard refreshed script of WeatherActual setting Source of imgCurrentWeather to the OpenWeatherMap icon URL with @2x.png](/assets/2025-05-20/080.png)
 
 Here's the LUA version:
 
@@ -113,19 +113,19 @@ For the daily forecast, we change the call slightly: We use `forecast` instead o
 http://api.openweathermap.org/data/2.5/forecast/daily?lat=25.0375198&lon=121.5636796&units=metric&appid=59067774c13632559
 ```
 
-![image](/assets/2025-05-20/070.png)
+![Peakboard JSON data source WeatherForecast calling forecast/daily by latitude and longitude with path list and daily rows](/assets/2025-05-20/070.png)
 
 We want to present the daily forecast data as a list. So, we convert the Unix timestamp into a day of the week, and display it to the viewer. Just like with the current weather, we do that for the `dt` column in a data flow and use `return os.date('%a', item.dt )` to update the column. The character `%a` represents the day of the week.
 
-![image](/assets/2025-05-20/090.png)
+![Peakboard dataflow ForecastWithDate with an Update column step turning the Unix timestamp dt into a weekday via os.date](/assets/2025-05-20/090.png)
 
 Next, we add a style list that generates an item for each row. The principle is the same as with the first data source. We add several formatted values, as well as an image control.
 
-![image](/assets/2025-05-20/100.png)
+![Peakboard styled list bound to ForecastWithDate with the template editor showing the forecast row and the imgForecast image](/assets/2025-05-20/100.png)
 
 It's not possible to bind the url of an image to an image control, like we do with the other columns of the data source. In order to set the image content to the dynamically generated URL, we use the refreshed script of the data flow.
 
-![image](/assets/2025-05-20/110.png)
+![Peakboard refreshed script of ForecastWithDate looping over all rows to set the imgForecast source in the listForecast items](/assets/2025-05-20/110.png)
 
 Here's the LUA code. We loop over the table and set the URL for each instance of a forecasted day.
 
@@ -141,5 +141,5 @@ end
 
 As you can see, it's easy to use the OpenWeatherMap API. There are many other features that we did not mention. For example, different styles of icons, wind, gusts, other weather phenomena, and temperature curves. There are also many other API endpoints listed in the API documentation.
 
-![image](/assets/2025-05-20/010.png)
+![Peakboard weather dashboard with clear sky today, min and max temperature, wind, sunrise, sunset and a seven-day forecast](/assets/2025-05-20/010.png)
 

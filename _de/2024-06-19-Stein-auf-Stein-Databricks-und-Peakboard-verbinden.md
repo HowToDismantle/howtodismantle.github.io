@@ -31,11 +31,11 @@ ODBC zu konfigurieren ist zwar möglich, aber ziemlich kompliziert. Der Weg, den
 
 Der REST-Endpunkt und die REST-API stehen standardmäßig zur Verfügung. Bevor wir sie nutzen können, müssen wir aber ein Token erzeugen. Dazu gehen wir zu **Databricks workbench > User settings > Developer > Access tokens > Manage > Generate token**. Das Token kopieren wir uns für später heraus.
 
-![Bild](/assets/2024-06-19/010.png)
+![Databricks-Einstellungen Access tokens mit dem Dialog Generate new token, Kommentar PeakboardApp und 90 Tagen Gültigkeit](/assets/2024-06-19/010.png)
 
 Als Zweites brauchen wir die Warehouse ID der Warehouse-Instanz, auf die wir zugreifen wollen. Wir gehen zu **SQL Warehouses** und klicken auf den Namen des Warehouses. Die Warehouse ID steht unter **Name**.
 
-![Bild](/assets/2024-06-19/020.png)
+![Azure-Databricks-Übersicht SQL Warehouses von MyDWH mit Status Running und markierter Warehouse-ID für die Peakboard-Abfrage](/assets/2024-06-19/020.png)
 
 ## Die Databricks-Extension einrichten
 
@@ -43,7 +43,7 @@ Für die Abfrage der Daten nutzen wir den REST-Endpunkt von Databricks. Im Prinz
 
 Dieses Problem löst die Databricks-Extension, die sich mit einem Klick installieren lässt. Wie eine Extension installiert wird, erklärt die Dokumentation [Manage extensions](https://help.peakboard.com/data_sources/Extension/en-ManageExtension.html).
 
-![Bild](/assets/2024-06-19/030.png)
+![Peakboard-Designer-Dialog Manage extensions mit installierter Databricks-Erweiterung neben Dynamics 365 und Microsoft Graph](/assets/2024-06-19/030.png)
 
 ## Den REST-Service von Databricks verstehen
 
@@ -68,7 +68,7 @@ Details dazu stehen in der [Dokumentation der Statement-Execution-Funktion](http
 
 Jetzt haben wir die URL, das Access Token (Bearer Token) und den JSON-Body mit dem eingebetteten SQL-Statement. Damit ist es ganz einfach, die nötigen Parameter auszufüllen und die Abfrage auszuführen:
 
-![Bild](/assets/2024-06-19/040.png)
+![Peakboard-Databricks-Datenquelle Products mit URL, BearerToken und JSON-Body und Vorschau von Produkt-IDs, Namen und Preisen](/assets/2024-06-19/040.png)
 
 ## Ergebnis und Fazit
 
@@ -76,4 +76,4 @@ Zu diesem Artikel gibt es eine Beispiel-PBMX-Datei mit zwei Databricks-Datenquel
 
 Es mag seltsam klingen, auf den ODBC-Treiber zu verzichten und bei nativen REST-Aufrufen zu bleiben. In der Praxis zeigt sich aber, dass die REST-Variante viel einfacher zu handhaben ist. Besonders dann, wenn zusätzliche Komplexität ins Spiel kommt, etwa dynamische Parameter oder weitere Ausführungsattribute.
 
-![Bild](/assets/2024-06-19/050.png)
+![Peakboard-Runtime-Tabelle verbindet Databricks-Daten Products und SalesTransactions mit ID, Datum, Menge, Name und Text](/assets/2024-06-19/050.png)

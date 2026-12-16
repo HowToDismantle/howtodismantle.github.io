@@ -35,15 +35,15 @@ The tricky part here is the authentication. Tableau provides a token to access t
 
 First, we need to create a Tableau connected app. To do this, we go to the Tableau portal settings and click on **Connected Apps**. Then, we create a new connected app. We generate a secret for the connected app, and we copy the *secret ID*, *secret value*, and *client ID*. We will need these later.
 
-![image](/assets/2024-02-05/010.png)
+![Tableau Connected Apps settings with New Connected App and the Create Connected App dialog for DismantleApp used by Peakboard](/assets/2024-02-05/010.png)
 
-![image](/assets/2024-02-05/020.png)
+![Tableau connected app DismantleApp with secret ID, hidden secret value and Client ID needed for the Peakboard token generator](/assets/2024-02-05/020.png)
 
 ## Preparing the data source for generating a token
 
 To generate an authentication token, we need the Tableau Token Generator extension. To add it to Peakboard Designer, we select **Data Source&nbsp;> Add Data Source&nbsp;> Manage Extension** and then find and install the extension.
 
-![image](/assets/2024-02-05/030.png)
+![Peakboard Designer Manage extensions dialog with the Tableau Token Generator extension and its Install button highlighted](/assets/2024-02-05/030.png)
 
 The data source needs the following four parameters:
 1. Tableau portal username
@@ -53,13 +53,13 @@ The data source needs the following four parameters:
 
 After filling out all the values, we click on the data load button to check if the token was generated properly. The output of the data source has one column and one row with the token. 
 
-![image](/assets/2024-02-05/040.png)
+![Peakboard Tableau Token Generator data source TokenDataSource with Username, ClientId, Secret, SecretValue and a token](/assets/2024-02-05/040.png)
 
 ## HTML generation
 
 In the Tableau portal, we find the dashboard or visualization we want to use in Peakboard. We copy the URL.
 
-![image](/assets/2024-02-05/050.png)
+![Tableau Stock Tracking dashboard in the browser with the views/Regional/Stocks URL marked for embedding in Peakboard](/assets/2024-02-05/050.png)
 
 Now, let's have a look at the HTML we need to generate. In the following code, there are three important parameters: the server, the URL to the Tableau dashboard, and the token.
 
@@ -72,21 +72,21 @@ Now, let's have a look at the HTML we need to generate. In the following code, t
 
 Later, we will create two global variables: one for the server and one for the URL. Of course, we can also use fixed values in the HTML---but that's a bad practice. Using variables lets us change the Tableau dashboard or visualization without having to change the actual HTML code.
 
-![image](/assets/2024-02-05/055.png)
+![Peakboard Designer Edit variable dialog for the String variable Servername holding the host name of the Tableau server](/assets/2024-02-05/055.png)
 
-![image](/assets/2024-02-05/056.png)
+![Peakboard Designer Edit variable dialog for the String variable URL holding the address of the Tableau Regional dashboard](/assets/2024-02-05/056.png)
 
 Finally, we add an HTML control in the center of the canvas and give it a proper name.
 
-![image](/assets/2024-02-05/060.png)
+![Peakboard Designer HTML control below the title My Tableau Stocks with Used in scripting enabled and control name html](/assets/2024-02-05/060.png)
 
 The actual magic happens in the *refreshed script* of the Token generator data source. As you can see in the screenshot, we build the HTML code and insert the three dynamic values into the appropriate places in the code. After concatenating everything, we apply the HTML code to the HTML property of the HTML control.
 
-![image](/assets/2024-02-05/070.png)
+![Peakboard refreshed script of TokenDataSource setting HTML Code of html from Servername, URL and the Token column](/assets/2024-02-05/070.png)
 
 Here's the final result:
 
-![image](/assets/2024-02-05/080.png)
+![Finished Peakboard application My Tableau Stocks showing the embedded Tableau Stock Tracking dashboard with return and volume](/assets/2024-02-05/080.png)
 
 ## Conclusion and outlook
 

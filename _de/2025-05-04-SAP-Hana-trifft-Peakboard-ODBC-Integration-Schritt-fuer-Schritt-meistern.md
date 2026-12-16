@@ -34,7 +34,7 @@ Der folgende Screenshot zeigt unsere Hana-Instanz, wie sie im Hana-Administratio
 1. Wir öffnen das Kontextmenü unseres Endpunkts.
 2. Wir wählen **Copy SQL Endpoint**.
 
-![Bild](/assets/2025-05-04/010.png)
+![SAP HANA Cloud Central mit laufender Instanz dismantlehana und dem Kontextmenüeintrag Copy SQL Endpoint für Peakboard-ODBC](/assets/2025-05-04/010.png)
 
 ## Client-Tools einrichten
 
@@ -44,7 +44,7 @@ Für den Zugriff auf die Datenbank verwenden wir den ODBC-Treiber von Hana. Inst
 2. Wir entpacken die Datei.
 3. Wir starten `dbinst.exe`, um alle nötigen Client-Bibliotheken zu installieren, darunter auch den ODBC-Treiber.
 
-![Bild](/assets/2025-05-04/010.png)
+![SAP HANA Cloud Central mit laufender Instanz dismantlehana und dem Kontextmenüeintrag Copy SQL Endpoint für Peakboard-ODBC](/assets/2025-05-04/010.png)
 
 ## Eine ODBC-Datenquelle hinzufügen
 
@@ -75,7 +75,7 @@ Um die Daten aus der Tabelle zu holen, verwenden wir diese SQL-Anweisung:
 select * from stock_information
 {% endhighlight %}
 
-![Bild](/assets/2025-05-04/030.png)
+![Peakboard-ODBC-Datenquelle SAPHanaDBStockInfo mit HDBODBC-Verbindungszeichenfolge, Abfrage auf stock_information und Vorschau](/assets/2025-05-04/030.png)
 
 ## Den ODBC-Treiber auf der Peakboard Box installieren
 
@@ -92,4 +92,4 @@ Mit ODBC lässt sich unkompliziert auf Datenbanken zugreifen, die Peakboard nich
 
 Dieser Screenshot zeigt unsere Demoanwendung, die direkt auf einer Box läuft:
 
-![Bild](/assets/2025-05-04/040.png)
+![Peakboard-Box-App My SAP Hana Warehouse mit den Produkten P1001 bis P1010 samt Lieferant, Menge, Preis und letzter Bewegung](/assets/2025-05-04/040.png)

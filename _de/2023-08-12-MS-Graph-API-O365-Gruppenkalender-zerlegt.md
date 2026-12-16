@@ -38,7 +38,7 @@ https://graph.microsoft.com/v1.0/groups
 
 Da dieser Aufruf nicht wiederholt werden muss, setzen wir ihn einfach im Graph Explorer ab und kopieren die ID.
 
-![Bild](/assets/2023-08-12/010.png)
+![Graph-Explorer-GET-Aufruf auf den Endpunkt groups mit markierter ID des Gruppenkalenders, kopiert für Peakboard](/assets/2023-08-12/010.png)
 
 Mit der ID bilden wir nun den zweiten Aufruf, der uns die Kalendertermine liefert:
 
@@ -64,7 +64,7 @@ Im ersten Schritt fügen wir unsere Datenquelle hinzu. Wir legen eine neue Daten
 
 Dann setzen wir "Custom Call" auf den API-Aufruf, den wir vorhin gebaut haben.
 
- ![Bild](/assets/2023-08-12/020.png)
+ ![Peakboard Designer fügt eine Microsoft-Graph-UserAuth-Liste mit Calendars.Read, Group.Read.All und Custom Call hinzu](/assets/2023-08-12/020.png)
 
 ### Den Dataflow hinzufügen
 
@@ -72,11 +72,11 @@ Als Nächstes fügen wir unserer Datenquelle einen Dataflow hinzu. Dieser Datafl
 
 Zuerst legen wir einen neuen Dataflow für unsere Datenquelle an.
 
-![Bild](/assets/2023-08-12/030.png)
+![Peakboard-Kontextmenü der Datenquelle mit Process data with a dataflow, das den neuen Dataflow ExtendedEvents öffnet](/assets/2023-08-12/030.png)
 
 Dann fügen wir einen Schritt "Remove columns" hinzu, um alle Spalten zu entfernen, die wir nicht brauchen. In diesem Fall behalten wir nur den Betreff, die Startzeit und die Endzeit.
 
-![Bild](/assets/2023-08-12/040.png)
+![Peakboard-Dialog Remove columns im Dataflow ExtendedEvents, behalten werden root_subject sowie Start- und Endzeit](/assets/2023-08-12/040.png)
 
 Als Nächstes fügen wir einen Schritt hinzu, der die Spalte `root_start_dateTime` dupliziert. Die neue Spalte nennen wir `SortDate`.
 
@@ -88,21 +88,21 @@ Wir fügen also einen Schritt "Add column" hinzu und setzen folgende Codezeile e
 return item.root_start_dateTime
 {% endhighlight %}
 
-![Bild](/assets/2023-08-12/050.png)
+![Peakboard-Editor Add column im Script Mode erzeugt die String-Spalte SortDate mit return item.root_start_dateTime](/assets/2023-08-12/050.png)
 
 Jetzt ändern wir das Format der Spalte `SortDate` in `yyyy-MM-dd`. Damit können wir die Daten später nach dieser Spalte sortieren.
 
 Dazu fügen wir einen Schritt "Set date/time format (as string)" hinzu. Als zu ändernde Spalte wählen wir `SortDate`. Dann klicken wir auf die drei Punkte, um ein eigenes Format festzulegen.
 
-![Bild](/assets/2023-08-12/060.png)
+![Peakboard-Schritt Set date/time format mit String-Spalte SortDate, Format Custom Format und markiertem Drei-Punkte-Button](/assets/2023-08-12/060.png)
 
 Das Ausgabeformat setzen wir auf `yyyy-MM-dd`. Das Eingabeformat wird automatisch erkannt, darum müssen wir uns also nicht kümmern.
 
-![Bild](/assets/2023-08-12/070.png)
+![Peakboard-Dialog Custom format unter Date/Time mit Ausgabeformat yyyy-MM-dd, Beispiel 2023-08-03 und Auto-Erkennung](/assets/2023-08-12/070.png)
 
 Zum Schluss fügen wir einen Schritt "Sort" hinzu und wählen `SortDate`. Damit werden unsere Daten aufsteigend chronologisch sortiert.
 
-![Bild](/assets/2023-08-12/080.png)
+![Peakboard-Dialog Sort Columns im Dataflow mit markierter Spalte SortDate für die aufsteigende chronologische Sortierung](/assets/2023-08-12/080.png)
 
 ### Die Tabelle hinzufügen
 
@@ -110,12 +110,12 @@ Jetzt fügen wir ein Tabellen-Control hinzu, um unsere Daten zu visualisieren.
 
 Wir fügen ein neues Tabellen-Control in unseren Arbeitsbereich ein. Als Datenquelle verwenden wir unseren Dataflow von vorhin.
 
-![Bild](/assets/2023-08-12/090.png)
+![Peakboard-Dialog Connect control with data source einer Tabelle, als Datenquelle wird der Dataflow ExtendedEvents gewählt](/assets/2023-08-12/090.png)
 
 Zum Schluss formatieren wir die Tabelle noch etwas.
 
-![Bild](/assets/2023-08-12/100.png)
+![Peakboard-Tabelleneigenschaften mit Größe 1400 mal 780, Rahmen- und Kopfzeilenfarbe #FF283593, Schrift header3, Max Rows 40](/assets/2023-08-12/100.png)
 
 So sieht das fertige Ergebnis aus:
 
-![Bild](/assets/2023-08-12/110.png)
+![Peakboard-Dashboard Group Calendar mit dunkelblauer Tabelle der kommenden Gruppentermine und Spalten Subject, Start und End](/assets/2023-08-12/110.png)

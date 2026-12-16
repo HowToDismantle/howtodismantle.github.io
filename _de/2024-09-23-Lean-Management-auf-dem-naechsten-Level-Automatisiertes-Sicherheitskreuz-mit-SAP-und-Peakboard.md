@@ -41,7 +41,7 @@ HR-Daten sind in SAP in sogenannten "Infotypen" organisiert. Diese Infotypen hab
 
 Der folgende Screenshot zeigt eine Liste von Abwesenheitssätzen in der Transaktion PA30. Neben regulären Urlaubstagen gibt es vier Unfallsätze. (Das sind natürlich nur Beispieldaten. Wenn ein einzelner Mitarbeiter vier Unfälle in zwei Wochen hat, stimmt etwas mit dem Unternehmen nicht!)
 
-![Liste der Abwesenheitssätze in der SAP-Transaktion PA30](/assets/2024-09-23/010.png)
+![SAP-PA30-Abwesenheitsübersicht mit vier Einträgen vom Typ 0270 Industrial accident im Juni 2024 für Peakboard](/assets/2024-09-23/010.png)
 
 Die Tabelle, in der die Infotypen gespeichert sind, heißt `PAXXXX`, wobei `XXXX` die Nummer des Infotyps ist. Wir verwenden also die Tabelle `PA2001` mit `SUBTY = 0270` für den Subtyp. Außerdem nutzen wir das Datumsfeld `BEDGA`, um die Daten auf den aktuellen Monat einzugrenzen. Damit haben wir die Rohdaten für unser Sicherheitskreuz.
 
@@ -68,19 +68,19 @@ return "SELECT PERNR, BEGDA, ABWTG FROM PA2001 " ..
 
 So sieht der Dialog der Datenquelle aus. Im Vorschauraster rechts sind die Rohdaten zu sehen, die zu den Daten passen, die wir oben in der Transaktion PA30 gesehen haben.
 
-![Dialog der SAP-Datenquelle mit Vorschau der Rohdaten](/assets/2024-09-23/020.png)
+![Peakboard-SAP-Datenquelle mit Lua-Skript für SELECT PERNR, BEGDA, ABWTG FROM PA2001 und vier Unfallzeilen in der Vorschau](/assets/2024-09-23/020.png)
 
 ## Das Kreuz bauen
 
 Auf der Arbeitsfläche unseres Projekts fügen wir eine Reihe von Textfeldern hinzu, die zusammen ein Kreuz bilden. Wir benennen die Textfelder nach dem Tag, für den sie stehen, damit wir sie später im Skript leicht ansprechen können.
 
-![Textfelder, die zusammen das Sicherheitskreuz bilden](/assets/2024-09-23/030.png)
+![Peakboard-Designer-Bildschirm SAP Safety Cross mit 31 Tagesfeldern, Feld 3 ausgewählt mit Steuerelementname txt3 für Skripte](/assets/2024-09-23/030.png)
 
 ## Das Skript erstellen
 
 Das Reload-Skript der SAP-Datenquelle ist der Zauber, der aus den Rohdaten eingefärbte Textfelder macht. Das Skript ist einfach und ließe sich problemlos mit Building Blocks umsetzen. Wir verwenden in diesem Artikel aber LUA, weil wir jeden Tag einzeln behandeln müssen und das mit LUA kompakter geht.
 
-![Reload-Skript der SAP-Datenquelle](/assets/2024-09-23/040.png)
+![Peakboard-Skripteditor mit dem Lua-Reload-Skript von SAPAbsenceThisMonth, das txt1 bis txt31 nach BEGDA und ABWTG einfärbt](/assets/2024-09-23/040.png)
 
 Zuerst prüfen wir für jeden Tag, ob es der heutige Tag oder ein Tag davor ist. Wenn ja, setzen wir das Textfeld auf Grün. Wenn nicht, bleibt es in der neutralen Standardfarbe. Im folgenden Skript sind nur Tag 1 und Tag 31 zu sehen. Der Rest ist weggelassen, damit der Code übersichtlicher bleibt.
 
@@ -128,4 +128,4 @@ Der folgende Screenshot zeigt das Endergebnis auf Basis unserer Beispieldaten vo
 
 Das LUA-Skript ist wirklich einfach und lässt sich leicht anpassen. Ebenso einfach wäre es, die XQL-Abfrage so zu ändern, dass sie die Daten auf bestimmte Teams eingrenzt oder andere Infotypen verwendet.
 
-![Fertiges Sicherheitskreuz, eingefärbt nach den Beispieldaten](/assets/2024-09-23/050.png)
+![Peakboard SAP Safety Cross zur Laufzeit, grüne Tage, orange Tage 3, 4 und 10 für leichte und roter Tag 14 für schweren Unfall](/assets/2024-09-23/050.png)

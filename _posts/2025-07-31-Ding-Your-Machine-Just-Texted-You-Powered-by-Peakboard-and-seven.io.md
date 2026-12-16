@@ -38,13 +38,13 @@ Now, lets build our application.
 
 First, we create a seven API key that covers the `SMS` scope:
 
-![image](/assets/2025-07-31/010.png)
+![seven portal Developer page with the API Keys panel listing the live key MySMSKey and an API requests chart for Peakboard](/assets/2025-07-31/010.png)
 
 ## The UI
 
 For our Peakboard app, we create a simple UI with two text fields and a button:
 
-![image](/assets/2025-07-31/020.png)
+![Peakboard Designer SMS screen with the message text box txtSMSText, a phone number text box and the Send SMS button](/assets/2025-07-31/020.png)
 
 ## The API
 
@@ -66,7 +66,7 @@ We also submit the API key in a header called `X-Api-Key`, in order to authentic
 
 In Building Blocks, we use use a text placeholder block to build the correct URL, with all the query parameters:
 
-![image](/assets/2025-07-31/030.png)
+![Peakboard Building Blocks script posting to gateway.seven.io/api/sms with to, from and text placeholders and X-Api-Key header](/assets/2025-07-31/030.png)
 
 For this example application, we don't evaluate the response from the API. All we do is write the response into the application log. The API returns a code that lets us know if the call was a success or failure. For more information, see the [SMS endpoint return codes](https://docs.seven.io/en/rest-api/endpoints/sms#return-codes).
 
@@ -81,4 +81,4 @@ This was a very basic example. There is much more cool stuff you can do with sev
 
 This screenshot shows the incoming SMS sent by our application, via seven:
 
-![image](/assets/2025-07-31/040.jpeg)
+![Android lock screen notification showing the SMS sent from the Peakboard application through the seven gateway](/assets/2025-07-31/040.jpeg)

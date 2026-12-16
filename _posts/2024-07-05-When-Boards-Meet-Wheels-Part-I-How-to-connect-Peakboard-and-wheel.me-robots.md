@@ -29,30 +29,30 @@ This article explains how to use Peakboard to build an interface with the wheel.
 
 The wheel.me API isn't too complicated, and it can be used in Peakboard directly. But to make our lives easier, we can use the wheel.me extension that's available in the extension menu. For information about how to install an extension, see the [Manage extensions documentation](https://help.peakboard.com/data_sources/Extension/en-ManageExtension.html).
 
-![image](/assets/2024-07-05/010.png)
+![Peakboard Manage extensions dialog with the Wheel.me extension installed next to Databricks, Dynamics 365, SICK and ChatGPT](/assets/2024-07-05/010.png)
 
 After the installation, three lists are available:
 * One for the floors
 * One for the positions on a certain floor
 * One for the robots on a certain floor
 
-![image](/assets/2024-07-05/020.png)
+![Peakboard Wheel.Me Extension menu offering the data sources Wheel.Me Floors, Wheel.Me Positions and Wheel.Me Robots](/assets/2024-07-05/020.png)
 
 You will need a regular account with enough permissions to access the API of the wheel.me backbone. All three lists of the extension need the credentials (username and password), as well as the base URL, usually in the form of `https://XXX.wheelme-web.com/`. Make sure to end the base URL with `/`.
 
 The following screenshot shows the "floors" list. After entering the basic data, we can list all available floors. It's important to remember the floor ID, because we will need it later for the robots.
 
-![image](/assets/2024-07-05/030.png)
+![Peakboard WheelMeFloors data source MyFloors with blurred BaseURL and credentials, preview with Production Floor A1, ID 2](/assets/2024-07-05/030.png)
 
 ## Query the positions
 
 In our example environment, we have a total of six positions. Besides the five regular points, there's also one point for charging. Our floor has one robot, and as we can see in the map, it is located in position `WH1`, and is facing north.
 
-![image](/assets/2024-07-05/040.png)
+![wheel.me portal floor map with positions WP01 to WP04 and WH1 connected by paths and a robot at WH1, used with Peakboard](/assets/2024-07-05/040.png)
 
 Let's check the output of the "position" data source. We must provide the floor ID to identify the floor we want query. In the list, we can see all the positions from the above screenshot, along with metadata like the physical coordinates and the current state. The state can be either `Free` or `Reserved`. And we can also see that the position `WH1` is occupied with a robot. 
 
-![image](/assets/2024-07-05/050.png)
+![Peakboard WheelMePositions data source MyPositions for FloorID 2 listing WP01 to WP04, WH1 reserved by the robot and CHARGE0](/assets/2024-07-05/050.png)
 
 ## Query the robots
 
@@ -63,7 +63,7 @@ We can also provide a filter for the name. This might be important if we have mu
 But again, this only applies when we have more than one robot on the floor.
 Besides the physical coordinates, we can also see the state (like `Navigating` or `Idle`) and the mode (like `Autonmous` or `manual`). Most important is the location information: the position the robot is navigating to, as well as the position the robot is currently located at (for each, both the ID and the name of the position is provided).
 
-![image](/assets/2024-07-05/060.png)
+![Peakboard WheelMeRobots data source MyRobots with FloorID 2 and name filter, a robot navigating autonomously to WP03](/assets/2024-07-05/060.png)
 
 ## Result and conclusion
 

@@ -24,16 +24,16 @@ For the basic pattern, we need two tables.
 
 The first table we need is `Machines`, where we store machine information. It has one row per machine, to store things like the machine name and the current state. The other columns in this screenshot can be ignored as they are for another example.
 
-![image](/assets/2023-05-01/title.png)
+![SQL Server Machines table design for a Peakboard data historian with columns MachineName, State, OKQuantity and Locked](/assets/2023-05-01/title.png)
 
 
 Here is a bit of sample data. We're describing three machines, one of which is currently running.
 
-![](/assets/2023-05-01/011.png)
+![SQL Server query results of the Machines table for Peakboard with DRILLING01 in state RUN and DRILLING02 and 03 in STOP](/assets/2023-05-01/011.png)
 
 The second table we need is `MachineStateHistory`, where we store the state changes. As you see in the screenshot, we have an abstract identity column `ID` that serves as an abstract primary key. `TS` is the time stamp when a new state is set, `MachineName` is the name of the machine that is having the state change, and `State` is the new state itself.
 
-![](/assets/2023-05-01/020.png)
+![SQL Server MachineStateHistory table design for Peakboard with identity column ID, datetime TS, MachineName and State](/assets/2023-05-01/020.png)
 
 ## How do I set a new state?
 
@@ -67,16 +67,16 @@ SPs have many advantages over direct updates:
 
 Now that we've set up the DB part, let's have a look at the Peakboard part. A typical pattern is to access the `Machines` table in a data source. You probably need the data for your visualization anyway.
 
-![](/assets/2023-05-01/030.png)
+![Peakboard SQL Server data source MyMachines with statement Select * from machines and a preview of three drilling machines](/assets/2023-05-01/030.png)
 
 Here's an example where we call our SP with a Start / Stop button. There's a special block for calling the SPs. You simply select the SP and then enter the machine name and the new state (the Start button will send a RUN state and the stop button with send a STOP state).
 After calling the SP, we do a data source refresh to make sure that the new state is re-fetched from the DB:
 
-![](/assets/2023-05-01/032.png)
+![Peakboard script editor for the Start button calling stored procedure SetNewState with Drilling01 and RUN, then reload list](/assets/2023-05-01/032.png)
 
 After playing around with Start / Stop and calling our SP a couple of times, you will see that the history table fills up with data like his:
 
-![](/assets/2023-05-01/035.png)
+![SQL Server MachineStateHistory query results written by Peakboard with timestamps and alternating RUN and STOP for Drilling01](/assets/2023-05-01/035.png)
 
 ## Conclusion
 

@@ -42,7 +42,7 @@ Bei der Installation ist darauf zu achten, die passende Architektur (32 oder 64 
 ## Die Snowflake-Datenbank einrichten
 
 Im Snowflake-Backend legen wir von Hand eine neue Tabelle namens `ACLOG` an, die unsere Beispielanwendung verwenden wird:
-![Beispieldaten der Temperaturtabelle in Snowflake](/assets/2025-11-19/snowflake-temperature-table-sample.png)
+![Snowflake Database Explorer mit Tabelle DISMANTLEDB.PUBLIC.ACLOG, definiert mit TS, TEMPERATURE und COOLING für Peakboard](/assets/2025-11-19/snowflake-temperature-table-sample.png)
 
 Die Tabelle enthält Zeitreihendaten einer Klimaanlage. Sie hat folgende Spalten:
 * `TS`, den Zeitstempel.
@@ -67,7 +67,7 @@ Unser Connection String kann als Vorlage dienen; Server, UID usw. werden einfach
 
 Damit ist der schwierige Teil geschafft. Als Nächstes fügen wir im Peakboard Designer eine neue ODBC-Datenquelle hinzu:
 
-![Einrichtung der ODBC-Verbindung zu Snowflake im Peakboard Designer](/assets/2025-11-19/snowflake-odbc-connection-setup.png)
+![Peakboard-Dialog Add ODBC data für MySnowflakeACLog mit Verbindungszeichenfolge SnowflakeDSIIDriver und Vorschau von ACLOG](/assets/2025-11-19/snowflake-odbc-connection-setup.png)
 
 In das Feld **Connection string** tragen wir unseren Connection String ein.
 
@@ -106,7 +106,7 @@ VALUES    ('#[TS]#', #[Temperature]#, #[Cooling]#);
 
 Der folgende Screenshot zeigt, wie wir das SQL-Statement ausführen und die Platzhalter mit einem Building Block mit echten Werten füllen:
 
-![SQL-INSERT mit Building Block für die Platzhalter](/assets/2025-11-19/snowflake-sql-insert-building-block.png)
+![Peakboard-Building-Block Run SQL query auf der ODBC-Verbindung fügt in ACLOG TS, Temperature 23.8 und Cooling TRUE ein](/assets/2025-11-19/snowflake-sql-insert-building-block.png)
 
 Der Ablauf lässt sich noch verbessern, etwa durch eine vorgeschaltete Validierung, die doppelte Zeitstempel erkennt, oder indem die Ausführung in einen einfachen Retry-Block gepackt wird, um mit vorübergehenden Verbindungsproblemen umzugehen (vor allem, wenn die Peakboard Box in Netzwerken mit schwankender Bandbreite läuft).
 

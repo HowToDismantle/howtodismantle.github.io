@@ -36,17 +36,17 @@ Der komplette Ablauf ist im Video am Ende dieser Seite zu sehen.
 
 Die LED-Streifen werden an den Lagerregalen montiert und mit einer Steuereinheit verkabelt, wie im folgenden Foto zu sehen. Die Steuereinheit kann bis zu vier Streifen ansteuern.
 
-![Bild](/assets/2025-03-01/010.png)
+![Captron-Steuereinheit SEH200-EU auf einem Holzbrett mit vier LED-Strip-Anschlüssen, Strip 1 verdrahtet, für Peakboard](/assets/2025-03-01/010.png)
 
 Sobald die Steuereinheit mit dem lokalen Netzwerk verbunden ist, lässt sich im Browser eine einfache webbasierte Konfigurationsseite aufrufen. Das Einzige, was wir konfigurieren müssen, ist die Verbindung zu einem MQTT-Broker. Außerdem kopieren wir die Unique ID. Die brauchen wir später für den MQTT-Austausch.
 
-![Bild](/assets/2025-03-01/020.png)
+![Captron-Webkonfiguration mit Unique ID EU-CravenWealthyFruit und Peakboard-MQTT-Broker templates.peakboard.rocks, Port 1883](/assets/2025-03-01/020.png)
 
 ## Die Anwendung vorbereiten
 
 Die erste Tabelle, die wir brauchen, enthält die Auftragspositionen, wie im folgenden Screenshot zu sehen:
 
-![Bild](/assets/2025-03-01/030.png)
+![Peakboard-Listenvariable ActiveOrder mit Spalten Bin, State, Quantity, MaterialNo und MaterialText und einer Zeile für L01-02](/assets/2025-03-01/030.png)
 
 Sie hat die typischen Spalten wie Materialnummer, Menge und den Lagerort bzw. das Lagerfach, in dem die Teile liegen. Wir gehen davon aus, dass diese Datenstruktur von einem ERP-System befüllt wurde. Diesen Teil sparen wir uns hier, weil wir ihn bereits in früheren Artikeln behandelt haben (z. B. [einen Transportauftrag aus SAP holen](/de/hardware/proglove/sap-transportauftrag/)).
 
@@ -56,7 +56,7 @@ Die zweite Tabelle, die wir brauchen, enthält die Metadaten unseres Lagerregals
 
 Nachdem diese Tabelle beim Aufbau des Regals angelegt wurde, muss sie nicht mehr geändert werden. Alternativ lassen sich diese Metadaten auch zusammen mit den Lagerstammdaten im ERP-System pflegen (etwa SAP oder Business Central). Das hängt aber vom jeweiligen Anwendungsfall und ERP-System ab.
 
-![Bild](/assets/2025-03-01/040.png)
+![Peakboard-Listenvariable WarehouseBins ordnet den Fächern L01-01 bis L01-05 LED-Bereiche wie 0 bis 10 und 11 bis 20 zu](/assets/2025-03-01/040.png)
 
 Unsere Anwendung hat nur eine Datenquelle, nämlich die Verbindung zum MQTT-Broker. Diese Verbindung brauchen wir, um die Befehle zum Ein- und Ausschalten der Lichter zu senden. Wir abonnieren dafür einen eigenen MQTT-Knoten, der den Gesundheitsstatus des Captron-PBL-Controllers repräsentiert. Das ist das abonnierte Topic:
 
@@ -66,7 +66,7 @@ captron.com/SEH200/nd/EU-CravenWealthyFruit/Pub/MAM
 
 Das Literal `EU-CravenWealthyFruit` ist die Unique ID, die wir aus der Weboberfläche kopiert haben. Der Gesundheitsstatus wird als JSON-String übertragen, wie im Handbuch zum Captron PBL beschrieben.
 
-![Bild](/assets/2025-03-01/050.png)
+![Peakboard-MQTT-Datenquelle CaptronMQTT auf templates.peakboard.rocks Port 1883 mit Abo des Captron-SEH200-Topics Metainfo](/assets/2025-03-01/050.png)
 
 ## Die Lichtbefehle zusammenbauen und senden
 
@@ -103,7 +103,7 @@ Da `Segments` ein Array ist, können wir weitere Segmente hinzufügen, indem wir
 
 Hier das Building-Blocks-Skript, das die JSON-Datei zusammensetzt:
 
-![Bild](/assets/2025-03-01/060.png)
+![Peakboard-Funktion SyncLights in Bausteinen erzeugt LED-Segmente aus aktiven ActiveOrder-Positionen und sendet sie per MQTT](/assets/2025-03-01/060.png)
 
 So funktioniert es:
 1. Die MQTT-Nachricht beginnt mit etwas statischem Text.
@@ -126,7 +126,7 @@ Hier das JSON mit den Platzhaltern:
 
 Als Letztes fehlt noch der Button **Done**. In der Liste der Auftragspositionen kann der Benutzer auf **Done** tippen, um anzuzeigen, dass das Teil entnommen wurde. In diesem Fall setzen wir den Status der Position auf `D`:
 
-![Bild](/assets/2025-03-01/070.png)
+![Peakboard-Skripteditor für den Button Mark as Done setzt den Status in ActiveOrder auf D und ruft die Funktion SyncLights auf](/assets/2025-03-01/070.png)
 
 ## Ergebnis
 

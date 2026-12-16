@@ -41,29 +41,29 @@ One more note: The RFC function module built in this article is aligned with the
 
 For the exchange of the capacity information, we use a DDIC structure. This structure can be created by using transaction SE11.
 
-![image](/assets/2023-12-09/010.png)
+![SAP ABAP Dictionary initial screen in SE11 with Data type selected and the new name ZPBWORKPLACE entered for Peakboard](/assets/2023-12-09/010.png)
 
 The structure only contains standard component types which are commonly used. After adding the description text and the components, we must not forget to activate the structure to make it available.
 
-![image](/assets/2023-12-09/020.png)
+![SE11 structure ZPBWORKPLACE for Peakboard with components ARBPL, WERKS, OPTIME, CAPACITY, STARTTIME and ENDTIME](/assets/2023-12-09/020.png)
 
 The next step is to create the actual function module. It's very important to mark it as *Remote-Enabled*, as we need to call the function externally, later. 
 
 The development package and function group are mandatory. Which one to use depends on the common habits of the SAP system. It's recommended to create a function group and package specifically for this and any future Peakboard development objects.
 
-![image](/assets/2023-12-09/030.png)
+![Function Builder attributes of Z_PB_GET_WORKPLACE in group ZPBPRODUCTION, Peakboard Production RFCs, set to Remote-Enabled](/assets/2023-12-09/030.png)
 
 This screenshot shows all the import parameters. To determine the workplace capacity, we need to know the start date, the end date, the workplace, and also the plant. These four parameters are all imports.
 
-![image](/assets/2023-12-09/040.png)
+![Import tab of Peakboard RFC Z_PB_GET_WORKPLACE with I_STARTDATE and I_ENDDATE defaulting to SY-DATUM, I_ARBPL and I_WERKS](/assets/2023-12-09/040.png)
 
 The last step is to define a table. As you can see in the screenshot, the type of the table refers to the DDIC structure we created earlier.
 
-![image](/assets/2023-12-09/050.png)
+![Tables tab of the Peakboard RFC function module Z_PB_GET_WORKPLACE with optional table T_WORKPLACE LIKE ZPBWORKPLACE](/assets/2023-12-09/050.png)
 
 After all the above steps are done, we copy and paste the ABAP code into the source code editor:
 
-![image](/assets/2023-12-09/060.png)
+![Source code tab of Z_PB_GET_WORKPLACE for Peakboard with the local interface and DATA declarations for capacity and times](/assets/2023-12-09/060.png)
 
 And finally, we save and activate the entire function module.
 
@@ -73,15 +73,15 @@ Now let's take a look at how the ABAP code actually works.
 
 In the first part, the workplace name is translated into the capacity id by looking it up in the CRHD and KAKO tables.
 
-![image](/assets/2023-12-09/070.png)
+![ABAP code of the Peakboard RFC reading the work center from table CRHD and the capacity ID from table KAKO via SELECT SINGLE](/assets/2023-12-09/070.png)
 
 Then we call the actual function module, `CR_CAPACITY_AVAILABLE`.
 
-![image](/assets/2023-12-09/080.png)
+![ABAP CALL FUNCTION CR_CAPACITY_AVAILABLE in the Peakboard RFC with datuv, datub and kapid, importing optime and value](/assets/2023-12-09/080.png)
 
 The return values are translated into the elements of the return structure. Please note that the capacity is returned as seconds. We already convert the seconds into minutes before we return the values to the caller. Depending on the use case, it might make more sense to use hours here.
 
-![image](/assets/2023-12-09/090.png)
+![ABAP code of the Peakboard RFC filling optime, capacity, starttime and endtime of t_workplace before APPEND t_workplace](/assets/2023-12-09/090.png)
 
 Besides the capacity, the operating time, daily start time, and daily end time are calculated.
 
@@ -102,11 +102,11 @@ EXECUTE FUNCTION 'Z_PB_GET_WORKPLACE'
 
 And here is how it looks like when editing the data source.
 
-![image](/assets/2023-12-09/100.png)
+![Peakboard SAP data source calling Z_PB_GET_WORKPLACE for work center 1320, plant 1000, preview OPTIME 2100, CAPACITY 8400](/assets/2023-12-09/100.png)
 
 In our sample application, we can easily bind text boxes to the data source. We also use a custom format to present the values to the end user (e.g. unit for the capacity, time format, etc.). Feel free to download the sample PBMX.
 
-![image](/assets/2023-12-09/110.png)
+![Peakboard Designer screen with text boxes bound to WorkplaceCapacity showing 8.400 min capacity with a custom format](/assets/2023-12-09/110.png)
 
 ## The code
 

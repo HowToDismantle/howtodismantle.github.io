@@ -34,7 +34,7 @@ Als Beispiel verwenden wir in diesem Artikel eine Issue-Tracker-Liste in SharePo
 
 In diesem Artikel erklären wir, wie all diese besonderen Spalten gelesen, verarbeitet und beschrieben werden.
 
-![Bild](/assets/2025-03-25/010.png)
+![SharePoint-Liste Issue tracker mit Issue, Beschreibung, Priority, Status wie Blocked, Assigned to, Datum für Peakboard](/assets/2025-03-25/010.png)
 
 ## Die Datenquelle konfigurieren
 
@@ -42,7 +42,7 @@ Nach erfolgreicher Authentifizierung am Office-365-Backend geben wir über die A
 
 Die erste Spalte jeder SharePoint-Liste ist immer `ID`. Sie enthält eine eindeutige Nummer, die die Zeile repräsentiert. Die `ID` brauchen wir, um Daten zu ändern oder zu löschen.
 
-![Bild](/assets/2025-03-25/020.png)
+![Peakboard-Dialog Edit SharePoint Lists data mit Dismantle Project Site, Issue tracker list und Show user display name](/assets/2025-03-25/020.png)
 
 ## Datumswerte
 
@@ -50,13 +50,13 @@ Die erste besondere Spalte ist `DateReported`. Das ursprüngliche Datumsformat h
 
 Um das Datum in einem Control sauber zu formatieren, verwenden wir den Standard-Formatter von Peakboard. Peakboard erkennt das Datumsformat automatisch und kommt problemlos damit zurecht. Der folgende Screenshot zeigt ein deutsches Datumsformat in der Tabelle:
 
-![Bild](/assets/2025-03-25/030.png)
+![Peakboard-Tabellenspalte DateReported zeigt die SharePoint-Datumswerte im deutschen Format, etwa 20.01.2025 und 08.01.2025](/assets/2025-03-25/030.png)
 
-![Bild](/assets/2025-03-25/035.png)
+![Peakboard-Spalteneditor der Tabelle, im Format-Dropdown der Spalte DateReported ist Date dd.MM.yyyy ausgewählt](/assets/2025-03-25/035.png)
 
 Dasselbe funktioniert beim Setzen eines Datums während der Anlage eines Datensatzes mit Building Blocks. Im folgenden Beispiel verwenden wir ein eher technisches Format (`YYYY-MM-DD`):
 
-![Bild](/assets/2025-03-25/036.png)
+![Peakboard-Baustein add row für MyIssueTrackerList, bei dem DateReported auf den String 2025-02-28 gesetzt wird](/assets/2025-03-25/036.png)
 
 ## Verweise auf Benutzer
 
@@ -87,25 +87,25 @@ Wenn wir nur den Namen brauchen, können wir in unserer Datenquelle die Einstell
 
 Um an die gewünschten Informationen zu kommen, fügen wir in einem Dataflow den Transformationsschritt "Parse table data from JSON" hinzu. Der folgende Screenshot zeigt, wie der `FirstName` aus dem JSON-String extrahiert und in eine eigene Spalte geschrieben wird.
 
-![Bild](/assets/2025-03-25/040.png)
+![Peakboard-Dataflow-Schritt Parse table from JSON auf Spalte Assignedto0 mit Pfad FirstName, der den Vornamen extrahiert](/assets/2025-03-25/040.png)
 
 Um den Wert in einer SharePoint-Liste zu setzen, können wir die E-Mail-Adresse, den Anzeigenamen oder die interne ID der Person verwenden. In den meisten Fällen ist die E-Mail-Adresse der einfachste Weg:
 
-![Bild](/assets/2025-03-25/045.png)
+![Peakboard-Baustein add row für MyIssueTrackerList, bei dem Assignedto0 auf die E-Mail-Adresse eines Benutzers gesetzt wird](/assets/2025-03-25/045.png)
 
 ## Spalten mit Symbolen und Funktionen
 
 In unserer Beispielliste gibt es Spalten, die in Symbole umgewandelt werden oder andere Funktionen haben. Der Status-Wert `Blocked` färbt die Zeile in SharePoint rot.
 
-![Bild](/assets/2025-03-25/050.png)
+![SharePoint-Liste mit Spalten Priority und Status, der Status Blocked färbt die Zeile rot, Beispiel für Peakboard](/assets/2025-03-25/050.png)
 
 Intern sind diese Spalten einfache Strings, und die Peakboard-Datenquelle behandelt sie auch so. In der Tabellenausgabe von Peakboard haben sie daher keine Farbe und keine Formatierung:
 
-![Bild](/assets/2025-03-25/051.png)
+![Peakboard-Datenquellenvorschau mit Priority und Status als einfache String-Spalten, etwa Normal, High, New, Blocked](/assets/2025-03-25/051.png)
 
 Dasselbe Prinzip gilt beim Setzen des Inhalts. Der Wert muss exakt passen, damit auf der SharePoint-Seite die Umwandlung in Symbole oder andere Effekte ausgelöst werden.
 
-![Bild](/assets/2025-03-25/055.png)
+![Peakboard-Bausteinparameter für add row mit Priority auf High, Status auf New und Title auf My Task für die SharePoint-Liste](/assets/2025-03-25/055.png)
 
 ## Fazit
 

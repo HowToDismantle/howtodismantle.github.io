@@ -27,7 +27,7 @@ We will create a dashboard that lets the user select a room, and then displays t
 
 Here's what the finished dashboard looks like. Notice how the list of events changes after clicking on a room.
 
-![image](/assets/2023-10-11/010.gif)
+![Peakboard dashboard Office 365 Meeting Rooms with room buttons on the left and a Start, End, Occupied by table of bookings](/assets/2023-10-11/010.gif)
 
 Here is an overview of the steps we will take to create this dashboard:
 
@@ -49,11 +49,11 @@ We need some way of keeping track of the selected room. To do this, we will use 
 
 So, we create a new variable.
 
-![image](/assets/2023-10-11/020.png)
+![Peakboard Designer explorer with the Variables folder context menu open and the Add variable entry highlighted](/assets/2023-10-11/020.png)
 
 We name it `ActiveRooms`, and we make sure its data type is set to *String*.
 
-![image](/assets/2023-10-11/030.png)
+![Peakboard Add variable dialog with variable name ActiveRooms and data type String, both marked with red circles](/assets/2023-10-11/030.png)
 
 
 ## Add a data source to get a list of all the rooms
@@ -74,7 +74,7 @@ This API call returns a list of rooms, in the form of their email address. The M
 
 Check out the [official documentation](https://learn.microsoft.com/en-us/graph/api/user-findrooms) for more information about this endpoint.
 
-![image](/assets/2023-10-11/040.png)
+![Peakboard MS Graph User-Delegated list with User.Read.All, a findRooms custom call and preview of root_name and root_address](/assets/2023-10-11/040.png)
 
 
 ## Add a data source to get all the events of the selected room
@@ -102,15 +102,15 @@ We create a new styled list control. The data source for the list is our `UserGe
 
 For the template, we add two text controls. One displays the `root_name` column, which is the name of the room. The other displays the `root_address` column, which is the email address of the room.
 
-![image](/assets/2023-10-11/060.png)
+![Peakboard styled list Edit template dialog binding the room name text control to the root_name column of UserGetAllRooms](/assets/2023-10-11/060.png)
 
 To get the selection functionality, we add a tapped event to the `root_name` text control.  We also resize the text control to cover most of the template, so it's easily clickable.
 
-![image](/assets/2023-10-11/070.png)
+![Peakboard Edit template with the room name text control enlarged over the template and its Tapped event script button marked](/assets/2023-10-11/070.png)
 
 Here is the script for the tapped event:
 
-![image](/assets/2023-10-11/080.png)
+![Peakboard Building Blocks setting ActiveRoom to root_address of the tapped UserGetAllRooms row and reloading the events list](/assets/2023-10-11/080.png)
 
 It sets the `ActiveRoom` variable to the email address of the room that's clicked.
 
@@ -119,14 +119,14 @@ It sets the `ActiveRoom` variable to the email address of the room that's clicke
 
 Now, we add a table control to display all the events of the selected room. We set its data source to our `ApplicationGetEventsFromRoom` data source. We select the columns we want.
 
-![image](/assets/2023-10-11/050.png)
+![Peakboard table column editor for ApplicationGetEventsFromRoom with start, end and subject captioned Start, End, Occupied by](/assets/2023-10-11/050.png)
 
 
 ## Add text control to display the current room
 
 Finally, we add a simple text control with its text set to the `ActiveRoom` data source. This lets the user know what the selected room is.
 
-![image](/assets/2023-10-11/090.png)
+![Peakboard Designer with a text control above the events table bound to the ActiveRoom variable to show the selected room](/assets/2023-10-11/090.png)
 
 ## Conclusion
 

@@ -37,7 +37,7 @@ Nehmen wir an, die SPS-Instanz läuft auf einem entfernten Rechner, und die Entw
 
 Die Routen sowohl auf dem Entwicklungsrechner als auch auf dem SPS-Rechner erreichen wir über das Symbol im Infobereich der Taskleiste (siehe folgenden Screenshot). Handelt es sich beim SPS-Rechner um einen Linux-basierten Rechner oder ein physisches Beckhoff-Gerät, bringt dieser eine Weboberfläche mit, über die sich dasselbe erledigen lässt.
 
-![Zugriff auf die TwinCAT-Routen über das Symbol im Infobereich der Taskleiste](/assets/2024-06-03/010.png)
+![TwinCAT-Taskleistenmenü mit Router und Edit Routes, um die ADS-Route zwischen Peakboard und der Steuerung einzurichten](/assets/2024-06-03/010.png)
 
 Wir beginnen mit dem lokalen Entwicklungsrechner. Wenn wir eine Route hinzufügen und auf **Broadcast Search** klicken, sollte unsere entfernte SPS im Netzwerk gefunden werden. (Der Name der entfernten SPS beginnt mit "Desktop", es handelt sich aber tatsächlich um einen entfernten Rechner. Entschuldigung für die schlechte Namenswahl.)
 
@@ -45,27 +45,27 @@ Findet die Broadcast-Suche sie nicht, helfen wir nach, indem wir die IP-Adresse 
 
 Außerdem notieren wir uns die angezeigte AMS ID, denn die brauchen wir später noch.
 
-![Hinzufügen einer Route auf dem lokalen Entwicklungsrechner](/assets/2024-06-03/020.png)
+![TwinCAT-Dialog Add Route am Peakboard-Entwicklungsrechner findet SPS 192.168.132.254, Remote Route None / Server](/assets/2024-06-03/020.png)
 
 Nachdem die Route hinzugefügt ist, sehen wir sie in der Liste. Falls sie nicht auftaucht, hilft ein Klick auf **Refresh Status**. Wie zu sehen ist, ist die Spalte **Connected** leer.
 
-![Die neue Route in der Liste, die Spalte Connected ist noch leer](/assets/2024-06-03/021.png)
+![TwinCAT Static Routes auf dem Peakboard-Entwicklungsrechner mit SPS-Route, AmsNetId 192.168.132.254.1.1, unverbunden](/assets/2024-06-03/021.png)
 
 Jetzt wechseln wir auf die Seite der entfernten SPS und fügen dort eine Route hinzu, die auf unseren Entwicklungsrechner zeigt.
 
-![Hinzufügen einer Route auf der entfernten SPS](/assets/2024-06-03/030.png)
+![TwinCAT-Dialog Add Route auf der SPS mit statischer Route zum Peakboard-Rechner 192.168.132.126, AmsNetId 172.27.20.124.1.1](/assets/2024-06-03/030.png)
 
 Nachdem die zweite Route hinzugefügt ist, sollte der Routeneintrag auf beiden Seiten auf **Connected** springen. Das ist das Zeichen dafür, dass sich beide Rechner kennen und miteinander kommunizieren können. Die folgenden zwei Screenshots zeigen den Router, nachdem der Router auf beiden Rechnern hinzugefügt wurde:
 
-![Verbundene Route auf dem Entwicklungsrechner](/assets/2024-06-03/031.png)
+![TwinCAT Static Routes auf der SPS zeigt die Route zum Peakboard-Entwicklungsrechner unter 192.168.132.126 als verbunden](/assets/2024-06-03/031.png)
 
-![Verbundene Route auf dem SPS-Rechner](/assets/2024-06-03/040.png)
+![TwinCAT Static Routes auf dem Peakboard-Entwicklungsrechner zeigt die SPS-Route unter 192.168.132.254 nun als verbunden](/assets/2024-06-03/040.png)
 
 ## Das Programm auf der SPS
 
 Für unser Beispiel verwenden wir ein sehr einfaches Programm, das auf der entfernten SPS läuft. Es hat zwei Variablen: einen einfachen Zähler und einen statischen String. Der Screenshot zeigt, wie das Programm im Debugging-Modus aussieht. Der Zähler ändert sich ständig, solange das Programm läuft.
 
-![Das TwinCAT-Programm im Debugging-Modus mit hochzählendem Zähler](/assets/2024-06-03/050.gif)
+![TwinCAT-XAE-Onlineansicht von HelloWorld MAIN mit iMyCounter, der in 12er-Schritten zählt, und sMyString für Peakboard](/assets/2024-06-03/050.gif)
 
 ## Die Peakboard-Datenquelle einrichten
 
@@ -75,11 +75,11 @@ Wir wechseln in den Peakboard Designer und legen eine Beckhoff-TwinCAT-3-Datenqu
 
 Mit diesen Angaben können wir die Module des Programms laden, auf das wir zugreifen. Die Variablen, die uns interessieren, stehen im Programm MAIN zur Verfügung. Ein Klick auf den Aktualisieren-Button listet die Variablen als Spalten der Ergebnismenge auf.
 
-![Die Beckhoff-TwinCAT-3-Datenquelle im Peakboard Designer](/assets/2024-06-03/060.png)
+![Peakboard-TwinCAT-Datenquelle mit AMS NetID 192.168.132.254.1.1, ADS-Port 851, Programm MAIN sowie iMyCounter und sMyString](/assets/2024-06-03/060.png)
 
 Und so sieht das Ergebnis aus, wenn wir die Ergebnismenge in einer einfachen Tabelle anzeigen:
 
-![Die Variablen der SPS in einer einfachen Tabelle](/assets/2024-06-03/061.gif)
+![Peakboard-Tabelle mit dem Titel My Twincat remote PLC zeigt den hochzählenden iMyCounter 1128 und sMyString Hello? It's me!](/assets/2024-06-03/061.gif)
 
 ## Dynamischer lokaler Router
 
@@ -93,7 +93,7 @@ Der folgende Screenshot zeigt, wie das funktioniert. Um den dynamischen Router z
 
 Peakboard startet dann den temporären Router, bevor die Verbindung aufgebaut wird.
 
-![Einstellungen für den dynamischen Router in der Beckhoff-Datenquelle](/assets/2024-06-03/070.png)
+![Peakboard-TwinCAT-Verbindung mit aktiviertem Router, lokaler AMS NetID 172.27.20.124.1.1 und Remote-IPv4 192.168.132.254](/assets/2024-06-03/070.png)
 
 ### Achtung!
 Drei Dinge müssen wir erledigen, damit der temporäre Router funktioniert. Fehlt eines davon, funktioniert der Router nicht:

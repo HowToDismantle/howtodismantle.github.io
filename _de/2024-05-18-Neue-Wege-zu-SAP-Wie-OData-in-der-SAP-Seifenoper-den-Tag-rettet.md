@@ -70,15 +70,15 @@ Die internen Details von `Z_PB_DELIVERY_MONITOR` haben wir in [Den perfekten RFC
 
 Unten links sind die Operationen zu sehen, die auf ein Entity Set angewendet werden können. Zum Abfragen von Daten (unser Hauptzweck) ist das die Operation `GetEntitySet`.
 
-![Bild](/assets/2024-05-18/010.png)
+![SAP Gateway Service Builder SEGW mit Service ZPBMM, Entitätstypen SFLIGHT und TDeliveries samt SFLIGHT-Feldern für Peakboard](/assets/2024-05-18/010.png)
 
 Per Rechtsklick auf die Service-Implementierung `SLFIGHT GetEntitySet` (**Go to ABAP workbench**) springen wir direkt in die ABAP Workbench. Der folgende Screenshot zeigt den eigentlichen ABAP-Code, der bei jeder Abfrage des Entity Sets aufgerufen wird und es mit einem Datenbank-`SELECT` füllen muss:
 
-![Bild](/assets/2024-05-18/020.png)
+![SAP Class Builder ZCL_ZPBMM_DPC_EXT mit Methode SFLIGHTSET_GET_ENTITYSET, die sflight für den Peakboard-OData-Aufruf liest](/assets/2024-05-18/020.png)
 
 Das zweite Beispiel funktioniert etwas anders. Hier gibt es ein Mapping auf einen bestehenden Funktionsbaustein namens `Z_DELIVERY_MONITOR`. Der folgende Screenshot zeigt das Mapping der Ausgabetabelle `T_DELIVERIES`. Übergibt der Aufrufer der Entität einen Filter auf das Attribut `VSTEL` (die Versandstelle), wird dieser an den Eingabeparameter `I_VSTEL` des Funktionsbausteins weitergereicht.
 
-![Bild](/assets/2024-05-18/030.png)
+![SEGW-Mapping von GetEntitySet für TDeliveriesSet auf Z_PB_DELIVERY_MONITOR mit I_VSTEL und T_DELIVERIES-Feldern für Peakboard](/assets/2024-05-18/030.png)
 
 Noch einmal: Dies ist kein Tutorial zum Bau dieser Services. Dafür sei auf die oben genannten Links verwiesen.
 
@@ -86,11 +86,11 @@ Noch einmal: Dies ist kein Tutorial zum Bau dieser Services. Dafür sei auf die 
 
 SAP bietet die Möglichkeit, alle OData-Services zu testen und zu debuggen. Die Transaktion heißt `/IWFND/MAINT_SERVICE`. Der folgende Screenshot zeigt, wie wir in die Testumgebung gelangen:
 
-![Bild](/assets/2024-05-18/040.png)
+![SAP Activate and Maintain Services mit Service ZPBMM_SRV und Schaltfläche SAP Gateway Client zum Testen für Peakboard](/assets/2024-05-18/040.png)
 
 Dort lassen sich alle OData-Operationen für alle Entitäten eines Services testen, und sogar Filter und andere Zusätze ausprobieren. Der folgende Screenshot zeigt einen `GET`-Request für die Entität `SFLIGHT`. Unten rechts sind die eigentlichen Tabellendaten in der XML-Antwort des Services zu sehen.
 
-![Bild](/assets/2024-05-18/050.png)
+![SAP Gateway Client mit GET-Anfrage auf ZPBMM_SRV/SFLIGHTSet, Status 200 und XML-Flugdaten vor der Nutzung in Peakboard](/assets/2024-05-18/050.png)
 
 ## Die Services in Peakboard verwenden
 
@@ -98,11 +98,11 @@ Die beiden Services in Peakboard zu nutzen, ist ziemlich einfach und bedarf kaum
 
 Der folgende Screenshot zeigt die Lieferungs-Entität. Wie wir oben gesehen haben, akzeptiert der Service die Versandstelle `VSTEL` als Filter. Andere Filter haben keine Wirkung, weil sie in der aktuellen Implementierung nicht verarbeitet werden.
 
-![Bild](/assets/2024-05-18/060.png)
+![Peakboard-OData-Datenquelle auf ZPBMM_SRV mit Entitätsmenge TDeliveriesSet, Filter Vstel ge 1710 und Lieferungen als Vorschau](/assets/2024-05-18/060.png)
 
 Die Entität für die Tabelle `SLFIGHT` funktioniert genauso. Hier werden allerdings gar keine Filter verarbeitet, weil es keine Implementierung für den Filter gibt (siehe den ABAP-Code oben). Der folgende Screenshot zeigt, dass der Filter ignoriert wird:
 
-![Bild](/assets/2024-05-18/070.png)
+![Peakboard-OData-Datenquelle auf SFLIGHTSet mit ignoriertem Filter Carrid eq ZZ, die Vorschau zeigt weiterhin Carrier AA](/assets/2024-05-18/070.png)
 
 ## Fazit
 

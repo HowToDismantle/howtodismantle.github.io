@@ -34,23 +34,23 @@ Peakboard unterstützt Dataverse nicht nativ, deshalb müssen wir zuerst die [Dy
 
 Der Name der Extension ist aus historischen Gründen etwas verwirrend und ungenau. Genauer gesagt handelt es sich um eine *Dataverse*-Extension, und was wir abfragen, ist eine *Entitätsliste*.
 
-![Bild](/assets/2024-05-26/010.png)
+![Peakboard-Menü Add data source mit hervorgehobenem Microsoft Dynamics 365, CRM List und dem Eintrag Manage extensions](/assets/2024-05-26/010.png)
 
-![Bild](/assets/2024-05-26/020.png)
+![Peakboard-Dialog Manage extensions, die Extensions Microsoft Dynamics 365 und Microsoft Graph sind als Installed markiert](/assets/2024-05-26/020.png)
 
 ## Eine App im Microsoft-Entra-ID-Verzeichnis registrieren
 
 Um später ohne Benutzername und Passwort auf die Daten zuzugreifen, müssen wir eine App im Entra-ID-Verzeichnis des Azure-Portals des Unternehmens registrieren. Der folgende Screenshot zeigt, wie das geht:
 
-![Bild](/assets/2024-05-26/030.png)
+![Microsoft-Entra-ID-Seite App registrations mit dem Button New registration und dem Eintrag DismantleApp für Peakboard](/assets/2024-05-26/030.png)
 
 In den Details der App registrieren wir ein Client Secret:
 
-![Bild](/assets/2024-05-26/040.png)
+![Entra-ID-Seite Certificates and secrets von DismantleApp mit Client Secrets, darunter D365Samples, für den Peakboard-Zugriff](/assets/2024-05-26/040.png)
 
 Außerdem brauchen wir die Client-ID. Sie findet sich im Verwaltungsbereich **Overview** der registrierten App.
 
-![Bild](/assets/2024-05-26/050.png)
+![Entra-ID-Übersicht von DismantleApp mit Anzeigename und unkenntlicher Application Client ID für die Peakboard-Datenquelle](/assets/2024-05-26/050.png)
 
 Zusätzliche Rechte oder andere Berechtigungsattribute sind nicht nötig.
 
@@ -62,11 +62,11 @@ Bevor wir die registrierte App nutzen können, müssen wir sie der Power-Apps-Um
 2. Wir gehen zu **Settings > User + permission > Application users**.
 3. Über **New App User** fügen wir die zuvor registrierte App der Liste der Anwendungsbenutzer hinzu.
 
-![Bild](/assets/2024-05-26/055.png)
+![Power Platform Admin Center, Seite Application users der Peakboard-Umgebung mit hervorgehobenem Button New app user](/assets/2024-05-26/055.png)
 
 Nach dem Hinzufügen der App müssen wir ihr eine passende Sicherheitsrolle zuweisen. Welche das ist, hängt von den vorhandenen Rollen in der Power-Apps-Umgebung ab. Spielen Rollen keine Rolle und soll es einfach nur funktionieren, kann die Rolle *System Administrator* zugewiesen werden. Damit erhält die App vollen Zugriff auf alle Daten im Dataverse.
 
-![Bild](/assets/2024-05-26/060.png)
+![Power-Platform-Liste Application users mit gewählter DismantleApp und Menüeintrag Edit security roles für Peakboard](/assets/2024-05-26/060.png)
 
 ## Views verwenden
 
@@ -77,7 +77,7 @@ Grundsätzlich gibt es zwei Möglichkeiten, auf die Daten zuzugreifen:
 
 Eine View zu verwenden, ist der bevorzugte Weg. Views lassen sich direkt in der Power-Apps-Entwicklungsumgebung erstellen. Der folgende Screenshot zeigt eine View so, wie ein Endanwender sie im CRM-Portal sieht. Die View basiert auf der Entität `salesorder` im D365-CRM-System. Sie zeigt mehrere Aufträge für das Versandteam und nur eine sehr begrenzte Zahl von Attributen (Spalten). Darauf greift später unsere Peakboard-Datenquelle zu.
 
-![Bild](/assets/2024-05-26/070.png)
+![Dynamics-365-CRM-Ansicht 1.2 Orders for Shipment mit Kundenaufträgen, Status, Beträgen und Land, die Peakboard ausliest](/assets/2024-05-26/070.png)
 
 ## Die Datenquelle einrichten
 
@@ -88,7 +88,7 @@ Zurück im Peakboard Designer können wir nun mit der zuvor installierten Extens
 * Das Client Secret.
 * Den Namen der View. Die Combobox listet alle Views im System auf. Jeder Eintrag beginnt mit dem Namen der Entität, gefolgt von einem senkrechten Strich (Pipe) und dem eigentlichen Namen der View. Die Einträge sind alphabetisch nach Entitätsname sortiert.
 
-![Bild](/assets/2024-05-26/080.png)
+![Peakboard-Dialog CRM List mit Dynamics-URL, Option Client ID / Secret und Ansicht salesorder 1.2 Orders for Shipment](/assets/2024-05-26/080.png)
 
 
 ## Ergebnis und Fazit
@@ -97,4 +97,4 @@ Die eigentliche Ausgabe im Screenshot ist nicht der interessante Teil. Interessa
 
 Noch einmal der Hinweis: Benutzername und Passwort zu verwenden, ist nicht sicher. Eine registrierte App in Azure ist der richtige Weg, und es ist dringend zu empfehlen, sich daran zu halten, besonders in Produktivumgebungen.
 
-![Bild](/assets/2024-05-26/090.png)
+![Peakboard-Tabelle mit Dataverse-Versandaufträgen, Spalten Order Description, Status, Owner und Country](/assets/2024-05-26/090.png)

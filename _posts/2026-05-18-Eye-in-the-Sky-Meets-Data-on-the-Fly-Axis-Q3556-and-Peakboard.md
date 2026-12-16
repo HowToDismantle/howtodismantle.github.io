@@ -73,4 +73,4 @@ For the camera stream we just use a video control. The RTSP stream is published 
 
 As we have seen, the steps necessary to integrate an Axis camera into a Peakboard application are pretty straightforward — for both the stream and the actual object analytics events. This basic principle still applies when things get much more complicated, with more cameras, more logic, more events, and even custom-trained objects or whatever additional tasks the future will bring.
 
-![image](/assets/2026-05-18/AXIS.gif)
+![AXIS Object Analytics line crossing Scenario 2 on the Axis Q3556 view with a pixelated person crossing, counted in Peakboard](/assets/2026-05-18/AXIS.gif)

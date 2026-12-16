@@ -39,11 +39,11 @@ To integrate this PBI report into Peakboard, follow these steps:
     2. Use the IDs and credentials to access the hosted Power BI report from within Peakboard Designer.
 3. Choose the workspace and report.
 
-![image](/assets/2024-09-07/010.png)
+![Peakboard Power BI control settings with shared workspace DismantleWorkspace and report SalesReport beside the report](/assets/2024-09-07/010.png)
 
 Under the **Report settings** tab, we can apply filters to the report. The filters are built as JSON strings.
 
-![image](/assets/2024-09-07/020.png)
+![Peakboard Power BI control Report settings tab with a JSON filter on financials, Country In Canada and India](/assets/2024-09-07/020.png)
 
 ## Filters
 
@@ -129,23 +129,23 @@ In the first example, we make the country dynamic:
 ]
 {% endhighlight %}
 
-![image](/assets/2024-09-07/030.png)
+![Peakboard Power BI filter JSON using the CountryFilter variable placeholder as value for the Country column of financials](/assets/2024-09-07/030.png)
 
 To set and activate the filter during runtime, we set the content of the variable and then call `UpdateFilters` to refresh the control:
 
-![image](/assets/2024-09-07/040.png)
+![Peakboard Building Blocks and Lua setting CountryFilter to Canada and calling UpdateFilters on the Power BI control MyPBI](/assets/2024-09-07/040.png)
 
 If things get more sophisticated than just exchanging single values, we can make the whole JSON string dynamic:
 
-![image](/assets/2024-09-07/050.png)
+![Peakboard Power BI control Report settings where the whole filter field contains only the ComplexFilter variable placeholder](/assets/2024-09-07/050.png)
 
 And then we build the whole JSON string with Building Blocks or LUA:
 
-![image](/assets/2024-09-07/060.png)
+![Peakboard script for the 2013 and 2014 button setting ComplexFilter to a JSON Year filter with Or, then UpdateFilters](/assets/2024-09-07/060.png)
 
 ## Conclusion
 
 Setting dynamic filters through JSON strings is a perfect way to fully integrate Power BI dashboards into Peakboard applications dynamically. Building the right dynamic JSON string may be a challenge, especially because the Power BI filter engine won't give you any hints if the JSON is incorrect or not understood by the engine.  
 
-![image](/assets/2024-09-07/result.gif)
+![Peakboard app with the embedded Power BI My Sales Report and Canada, France, Germany and Complex Filter buttons](/assets/2024-09-07/result.gif)
 

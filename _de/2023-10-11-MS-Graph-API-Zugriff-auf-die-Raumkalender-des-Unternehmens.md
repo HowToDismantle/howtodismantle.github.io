@@ -27,7 +27,7 @@ Wir bauen ein Dashboard, in dem der Anwender einen Raum auswählt und anschließ
 
 So sieht das fertige Dashboard aus. Nach dem Klick auf einen Raum ändert sich die Liste der Termine.
 
-![Bild](/assets/2023-10-11/010.gif)
+![Peakboard-Dashboard Office 365 Meeting Rooms mit Raum-Buttons links und einer Buchungstabelle mit Start, End und Occupied by](/assets/2023-10-11/010.gif)
 
 Hier ein Überblick über die Schritte, mit denen wir dieses Dashboard bauen:
 
@@ -49,11 +49,11 @@ Wir brauchen eine Möglichkeit, uns den ausgewählten Raum zu merken. Dafür ver
 
 Wir legen also eine neue Variable an.
 
-![Bild](/assets/2023-10-11/020.png)
+![Peakboard-Designer-Explorer mit geöffnetem Kontextmenü des Ordners Variables und hervorgehobenem Eintrag Add variable](/assets/2023-10-11/020.png)
 
 Wir nennen sie `ActiveRooms` und stellen sicher, dass ihr Datentyp auf *String* steht.
 
-![Bild](/assets/2023-10-11/030.png)
+![Peakboard-Dialog Add variable mit Variablenname ActiveRooms und Datentyp String, beide mit roten Kreisen markiert](/assets/2023-10-11/030.png)
 
 
 ## Eine Datenquelle für die Liste aller Räume anlegen
@@ -74,7 +74,7 @@ Dieser API-Aufruf liefert eine Liste von Räumen in Form ihrer E-Mail-Adressen. 
 
 Weitere Informationen zu diesem Endpunkt finden sich in der [offiziellen Dokumentation](https://learn.microsoft.com/en-us/graph/api/user-findrooms).
 
-![Bild](/assets/2023-10-11/040.png)
+![Peakboard-MS-Graph-User-Delegated-Liste mit User.Read.All, Custom Call findRooms und Vorschau von root_name und root_address](/assets/2023-10-11/040.png)
 
 
 ## Eine Datenquelle für alle Termine des ausgewählten Raums anlegen
@@ -102,15 +102,15 @@ Wir legen eine neue Styled List an. Als Datenquelle für die Liste dient unsere 
 
 In das Template setzen wir zwei Text-Controls. Eines zeigt die Spalte `root_name` an, also den Namen des Raums. Das andere zeigt die Spalte `root_address` an, also die E-Mail-Adresse des Raums.
 
-![Bild](/assets/2023-10-11/060.png)
+![Peakboard-Dialog Edit template der Styled List bindet das Textfeld für den Raumnamen an die Spalte root_name](/assets/2023-10-11/060.png)
 
 Für die Auswahlfunktion fügen wir dem Text-Control `root_name` ein Tapped-Event hinzu. Außerdem vergrößern wir das Text-Control so, dass es den größten Teil des Templates abdeckt und sich leicht antippen lässt.
 
-![Bild](/assets/2023-10-11/070.png)
+![Peakboard-Dialog Edit template mit vergrößertem Textfeld für den Raumnamen und markiertem Button für das Tapped-Event-Skript](/assets/2023-10-11/070.png)
 
 Hier das Skript für das Tapped-Event:
 
-![Bild](/assets/2023-10-11/080.png)
+![Peakboard-Bausteine setzen ActiveRoom auf root_address der angetippten UserGetAllRooms-Zeile und laden die Terminliste neu](/assets/2023-10-11/080.png)
 
 Es setzt die Variable `ActiveRoom` auf die E-Mail-Adresse des angeklickten Raums.
 
@@ -119,14 +119,14 @@ Es setzt die Variable `ActiveRoom` auf die E-Mail-Adresse des angeklickten Raums
 
 Nun fügen wir ein Tabellen-Control hinzu, das alle Termine des ausgewählten Raums anzeigt. Als Datenquelle setzen wir unsere Datenquelle `ApplicationGetEventsFromRoom`. Dann wählen wir die gewünschten Spalten aus.
 
-![Bild](/assets/2023-10-11/050.png)
+![Peakboard-Spalteneditor der Tabelle für ApplicationGetEventsFromRoom mit Start, End und Occupied by als Spaltenbeschriftung](/assets/2023-10-11/050.png)
 
 
 ## Ein Text-Control für den aktuellen Raum anlegen
 
 Zum Schluss fügen wir ein einfaches Text-Control hinzu, dessen Text auf die Datenquelle `ActiveRoom` gesetzt ist. So sieht der Anwender, welcher Raum gerade ausgewählt ist.
 
-![Bild](/assets/2023-10-11/090.png)
+![Peakboard Designer mit Textfeld über der Termintabelle, gebunden an die Variable ActiveRoom für den gewählten Raum](/assets/2023-10-11/090.png)
 
 ## Fazit
 

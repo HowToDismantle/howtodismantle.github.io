@@ -45,33 +45,33 @@ Der Gesamtfortschritt wird auf dem Peakboard-Bildschirm angezeigt. Falls also et
 
 Der folgende Screenshot zeigt einen Auftrag, dessen erste zwei Positionen bereits entnommen wurden. Die dritte Position wird gerade bearbeitet. Die übrigen Positionen sind noch offen.
 
-![Bild](/assets/2024-10-25/010.png)
+![Peakboard-Bildschirm Transfer Order Management mit zwei erledigten Positionen, aktivem Lagerplatz 03-03-05 und QR-Code](/assets/2024-10-25/010.png)
 
 ## Die Datenquellen
 
 Sehen wir uns die nötigen Datenverbindungen an. Der folgende Screenshot zeigt eine einfache SAP-Verbindung. Um die Positionen eines Transportauftrags zu erhalten, fragen wir die Tabelle LTAP ab. In einem echten Szenario kann es sinnvoll sein, die Logik zur Ermittlung des nächsten aktiven Transportauftrags in einen RFC-Funktionsbaustein zu verlagern.
 
-![Bild](/assets/2024-10-25/020.png)
+![Peakboard-SAP-Datenquelle MyTransferOrderLines mit XQL-Abfrage auf Tabelle LTAP und Vorschau von acht Auftragspositionen](/assets/2024-10-25/020.png)
 
 Für die Anbindung von ProGlove verwenden wir eine Standard-MQTT-Verbindung mit einigen Datenpfaden. So können wir die nützlichen Informationen aus dem JSON-String extrahieren, den ProGlove sendet. Wir brauchen folgende Informationen:
 * Den gescannten Code.
 * Die Seriennummer (um Informationen an das Display desselben Scanners zurückzuschicken).
 * Die Information, ob der Benutzer einen Doppelklick ausgeführt hat.
 
-![Bild](/assets/2024-10-25/030.png)
+![Peakboard-MQTT-Datenquelle ProGlove_MQTT mit Datenpfaden für scan_code, device_serial, gateway_serial und doubleclick](/assets/2024-10-25/030.png)
 
 Als Letztes brauchen wir eine tabellenartige Variable, in der wir die Auftragspositionen speichern. Wir benötigen eine eigene Liste, getrennt von den Originaldaten der SAP-Datenquelle, weil wir eine Spalte `Status` hinzufügen müssen. Diese Spalte gibt den Status einer Position an:
 * "O" - Noch offen
 * "A" - Aktiv
 * "D" - Erledigt (Done)
 
-![Bild](/assets/2024-10-25/040.png)
+![Peakboard-Listenvariable ActiveOrder mit den String-Spalten State, MaterialNo, MaterialText, Bin und Quantity](/assets/2024-10-25/040.png)
 
 ## Die Oberfläche
 
 Die Oberfläche ist ziemlich einfach. Wir verwenden einen QR-Code mit dem festen Wert `$Order_Start$` und eine Styled List. Wie sich Farbe und Icon je nach Status der Position ändern, ist in [der PBMX-Datei](/assets/2024-10-25/SAPProGloveTransferOrder.pbmx) zu sehen.
 
-![Bild](/assets/2024-10-25/050.png)
+![Peakboard Designer mit Bildschirm Transfer Order Management, QR-Code und einer an ActiveOrder gebundenen Styled List](/assets/2024-10-25/050.png)
 
 ## Die Anwendungslogik
 
@@ -87,7 +87,7 @@ Es ergibt keinen Sinn, jeden einzelnen Befehl im Detail durchzugehen, aber im Fo
 
 Wir verwenden drei verschiedene Funktionen, um die MQTT-Nachricht an das Display und die Lichter des Scanners zu senden. Sie kapseln das JSON und machen die Hauptfunktion leichter verständlich. Wie das JSON funktioniert, wird in [Teil zwei](/de/hardware/proglove/scanner-feedback/) dieser Artikelserie erklärt.
 
-![Bild](/assets/2024-10-25/055.png)
+![Peakboard-Funktion PG1 sendet das ProGlove-Display-JSON per MQTT mit Platzhaltern für Gateway, Scanner, Header und Body](/assets/2024-10-25/055.png)
 
 #### Der Auftrag wird gestartet
 
@@ -98,19 +98,19 @@ Empfangen wir einen Scan des Strings `$order_started$`, möchte der Benutzer ein
 4. Wir setzen die erste Spalte auf "A" für aktiv.
 5. Wir senden die Lagerplatzinformation an das Display.
 
-![Bild](/assets/2024-10-25/060.png)
+![Peakboard-Bausteine für den Scan Order Started laden SAP-Positionen in ActiveOrder und zeigen den ersten Lagerplatz an](/assets/2024-10-25/060.png)
 
 #### Der Lagerplatz wird gescannt
 
 Wird der Lagerplatz gescannt, prüfen wir, ob es der richtige ist, indem wir ihn mit dem Lagerplatz der aktiven Position vergleichen. Dieser Schritt ist nötig, um sicherzustellen, dass der Werker aus dem richtigen Lagerplatz entnimmt. Stimmt alles, senden wir dem Werker die zu entnehmende Menge. Andernfalls senden wir eine Fehlermeldung.
 
-![Bild](/assets/2024-10-25/070.png)
+![Peakboard-Bausteine vergleichen den gescannten Lagerplatz mit der aktiven Position und senden Menge oder negatives Feedback](/assets/2024-10-25/070.png)
 
 #### Die Entnahme bestätigen
 
 Hat der Werker die Ware entnommen, bestätigt er das mit einem Doppelklick auf die ProGlove-Taste. Die aktuelle Position wird auf "D" für "Done" (erledigt) gesetzt, und wir senden dem Werker den nächsten Lagerplatz auf der Liste.
 
-![Bild](/assets/2024-10-25/080.png)
+![Peakboard-Bausteine für einen ProGlove-Doppelklick setzen die Position auf D, aktivieren den nächsten Lagerplatz und Feedback](/assets/2024-10-25/080.png)
 
 ## Ergebnis und Fazit
 

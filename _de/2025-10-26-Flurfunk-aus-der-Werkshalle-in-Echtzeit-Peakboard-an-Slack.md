@@ -31,34 +31,34 @@ Bevor wir Nachrichten in einen Slack-Channel posten können, müssen wir zuerst 
 
 Als Erstes legen wir eine neue App von Grund auf an.
 
-![Neue Slack-App von Grund auf anlegen](/assets/2025-10-26/slack-create-app-from-scratch.png)
+![Slack-Seite der Apps mit Create New App und Dialog Create an app mit der Option From scratch für die Peakboard-Anbindung](/assets/2025-10-26/slack-create-app-from-scratch.png)
 
 Dann geben wir ihr einen Namen und verbinden sie mit unserem Slack-Workspace. Neben dem Namen ist es immer eine gute Idee, auch ein Icon hochzuladen, damit die App schöner aussieht.
 
-![Name und Workspace der Slack-App festlegen](/assets/2025-10-26/slack-app-name-and-workspace.png)
+![Slack-Dialog Name app and choose workspace mit dem App-Namen Welding Machine X4812-C12 für Nachrichten aus Peakboard](/assets/2025-10-26/slack-app-name-and-workspace.png)
 
 Auf der linken Seite klicken wir auf Incoming Webhooks und aktivieren die eingehenden Webhooks. Danach können wir einen neuen Webhook anlegen und die erzeugte URL in die Zwischenablage kopieren.
 
-![Eingehende Webhooks in der Slack-App aktivieren](/assets/2025-10-26/slack-enable-incoming-webhooks.png)
+![Slack-App-Einstellungen mit aktivierten Incoming Webhooks und einer Webhook-URL für den Kanal machinealerts für Peakboard](/assets/2025-10-26/slack-enable-incoming-webhooks.png)
 
 ## Die Peakboard-Anwendung bauen
 
 In unserer Anwendung platzieren wir eine Textbox und einen Button auf dem Bildschirm. Wichtig ist, der Textbox einen Namen zu geben, damit wir sie später im Skript ansprechen können.
 
-![Einrichtung der Textbox in der Peakboard-Anwendung](/assets/2025-10-26/peakboard-app-text-box-setup.png)
+![Peakboard Designer mit dem Textfeld My Text namens txtMessageText und dem Button Send Alarm Message to Slack darunter](/assets/2025-10-26/peakboard-app-text-box-setup.png)
 
 Der folgende Screenshot zeigt, wie der Webhook mit den Building Blocks aufgerufen wird. Wir verwenden einfach einen HTTP Call Building Block mit der Aufrufmethode HTTP POST. Der eigentliche Body ist recht simpel, weil wir nur unsere Nachricht transportieren: `{ "text": "My Message" }`. Die Nachricht wird über einen Platzhalter-Building-Block durch den tatsächlichen Inhalt der Benutzereingabe ersetzt.
 
-![Einrichtung des HTTP-Aufrufs für den Webhook in Peakboard](/assets/2025-10-26/peakboard-http-call-webhook-setup.png)
+![Peakboard-Building-Blocks-HTTP-POST an die Slack-Webhook-URL mit JSON-Body text, gefüllt aus dem Textfeld txtMessageText](/assets/2025-10-26/peakboard-http-call-webhook-setup.png)
 
 ## Ergebnis
 
 Die nächsten beiden Screenshots zeigen das Ergebnis in Aktion. Zuerst tippen wir die Nachricht ein, die wir verschicken wollen, und senden sie dann ab.
 
-![Oberfläche der Peakboard-Anwendung zum Senden einer Nachricht](/assets/2025-10-26/peakboard-send-message-interface.png)
+![Peakboard-Anwendung mit eingegebener Nachricht Machine is on fire! Please act now!! über dem Button Send Alarm Message](/assets/2025-10-26/peakboard-send-message-interface.png)
 
 Der eingehende Webhook wird ausgelöst und erzeugt die Nachricht in dem Slack-Channel, den wir vorhin beim Anlegen der App in den Slack-Einstellungen festgelegt haben.
 
-![Die Nachricht im Slack-Channel](/assets/2025-10-26/slack-channel-message-result.png)
+![Slack-Kanal machinealerts zeigt die Nachricht Machine is on fire!, gepostet von der App Welding Machine aus Peakboard](/assets/2025-10-26/slack-channel-message-result.png)
 
 Unter diesem [Link](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks) findet sich die Dokumentation zu dem Verfahren, das wir gerade verwendet haben. Es gibt noch viele weitere Formatierungsmöglichkeiten, mit denen sich die Nachrichten an Slack anreichern lassen.

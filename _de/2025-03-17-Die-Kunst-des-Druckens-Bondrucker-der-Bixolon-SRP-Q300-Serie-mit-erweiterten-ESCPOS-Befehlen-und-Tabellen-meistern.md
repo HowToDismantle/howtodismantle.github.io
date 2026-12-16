@@ -37,7 +37,7 @@ Der Bixolon SRP-Q300, den wir heute verwenden, ist ein superleichter 80-mm-POS-D
 
 Der Bixolon-Drucker hat keine Weboberfläche, lässt sich aber bequem über die Funktionstasten konfigurieren. Wie das geht, steht im [Benutzerhandbuch](https://www.bixolon.com/_upload/manual/Manual_User_SRP-Q300302_ENG_V2.00.pdf). Anfangs bezieht der Drucker seine IP-Adresse vom DHCP-Server des Netzwerks. In den meisten Fällen ist daher keine manuelle Konfiguration nötig.
 
-![Bild](/assets/2025-03-17/010.png)
+![Bixolon SRP-Q300 als kompakter schwarzer 80-mm-Bondrucker mit Papierklappe vorn, druckt Kassenbons aus Peakboard](/assets/2025-03-17/010.png)
 
 ## Eine Tabelle drucken
 
@@ -79,7 +79,7 @@ So funktioniert es:
 
 So sieht das Ergebnis aus:
 
-![Bild](/assets/2025-03-17/020.png)
+![Gedruckter Bon mit dreispaltiger Tabelle Item, Price und Quantity für Apple und Banana, per PosTable aus Peakboard gesendet](/assets/2025-03-17/020.png)
 
 ## Reine ESC/POS-Befehle drucken
 
@@ -142,7 +142,7 @@ So funktioniert es:
 
 Hier das Ergebnis auf Papier, das schon ziemlich nah an einen professionellen Bon herankommt:
 
-![Bild](/assets/2025-03-17/030.png)
+![Gedruckter Bon von Starpeak Coffee mit Artikeln, Zwischensumme, Steuer und Gesamtbetrag, aus Peakboard per ESC/POS erstellt](/assets/2025-03-17/030.png)
 
 ## Ergebnis und Fazit
 

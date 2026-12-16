@@ -53,7 +53,7 @@ http://service:Peakboard_2023@192.168.20.152/snap.jpg?JpegCam=1
 
 We can set the refresh time in seconds, as a control property. No need for any programming to manage the automatic refresh.
 
-![image](/assets/2024-12-11/010.png)
+![Peakboard Designer web page control showing a Bosch camera snapshot of the parking lot with the snap.jpg URL and refresh time](/assets/2024-12-11/010.png)
 
 ## Configure the stream
 
@@ -63,7 +63,7 @@ The default values are often ridiculously high (Full HD or even 4K resolution wi
 
 The Bosch cam comes with 4 streaming endpoints to support 4 different stream settings. This screenshot shows our configuration as the second stream:
 
-![image](/assets/2024-12-11/020.png)
+![Bosch FLEXIDOME indoor 5100i IR Encoder Streams page with stream 2 set to 512x288 at 6 fps for the Peakboard RTSP video](/assets/2024-12-11/020.png)
 
 ## Embed the stream in Peakboard
 
@@ -83,10 +83,10 @@ rtsp://service:Peakboard_2023@192.168.20.152/?inst=2&meta=1&vcd=1
 
 To find out more about the parameters and their usage, see the [PDF documentation](https://community.boschsecurity.com/varuj77995/attachments/varuj77995/bt_community-tkb-video/241/1/RTSP%20usage%20with%20Bosch%20Video%20IP%20Devices.pdf).
 
-![image](/assets/2024-12-11/020.png)
+![Bosch FLEXIDOME indoor 5100i IR Encoder Streams page with stream 2 set to 512x288 at 6 fps for the Peakboard RTSP video](/assets/2024-12-11/020.png)
 
 ## Result
 
 Here's the result of our demo board for the parking lot. You can see that the quality of the static image is actually better than the stream, because we configured the stream with a very low resolution.
 
-![image](/assets/2024-12-11/result.png)
+![Peakboard Parking Lot Monitoring dashboard with Lot A at 10 and Lot B at 6 plus the Bosch camera still image and RTSP stream](/assets/2024-12-11/result.png)

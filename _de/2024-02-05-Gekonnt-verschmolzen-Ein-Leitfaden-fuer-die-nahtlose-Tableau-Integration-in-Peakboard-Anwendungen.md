@@ -34,15 +34,15 @@ Knifflig ist dabei die Authentifizierung. Tableau stellt ein Token bereit, mit d
 
 Zuerst legen wir in Tableau eine Connected App an. Dazu öffnen wir die Einstellungen des Tableau-Portals und klicken auf **Connected Apps**. Dort erstellen wir eine neue Connected App, erzeugen ein Secret dafür und kopieren *Secret ID*, *Secret Value* und *Client ID*. Diese Werte brauchen wir später.
 
-![Connected Apps in den Einstellungen des Tableau-Portals](/assets/2024-02-05/010.png)
+![Tableau-Einstellungen Connected Apps mit New Connected App und dem Dialog Create Connected App für DismantleApp für Peakboard](/assets/2024-02-05/010.png)
 
-![Secret ID, Secret Value und Client ID der neuen Connected App](/assets/2024-02-05/020.png)
+![Tableau-Connected-App DismantleApp mit Secret-ID, verdecktem Secret-Wert und Client-ID für den Peakboard-Token-Generator](/assets/2024-02-05/020.png)
 
 ## Die Datenquelle zum Erzeugen des Tokens vorbereiten
 
 Für das Authentifizierungs-Token benötigen wir die Tableau-Token-Generator-Extension. Um sie dem Peakboard Designer hinzuzufügen, wählen wir **Data Source&nbsp;> Add Data Source&nbsp;> Manage Extension**, suchen die Extension und installieren sie.
 
-![Installation der Tableau-Token-Generator-Extension im Peakboard Designer](/assets/2024-02-05/030.png)
+![Peakboard-Designer-Dialog Manage extensions mit hervorgehobener Erweiterung Tableau Token Generator und ihrem Install-Button](/assets/2024-02-05/030.png)
 
 Die Datenquelle braucht die folgenden vier Parameter:
 1. Benutzername für das Tableau-Portal
@@ -52,13 +52,13 @@ Die Datenquelle braucht die folgenden vier Parameter:
 
 Sind alle Werte eingetragen, klicken wir auf den Button zum Laden der Daten und prüfen, ob das Token korrekt erzeugt wurde. Die Ausgabe der Datenquelle besteht aus einer Spalte und einer Zeile mit dem Token.
 
-![Ausgabe der Datenquelle mit dem erzeugten Token](/assets/2024-02-05/040.png)
+![Peakboard-Datenquelle TokenDataSource des Tableau Token Generators mit Username, ClientId, Secret, SecretValue und Token](/assets/2024-02-05/040.png)
 
 ## HTML erzeugen
 
 Im Tableau-Portal suchen wir das Dashboard oder die Visualisierung, die wir in Peakboard verwenden möchten, und kopieren die URL.
 
-![URL der Visualisierung im Tableau-Portal](/assets/2024-02-05/050.png)
+![Tableau-Dashboard Stock Tracking im Browser mit markierter URL views/Regional/Stocks zum Einbetten in Peakboard](/assets/2024-02-05/050.png)
 
 Sehen wir uns nun das HTML an, das wir erzeugen müssen. Im folgenden Code gibt es drei wichtige Parameter: den Server, die URL des Tableau-Dashboards und das Token.
 
@@ -71,21 +71,21 @@ Sehen wir uns nun das HTML an, das wir erzeugen müssen. Im folgenden Code gibt 
 
 Später legen wir zwei globale Variablen an: eine für den Server und eine für die URL. Natürlich könnten wir auch feste Werte ins HTML schreiben - aber das ist schlechter Stil. Mit Variablen lässt sich das Tableau-Dashboard oder die Visualisierung austauschen, ohne den eigentlichen HTML-Code anzufassen.
 
-![Globale Variable für den Tableau-Server](/assets/2024-02-05/055.png)
+![Peakboard-Designer-Dialog Edit variable für die String-Variable Servername mit dem Hostnamen des Tableau-Servers als Wert](/assets/2024-02-05/055.png)
 
-![Globale Variable für die URL der Visualisierung](/assets/2024-02-05/056.png)
+![Peakboard-Designer-Dialog Edit variable für die String-Variable URL mit der Adresse des Tableau-Dashboards Regional als Wert](/assets/2024-02-05/056.png)
 
 Zum Schluss platzieren wir ein HTML-Control in der Mitte der Arbeitsfläche und geben ihm einen sinnvollen Namen.
 
-![HTML-Control in der Mitte der Arbeitsfläche](/assets/2024-02-05/060.png)
+![Peakboard-Designer-HTML-Element unter dem Titel My Tableau Stocks mit aktiviertem Used in scripting und dem Namen html](/assets/2024-02-05/060.png)
 
 Die eigentliche Magie passiert im *Refreshed-Skript* der Token-Generator-Datenquelle. Wie im Screenshot zu sehen, bauen wir dort den HTML-Code zusammen und setzen die drei dynamischen Werte an den passenden Stellen ein. Nachdem alles zusammengefügt ist, weisen wir den HTML-Code der HTML-Eigenschaft des HTML-Controls zu.
 
-![Refreshed-Skript der Token-Generator-Datenquelle](/assets/2024-02-05/070.png)
+![Peakboard-Refreshed-Skript von TokenDataSource setzt den HTML Code von html aus Servername, URL und der Spalte Token zusammen](/assets/2024-02-05/070.png)
 
 Und so sieht das Ergebnis aus:
 
-![Eingebettetes Tableau-Dashboard in der Peakboard-Anwendung](/assets/2024-02-05/080.png)
+![Fertige Peakboard-Anwendung My Tableau Stocks mit eingebettetem Tableau-Dashboard Stock Tracking samt Rendite und Volumen](/assets/2024-02-05/080.png)
 
 ## Fazit und Ausblick
 

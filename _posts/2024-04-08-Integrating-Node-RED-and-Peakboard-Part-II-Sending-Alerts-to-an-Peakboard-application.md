@@ -46,18 +46,18 @@ In our example, we send an alert that consists of a message and a priority field
 
 The first thing we need in the Peakboard app is a function called `SubmitAlert`. We add two parameters to the function: `Priority` and `Message`. We also need to select **Shared function**. That way, the function can be called from outside the app, by calling an HTTP endpoint on the box. 
 
-![image](/assets/2024-04-08/010.png)
+![Peakboard Edit function script settings for SubmitAlert with parameters Priority and Message and Shared function enabled](/assets/2024-04-08/010.png)
 
 The canvas is pretty simple. The main element is a text field. We give it a name so that we can use it in our script later.
 
-![image](/assets/2024-04-08/020.png)
+![Peakboard Designer Node-RED Alert screen with an N/A text field set to Used in scripting and the control name txtAlert](/assets/2024-04-08/020.png)
 
 Let's jump into the function. The two parameters are available in the block tree on the right side. Here's what the script does:
 1. When the Priority value is `A`, we make the background red. Otherwise, we make it transparent.
 2. We assign the message value to the text field.
 3. We return an "Alert Processed" message to the caller.
 
-![image](/assets/2024-04-08/030.png)
+![Peakboard SubmitAlert function blocks turning txtAlert red for Priority A, setting the Message text and returning a reply](/assets/2024-04-08/030.png)
 
 ## Preparing the box
 
@@ -65,7 +65,7 @@ Later, we will call the HTTP endpoint of the shared function on the box. Of cour
 
 That's why we add an additional user with very limited rights to the box. This can be done in the **User and roles** section of the box administration.
 
-![image](/assets/2024-04-08/035.png)
+![Peakboard Box settings Users and roles with an extra user in the App User role limited to the Read data and Write data rights](/assets/2024-04-08/035.png)
 
 ## Building the flow
 
@@ -76,25 +76,25 @@ The following screenshot shows the node-RED flow. Here's how it works.
 
 We also add Debug nodes so that we can follow the flow in the debug window, when it's executed.
 
-![image](/assets/2024-04-08/040.png)
+![Node-RED flow sending alerts to Peakboard with Trigger Alert inject, Create JSon template, Send http Request and debug nodes](/assets/2024-04-08/040.png)
 
 Let's look at the Template node. The JSON built here needs to submit the parameters to our shared function from earlier.
 
-![image](/assets/2024-04-08/050.png)
+![Node-RED Edit template node Create JSon with Priority A and Message Help! The printer is on fire! for the Peakboard function](/assets/2024-04-08/050.png)
 
 The tricky part is the `HTTP Request` node. Here's what we need to do:
 1. Fill in the URL to the box endpoint for the shared function.
 2. Fill the authentication credentials for the user we created earlier.
 3. Add a `Content-Type` header and set it to `application/json`, so the web server of the box knows what to do with it.
 
-![image](/assets/2024-04-08/060.png)
+![Node-RED Edit http request node posting to the Peakboard Box SubmitAlert URL with basic auth and a Content-Type header](/assets/2024-04-08/060.png)
 
 ## Action!
 
 Here's what the flow looks like when executed. We check the log messages on the right side. It shows the JSON, and more importantly, it shows what is returned by the box. The string "Alert processed" is created by the Peakboard shared function.
 
-![image](/assets/2024-04-08/070.png)
+![Node-RED flow after execution with debug messages showing the alert JSON and the Alert Processed reply from the Peakboard Box](/assets/2024-04-08/070.png)
 
 Here's the result in the Peakboard app. The alert is shown, and the background is set to red because of the `A` priority.
 
-![image](/assets/2024-04-08/080.png)
+![Peakboard Node-RED Alert screen showing the message Help! The printer is on fire! on a red background for priority A](/assets/2024-04-08/080.png)

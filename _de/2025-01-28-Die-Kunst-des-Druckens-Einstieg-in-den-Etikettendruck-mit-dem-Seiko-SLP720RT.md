@@ -34,11 +34,11 @@ In der modernen Welt des Etikettendrucks sind zwei Protokolle verbreitet: ZPL (Z
 
 Um es so einfach wie möglich zu machen, verwenden wir eine Peakboard-Extension namens "POS Printer". Mehr Informationen zu dieser Extension gibt es im [POS-Printer-GitHub](https://github.com/Peakboard/PeakboardExtensions/tree/master/POSPrinter) oder auf der [Seite der POS-Printer-Extension](https://templates.peakboard.com/extensions/POSPrinter/index).
 
-![Bild](/assets/2025-01-28/010.png)
+![Peakboard-Dialog Add data source im Bereich Extensions mit der Erweiterung POS Printer neben Wheel.me und ChatGPT API](/assets/2025-01-28/010.png)
 
 In der Datenquelle tragen wir die IP-Adresse und den Port ein, auf dem der Drucker lauscht. Unser Seiko-Drucker bietet keine Weboberfläche zur Konfiguration. Deshalb schauen wir im Handbuch nach, wie die Netzwerkkonfiguration aussieht.
 
-![Bild](/assets/2025-01-28/020.png)
+![Peakboard-Datenquelle POS Printer MyPrinter mit IP 192.168.0.122 und Port 9100 für den Seiko SLP720RT und Dummy-Vorschau](/assets/2025-01-28/020.png)
 
 ## Die Peakboard-Anwendung vorbereiten
 
@@ -46,7 +46,7 @@ Die eigentliche Peakboard-Anwendung ist recht einfach. Neben der Datenquelle fü
 
 Unsere Beispielanwendung ist für ein Café gedacht, in dem eine Bestellung aufgenommen und anschließend ein Etikett mit allen Details zur Bestellung gedruckt wird. Die Optionen der drei Comboboxen stammen aus drei Variablenlisten mit den Produkten, Größen und Extras. Die eigentliche Magie passiert hinter dem Button.
 
-![Bild](/assets/2025-01-28/030.png)
+![Peakboard Designer mit Bildschirm Starpeak Coffee Label Printing, Comboboxen Product, Size und Addition und Button Print It](/assets/2025-01-28/030.png)
 
 ## Das Skript erstellen
 
@@ -78,7 +78,7 @@ Das gesamte Etikett wird mit der High-Level-Sprache der POS-Printer-Extension er
 
 Der folgende Screenshot zeigt die Building Blocks, die den Befehl verschicken. Mit dem Block zum Ersetzen von Platzhaltern ersetzen wir die drei Literale in unserem Befehlsstring durch dynamische Werte aus der Benutzereingabe.
 
-![Bild](/assets/2025-01-28/040.png)
+![Peakboard-Baustein ruft die Druckfunktion von MyPrinter mit Etikettenvorlage und Platzhaltern Product, Size und Addition auf](/assets/2025-01-28/040.png)
 
 Für LUA-Fans hier der entsprechende LUA-Code:
 

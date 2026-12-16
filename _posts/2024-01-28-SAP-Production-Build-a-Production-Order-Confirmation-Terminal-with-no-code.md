@@ -31,7 +31,7 @@ Usually, the operator (end users) uses a confirmation number to submit the confi
 
 The following GIF shows our finished interactive terminal. The user enters the confirmation number to get some details from SAP (in this case, the production order number and operation). Then, the user can submit the yield, scrap quantity, and machine time.
 
-![image](/assets/2024-01-28/result.gif)
+![Animated demo of the Peakboard confirmation terminal loading order details by confirmation number and posting yield and scrap](/assets/2024-01-28/result.gif)
 
 Of course, this is a sample use case. In the real world, the user might submit more sophisticated values, and the machine time would be detected automatically by the Peakboard application. 
 
@@ -39,7 +39,7 @@ Of course, this is a sample use case. In the real world, the user might submit m
 
 Before we work on the SAP integration, let's first take a look at the UI. It's a text box that gets the confirmation number from the user, and a text box that prints the order number. The magic happens behind the button.
 
-![image](/assets/2024-01-28/005.png)
+![Peakboard canvas Production Order Confirmation Terminal with confirmation number text box and a Load Order Information button](/assets/2024-01-28/005.png)
 
 By submitting the confirmation number, we can use the function module `BAPI_PRODORDCONF_GET_TT_PROP` to get more information. So we create a SAP data source.
 
@@ -53,15 +53,15 @@ EXECUTE FUNCTION 'BAPI_PRODORDCONF_GET_TT_PROP'
       INTO @RETVAL;
 {% endhighlight %}
 
-![image](/assets/2024-01-28/010.png)
+![Peakboard SAP data source SAPGetConfirmationDetails calling BAPI_PRODORDCONF_GET_TT_PROP with variable ConfirmationNo](/assets/2024-01-28/010.png)
 
 When the user clicks on **Load Information**, the user's entry is written into the variable, and the data source is reloaded:
 
-![image](/assets/2024-01-28/020.png)
+![Peakboard Building Blocks setting variable ConfirmationNo from text box txtConfirmationNo and reloading the SAP data source](/assets/2024-01-28/020.png)
 
 To write the data that is returned from the data source to the textbox output, we use some simple blocks in the *refreshed* script. (Pro tip: feel free to use data binding to get the data into the text boxes. That also works well.)
 
-![image](/assets/2024-01-28/030.png)
+![Peakboard refreshed script writing ORDERID and OPERATION from SAPGetConfirmationDetails into text box txtOrderNoOperation](/assets/2024-01-28/030.png)
 
 
 ## Submit the confirmation to SAP
@@ -72,7 +72,7 @@ The XQL is slightly more complicated. We use the function module `BAPI_PRODORDCO
 
 For submitting a time value (machine time, in our case), this table offers dynamic values, depending on the operation. When we look at the operation in the SAP UI, we can see that the machine time is the second time attribute. That's why we have to fill the `ONF_ACTIVITY2` column. `CONF_ACTI_UNIT2` is set to `H` for hour. `CONF_TEXT` is a random text with additional information.
 
-![image](/assets/2024-01-28/040.png)
+![SAP Activities section of the operation with Setup, Machine and Labor rows numbered 1 to 3 to map CONF_ACTIVITY for Peakboard](/assets/2024-01-28/040.png)
 
 Here's the final XQL. Note that we need to add a call of a second function module called `BAPI_TRANSACTION_COMMIT`. If we don't do this, SAP rolls back the command and doesn't do anything.
 
@@ -91,19 +91,19 @@ EXECUTE FUNCTION 'BAPI_TRANSACTION_COMMIT'
 
 The final data source looks like this:
 
-![image](/assets/2024-01-28/045.png)
+![Peakboard SAP data source SAPSubmitConfirmation calling BAPI_PRODORDCONF_CREATE_TT and BAPI_TRANSACTION_COMMIT with return](/assets/2024-01-28/045.png)
 
 On the canvas, we add some text boxes for user input, as well as a button for submitting the confirmation.
 
-![image](/assets/2024-01-28/050.png)
+![Peakboard canvas with input text boxes for Yield, Scrap and Machine Time in hours next to a Submit Confirmation button](/assets/2024-01-28/050.png)
 
 Behind the submit button, we cast the user input into numbers, put them into the global variables, and reload the data source that does the actual work.
 
-![image](/assets/2024-01-28/060.png)
+![Peakboard Building Blocks converting txtYield, txtScrap and txtMachineTime to numbers and reloading SAPSubmitConfirmation](/assets/2024-01-28/060.png)
 
 Finally, here's the *refreshed* script of the call. The output of the data source is used to forward the SAP message to the user. We use a regular pop up notification.
 
-![image](/assets/2024-01-28/070.png)
+![Peakboard refreshed script of SAPSubmitConfirmation showing the SAP MESSAGE column as an info notification for 5 seconds](/assets/2024-01-28/070.png)
 
 ## Conclusion
 

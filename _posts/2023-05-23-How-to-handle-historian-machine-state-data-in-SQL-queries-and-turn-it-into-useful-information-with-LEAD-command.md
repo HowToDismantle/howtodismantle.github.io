@@ -13,7 +13,7 @@ A SQL historian stores one row per state change, and the window function `LEAD` 
 
 In this [article]({% post_url 2023-05-01-Best-Practice-Store-machine-states-in-SQL-Server-and-build-data-historian %}), we learned how to store historical events in a SQL Server database. Every time a state changes, a new row is created with the timestamp and the name of the new state. As you can see in the sample data, there are two drilling machines switching between `RUN` and `STOP` throughout a regular working day.
 
-![image](/assets/2023-05-23/010.png)
+![SQL Server query select * from MachineStateHistory for Peakboard listing RUN and STOP changes of Drilling01 and Drilling02](/assets/2023-05-23/010.png)
 
 The way the information is stored is of course unsuitable for end users and relatively hard to use for analysis. In this article, we will learn a best practice for how to handle this kind of data easily, by using intelligent SQL commands.
 
@@ -29,7 +29,7 @@ FROM MachineStateHistory
 
 This is what the resultset looks like:
 
-![image](/assets/2023-05-23/title.png)
+![SQL Server LEAD query for Peakboard partitioned by MachineName returning TimeStart and TimeEnd for each machine state](/assets/2023-05-23/title.png)
 
 Later on, we will probably need the time difference between the start time and end time of each state, preferably in minutes. It wouldn't be difficult to calculate this in Peakboard, but it's a bit more elegant to let the SQL server do all the work by using the `DataDiff` command. Don't forget to check the [official documentation](https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql?view=sql-server-ver16) if you're unfamiliar with the command.
 
@@ -49,14 +49,14 @@ SELECT *, DATEDIFF(mi, TimeStart, TimeEnd) as TimeSpanInMinutes
 
 And here's what the resultset looks like in Peakboard Designer:
 
-![image](/assets/2023-05-23/030.png)
+![Peakboard SQL Server data source MyMachineHistory with WITH, LEAD and DATEDIFF statement and a TimeSpanInMinutes preview](/assets/2023-05-23/030.png)
 
 With that resultset, it's super easy to calculate all related values by using a dataflow. This example shows how to aggregate the sum of all time span values and group it by machine and state. Then, it filters out anything that doesn't have the state `RUN`. Then, it filters out anything that isn't the machine `Drilling01`. And we end up with one single row representing the time that the `Drilling01` machine has run in total.
 
-![image](/assets/2023-05-23/040.gif)
+![Peakboard dataflow on MyMachineHistory grouping time spans by machine and state, then filtering for RUN and Drilling01](/assets/2023-05-23/040.gif)
 
 From there, it's easy to finally bring it home. The aggregated number is just displayed in a simple tile. Mission accomplished.
 
-![image](/assets/2023-05-23/050.png)
+![Peakboard Designer tile titled Drilling 01 with the subtitle Minutes Running Today showing the aggregated value 305](/assets/2023-05-23/050.png)
 
 Please keep one important lesson in mind: Although Peakboard offers multiple ways of manipulating data, it's usually a wise choice to prepare the data for future use when creating the SQL statement. This can save lots of time later on and makes the whole data logic much easier to understand and maintain.

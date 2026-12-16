@@ -20,25 +20,25 @@ However, the question is: If you are totally free to choose your weapon, how wou
 
 In our example, we will build a delivery monitor. So for a certain shipping point (for the Germans: *Versandstelle*), we want to list some details about the deliveries that are waiting to be processed at this shipping point. The RFC we will build is called `Z_PB_DELIVERY_MONITOR`. Make sure it's remote-enabled.
 
-![image](/assets/2023-06-23/010.png)
+![SAP Function Builder attributes of Z_PB_DELIVERY_MONITOR in group ZPEAKBOARD with Remote-Enabled Module set for Peakboard](/assets/2023-06-23/010.png)
 
 In the `Import` section, we list all the parameters that might vary. Let's assume we want to reuse the function module for different shipping points. So, we add a parameter for the shipping point. (If you want to be a real, professional SAP developer, please use naming conventions like the prefix `I_` to indicate it's an import parameter.)
 
-![image](/assets/2023-06-23/020.png)
+![Import tab of the Peakboard RFC function module Z_PB_DELIVERY_MONITOR with parameter I_VSTEL LIKE LIKP-VSTEL, default 1000](/assets/2023-06-23/020.png)
 
 Let's go to the tables section. Here, we have exactly one table that is returned by the RFC. 
 
-![image](/assets/2023-06-23/030.png)
+![Tables tab of the Peakboard RFC function module Z_PB_DELIVERY_MONITOR with return table T_DELIVERIES of ZPBDELIVERYMONITOR](/assets/2023-06-23/030.png)
 
 The table structure should look exactly like the result set of the data to be returned. Therefore, first create a structure in transaction `SE11` that exactly reflects the signature of the data that should be returned later.
 
-![image](/assets/2023-06-23/040.png)
+![SE11 structure ZPBDELIVERYMONITOR for Peakboard with 12 components such as VBELN, ERDAT, VSTEL, KUNNR, BTGEW and ITEMS](/assets/2023-06-23/040.png)
 
 ## The source code
 
 Let's have a look at the source code.
 
-![image](/assets/2023-06-23/050.png)
+![Source code of Z_PB_DELIVERY_MONITOR for Peakboard with one SELECT on LIKP, TVSTT and KNA1 into the table T_DELIVERIES](/assets/2023-06-23/050.png)
 
 Here's the complete source code. As you can see, the code actually only consists of a single call, which is a database query that puts the data right into the return table. In the real world, the code might be a little more complicated, but this example demonstrates some useful concepts, as the data is already joined from different tables, filtered, and aggregated. All in one call. 
 
@@ -95,7 +95,7 @@ ENDFUNCTION.
 
 When the RFC is so perfectly prepared, the integration into Peakboard is a breeze. The XQL code just calls the RFC by submitting the shipping point and processing the return table. That's it! Now, you can use this perfect table right away in your application logic.
 
-![image](/assets/2023-06-23/060.png)
+![Peakboard SAP data source calling Z_PB_DELIVERY_MONITOR with I_VSTEL 1000 and a preview of deliveries with customer names](/assets/2023-06-23/060.png)
 
 ## Conclusion
 

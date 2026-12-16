@@ -36,7 +36,7 @@ With the help of our sample BAPI, `BAPI_PRODORD_GET_DETAIL`, we can retrieve mul
 
 For the `COMPONENT` table, we use the regular data source output. For the `HEADER` table, we need a variable list. The following screenshot shows how to create the variable list. The trick is that the column names must exactly match the names of the SAP table columns you want to extract. In this example, we only use 4 columns. We also must match the correct data type. 
 
-![image](/assets/2024-03-15/010.png)
+![Peakboard variable list Header with columns PRODUCTION_PLANT, MATERIAL, RESERVATION_NUMBER and TARGET_QUANTITY matching SAP](/assets/2024-03-15/010.png)
 
 Lets go to the SAP data source. Usually, we use the reserved word `@RETVAL` to make the output of the data source equal the output of the table. We do the same with the `COMPONENT` table.
 
@@ -55,11 +55,11 @@ EXECUTE FUNCTION 'BAPI_PRODORD_GET_DETAIL'
       HEADER INTO @Header
 {% endhighlight %}
 
-![image](/assets/2024-03-15/020.png)
+![Peakboard SAP data source calling BAPI_PRODORD_GET_DETAIL with COMPONENT INTO @RETVAL and HEADER INTO @Header in the XQL](/assets/2024-03-15/020.png)
 
 And here is the final result of the two table controls. One is bound to the data source output and one is bound to the variable list.
 
-![image](/assets/2024-03-15/030.png)
+![Peakboard screen Get Production Order Components And Header with a component table and a header table for plant 1000](/assets/2024-03-15/030.png)
 
 ## How to handle multiple scalar, non-table-like parameters
 
@@ -67,7 +67,7 @@ Our sample BAPI has a return structure called `RETURN`. This structure contains 
 
 First, we need two variable with the correct data type. Let's call them `ReturnType` and `ReturnMessage`.
 
-![image](/assets/2024-03-15/040.png)
+![Peakboard Designer string variables ReturnMessage and ReturnType with default value N/A for the BAPI RETURN structure](/assets/2024-03-15/040.png)
 
 Now, we can address these variables like we did with the tables in the previous example. We address it with `@MyVariable`. Here is the XQL:
 
@@ -85,7 +85,7 @@ EXECUTE FUNCTION 'BAPI_PRODORD_GET_DETAIL'
 
 And here is the result. The two variable are bound to two test fields, and an error is caused by requesting a nonexistent production order.
 
-![image](/assets/2024-03-15/050.png)
+![Peakboard screen with Process Single Return Values button and text fields showing type E and message Order XXX does not exist](/assets/2024-03-15/050.png)
 
 ## How to handle function with no return table
 
@@ -107,11 +107,11 @@ EXECUTE FUNCTION 'BAPI_PRODORD_GET_DETAIL'
 
 And here's what the data source looks like:
 
-![image](/assets/2024-03-15/060.png)
+![Peakboard SAP data source importing RETURN-TYPE and RETURN-MESSAGE into @RETVAL columns, preview with one row Order XXX](/assets/2024-03-15/060.png)
 
 And here is the preview. The output table of the data source is bound to a table control.
 
-![image](/assets/2024-03-15/070.png)
+![Peakboard table control bound to the one-row data source output with TYPE E and MESSAGE Order XXX does not exist](/assets/2024-03-15/070.png)
 
 ## Conclusion
 

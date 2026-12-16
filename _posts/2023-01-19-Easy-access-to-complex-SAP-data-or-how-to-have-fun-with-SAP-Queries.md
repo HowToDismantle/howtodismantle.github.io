@@ -34,15 +34,15 @@ The query itself is created and maintained in transaction `SQ01`. The basis behi
 
 A logical database is a kind of hierarchical, predefined table join for a certain topic (e.g. material movements). Most queries depend on table joins. In transaction `SQ01`, you can select a query and execute it right away in the SAP GUI. It's important to understand exactly what the query is doing and how the selection process works before using it in Peakboard.
 
-![image](/assets/2023-01-19/010.png)
+![SAP SQ01 initial screen for Peakboard listing queries of user group /SAPQUERY/MB with query MEVL31 and its InfoSet](/assets/2023-01-19/010.png)
 
 When a query is executed, you can first see a selection screen similar to a traditional SAP report. Fill in some useful selection values, then execute it. Feel free to store your selection as a variant (we might need it later to make life easier on the Peakboard side).
 
-![image](/assets/2023-01-19/020.png)
+![Selection screen of SAP query Purchasing Documents with field Plant set to 1000 before saving a variant for Peakboard](/assets/2023-01-19/020.png)
 
 The result set looks like a traditional ALV Grid output with columns and rows.
 
-![image](/assets/2023-01-19/030.png)
+![ALV grid of SAP query Purchasing Documents with document type NB, purchase orders and material 100-310 for Peakboard](/assets/2023-01-19/030.png)
 
 ## SQ01, SQ02, SQ03 and SQVI
 
@@ -61,7 +61,7 @@ A QuickView in `SQVI` works like a query but skips InfoSets and user groups: it 
 
 We need to understand some terms before we move on. As you saw in the first screenshot, there are some containers for organizing and structuring queries.
 
-![image](/assets/2023-01-19/040.png)
+![SQ01 with query area Global Area, user group /SAPQUERY/MB and InfoSet column highlighted to explain terms for Peakboard](/assets/2023-01-19/040.png)
 
 ### User groups
 
@@ -95,7 +95,7 @@ USING 'PLANT1000'
 
 Here's the screenshot with our sample data:
 
-![image](/assets/2023-01-19/050.png)
+![Peakboard SAP data source running query MEVL31 of user group /SAPQUERY/MB with variant PLANT1000, EKKO columns in preview](/assets/2023-01-19/050.png)
 
 It's a very good idea to use variants for complex selections, because it makes the XQL statement super easy to build and understand. However, in some situations, it may be useful to NOT use a variant, but rather fill the select option in the statement like this:
 
@@ -105,7 +105,7 @@ SELECT * FROM QUERY 'A|B|C' WHERE CRIT1, CRIT2
 
 The criteria `CRIT` refers to the name of the selection option. To find this name, go to the selection screen, place you cursor in the field, hit `F1`, and then click on `Technical Information`. The name of the selection option is then shown in the dialog. Please note that the `-LOW` suffix is not part of the name. So in this example, the name would just be `SP$00023`.
 
-![image](/assets/2023-01-19/060.png)
+![SAP Technical Information dialog for the Plant field of the query showing screen field SP$00023-LOW for Peakboard XQL](/assets/2023-01-19/060.png)
 
 Now you can use the information to build the criteria. For comparing, we can use `=` or just the regular SAP terms. In our case, it would be `EQ` for "equals." So to limit the plant to 1000, the XQL would be:
 
@@ -124,7 +124,7 @@ SP$00023 EQ '1000',
 SP$00018 MP '100*'
 {% endhighlight %}
 
-![image](/assets/2023-01-19/070.png)
+![Peakboard SAP data source querying MEVL31 with WHERE SP$00023 EQ 1000 and SP$00018 MP 100* and the purchase order preview](/assets/2023-01-19/070.png)
 
 ## Conclusion
 

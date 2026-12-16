@@ -34,7 +34,7 @@ Ist Multi-Faktor-Authentifizierung dagegen Pflicht, zeigt dieser Artikel, wie si
 
 Wir verwenden eine Beispielliste wie die im Screenshot. Neben den Textspalten gibt es eine numerische Spalte für Mengen. Diese wird etwas anders behandelt als Strings.
 
-![Beispielliste in SharePoint mit Textspalten und einer Mengenspalte](/assets/2024-01-20/005.png)
+![SharePoint-Liste MaterialList mit den Spalten MaterialNo, Description, Color und QuantityOnStock, die Peakboard später liest](/assets/2024-01-20/005.png)
 
 ## Die SharePoint-IDs ermitteln
 
@@ -48,7 +48,7 @@ https://graph.microsoft.com/v1.0/sites?Search=*
 
 Führen wir den Aufruf im Graph Explorer aus, finden wir die ID in der Antwort.
 
-![Site ID in der Antwort im Graph Explorer](/assets/2024-01-20/010.png)
+![Graph-Explorer-GET-Aufruf auf sites?Search=* mit markierter SharePoint-Site-ID in der Antwort, die Peakboard benötigt](/assets/2024-01-20/010.png)
 
 Mit dem folgenden Aufruf erhalten wir alle verfügbaren Listen der Site. Wir müssen nur die Site ID einsetzen. [Hier]( https://learn.microsoft.com/en-us/graph/api/list-list?view=graph-rest-1.0&tabs=http) ist die Dokumentation dazu.
 
@@ -58,7 +58,7 @@ https://graph.microsoft.com/v1.0/sites/{site-id}/lists
 
 Der folgende Screenshot zeigt, wo die List ID in der Antwort des Aufrufs steht.
 
-![List ID in der Antwort des Aufrufs](/assets/2024-01-20/020.png)
+![Graph-Explorer-GET-Aufruf auf die Listen der SharePoint-Site mit markierter ID der MaterialList für die Nutzung in Peakboard](/assets/2024-01-20/020.png)
 
 ## Die Datenquelle einrichten
 
@@ -80,11 +80,11 @@ So sieht das Ganze im Peakboard Designer mit der UserAuthCustomList aus. Wichtig
 
 Die gesuchten Spalten stehen alle ganz rechts in der Spaltenliste. Die ersten 10 bis 12 Spalten enthalten nur Verwaltungsinformationen (Erstellungsdatum, Ersteller usw.).
 
-![UserAuthCustomList-Datenquelle im Peakboard Designer](/assets/2024-01-20/030.png)
+![Peakboard-MS-Graph-UserAuth-Liste mit Sites.Read.All und Custom Call, Vorschau der MaterialList-Felder wie Color und Quantity](/assets/2024-01-20/030.png)
 
 Zum Schluss bauen wir ein schönes Tabellen-Control und binden die Datenquelle daran.
 
-![Tabellen-Control mit den Einträgen der SharePoint-Liste](/assets/2024-01-20/040.png)
+![Peakboard-Tabelle mit Datenquelle MaterialList zeigt Zeilen mit MaterialNo, Description, Color und Quantity aus SharePoint](/assets/2024-01-20/040.png)
 
 ## In die Liste schreiben
 
@@ -111,16 +111,16 @@ Als Nächstes legen wir eine MsGraphCustomFunctionsList-Datenquelle an. Wir füg
 
 Die tatsächlichen Werte haben wir durch Platzhalter wie `$s_materialno$` ersetzt. Da die Mengenspalte unserer Liste numerisch ist, muss ihr Platzhalter mit `d` (für Double) beginnen: `$d_quantity$`.
 
-![Neue Funktion in der MsGraphCustomFunctionsList-Datenquelle mit Platzhaltern im JSON-Body](/assets/2024-01-20/050.png)
+![Peakboard-MS-Graph-Functions-Liste mit Sites.ReadWrite.All und Funktion writeItem mit $s_- und $d_-Platzhaltern](/assets/2024-01-20/050.png)
 
 Danach bauen wir ein kleines Formular mit Eingabefeldern, in die der Benutzer die Daten für die neue Zeile eintragen kann.
 
-![Formular mit Eingabefeldern für eine neue Listenzeile](/assets/2024-01-20/060.png)
+![Peakboard-Eingabeformular mit Textfeldern MaterialNo, Description, Color und Quantity On Stock, gewählt ist txtQuantity](/assets/2024-01-20/060.png)
 
 Sehen wir uns nun den Code hinter dem Button **Add...** an. Wir verwenden einen Extension-Functions-Block. Weil wir im JSON-Body Platzhalter verwendet haben, bietet der Building-Blocks-Editor automatisch die passenden Sockets für unsere dynamischen Strings aus den Textfeldern an. Nach dem Absenden laden wir die Liste neu, damit die Daten aktuell sind. Das war's.
 
-![Building Blocks hinter dem Button Add...](/assets/2024-01-20/070.png)
+![Peakboard-Bausteine führen writeItem von SPFunctions mit den Textfeldwerten aus, Menge als Zahl, dann Reload](/assets/2024-01-20/070.png)
 
 Und so sieht das Ergebnis in Aktion aus:
 
-![Die fertige Anwendung in Aktion](/assets/2024-01-20/result.gif)
+![Peakboard-App mit Tabelle der SharePoint-MaterialList und Formular, dessen Button Add Item to List eine neue Zeile hinzufügt](/assets/2024-01-20/result.gif)

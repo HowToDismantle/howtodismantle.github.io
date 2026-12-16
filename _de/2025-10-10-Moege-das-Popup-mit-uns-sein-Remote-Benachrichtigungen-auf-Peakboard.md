@@ -29,7 +29,7 @@ Zuerst bauen wir eine einfache Peakboard-Anwendung, die dem Benutzer eine Benach
 
 Das folgende Video zeigt die fertige Anwendung: Eine externe Anwendung schickt eine Benachrichtigung, und der Benutzer tippt auf den Button, um sie zu schließen:
 
-![Die fertige Anwendung zeigt eine Benachrichtigung an, die per Button geschlossen wird](/assets/2025-10-10/result.gif)
+![Peakboard-App empfängt über die Shared Function SubmitNotification eine Remote-Meldung, die per Button geschlossen wird](/assets/2025-10-10/result.gif)
 
 ### Controls hinzufügen
 Wir fügen ein großes Text-Control hinzu, in dem die Benachrichtigungen angezeigt werden. Dann fügen wir einen Button hinzu, auf den der Benutzer tippen kann, um die Benachrichtigung zu schließen.
@@ -138,4 +138,4 @@ if __name__ == "__main__":
 
 Wenn wir jetzt unsere C#-Anwendung ausführen, die die Funktion `SubmitNotification` aufruft, sehen wir, wie die Benachrichtigung auf dem Bildschirm erscheint:
 
-![Die Benachrichtigung erscheint auf dem Bildschirm der Peakboard-Anwendung](/assets/2025-10-10/result.gif)
+![Peakboard-App empfängt über die Shared Function SubmitNotification eine Remote-Meldung, die per Button geschlossen wird](/assets/2025-10-10/result.gif)

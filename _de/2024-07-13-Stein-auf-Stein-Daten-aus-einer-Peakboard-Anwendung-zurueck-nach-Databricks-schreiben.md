@@ -44,7 +44,7 @@ CREATE TABLE sensor_data (
 
 Und so sieht die leere Tabelle aus, nachdem wir sie in der Databricks Workbench angelegt haben:
 
-![Bild](/assets/2024-07-13/010.png)
+![Databricks-SQL-Editor mit leerer Tabelle sensor_data und den Spalten timestamp, sensorid, temperature, humidity für Peakboard](/assets/2024-07-13/010.png)
 
 ## Der Aufruf
 
@@ -77,13 +77,13 @@ Den Aufruf erstellen wir mit Building Blocks. Das eigentliche Projekt ist recht 
 
 Das Skript erzeugt für jeden Platzhalter einen Anschluss, an den die dynamischen Werte angedockt werden können. In unserem Beispiel ersetzen wir die Platzhalter natürlich trotzdem mit festen Werten. Das dient nur dazu, zu zeigen, wie dynamische Platzhalter funktionieren.
 
-![Bild](/assets/2024-07-13/020.png)
+![Peakboard-Block zum Ersetzen von Platzhaltern mit warehouse_id und INSERT, setzt sensorid 4, temperature 5.1, humidity 80.9](/assets/2024-07-13/020.png)
 
 In Teil 1 schicken wir den JSON-String an den HTTP-Endpunkt. Dazu geben wir die URL des Endpunkts und das Access Token an.
 
 In Teil 2 verarbeiten wir die HTTP-Antwort mit einem JPath. Die tatsächliche Antwort von Databricks enthält eine Menge Informationen über den Aufruf und mögliche Fehler. War der Aufruf erfolgreich, steht im Pfad `status.state` der Wert `SUCCEEDED`.
 
-![Bild](/assets/2024-07-13/030.png)
+![Peakboard-Building-Blocks-Skript sendet das INSERT-JSON mit Bearer-Token an Databricks und loggt den Pfad status.state](/assets/2024-07-13/030.png)
 
 ## Ergebnis
 
@@ -91,8 +91,8 @@ Hier ist das Endergebnis. Rechts im Log sehen wir die JSON-Antwort von Databrick
 
 Eine gute Übung wäre es, den Fehlerfall umzusetzen. Angenommen, der String `status.state` lautet `FAILED`. Dann können wir mit derselben JPath-Methode wie zuvor die Fehlermeldung aus dem JSON-String auslesen. Wie das geht, zeigt dieser Artikel darüber, [wie JPath in Peakboard-Skripten verwendet wird](/de/entwicklung/lua/jpath/).
 
-![Bild](/assets/2024-07-13/040.png)
+![Peakboard-App mit dem Button Insert Sensor Data und einem Log mit der JSON-Antwort von Databricks und dem Status SUCCEEDED](/assets/2024-07-13/040.png)
 
 Und schließlich finden wir die eingefügten Daten in der Databricks-Tabelle. Geschafft!
 
-![Bild](/assets/2024-07-13/050.png)
+![Databricks-Abfrage auf sensor_data zeigt die von Peakboard eingefügte Zeile mit Datum 2024-03-30, sensorid 4, 5.1 und 80.9](/assets/2024-07-13/050.png)

@@ -21,7 +21,7 @@ As of June 2023, Peakboard doesn't support Graph calls natively, but there is an
 
 After installing the extension, there will be three types of lists available.
 
-![image](/assets/2023-06-09/010.png)
+![Peakboard Designer Extensions menu with the Graph lists User-Delegated Access, App-Only Access and User Functions](/assets/2023-06-09/010.png)
 
 Here are the difference between these three lists.
 
@@ -48,15 +48,15 @@ For any of the three kinds of access, the caller needs to identify themself. For
 2. Client ID
 3. Client Secret (if you use the App-Only list) 
 
-![image](/assets/2023-06-09/020.png)
+![Azure app registration overview for Peakboard with arrows on the client ID, tenant ID and the client credentials secret link](/assets/2023-06-09/020.png)
 
 Make sure to allow public client flows.
 
-![image](/assets/2023-06-09/030.png)
+![Azure app registration Authentication page for Peakboard with the Allow public client flows toggle set to Yes](/assets/2023-06-09/030.png)
 
 And also check the API permissions section. In this screenshot, you can see that the app has granted a lot of permissions. The permissions you need for each call is specified in the documentation of each Graph call.
 
-![image](/assets/2023-06-09/040.png)
+![Azure API permissions for Peakboard listing granted Microsoft Graph permissions such as Calendars.Read and Reports.Read.All](/assets/2023-06-09/040.png)
 
 ## The first call
 
@@ -64,8 +64,8 @@ We go back to Peakboard Designer and add a simple app-only list to the data sour
 
 In the combo box, there are already a couple of useful calls available, so you don't have to provide the Graph call URL for the first step. Just use `Users` and refresh the data.
 
-![image](/assets/2023-06-09/050.png)
+![Peakboard MS Graph App-Only list dialog with Request Data set to Users and a preview of user columns like root_displayName](/assets/2023-06-09/050.png)
 
 If you don't want to rely on the the prepackaged combo box calls, just use the `Custom Call` option, as shown in the next screenshot. In most of the articles in this blog, we will use this option. You can copy and paste your HTTP calls directly from the Graph Explorer to there, and then use them.
 
-![image](/assets/2023-06-09/060.png)
+![Peakboard MS Graph list with the Custom Call checkbox enabled, a Graph users URL, Check button and empty Request Body](/assets/2023-06-09/060.png)

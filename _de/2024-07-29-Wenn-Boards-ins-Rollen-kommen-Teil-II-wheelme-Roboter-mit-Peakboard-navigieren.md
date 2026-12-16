@@ -26,7 +26,7 @@ Im [ersten Teil](/de/hardware/roboter/wheel-me/) unserer Serie über Peakboard-A
 In diesem Artikel lernen wir, wie wir die Roboter bewegen und einen Leitstand für die wheel.me-Flotte in einer Produktionsumgebung bauen.
 Zur Erinnerung: Wir bleiben beim Stockwerk und den Positionen der Simulationsumgebung, wie sie diese Karte aus dem wheel.me-Portal zeigt:
 
-![Bild](/assets/2024-07-29/010.png)
+![Simulierte wheel.me-Etagenkarte für die Peakboard-Navigation, Roboter am Startpunkt WH1 und eine Runde über WP01 bis WP04](/assets/2024-07-29/010.png)
 
 ## Den Roboter bewegen
 
@@ -34,7 +34,7 @@ Ein Fahrbefehl an den Roboter wird über eine Funktion gesendet, die die wheel.m
 
 Um den Roboter zu einer bestimmten Position fahren zu lassen, stehen zwei Funktionen zur Verfügung, je nachdem, ob wir den Namen oder die ID der Position verwenden wollen. In unserem Fall geben wir den Namen an und nehmen daher `NavigateToPositionName`.
 
-![Bild](/assets/2024-07-29/020.png)
+![Peakboard-Baustein Run function ruft NavigateToPositionName auf MyRobots mit der ersten Roboter-ID, MyFloorID und WH1 auf](/assets/2024-07-29/020.png)
 
 
 So funktioniert das Skript:
@@ -56,11 +56,11 @@ Wie der folgende Screenshot zeigt, kann der Benutzer einzelne Positionen aktivie
 
 Ein Icon neben der Position zeigt an, wo sich der Roboter gerade befindet. Auf der rechten Seite werden die aktuellen Metadaten des Roboters angezeigt (etwa die Koordinaten, die nächste Position und der aktuelle Zustand).
 
-![Bild](/assets/2024-07-29/030.png)
+![Peakboard-Designer-Leitstand mit Schaltern und Next-Goal-Buttons für WP01 bis WP04, Start Mission an WH1 und Roboterdaten](/assets/2024-07-29/030.png)
 
 Die Roboter-Informationen auf der rechten Seite sind direkt an die Roboter-Datenquelle gebunden. Sie zeigen, wie sich der Roboter bewegt und an welcher Position er sich gerade befindet.
 
-![Bild](/assets/2024-07-29/040.png)
+![Peakboard-Roboterinfo mit Modus Autonomous, Status Navigating und Standort WP03, Text gebunden an MyRobots OperatingMode](/assets/2024-07-29/040.png)
 
 Sehen wir uns an, was hinter dem Button **Start Mission** passiert. In den Building Blocks sehen wir, dass das Skript so arbeitet:
 1. Wir prüfen, ob einer der Toggle-Buttons für die Arbeitsplätze aktiv ist.
@@ -68,15 +68,15 @@ Sehen wir uns an, was hinter dem Button **Start Mission** passiert. In den Build
 3. Wir senden über die wheel.me-API einen Befehl, damit der Roboter zu `NextPosition` fährt.
 4. Wir setzen eine separate Variable auf `NextPosition`.
 
-![Bild](/assets/2024-07-29/050.png)
+![Peakboard-Skript Start Mission wählt NextPosition anhand aktiver Schalter und ruft NavigateToPositionName auf MyRobots auf](/assets/2024-07-29/050.png)
 
 Die anderen Arbeitsplätze funktionieren ähnlich, prüfen aber nur die jeweils verbleibenden Toggle-Buttons und Arbeitsplätze.
 
-![Bild](/assets/2024-07-29/060.png)
+![Peakboard-Skript Next Goal prüft nur Toggle3 und Toggle4, fällt auf WH1 zurück und schickt den Roboter zu NextPosition](/assets/2024-07-29/060.png)
 
 Der folgende Screenshot zeigt das Icon. An jeder Position gibt es ein Icon, und wir setzen es auf `visible = true`, wenn die Position des Icons mit der Position des Roboters übereinstimmt.
 
-![Bild](/assets/2024-07-29/070.png)
+![Peakboard-Regel AtWP01 unter Conditional formatting zeigt das Icon, wenn MyRobots CurrentPositionName gleich WP01 ist](/assets/2024-07-29/070.png)
 
 ## Ergebnis
 
@@ -86,4 +86,4 @@ Im folgenden Video sehen wir, wie die App funktioniert. Links ist die Peakboard-
 3. Sobald der Roboter die Position WH1 verlassen hat, verschwindet das Icon, und die X/Y-Koordinaten ändern sich laufend.
 3. Kurz bevor der Roboter an WP01 ankommt, taucht das Icon auch an der Stelle WP01 in der App auf.
 
-![Bild](/assets/2024-07-29/result.gif)
+![Peakboard-Leitstand-App neben dem wheel.me-Portal, der Roboter fährt von WH1 zu WP01 mit live aktualisierten X/Y-Werten](/assets/2024-07-29/result.gif)

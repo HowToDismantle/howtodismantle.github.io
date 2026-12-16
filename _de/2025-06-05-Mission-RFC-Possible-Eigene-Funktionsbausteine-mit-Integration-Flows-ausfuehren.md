@@ -38,9 +38,9 @@ Die folgenden Screenshots zeigen einen Aufruf in der Testumgebung der Transaktio
 1. Die Versandstelle `I_VSTEL` als Query-Parameter entgegennehmen.
 2. Die Lieferungen als JSON-Tabelle zurückgeben.
 
-![Bild](/assets/2025-06-05/010.png)
+![SE37-Testergebnis von Z_PB_DELIVERY_MONITOR mit I_VSTEL 1000 und 11 Einträgen in T_DELIVERIES, später aus Peakboard genutzt](/assets/2025-06-05/010.png)
 
-![Bild](/assets/2025-06-05/020.png)
+![SE37-Ergebnistabelle T_DELIVERIES mit 11 Lieferungen der Shipping Point Hamburg samt Kunden, Orten, Gewichten für Peakboard](/assets/2025-06-05/020.png)
 
 ## Den Cloud Connector einrichten
 
@@ -51,13 +51,13 @@ Der [SAP Cloud Connector](https://tools.hana.ondemand.com/#cloud) muss auf der O
 3. Im Untermenü des Subaccounts wählen wir **Cloud to on-premises** und legen ein neues **Mapping virtual to Internal System** an. In unserem Fall ist das System ein ABAP-System.
 4. Wir tragen alle Standardattribute ein, etwa Anwendungsserver, Instanznummer und Anmeldedaten.
 5. Unterhalb des Systemeintrags geben wir die Ressourcen an, auf die zugegriffen werden soll. Das ist der Name unseres Funktionsbausteins. Der folgende Screenshot zeigt den konfigurierten Subaccount, das gemappte System und die Ressource.
-   ![Bild](/assets/2025-06-05/030.png)
+   ![SAP Cloud Connector, Cloud to On-Premises, RFC-Mapping auf ein ABAP-System mit Ressource Z_PB_DELIVERY_MONITOR für Peakboard](/assets/2025-06-05/030.png)
 6. Im BTP-Portal wählen wir den zugehörigen Subaccount und dort den Reiter **Cloud Connectors**. Unter **Exposed Back-End Systems** ist die aktive Verbindung zu sehen.
-   ![Bild](/assets/2025-06-05/040.png)
+   ![SAP BTP Cockpit, Seite Cloud Connectors, Status Connected und freigegebenes RFC-Backend-System als Available für Peakboard](/assets/2025-06-05/040.png)
 7. Wir wählen **Destination** und tragen die Standardattribute wie Anwendungsserver, Instanznummer usw. ein. Später im Integration Flow verweisen wir auf den Namen dieser Destination. Der Integration Flow findet seine Verbindung über die entsprechenden Attribute und damit auch den Weg durch den Cloud Connector.
-   ![Bild](/assets/2025-06-05/050.png)
+   ![SAP BTP Cockpit, Destinations, RFC-Destination myEC5 vom Proxy-Typ OnPremise mit Schaltfläche Check Connection für Peakboard](/assets/2025-06-05/050.png)
 8. Mit dem Button **Check Connection** prüfen wir, ob die Verbindung funktioniert.
-   ![Bild](/assets/2025-06-05/060.png)
+   ![SAP-BTP-Dialog Check Connection für Destination myEC5 bestätigt für Peakboard die Erreichbarkeit über den Cloud Connector](/assets/2025-06-05/060.png)
 
 ## Den Integration Flow bauen
 
@@ -71,7 +71,7 @@ Unser Integration Flow übersetzt einen eingehenden HTTP-Aufruf in einen RFC-Auf
 
 Dieser Screenshot zeigt den gesamten Integration Flow:
 
-![Bild](/assets/2025-06-05/070.png)
+![SAP-iFlow Z_PB_DELIVERY_MONITOR mit HTTPS-Sender, Prepare XML, Call RFC an MyEC5 und Convert to JSON für Peakboard](/assets/2025-06-05/070.png)
 
 Sehen wir uns die einzelnen Schritte nun genauer an.
 
@@ -79,11 +79,11 @@ Sehen wir uns die einzelnen Schritte nun genauer an.
 
 Wir legen die Route für den externen Aufruf fest. In unserem Fall verwenden wir dafür den Namen des Funktionsbausteins.
 
-![Bild](/assets/2025-06-05/080.png)
+![HTTPS-Senderverbindung des SAP-iFlows mit Adresse /Z_PB_DELIVERY_MONITOR und Benutzerrolle ESBMessaging.send für Peakboard](/assets/2025-06-05/080.png)
 
 Wichtig ist außerdem, dass der Parameter `i_vstel` vom externen Aufrufer in einen Header innerhalb des Integration Flows weitergereicht werden darf.
 
-![Bild](/assets/2025-06-05/075.png)
+![Laufzeitkonfiguration des SAP-Integration-Flows mit Profil Cloud Integration und erlaubtem Header i_vstel für Peakboard](/assets/2025-06-05/075.png)
 
 ### Das XML für den RFC-Aufruf vorbereiten
 
@@ -95,7 +95,7 @@ Die Payload, die den RFC-Aufruf darstellt, ist XML. Für unseren relativ einfach
 </ns1:Z_PB_DELIVERY_MONITOR>
 {% endhighlight %}
 
-![Bild](/assets/2025-06-05/090.png)
+![Content Modifier Prepare XML mit RFC-XML-Rumpf für Z_PB_DELIVERY_MONITOR, I_VSTEL kommt aus dem Header i_vstel, Peakboard](/assets/2025-06-05/090.png)
 
 Bei komplexeren Funktionsbausteinen sind andere Schritte nötig, um [das XML aufzubauen](https://community.sap.com/t5/technology-blog-posts-by-sap/cloud-integration-creating-xml-structure-for-remote-function-call-rfc-that/ba-p/13559556).
 
@@ -103,19 +103,19 @@ Bei komplexeren Funktionsbausteinen sind andere Schritte nötig, um [das XML auf
 
 Wir senden den RFC-Aufruf mit einem Request-Reply-Schritt. Konfigurieren müssen wir dabei nur den Namen der Destination (siehe oben). Die Payload und der Name des aufzurufenden Funktionsbausteins sind im XML festgelegt.
 
-![Bild](/assets/2025-06-05/100.png)
+![RFC-Empfängerverbindung des SAP-iFlows mit Destination myEC5 für den Schritt Call RFC hinter dem Peakboard-JSON-Endpunkt](/assets/2025-06-05/100.png)
 
 ### Die Antwort des RFC-Aufrufs übersetzen
 
 Die Antwort des RFC-Aufrufs kommt als XML im Message Body zurück. In Peakboard lässt sich mit JSON leichter arbeiten als mit RFC. Deshalb übersetzen wir den XML-Code mit einem XML-to-JSON-Converter nach JSON.
 
-![Bild](/assets/2025-06-05/110.png)
+![XML To JSON Converter im SAP-iFlow mit Doppelpunkt als Präfix-Trenner und aktivem Suppress JSON Root Element für Peakboard](/assets/2025-06-05/110.png)
 
 ## Authentifizierung
 
 Der Aufrufer des Service muss authentifiziert sein. Am einfachsten geht das, indem wir im BTP-Portal zur Integration Runtime wechseln und dort ein Paar Service Keys erzeugen. Mit Client-ID und Client-Secret lässt sich der Aufruf dann per Basic Authentication authentifizieren.
 
-![Bild](/assets/2025-06-05/120.png)
+![SAP-BTP-Serviceschlüssel MyKeys von MySAPProcessIntegrationRuntime mit unkenntlicher OAuth-Client-ID und Secret für Peakboard](/assets/2025-06-05/120.png)
 
 ## Die Peakboard-Anwendung
 
@@ -123,10 +123,10 @@ Im Peakboard Designer legen wir eine neue JSON-Datenquelle an. Sie ruft unseren 
 
 Bei einem komplizierteren Funktionsbaustein kann auch der Pfad zur Verarbeitung des Body komplizierter ausfallen. In unserem Fall ist die eigentliche Payload aber einfach die Tabelle der Lieferungen.
 
-![Bild](/assets/2025-06-05/130.png)
+![Peakboard-JSON-Datenquelle ruft den iFlow mit I_VSTEL=1000 und Basic Auth auf, Pfad T_DELIVERIES.item, 11 Lieferungen](/assets/2025-06-05/130.png)
 
 ## Ergebnis
 
 Zur Darstellung der Daten verwenden wir ein Tabellen-Control mit etwas schicker Formatierung. Dieser Screenshot zeigt das Endergebnis der Peakboard-Anwendung:
 
-![Bild](/assets/2025-06-05/140.png)
+![Peakboard-Tabelle Shipping Point Hamburg Deliveries mit Datum, Lieferung, Kunde, PLZ, Ort und Gewicht aus dem SAP-iFlow](/assets/2025-06-05/140.png)

@@ -28,14 +28,14 @@ Der Name des Funktionsbausteins oder der DDIC-Struktur kann nach Bedarf angepass
 
 Zuerst gehen wir in die Transaktion `SE11`. Dort legen wir eine neue DDIC-Struktur mit dem Namen `ZTAB1024` und einer Komponente an, wie im Screenshot zu sehen. Dann speichern und aktivieren wir das Objekt.
 
-![Bild](/assets/2022-12-15/010.png)
+![SAP-SE11-Struktur ZTAB1024 mit der Komponente WA vom Typ CHAR und Länge 1024 für die Report-Ausgabe in Peakboard](/assets/2022-12-15/010.png)
 
 ## Den Funktionsbaustein anlegen
 
 In der Transaktion `SE37` oder `SE80` legen wir einen neuen Funktionsbaustein mit dem Namen `Z_XTRACT_IS_REMOTE_REPORT` an.
 Wichtig ist, dass er RFC-fähig ist.
 
-![Bild](/assets/2022-12-15/020.png)
+![SE37-Eigenschaften von Z_XTRACT_IS_REMOTE_REPORT, Kurztext Peakboard Remote Report Execution, Remote-Enabled Module gewählt](/assets/2022-12-15/020.png)
 
 Das sind die Import-Parameter, die hinzugefügt werden müssen. Sie lassen sich einfach per Copy and Paste übernehmen. Möglicherweise erscheint eine Warnung, dass `LIKE`-Parameter nicht empfohlen werden. Diese Warnung ignorieren wir einfach und drücken Enter.
 
@@ -49,7 +49,7 @@ JOBCOUNT	LIKE	TBTCP-JOBCOUNT
 SPOOLDESTINATION	LIKE	PRI_PARAMS-PDEST	'LOCL'`
 {% endhighlight %}
 
-![Bild](/assets/2022-12-15/030.png)
+![Import-Reiter von Z_XTRACT_IS_REMOTE_REPORT für Peakboard mit LIKE-Parametern PROGRAM_NAME, VARIANT, JOBNAME, SPOOLID](/assets/2022-12-15/030.png)
 
 Das sind die Export-Parameter:
 
@@ -59,7 +59,7 @@ JOBSPOOLID	LIKE	TBTCP-LISTIDENT
 JOBSTATUS	LIKE	TBTCO-STATUS`
 {% endhighlight %}
 
-![Bild](/assets/2022-12-15/040.png)
+![Export-Reiter des Peakboard-Report-Bausteins mit JOBNUMBER, JOBSPOOLID und JOBSTATUS, typisiert auf TBTCJOB, TBTCP, TBTCO](/assets/2022-12-15/040.png)
 
 Und das sind die Tabellen. Der zweite Parameter bezieht sich auf die neue DDIC-Struktur.
 
@@ -69,7 +69,7 @@ LIST_OUTPUT	LIKE	ZTAB1024
 TEXTELEMENTS	LIKE	TEXTPOOL`
 {% endhighlight %}
 
-![Bild](/assets/2022-12-15/050.png)
+![Tabellen-Reiter des Peakboard-Report-Bausteins mit SELECTION_TABLE, LIST_OUTPUT auf Basis von ZTAB1024 und TEXTELEMENTS](/assets/2022-12-15/050.png)
 
 Und das sind die Ausnahmen:
 
@@ -89,11 +89,11 @@ JOBID_NOT_FOUND_EXCEPTION
 JOBSTATUS_NOT_FOUND_EXCEPTION`
 {% endhighlight %}
 
-![Bild](/assets/2022-12-15/060.png)
+![Ausnahmen-Reiter des Peakboard-Report-Bausteins mit REPORT_NOT_FOUND, NOT_AUTHORIZED und weiteren Job-Ausnahmen](/assets/2022-12-15/060.png)
 
 Den Quellcode gibt es in [dieser Datei](/assets/2022-12-15/Z_XTRACT_IS_REMOTE_REPORT.txt).
 
-![Bild](/assets/2022-12-15/070.png)
+![Quelltext-Reiter des Remote-Report-Funktionsbausteins für Peakboard mit lokaler Schnittstelle und IMPORTING-Parametern](/assets/2022-12-15/070.png)
 
 Zum Schluss speichern und aktivieren wir den Funktionsbaustein.
 
@@ -105,7 +105,7 @@ Nachdem der Funktionsbaustein erfolgreich installiert ist, können wir ihn in un
 EXECUTE REPORT 'RLT10010' USING 'VAR01'
 {% endhighlight %}
 
-![Bild](/assets/2022-12-15/080.png)
+![Peakboard-SAP-Datenquelle führt EXECUTE REPORT RLT10010 USING VAR01 aus, die Vorschau zeigt Lagertypen mit Bezeichnungen](/assets/2022-12-15/080.png)
 
 Wurde ein eigener Name oder Namensraum gewählt, ergänzen wir einfach die Erweiterung `With-Options`, wie in diesem Beispiel:
  

@@ -30,7 +30,7 @@ In diesem Artikel sehen wir uns an, wie wir anspruchsvolle SAP-Aufrufe direkt au
 
 Für alle Beispiele in diesem Artikel brauchen wir eine aktive SAP-Verbindung. Wir stellen also sicher, dass im Connection Manager eine Verbindung vorhanden ist und wir ihre ID kennen.
 
-![Die SAP-Verbindung im Connection Manager mit ihrer ID](/assets/2024-03-31/010.png)
+![Peakboard-Designer-Verbindungsmanager mit der SAP-Verbindung mySAP und markierter Id für connections.getfromid in Lua](/assets/2024-03-31/010.png)
 
 Um in Lua auf die SAP-Verbindung zuzugreifen, verwenden wir den Befehl `connections.getfromid`.
 
@@ -195,4 +195,4 @@ SAP-Aufrufe sind manchmal kompliziert. Bei anspruchsvollen RFCs muss der Entwick
 
 Dieser Artikel hat gezeigt, wie dieser Austausch in allen Fällen gelingt. Die Beispiel-PBMX steht zum Download bereit und lädt zum Ausprobieren ein. Alle verwendeten Funktionsbausteine sind im SAP-Standard verfügbar. Viel Spaß!
 
-![Ausgabe der Beispielaufrufe im Log](/assets/2024-03-31/020.png)
+![Peakboard-Vorschau mit Schaltflächen für MAKT, BAPISDORDER_GETDETAILEDLIST und BAPI_MATERIAL_GET_DETAIL neben dem Log](/assets/2024-03-31/020.png)

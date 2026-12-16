@@ -25,7 +25,7 @@ Im heutigen Artikel geht es um Narrowband-IoT-Geräte. Solche Geräte sind in de
 
 Das Gerät, das wir uns ansehen, heißt [smart.click Button](https://marketplace.smart.click/). Es wird von der deutschen Firma [IOX Lab](https://ioxlab.de/en/) hergestellt. Das folgende Bild zeigt das Gerät. Es läuft mit Batterie und braucht daher außer einem Mobilfunknetz nichts weiter (weder externe Stromversorgung noch LAN-Zugang).
 
-![Der smart.click Button](/assets/2024-02-13/010.jpeg)
+![smart.click Narrowband-IoT-Button mit E-Ink-Display und Text Hello press me for sending als Auslöser für Peakboard](/assets/2024-02-13/010.jpeg)
 
 Wir bauen eine Peakboard-Anwendung, mit der jemand per Druck auf einen smart.click Button Hilfe anfordern kann. Der Button könnte in einer externen Produktionsumgebung angebracht sein. Oder in einer Werkshalle, in der man keinen Zugriff auf die Netzwerkinfrastruktur hat (zum Beispiel als Lieferant, der den Button in der Fabrik eines Kunden platziert, damit dieser per Knopfdruck einen Bestellvorgang anstoßen kann).
 
@@ -37,15 +37,15 @@ Die Technik hinter diesem Ablauf ist MQTT. Der IOX-Button-Server sendet eine MQT
 
 Nach dem Kauf eines smart.click Buttons steht der Button in der smart.click Cloud zur Verfügung. Im Portal legen wir fest, was nach einem Druck auf den Button passieren soll. Es gibt mehrere Optionen, etwa SMS, E-Mail und MQTT. Wir wählen MQTT und geben den Broker und das MQTT-Topic an.
 
-![MQTT-Konfiguration in der smart.click Cloud](/assets/2024-02-13/020.png)
+![Geräteeinstellungen der smart.click Cloud mit Aktion MQTT forward an test.mosquitto.org, Port 1883 und Topic K1 für Peakboard](/assets/2024-02-13/020.png)
 
 Außerdem lässt sich die Meldung auf dem E-Ink-Display des Buttons konfigurieren. Der folgende Screenshot zeigt die Meldung, nachdem der Button gedrückt und die Nachricht gesendet wurde.
 
-![Konfiguration der Display-Meldung in der smart.click Cloud](/assets/2024-02-13/025.png)
+![Sending-Einstellungen der smart.click Cloud, Displayzeilen text2 bis text4 lauten Help is on the way für den Peakboard-Alarm](/assets/2024-02-13/025.png)
 
 Und so sieht es auf dem echten Button aus:
 
-![Meldung auf dem E-Ink-Display des Buttons](/assets/2024-02-13/030.jpeg)
+![E-Ink-Display des smart.click Buttons zeigt help is on the way mit Cloud in der Fußzeile nach dem Senden an Peakboard](/assets/2024-02-13/030.jpeg)
 
 Für unser Beispiel verwenden wir einen kostenlosen, öffentlichen MQTT-Broker. In einer echten Umgebung würde man einen eigenen MQTT-Broker aufsetzen.
 
@@ -74,15 +74,15 @@ Die Peakboard-Anwendung zeigt mehrere Positionen, an denen ein Alarm auftreten k
 
 Jedes Mal, wenn ein Alarm oder Ereignis ausgelöst wird, färbt sich das zugehörige Rechteck rot, und ein Timer erscheint, der anzeigt, wie viel Zeit seit dem Auslösen vergangen ist. Außerdem wird ein Zähler erhöht, der die Gesamtzahl der Auslösungen des Tages anzeigt.
 
-![Peakboard-Anwendung mit den Positionen K1-4, QM1 und QM2](/assets/2024-02-13/040.png)
+![Peakboard-Designer-Bildschirm Halle 3 mit Plätzen K1 bis K4 der Konfektionierung, QM 1 und QM 2 sowie einem Heute-Zähler](/assets/2024-02-13/040.png)
 
 Die Datenquelle ist ziemlich einfach. Wir konfigurieren denselben Server und dasselbe Topic wie im IOX-Portal.
 
-![Konfiguration der MQTT-Datenquelle](/assets/2024-02-13/050.png)
+![Peakboard-Dialog Edit MQTT data mit Broker test.mosquitto.org auf Port 1883 und einem Abonnement des Topics K1 mit Titel K1](/assets/2024-02-13/050.png)
 
 Außerdem brauchen wir eine Variablenliste, wie im folgenden Screenshot zu sehen. Jede Position hat dort einen Eintrag. Diese Liste hält fest, welche Alarme aktiv sind und seit wann.
 
-![Variablenliste mit einem Eintrag pro Position](/assets/2024-02-13/060.png)
+![Peakboard-Listenvariable errortime mit den Spalten place, time_start, time_end und active sowie Zeilen für K1 bis K4 und QM1](/assets/2024-02-13/060.png)
 
 ## Die Skripte bauen
 
@@ -94,7 +94,7 @@ Zuerst prüfen wir, ob der Alarm gerade aktiv ist.
 
 *Ist der Alarm aktiv*, müssen wir ihn deaktivieren. Wir setzen also die Farbe des Rechtecks auf den Normalzustand zurück und setzen das Alarm-Flag auf false.
 
-![Refreshed-Skript der MQTT-Datenquelle](/assets/2024-02-13/070.png)
+![Peakboard-Skript Refreshed von K1 schaltet den Alarm um, färbt K1_info rot, zählt Today hoch und speichert time_start](/assets/2024-02-13/070.png)
 
 Das zweite Skript ist ein Timer-Skript, das die verstrichene Zeit anzeigt. Es wird jede Sekunde ausgeführt und erzeugt einen sauber formatierten Text mit der verstrichenen Zeit. So funktioniert es:
 
@@ -103,13 +103,13 @@ Das zweite Skript ist ein Timer-Skript, das die verstrichene Zeit anzeigt. Es wi
 3. Wir ziehen Datum und Uhrzeit des Alarms von Datum und Uhrzeit der Gegenwart ab und formatieren das Ergebnis als Minuten und Sekunden.
 4. Wir schreiben das Ergebnis in das zugehörige Textfeld.
 
-![Timer-Skript zur Anzeige der verstrichenen Zeit](/assets/2024-02-13/080.png)
+![Peakboard-Skript Timer1 liest time_start aus errortime und schreibt die vergangene Zeit als mm:ss ins Steuerelement K1_text](/assets/2024-02-13/080.png)
 
 ## Ergebnis und Fazit
 
 Hier ist das Endergebnis. Zu sehen ist, wie es aussieht, wenn der Button zum ersten und zum zweiten Mal gedrückt wird.
 
-![Ergebnis nach dem ersten und zweiten Druck auf den Button](/assets/2024-02-13/result.gif)
+![Peakboard-Alarmboard mit Konfektionierung K1 bis K4 und Qualitätskontrolle, K1 wird per Tastendruck rot und zeigt einen Timer](/assets/2024-02-13/result.gif)
 
 Mit dem eigentlichen Payload des eingehenden JSON-Strings haben wir nichts gemacht. Eine schöne Übung wäre es, diese Informationen aus dem JSON-String zu extrahieren und damit den Batteriestatus zu überwachen.
 

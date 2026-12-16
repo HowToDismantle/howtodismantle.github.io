@@ -30,7 +30,7 @@ In this article, we will learn how to make sophisticated SAP calls directly from
 
 For all the examples in this article, we need an active SAP connection. So we make sure that a connection is available in the connection manager, and that we know its ID. 
 
-![image](/assets/2024-03-31/010.png)
+![Peakboard Designer connection manager with SAP connection mySAP and its Id highlighted for use in connections.getfromid](/assets/2024-03-31/010.png)
 
 To access the SAP connection in LUA, we use the `connections.getfromid` command.
 
@@ -195,5 +195,5 @@ Calling SAP is sometimes complicated. When calling sophisticated RFCs, the devel
 
 This article covered how to do the exchange in all cases. Feel free to download the sample PBMX and play around with it. All the function modules are available in the SAP standard. Enjoy!
 
-![image](/assets/2024-03-31/020.png)
+![Peakboard preview with buttons for MAKT, BAPISDORDER_GETDETAILEDLIST and BAPI_MATERIAL_GET_DETAIL next to the log output](/assets/2024-03-31/020.png)
 

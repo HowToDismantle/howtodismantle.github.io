@@ -37,13 +37,13 @@ Jetzt bauen wir unsere Anwendung.
 
 Zuerst erstellen wir einen seven-API-Key, der den Scope `SMS` abdeckt:
 
-![Bild](/assets/2025-07-31/010.png)
+![seven-Portal, Seite Developer mit API Keys, dem Live-Schlüssel MySMSKey und einem Diagramm der API-Aufrufe für Peakboard](/assets/2025-07-31/010.png)
 
 ## Die Oberfläche
 
 Für unsere Peakboard-Anwendung erstellen wir eine einfache Oberfläche mit zwei Textfeldern und einem Button:
 
-![Bild](/assets/2025-07-31/020.png)
+![Peakboard-Designer-SMS-Bildschirm mit Nachrichtenfeld txtSMSText, einem Feld für die Telefonnummer und dem Button Send SMS](/assets/2025-07-31/020.png)
 
 ## Die API
 
@@ -65,7 +65,7 @@ Zur Authentifizierung übergeben wir außerdem den API-Key in einem Header namen
 
 In den Building Blocks bauen wir mit einem Textplatzhalter-Block die richtige URL mit allen Query-Parametern zusammen:
 
-![Bild](/assets/2025-07-31/030.png)
+![Peakboard-Building-Blocks-Skript sendet an gateway.seven.io/api/sms mit Platzhaltern to, from und text und Header X-Api-Key](/assets/2025-07-31/030.png)
 
 In dieser Beispielanwendung werten wir die Antwort der API nicht aus, sondern schreiben sie nur ins Anwendungslog. Die API liefert einen Code zurück, an dem wir erkennen, ob der Aufruf erfolgreich war oder nicht. Mehr dazu steht in den [Rückgabecodes des SMS-Endpunkts](https://docs.seven.io/en/rest-api/endpoints/sms#return-codes).
 
@@ -80,4 +80,4 @@ Das war ein sehr einfaches Beispiel. Mit seven lässt sich noch viel mehr anstel
 
 Dieser Screenshot zeigt die eingehende SMS, die unsere Anwendung über seven verschickt hat:
 
-![Bild](/assets/2025-07-31/040.jpeg)
+![Benachrichtigung auf dem Android-Sperrbildschirm mit der SMS, die die Peakboard-Anwendung über das seven-Gateway gesendet hat](/assets/2025-07-31/040.jpeg)

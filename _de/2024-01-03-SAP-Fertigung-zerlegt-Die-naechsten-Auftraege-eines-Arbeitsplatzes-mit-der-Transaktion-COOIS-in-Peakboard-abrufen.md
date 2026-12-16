@@ -43,21 +43,21 @@ Welche Statuswerte hier zu wählen sind, hängt stark vom Customizing des SAP-Fe
 
 Außerdem müssen wir uns um das Layout kümmern. Das Layout legt fest, welche Spalten selektiert werden. Unter Umständen ist es sinnvoll, ein eigenes Layout nur für die Verwendung mit Peakboard anzulegen. Alle Spalten, die wir später in der Anwendung brauchen, sollten darin enthalten sein.
 
-![Bild](/assets/2024-01-03/010.png)
+![SAP COOIS Production Order Information System für Peakboard mit Liste Order Headers, Layout 000000000002 und Werk 1710](/assets/2024-01-03/010.png)
 
-![Bild](/assets/2024-01-03/015.png)
+![COOIS-Selektion auf Vorgangsebene für Peakboard mit Arbeitsplatz Z_ASM3 und leeren Feldern für Werk und Statusprofil](/assets/2024-01-03/015.png)
 
 Probieren wir die Selektion aus und prüfen das Ergebnis.
 
 Am Rande: Es kann nötig sein, *nach* der Selektion zusätzliche Filter auf das Ergebnis anzuwenden. In diesem Fall müssen die Filter zusammen mit dem Layout gesichert werden. Anschließend muss das Layout im Selektionsbild angegeben werden.
 
-![Bild](/assets/2024-01-03/020.png)
+![COOIS-Ergebnis Order Info System Order Headers für Peakboard mit drei YBM1-Aufträgen für Material MZ-FG-C990 in Werk 1710](/assets/2024-01-03/020.png)
 
 Nachdem wir das Ergebnis geprüft haben, gehen wir zurück zur Selektion und sichern sie als Variante. Bewährt hat sich, den Arbeitsplatz aus der Selektion in den Namen der Variante aufzunehmen.
 
-![Bild](/assets/2024-01-03/030.png)
+![COOIS-Selektionsbild für Peakboard mit hervorgehobener Schaltfläche Save as Variant über der Liste Order Headers](/assets/2024-01-03/030.png)
 
-![Bild](/assets/2024-01-03/035.png)
+![SAP-Variantendialog mit Variantenname und Beschreibung PB_Z_ASM3 für die COOIS-Selektion der Peakboard-Datenquelle](/assets/2024-01-03/035.png)
 
 ## Den Report aus Peakboard aufrufen
 
@@ -71,15 +71,15 @@ Der folgende Screenshot zeigt die Datenquelle zusammen mit der Vorschau. Das Erg
 
 Hinweis: Die Namen der Reportspalten sind sprachabhängig. Wenn wir also die Anmeldesprache ändern, ändern sich auch die Spaltennamen, und sämtliche Metadaten geraten durcheinander.
 
-![Bild](/assets/2024-01-03/040.png)
+![Peakboard-SAP-Datenquelle führt EXECUTE REPORT PPIO_ENTRY USING PB_Z_ASM3 aus, die Vorschau zeigt drei Fertigungsaufträge](/assets/2024-01-03/040.png)
 
 ## Endergebnis
 
 Mit einem normalen Tabellen-Control, angepassten Spaltenbreiten, Formaten und Spaltennamen entsteht ganz einfach eine schicke Tabelle mit den Vorgängen des Arbeitsplatzes. Diese Screenshots zeigen die Tabelle im Designer und zur Laufzeit.
 
-![Bild](/assets/2024-01-03/050.png)
+![Peakboard-Designer-Tabelle mit Datenquelle WorkplaceOperations und dem Dialog Edit table columns für Beschriftung und Breite](/assets/2024-01-03/050.png)
 
-![Bild](/assets/2024-01-03/060.png)
+![Peakboard-Tabelle zur Laufzeit, Workplace ASM_90 Bike Assembly Station, mit den nächsten Fertigungsaufträgen für MZ-FG-C990](/assets/2024-01-03/060.png)
 
 ## Weitere Hinweise
 

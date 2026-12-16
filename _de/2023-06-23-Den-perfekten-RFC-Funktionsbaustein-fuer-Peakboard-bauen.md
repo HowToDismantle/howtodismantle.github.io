@@ -20,25 +20,25 @@ Die Frage ist aber: Wenn wir völlig frei in der Wahl der Waffen sind, wie würd
 
 In unserem Beispiel bauen wir einen Lieferungsmonitor. Für eine bestimmte Versandstelle (englisch: *shipping point*) wollen wir einige Details zu den Lieferungen auflisten, die an dieser Versandstelle auf ihre Bearbeitung warten. Der RFC, den wir bauen, heißt `Z_PB_DELIVERY_MONITOR`. Wichtig ist, dass er remote-fähig ist.
 
-![Remote-fähiger Funktionsbaustein Z_PB_DELIVERY_MONITOR in SAP](/assets/2023-06-23/010.png)
+![SAP Function Builder mit den Eigenschaften von Z_PB_DELIVERY_MONITOR, Option Remote-Enabled Module für Peakboard gewählt](/assets/2023-06-23/010.png)
 
 Im Bereich `Import` führen wir alle Parameter auf, die sich ändern können. Nehmen wir an, wir wollen den Funktionsbaustein für verschiedene Versandstellen wiederverwenden. Also fügen wir einen Parameter für die Versandstelle hinzu. (Echte, professionelle SAP-Entwickler halten sich an Namenskonventionen wie das Präfix `I_`, um einen Import-Parameter zu kennzeichnen.)
 
-![Import-Parameter für die Versandstelle](/assets/2023-06-23/020.png)
+![Import-Reiter des Peakboard-RFC-Bausteins Z_PB_DELIVERY_MONITOR mit Parameter I_VSTEL LIKE LIKP-VSTEL, Vorschlagswert 1000](/assets/2023-06-23/020.png)
 
 Weiter geht es mit dem Bereich für die Tabellen. Hier gibt es genau eine Tabelle, die der RFC zurückgibt.
 
-![Rückgabetabelle im Bereich Tables](/assets/2023-06-23/030.png)
+![Tabellen-Reiter des Peakboard-RFC-Bausteins Z_PB_DELIVERY_MONITOR mit Rückgabetabelle T_DELIVERIES vom Typ ZPBDELIVERYMONITOR](/assets/2023-06-23/030.png)
 
 Die Tabellenstruktur sollte exakt der Ergebnismenge der zurückzugebenden Daten entsprechen. Deshalb legen wir zuerst in der Transaktion `SE11` eine Struktur an, die genau die Signatur der Daten abbildet, die später zurückgegeben werden.
 
-![Struktur in der Transaktion SE11](/assets/2023-06-23/040.png)
+![SE11-Struktur ZPBDELIVERYMONITOR für Peakboard mit 12 Komponenten wie VBELN, ERDAT, VSTEL, KUNNR, BTGEW und ITEMS](/assets/2023-06-23/040.png)
 
 ## Der Quellcode
 
 Sehen wir uns den Quellcode an.
 
-![Quellcode des Funktionsbausteins](/assets/2023-06-23/050.png)
+![Quelltext von Z_PB_DELIVERY_MONITOR für Peakboard mit einem SELECT auf LIKP, TVSTT und KNA1 in die Tabelle T_DELIVERIES](/assets/2023-06-23/050.png)
 
 Hier ist der vollständige Quellcode. Wie zu sehen ist, besteht der Code eigentlich nur aus einem einzigen Aufruf: einer Datenbankabfrage, die die Daten direkt in die Rückgabetabelle schreibt. In der Praxis ist der Code vielleicht etwas komplizierter, aber dieses Beispiel zeigt einige nützliche Konzepte, denn die Daten werden bereits aus verschiedenen Tabellen zusammengeführt (Join), gefiltert und aggregiert. Alles in einem einzigen Aufruf.
 
@@ -95,7 +95,7 @@ ENDFUNCTION.
 
 Wenn der RFC so perfekt vorbereitet ist, ist die Integration in Peakboard ein Kinderspiel. Der XQL-Code ruft einfach den RFC mit der Versandstelle auf und verarbeitet die Rückgabetabelle. Das war's! Diese perfekte Tabelle lässt sich jetzt direkt in der Anwendungslogik verwenden.
 
-![XQL-Aufruf des RFC im Peakboard Designer](/assets/2023-06-23/060.png)
+![Peakboard-SAP-Datenquelle ruft Z_PB_DELIVERY_MONITOR mit I_VSTEL 1000 auf, die Vorschau zeigt Lieferungen mit Kundennamen](/assets/2023-06-23/060.png)
 
 ## Fazit
 

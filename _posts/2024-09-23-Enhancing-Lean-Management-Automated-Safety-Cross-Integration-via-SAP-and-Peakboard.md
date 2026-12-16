@@ -42,7 +42,7 @@ HR data in SAP is organized into "info types." These info types have numbers. Th
 
 The following screenshot shows a list of absence records in transaction PA30. Besides regular vacation days, there are four accident records. (Keep in mind that this is just sample data. If a single employee has four accidents in two weeks, then something is wrong with the company!) 
 
-![image](/assets/2024-09-23/010.png)
+![SAP PA30 Overview Absences with four type 0270 Industrial accident records in June 2024 used by the Peakboard safety cross](/assets/2024-09-23/010.png)
 
 The table where info types are stored is named `PAXXXX`, where `XXXX` is the type number. So, we use the table `PA2001`, with `SUBTY = 0270` for the subtype. We also use the date field `BEDGA` to limit the data to the current month. This gives us the raw data for our safety cross.
 
@@ -69,19 +69,19 @@ return "SELECT PERNR, BEGDA, ABWTG FROM PA2001 " ..
 
 And here's what the data source dialog looks like. In the preview grid on the right, you can see the raw data that matches the data we saw in transaction PA30 above.
 
-![image](/assets/2024-09-23/020.png)
+![Peakboard SAP data source with a Lua script building SELECT PERNR, BEGDA, ABWTG FROM PA2001 and four accident rows in preview](/assets/2024-09-23/020.png)
 
 ## Build the cross
 
 On the canvas of our project, we add a bunch of text fields to form a cross. We name the text boxes according to the day they represent, so we can easily refer to them later in the script.
 
-![image](/assets/2024-09-23/030.png)
+![Peakboard Designer canvas SAP Safety Cross with 31 day text fields, field 3 selected with control name txt3 for scripting](/assets/2024-09-23/030.png)
 
 ## Create the script
 
 The reload script of the SAP data source is the magic that turns the raw data into colored text fields. The script is simple and can be easily done with Building Blocks. However, we'll use LUA in this article because we need to treat each day individually, and LUA lets us do this in a more condensed way.
 
-![image](/assets/2024-09-23/040.png)
+![Peakboard script editor with the Lua reload script of SAPAbsenceThisMonth coloring txt1 to txt31 based on BEGDA and ABWTG](/assets/2024-09-23/040.png)
 
 First, we check each day and see if it's today or anytime before today. If it is, then we set the text field to green. If not, we leave it on the default neutral color. In the following script, only day 1 and day 31 are shown. The rest are omitted to make the code more clear.
 
@@ -129,5 +129,5 @@ The following screenshot shows the final result according to our sample data fro
 
 The LUA script is really simple and can be easily modified. It would be easy to adjust the XQL to limit the data to certain teams or use other info types.
 
-![image](/assets/2024-09-23/050.png)
+![Peakboard SAP Safety Cross at runtime with green days, orange days 3, 4 and 10 for minor and red day 14 for a severe accident](/assets/2024-09-23/050.png)
 

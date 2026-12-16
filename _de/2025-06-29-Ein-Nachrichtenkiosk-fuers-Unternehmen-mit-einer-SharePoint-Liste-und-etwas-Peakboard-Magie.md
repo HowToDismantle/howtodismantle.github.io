@@ -35,7 +35,7 @@ Außerdem gibt es einen weiteren [Leitfaden zu SharePoint-Listen](/de/microsoft-
 
 Wir bauen eine Peakboard-Anwendung, die die neuesten Unternehmensnachrichten präsentiert. So sieht das fertige Ergebnis aus:
 
-![Die fertige Nachrichtenkiosk-Anwendung in Peakboard](/assets/2025-06-29/010.png)
+![Peakboard-Nachrichtenkiosk mit News-Liste links, Artikel Team Logistics Breaks Delivery Record und einem Lagerfoto](/assets/2025-06-29/010.png)
 
 Auffällig ist:
 * Links steht eine Liste der neuesten Nachrichtenartikel.
@@ -56,7 +56,7 @@ Das ist auf der SharePoint-Seite zu tun.
 
 Im ersten Schritt legen wir eine Dokumentbibliothek an, in der die Bilder für unsere Nachrichtenartikel liegen. Eine Dokumentbibliothek ist wie eine normale SharePoint-Dateibibliothek - aber mit einer zusätzlichen Spalte: `Media ID`. Diese Spalte enthält einen String, der die Datei identifiziert (zum Beispiel einen Dateinamen). Wir brauchen diese Spalte, damit Admins ganz einfach ein Bild für ihren Nachrichtenartikel auswählen können.
 
-![SharePoint-Dokumentbibliothek mit den Bildern für die Nachrichtenartikel](/assets/2025-06-29/020.png)
+![SharePoint-Dokumentbibliothek CompanyNewsMedia mit News-Bildern wie Logistics.jpg und ergänzter Spalte MediaID für Peakboard](/assets/2025-06-29/020.png)
 
 ### Nachrichtenartikel ablegen
 
@@ -72,21 +72,21 @@ Als Nächstes legen wir eine normale SharePoint-Liste für unsere Nachrichtenart
 
 <!-- | `NewsType` | Choice | -->
 
-![Spalten der SharePoint-Liste für die Nachrichtenartikel](/assets/2025-06-29/030.png)
+![SharePoint-Einstellungen der Liste CompanyNews mit Spalten Title, Subtitle, ArticleText, PublishDate, Media für Peakboard](/assets/2025-06-29/030.png)
 
 Beim Anlegen der Spalten sind zwei Dinge wichtig.
 
 Erstens aktivieren wir für die Spalte `ArticleText` die Option [*Enhanced rich text* ](https://support.microsoft.com/en-us/office/edit-a-rich-text-list-column-6ba62e7e-ee63-4716-9f95-f626770c3fff). Damit unterstützen wir Artikel mit formatiertem Text, etwa Kursivschrift, Bilder oder Hyperlinks.
 
-![Einstellung Enhanced rich text für die Spalte ArticleText](/assets/2025-06-29/040.png)
+![SharePoint-Seite Edit Column für ArticleText, mehrzeiliger Text mit ausgewählter Option Enhanced rich text für Peakboard](/assets/2025-06-29/040.png)
 
 Für die [Nachschlagespalte](https://support.microsoft.com/en-us/office/create-list-relationships-by-using-lookup-columns-80a3e0a6-8016-41fb-ad09-8bf16d490632) `Media` setzen wir als Quelle die Spalte `MediaID` unserer Bild-Dokumentbibliothek (`CompanyNewsMedia.MediaID`).
 
-![Konfiguration der Nachschlagespalte Media](/assets/2025-06-29/050.png)
+![SharePoint-Seite Edit Column für die Nachschlagespalte Media aus CompanyNewsMedia, Spalte MediaID, für Peakboard](/assets/2025-06-29/050.png)
 
 Hier ist unsere Liste mit einigen Beispieldaten. Gut zu sehen ist der fett gedruckte Text, der möglich ist, weil wir *Enhanced rich text* aktiviert haben.
 
-![SharePoint-Liste mit Beispiel-Nachrichtenartikeln](/assets/2025-06-29/060.png)
+![SharePoint-Liste CompanyNews mit Beispielnachrichten, fettem Rich Text in ArticleText und Media-Links für Peakboard](/assets/2025-06-29/060.png)
 
 ## Die Peakboard-Anwendung bauen
 
@@ -96,33 +96,33 @@ Jetzt sehen wir uns die Peakboard-Seite an.
 
 Zuerst legen wir eine SharePoint-Listen-Datenquelle an, die die Bilder aus unserer Dokumentbibliothek `CompanyNewsMedia` holt. Wir brauchen diese Datenquelle, um eine Lookup-ID in einen Dateinamen zu übersetzen.
 
-![SharePoint-Listen-Datenquelle für die Bild-Dokumentbibliothek](/assets/2025-06-29/070.png)
+![Peakboard-Dialog Edit SharePoint Lists data liest aus der SharePoint Library CompanyNewsMedia, Dateinamen in der Vorschau](/assets/2025-06-29/070.png)
 
 ### Die Datenquelle für die Nachrichtenartikel anlegen
 
 Als Nächstes legen wir eine SharePoint-Listen-Datenquelle an, die die Nachrichtenartikel aus unserer SharePoint-Liste `CompanyNews` holt.
 
-![SharePoint-Listen-Datenquelle für die Nachrichtenartikel](/assets/2025-06-29/080.png)
+![Peakboard-Dialog Edit SharePoint Lists data für die Liste CompanyNews, Vorschau mit ArticleText-HTML und Media-Spalte mit IDs](/assets/2025-06-29/080.png)
 
 Im Screenshot oben ist zu sehen, dass die Spalte `Media` die `ID` eines Bildes aus unserer Dokumentbibliothek enthält. Für sich allein ist das nicht brauchbar, denn es ist nur eine Ganzzahl. Deshalb müssen wir die `ID` in einen Dateinamen übersetzen.
 
 Dafür legen wir einen Dataflow mit einem einzigen *Join*-Schritt an. Dieser Schritt verknüpft die Liste der Nachrichtenartikel mit der Liste der Bilder:
 
-![Dataflow mit Join-Schritt zwischen Nachrichtenartikeln und Bildern](/assets/2025-06-29/090.png)
+![Peakboard-Dataflow DF_CompanyNews mit LeftJoin auf CompanyNewsMedia, verknüpft wird die Spalte Media mit der Spalte id](/assets/2025-06-29/090.png)
 
 Danach legen wir einen weiteren Dataflow an, der auf dem ersten aufbaut (die Ausgabe des ersten Dataflows ist also die Eingabe dieses Dataflows). Mit diesem Dataflow filtern wir die Liste so, dass nur der aktive Nachrichtenartikel übrig bleibt. Jedes Mal, wenn wir den aktiven Nachrichtenartikel brauchen, führen wir also diesen Dataflow aus.
 
-![Dataflow, der auf den aktiven Nachrichtenartikel filtert](/assets/2025-06-29/100.png)
+![Peakboard-Dataflow DF_Selected_News auf Basis von DF_CompanyNews mit Filter-Schritt für Zeilen mit Selected gleich wahr](/assets/2025-06-29/100.png)
 
 ### Die Oberfläche bauen
 
 Für die Liste der Nachrichtenartikel auf der linken Seite des Bildschirms fügen wir eine *Styled List* hinzu:
 
-![Styled List mit der Liste der Nachrichtenartikel](/assets/2025-06-29/110.png)
+![Peakboard-Dialog Edit template der Styled List mit Datums- und Titeltextfeldern aus DF_CompanyNews und einem Button](/assets/2025-06-29/110.png)
 
 Für das Bild zum aktiven Artikel auf der rechten Seite des Bildschirms fügen wir ein *Image-Control* hinzu. Dieses Image-Control bezieht sein Bild aus unserer Datenquelle für die Dokumentbibliothek. Außerdem legen wir ein Standardbild fest.
 
-![Image-Control für das Bild des aktiven Artikels](/assets/2025-06-29/120.png)
+![Peakboard-Bild-Control ImageViewer mit der Office-365-Ressource Empty_jpg aus SharePoint als Standardbild rechts](/assets/2025-06-29/120.png)
 
 ### Den Artikelwechsel umsetzen
 
@@ -132,13 +132,13 @@ Zwei Bedingungen können dazu führen, dass der aktive Artikel wechselt:
 
 Tritt eine der beiden ein, setzen wir die Variable `VarS_Selected_ID` auf die `ID` des neuen aktiven Artikels (des nächsten in der Liste oder desjenigen, auf den der Benutzer getippt hat). Außerdem laden wir die Datenquelle der Nachrichtenartikel neu, um den Dataflow auszulösen, der auf den aktiven Nachrichtenartikel filtert.
 
-![Skript, das den aktiven Artikel wechselt](/assets/2025-06-29/130.png)
+![Peakboard-Bausteine setzen die Variable VarS_Selected_ID auf die ID des angetippten Artikels und laden DF_CompanyNews neu](/assets/2025-06-29/130.png)
 
 Das löst wiederum das Reload-Event des Dataflows aus. Um Nachrichtenartikel und Bild auf dem Bildschirm zu aktualisieren, legen wir deshalb ein Reload-Event für den Dataflow an.
 
 Unser Reload-Event setzt den Text des Nachrichtenartikels und den Dateinamen des Bildes. Um die übrigen Elemente auf dem Bildschirm - Titel und Untertitel - müssen wir uns in diesem Reload-Event nicht kümmern. Titel und Untertitel aktualisieren sich nämlich per Datenbindung automatisch. Das manuelle Skript brauchen wir nur für den formatierten HTML-Text und die Bildquelle.
 
-![Reload-Event des Dataflows, das Artikeltext und Bild setzt](/assets/2025-06-29/140.png)
+![Peakboard-Reload-Skript von DF_Selected_News setzt die ImageViewer-Quelle aus LinkFilename und den HTML-Artikeltext](/assets/2025-06-29/140.png)
 
 ## Ergebnis und Fazit
 
@@ -146,4 +146,4 @@ Einfache SharePoint-Listen und -Dokumente zu nutzen, ist leicht. In diesem Artik
 * Wie wir Listeneinträge mit Dateien kombinieren und diese Beziehung in Peakboard abbilden.
 * Wie wir mit Rich-HTML-Text aus SharePoint umgehen.
 
-![Die fertige Nachrichtenkiosk-Anwendung in Aktion](/assets/2025-06-29/result.gif)
+![Peakboard-Nachrichtenkiosk wechselt durch SharePoint-News, hier Q2 Wellness Week mit formatiertem Text und einem Teamfoto](/assets/2025-06-29/result.gif)

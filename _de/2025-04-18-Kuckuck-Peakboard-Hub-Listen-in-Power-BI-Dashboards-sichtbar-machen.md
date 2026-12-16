@@ -37,17 +37,17 @@ Die Beispielliste für den heutigen Artikel heißt StockInfo und ist im folgende
 
 Die Power-BI-Lösung, die wir bauen, ist generisch. Der fertige Befehl lässt sich übernehmen, und mit einem anderen Tabellennamen funktioniert er genauso mit jeder anderen Tabelle.
 
-![Die Hub-Liste StockInfo mit den Spalten MaterialNo, Quantity und Locked im Peakboard Hub](/assets/2025-04-18/010.png)
+![Peakboard-Hub-Liste StockInfo mit den Spalten ID, MaterialNo, Quantity und einer Checkbox-Spalte Locked für vier Materialien](/assets/2025-04-18/010.png)
 
 ## Die Power-BI-Tabelle anlegen
 
 In Power BI legen wir eine neue Tabelle mit einer leeren Abfrage an:
 
-![Neue Tabelle mit einer leeren Abfrage in Power BI anlegen](/assets/2025-04-18/020.png)
+![Power-BI-Dialog Get Data in der Kategorie Other mit markiertem Connector Blank Query zum Lesen von Peakboard-Hub-Daten](/assets/2025-04-18/020.png)
 
 In der Abfrage wechseln wir in den erweiterten Editor, um den zugrunde liegenden Befehl zu bearbeiten. Dieses Skript enthält genau einen Befehl, den wir für den API-Aufruf anpassen müssen. Wer mit diesen M-Abfragen in Power BI noch nicht vertraut ist, findet in diesem [Video über M-Abfragen](https://www.youtube.com/watch?v=N8qYRSqRz84&ab_channel=DhruvinShah) eine Einführung.
 
-![Erweiterter Editor einer Abfrage in Power BI](/assets/2025-04-18/030.png)
+![Power-Query-Reiter View mit dem Button Advanced Editor, der Query1 mit leerer Source öffnet, vor dem Peakboard-Hub-Aufruf](/assets/2025-04-18/030.png)
 
 Der Befehl, den wir bauen, besteht aus 3 Schritten:
 
@@ -57,7 +57,7 @@ Der Befehl, den wir bauen, besteht aus 3 Schritten:
 
 Wir sehen uns jeden der 3 Teile einzeln an.
 
-![Der vollständige Befehl im Advanced Editor, unterteilt in die drei Schritte](/assets/2025-04-18/040.png)
+![Power-Query-Advanced-Editor mit dem M-Skript StockInfo in drei Teilen für Token, Peakboard-Hub-Abruf und Tabelle](/assets/2025-04-18/040.png)
 
 ## Den API-Key in ein Access Token umwandeln
 
@@ -191,4 +191,4 @@ in
 
 Und so sieht das Endergebnis in der Vorschau von Power BI aus:
 
-![Die Daten der Hub-Liste StockInfo als Tabelle in der Power-BI-Vorschau](/assets/2025-04-18/050.png)
+![Power-Query-Vorschau der Tabelle StockInfo aus dem Peakboard Hub mit ID, MaterialNo, Quantity, Locked und allen Applied Steps](/assets/2025-04-18/050.png)

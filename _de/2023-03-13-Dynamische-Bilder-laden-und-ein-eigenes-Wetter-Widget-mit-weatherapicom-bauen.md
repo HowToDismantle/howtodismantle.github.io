@@ -24,27 +24,27 @@ wobei `XXX` der API-Schlüssel ist.
 
 Wir legen ein neues Board an und fügen eine JSON-Datenquelle hinzu. Um Authentifizierung müssen wir uns nicht kümmern, denn der API-Schlüssel in der URL sagt dem Server, wer wir sind.
 
-![Bild](/assets/2023-03-13/010.png)
+![Peakboard-JSON-Datenquelle MyWeather ruft current.json von api.weatherapi.com auf, Vorschau mit Standortdaten von Taipei](/assets/2023-03-13/010.png)
 
 Die wichtigsten Parameter sind der Ort (Spalte _name_), die Temperatur (Spalte _temp_c_) und die Wetterbeschreibung (Spalte _text_). Diese lassen sich ganz einfach mit einem einzigen Textfeld mit Titel und Untertitel darstellen. Wie die Temperatur formatiert wird, zeigt der Screenshot. In diesem Fall verwenden wir ein benutzerdefiniertes Format mit der Einheit `°C`, um die Zahl zu verschönern.
 
-![Bild](/assets/2023-03-13/020.png)
+![Peakboard-Designer-Textfeld mit den MyWeather-Spalten name, text und temp_c, Dialog Edit format mit eigenem Format ### °C](/assets/2023-03-13/020.png)
 
 Weatherapi.com liefert dem Aufrufer einen Link zu einer Illustration der Wetterlage (z. B. Wolken oder Sonnenschein). Um diese Icons direkt in unserem Board zu verwenden, platzieren wir ein Bild-Control auf dem Canvas. Dann fügen wir einen Link zu einer Webressource hinzu, die das Bild-Control mit einem Standardbild versorgt. Dafür genügt ein beliebiges Bild wie [ein rotes Kreuz](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Red_X.svg/100px-Red_X.svg.png).
 Welches Bild das ist, spielt keine Rolle, denn wir überschreiben es mit dem, was die API zurückliefert.
 
-![Bild](/assets/2023-03-13/030.png)
+![Peakboard-Designer-Dialog Add web source legt die Ressource GenericWebImage mit einer Wikimedia-URL für das Bildelement an](/assets/2023-03-13/030.png)
 
 Jedes Mal, wenn die Daten von der API abgefragt werden, können wir im _Refreshed_-Event alle nachfolgenden Aktionen anstoßen, etwa das Setzen der URL des Bild-Controls.
 
-![Bild](/assets/2023-03-13/040.png)
+![Kontextmenü der JSON-Datenquelle MyWeather im Peakboard Designer, der Eintrag Edit refreshed script ist hervorgehoben](/assets/2023-03-13/040.png)
 
 Hier ist der Baustein, mit dem wir die URL zusammensetzen. Der Wert aus der API enthält eine URL, aber es muss noch `http:` vorangestellt werden, damit die URL gültig ist. Das ergänzen wir einfach und setzen den resultierenden Wert als _Source_-Eigenschaft des Bild-Controls. Das war's!
 
-![Bild](/assets/2023-03-13/050.png)
+![Peakboard-Refreshed-Skript setzt Source von MyImageControl auf http: plus die Spalte icon der ersten MyWeather-Zeile](/assets/2023-03-13/050.png)
 
 Und hier ist das Ergebnis:
 
-![Bild](/assets/2023-03-13/title.png)
+![Fertiges Peakboard-Wetter-Widget mit Taipei, Partly cloudy, 25 °C und einem dynamisch geladenen Symbol aus Wolke und Mond](/assets/2023-03-13/title.png)
 
 * Download [WeatherAPI.pbmx](/assets/2023-03-13/WeatherAPI.pbmx)

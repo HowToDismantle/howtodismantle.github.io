@@ -24,7 +24,7 @@ ProGlove scanners are barcode scanners worn on the back of the hand, and their g
 
 ProGlove creates next-generation barcode scanners that are integrated into a glove, so the user can scan barcodes without having to pick up and put down a conventional barcode scanner. The scanner is always "at hand." For readers who've never seen a ProGlove scanner before, here's what it looks like:
 
-![image](/assets/2024-08-14/010.png)
+![Orange ProGlove barcode scanner mounted on an index trigger hand strap on the back of a hand, integrated with Peakboard](/assets/2024-08-14/010.png)
 
 In this article, we'll discuss how to configure a ProGlove scanner and integrate the scan event into a Peakboard application.
 
@@ -47,21 +47,21 @@ There are two operating modes that can be used with Peakboard:
 
 The USB mode is simple to apply. The following screenshot shows the configuration in the Insight portal. We just need to switch it on. That's it.
 
-![image](/assets/2024-08-14/020.png)
+![ProGlove Insight portal Integration settings with integration path USB and USB CDC mode for a Gateway on a Peakboard Box](/assets/2024-08-14/020.png)
 
 Now, we can plug the Gateway directly into the USB port of our Peakboard Box:
 
-![image](/assets/2024-08-14/030.jpg)
+![Orange ProGlove Gateway plugged into the USB port of a Peakboard Box placed in front of a Fujitsu monitor on a wooden desk](/assets/2024-08-14/030.jpg)
 
 In Peakboard Designer, we use the global event **KeyInput**. We can get the scanned code through the **get string parameter** block. Each time a code is scanned, this event gets triggered.
 
-![image](/assets/2024-08-14/040.png)
+![Peakboard global event KeyInput setting the text of txtSerialNo in Screen1 to the get string parameter Text of the scan](/assets/2024-08-14/040.png)
 
 ## The MQTT mode
 
 The MQTT mode is much more fun than the USB mode. The configuration is also not too complicated. We just need to set the broker and main topic. That's it.
 
-![image](/assets/2024-08-14/050.png)
+![ProGlove Insight MQTT Configuration enabled with broker test.mosquitto.org, port 1883 and topic prefix Peakboard/](/assets/2024-08-14/050.png)
 
 Each time a code is scanned, the Gateway sends a JSON string to the MQTT broker. The following is an example. Besides the scanned code, there are also some other attributes related to the scan.
 
@@ -83,11 +83,11 @@ Configured main topic + "Gateway" + Serial number of the Gateway + "scan" event
 
 The Peakboard data source gives us the option to process the JSON immediately, using data paths. We know from the example JSON that `scan_code` contains the scanned code, while `device_serial` contains the serial number. So we configure the two subscriptions so that the JSON is translated into the scalar values we want to process later.
 
-![image](/assets/2024-08-14/060.png)
+![Peakboard MQTT data source with data paths, subscriptions SerialNo and ScanCode on the ProGlove gateway scan topic](/assets/2024-08-14/060.png)
 
 Finally, we prepare some text boxes to show the scanned code through data binding:
 
-![image](/assets/2024-08-14/070.png)
+![Peakboard Designer PROGLOVE Test Center screen with text boxes bound to ProGloveScan SerialNo and ScanCode of the last scan](/assets/2024-08-14/070.png)
 
 If we want our Peakboard app to react immediately after a scan, we need to put our script or Building Blocks into the refreshed event of this data source. It's triggered every time a scan comes in on the MQTT topic.
 

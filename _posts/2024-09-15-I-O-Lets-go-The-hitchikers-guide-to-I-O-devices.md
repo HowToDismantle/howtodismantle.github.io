@@ -46,7 +46,7 @@ Here's a relevant article on this blog: [Understanding the Advantech WISE-4012 m
 
 [Click here to jump directly to the vendor](https://buy.advantech.eu/SRP-IoT-Gateways/IoT-Gateways-Devices-IoT-Wireless-I-O/model-WISE-4012-AE.htm?gad_source=1&gclid=Cj0KCQjw6uWyBhD1ARIsAIMcADqrDuho0MeX74GCqbDntv0ghvNkM322MBmhCc3lf9Dh2iv-wFQGe7AaAl6ZEALw_wcB)
 
-![image](/assets/2024-09-15/010.png)
+![Advantech WISE-4012 wireless I/O module with antenna and green terminal block, an I/O device option for Peakboard](/assets/2024-09-15/010.png)
 
 ### ICP DAS ET-2254
 
@@ -58,7 +58,7 @@ Here's a relevant article on this blog: [Unleashing the ICP DAS ET-2254 with MQT
 
 [Click here to jump directly to the vendor](https://www.icpdas.com/en/product/ET-2254)
 
-![image](/assets/2024-09-15/020.png)
+![ICP DAS ET-2254 DIN rail I/O module with 16 DIO channels and orange terminal block, a wired I/O option for Peakboard](/assets/2024-09-15/020.png)
 
 ### ICP DAS U-7560M
 
@@ -70,7 +70,7 @@ Here's a relevant article on this blog: [I/O, Let's Go - Unleashing the ICP DAS 
 
 [Click here to jump directly to the vendor](https://icpdas-europe.com/Remote-I-O-Module/MQTT/U-7560M-CR)
 
-![image](/assets/2024-09-15/030.png)
+![ICP DAS UA-7560M Ethernet I/O module with six relay outputs, six digital inputs and PoE port, connected to Peakboard](/assets/2024-09-15/030.png)
 
 ### Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D
 
@@ -85,7 +85,7 @@ Here's a relevant article on this blog: [I/O, Let's Go - Going crazy for Pepperl
 [Click here to jump directly to the vendor](https://www.pepperl-fuchs.com/germany/de/classid_4996.htm?view=productdetails&prodid=96749
 )
 
-![image](/assets/2024-09-15/040.jpg)
+![Pepperl+Fuchs IO-Link Master ICE2-8IOL-G65L-V1D with eight M12 ports, OPC UA and Modbus TCP labels, for Peakboard](/assets/2024-09-15/040.jpg)
 
 ### Advantech ADAM-6051
 
@@ -103,7 +103,7 @@ Here's a relevant article on this blog: [I/O, Let's Go - Advantech ADAM-6051](/h
 
 [Click here to jump directly to the vendor](https://www.advantech.com/en-us/products/a67f7853-013a-4b50-9b20-01798c56b090/adam-6051/mod_553e7ce9-ca10-4990-a130-0033d1b28566)
 
-![image](/assets/2024-09-15/050.png)
+![Advantech ADAM-6051 blue Ethernet data acquisition module with 12 digital inputs, 2 outputs and counters, for Peakboard](/assets/2024-09-15/050.png)
 
 ### Synergy Logic SLM-MX
 
@@ -121,7 +121,7 @@ Here's a relevant article on this blog: [I/O, Let's Go - Synergy Logic SLM-MX](/
 
 [Click here to jump directly to the vendor](https://www.synergy-logic.com/)
 
-![image](/assets/2024-09-15/060.jpg)
+![Synergy Logic SLM-MX bus coupler with SIM-8 input simulator, RLY-16 relay and AI4-AO2-mA modules on a rail for Peakboard](/assets/2024-09-15/060.jpg)
 
 ## Overview
 

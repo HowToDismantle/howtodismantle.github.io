@@ -30,7 +30,7 @@ In der Regel verwendet der Werker eine Rückmeldenummer, um die Rückmeldung abz
 
 Das folgende GIF zeigt unser fertiges interaktives Terminal. Der Werker gibt die Rückmeldenummer ein und bekommt einige Details aus SAP angezeigt (in diesem Fall die Nummer des Fertigungsauftrags und den Vorgang). Danach kann er Gutmenge, Ausschussmenge und Maschinenzeit melden.
 
-![Bild](/assets/2024-01-28/result.gif)
+![Animierte Demo des Peakboard-Rückmeldeterminals, das Auftragsdaten per Rückmeldenummer lädt und Gutmenge und Ausschuss bucht](/assets/2024-01-28/result.gif)
 
 Natürlich ist das ein Beispiel. In der Praxis werden vielleicht anspruchsvollere Werte gemeldet, und die Maschinenzeit würde von der Peakboard-Anwendung automatisch erfasst.
 
@@ -38,7 +38,7 @@ Natürlich ist das ein Beispiel. In der Praxis werden vielleicht anspruchsvoller
 
 Bevor wir uns um die SAP-Anbindung kümmern, werfen wir zuerst einen Blick auf die Oberfläche. Sie besteht aus einem Textfeld, in das der Werker die Rückmeldenummer eingibt, und einem Textfeld, das die Auftragsnummer anzeigt. Die Magie passiert hinter dem Button.
 
-![Bild](/assets/2024-01-28/005.png)
+![Peakboard-Oberfläche des Rückmeldeterminals mit Textfeld für die Rückmeldenummer und der Schaltfläche Load Order Information](/assets/2024-01-28/005.png)
 
 Mit der Rückmeldenummer können wir über den Funktionsbaustein `BAPI_PRODORDCONF_GET_TT_PROP` weitere Informationen abrufen. Dazu legen wir eine SAP-Datenquelle an.
 
@@ -52,15 +52,15 @@ EXECUTE FUNCTION 'BAPI_PRODORDCONF_GET_TT_PROP'
       INTO @RETVAL;
 {% endhighlight %}
 
-![Bild](/assets/2024-01-28/010.png)
+![Peakboard-SAP-Datenquelle SAPGetConfirmationDetails ruft BAPI_PRODORDCONF_GET_TT_PROP mit der Variable ConfirmationNo auf](/assets/2024-01-28/010.png)
 
 Klickt der Werker auf **Load Information**, wird seine Eingabe in die Variable geschrieben und die Datenquelle neu geladen:
 
-![Bild](/assets/2024-01-28/020.png)
+![Peakboard-Bausteine setzen die Variable ConfirmationNo aus dem Textfeld txtConfirmationNo und laden die SAP-Datenquelle neu](/assets/2024-01-28/020.png)
 
 Um die Daten, die die Datenquelle zurückliefert, in das Ausgabe-Textfeld zu schreiben, verwenden wir ein paar einfache Blöcke im *refreshed*-Skript. (Profi-Tipp: Die Daten lassen sich auch per Data Binding in die Textfelder bringen. Das funktioniert ebenfalls gut.)
 
-![Bild](/assets/2024-01-28/030.png)
+![Peakboard-Refreshed-Skript schreibt ORDERID und OPERATION aus SAPGetConfirmationDetails in das Textfeld txtOrderNoOperation](/assets/2024-01-28/030.png)
 
 
 ## Die Rückmeldung an SAP senden
@@ -71,7 +71,7 @@ Das XQL ist etwas komplizierter. Wir verwenden den Funktionsbaustein `BAPI_PRODO
 
 Für die Übergabe eines Zeitwerts (in unserem Fall die Maschinenzeit) bietet diese Tabelle dynamische Werte, die vom Vorgang abhängen. Wenn wir uns den Vorgang in der SAP-Oberfläche ansehen, erkennen wir, dass die Maschinenzeit das zweite Zeitattribut ist. Deshalb müssen wir die Spalte `ONF_ACTIVITY2` füllen. `CONF_ACTI_UNIT2` wird auf `H` für Stunde gesetzt. `CONF_TEXT` ist ein beliebiger Text mit zusätzlichen Informationen.
 
-![Bild](/assets/2024-01-28/040.png)
+![SAP-Leistungen des Vorgangs mit nummerierten Zeilen Setup, Machine und Labor zur Zuordnung von CONF_ACTIVITY für Peakboard](/assets/2024-01-28/040.png)
 
 Hier ist das fertige XQL. Wichtig: Wir müssen zusätzlich einen zweiten Funktionsbaustein namens `BAPI_TRANSACTION_COMMIT` aufrufen. Ohne diesen Aufruf rollt SAP den Befehl zurück und tut gar nichts.
 
@@ -90,19 +90,19 @@ EXECUTE FUNCTION 'BAPI_TRANSACTION_COMMIT'
 
 Die fertige Datenquelle sieht so aus:
 
-![Bild](/assets/2024-01-28/045.png)
+![Peakboard-SAP-Datenquelle SAPSubmitConfirmation ruft BAPI_PRODORDCONF_CREATE_TT und BAPI_TRANSACTION_COMMIT mit Rückgabe auf](/assets/2024-01-28/045.png)
 
 Auf der Arbeitsfläche ergänzen wir ein paar Textfelder für die Eingaben des Werkers sowie einen Button, mit dem die Rückmeldung abgeschickt wird.
 
-![Bild](/assets/2024-01-28/050.png)
+![Peakboard-Oberfläche mit Eingabefeldern für Gutmenge, Ausschuss und Maschinenzeit neben der Schaltfläche Submit Confirmation](/assets/2024-01-28/050.png)
 
 Hinter dem Button zum Absenden wandeln wir die Eingaben in Zahlen um, schreiben sie in die globalen Variablen und laden die Datenquelle neu, die die eigentliche Arbeit erledigt.
 
-![Bild](/assets/2024-01-28/060.png)
+![Peakboard-Bausteine wandeln txtYield, txtScrap und txtMachineTime in Zahlen um und laden SAPSubmitConfirmation neu](/assets/2024-01-28/060.png)
 
 Zum Schluss noch das *refreshed*-Skript des Aufrufs. Über die Ausgabe der Datenquelle reichen wir die Meldung von SAP an den Werker weiter. Dafür verwenden wir eine ganz normale Pop-up-Benachrichtigung.
 
-![Bild](/assets/2024-01-28/070.png)
+![Peakboard-Refreshed-Skript von SAPSubmitConfirmation zeigt die SAP-Spalte MESSAGE fünf Sekunden als Info-Benachrichtigung](/assets/2024-01-28/070.png)
 
 ## Fazit
 

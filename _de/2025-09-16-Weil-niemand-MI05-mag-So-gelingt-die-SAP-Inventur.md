@@ -27,7 +27,7 @@ Früher mussten die Werker für die Inventurzählung Papierlisten mit sich herum
 ## Die SAP-Seite
 
 So sieht ein Inventurbeleg in SAP aus:
-![Inventurbeleg in der SAP-Transaktion MI05](/assets/2025-09-16/sap-inventory-document-mi05.png)
+![SAP Change Physical Inventory Document 100000007 für Werk 1000 mit drei Materialpositionen, abgelöst durch eine Peakboard-App](/assets/2025-09-16/sap-inventory-document-mi05.png)
 
 Normalerweise erfassen die Lagermitarbeiter nach der Inventurzählung die neuen Zahlen manuell mit der Transaktion `MI05` im passenden Inventurbeleg. Unsere Peakboard-Anwendung ersetzt den Schritt über `MI05` und übermittelt die Zählergebnisse direkt an SAP.
 
@@ -102,7 +102,7 @@ Jetzt bauen wir die Peakboard-Anwendung.
 
 Zunächst ein Überblick darüber, wie die Anwendung funktioniert.
 
-![Bild](/assets/2025-09-16/result.gif)
+![Animierte Peakboard-App SAP Inventory lädt Inventurbeleg 0100000008 für 2025, ändert Zählmengen und sendet mit Submit Count](/assets/2025-09-16/result.gif)
 
 1. Der Benutzer gibt Inventurnummer und Jahr des Inventurbelegs ein, der bearbeitet werden soll.
 1. Der Benutzer tippt auf den Button *Load Document*.
@@ -122,13 +122,13 @@ Für die Oberfläche legen wir zunächst ein paar einfache Controls auf die Arbe
 
 Danach platzieren wir eine Styled List in der Mitte des Bildschirms. Sie zeigt alle Positionen des Inventurbelegs an, macht die Daten leicht überschaubar und bietet den Lagermitarbeitern ein vertrautes Layout.
 
-![Bild](/assets/2025-09-16/peakboard-inventory-app-overview.png)
+![Peakboard-Designer-Bildschirm SAP Inventory mit Feldern für Inventur und Jahr, Load-Document-Button und Styled-List-Vorlage](/assets/2025-09-16/peakboard-inventory-app-overview.png)
 
 Die Styled List ist an eine Variablenliste gebunden. Diese Variablenliste enthält die Positionen, die die Anwendung gerade bearbeitet.
 
 Außerdem verwenden wir drei skalare Variablen, die in die XQL-Anweisungen einfließen (ein Muster, das von anderen SAP-Anwendungen hier auf dem Blog bekannt sein dürfte). Über diese Variablen können wir Inventurnummer, Geschäftsjahr und den dynamischen Tabelleninhalt ändern, ohne die XQL-Anweisung umschreiben zu müssen.
 
-![Bild](/assets/2025-09-16/peakboard-variable-list-configuration.png)
+![Peakboard-Variablenliste InventoryCountList mit den Spalten ItemNo, MaterialNo, StorageLocation, Unit und Count](/assets/2025-09-16/peakboard-variable-list-configuration.png)
 
 
 ### Den Inventurbeleg aus SAP holen
@@ -137,15 +137,15 @@ Um den Inventurbeleg abzufragen, verwenden wir eine Standard-SAP-Datenquelle, di
 
 Mit Platzhaltern halten wir die Abfrage dynamisch, sodass sie die jeweils vom Benutzer eingegebene Inventurnummer und das Geschäftsjahr verwendet. Die Textboxen sind an Variablen gebunden, und diese Variablen werden beim Aktualisieren der Datenquelle in die XQL-Anweisung eingesetzt.
 
-![Bild](/assets/2025-09-16/peakboard-sap-data-source-configuration.png)
+![Peakboard-SAP-Datenquelle InventoryList ruft BAPI_MATPHYSINV_GETDETAIL mit Platzhaltern MyInventoryNo und MyFiscalYear auf](/assets/2025-09-16/peakboard-sap-data-source-configuration.png)
 
 Im Refresh-Skript durchlaufen wir die Rohdaten aus SAP, kopieren die benötigten Felder in die Variablenliste und nutzen diese Liste als Backend für die Oberfläche. So bleibt die Oberfläche reaktionsschnell, und der Benutzer kann die Zählmengen direkt in der Liste bearbeiten.
 
-![Bild](/assets/2025-09-16/peakboard-inventory-refresh-script.png)
+![Peakboard-Refreshed-Skript von InventoryList kopiert ENTRY_QNT, ITEM, MATERIAL, STGE_LOC und BASE_UOM in InventoryCountList](/assets/2025-09-16/peakboard-inventory-refresh-script.png)
 
 Der Button *Load Document* stößt ein Aktualisieren der dynamischen Datenquelle an. Beim Antippen werden die Platzhalter durch die aktuellen Variablenwerte ersetzt, und die Anwendung holt die neuesten Daten aus SAP.
 
-![Bild](/assets/2025-09-16/peakboard-load-document-button-script.png)
+![Peakboard-Designer-Schaltfläche Load Document mit Tapped-Skript, das nur den Baustein reload list InventoryList enthält](/assets/2025-09-16/peakboard-load-document-button-script.png)
 
 ### Die Zählergebnisse an SAP übermitteln
 
@@ -167,15 +167,15 @@ EXECUTE FUNCTION 'BAPI_MATPHYSINV_COUNT'
 EXECUTE FUNCTION 'BAPI_TRANSACTION_COMMIT'
 {% endhighlight %}
 
-![Bild](/assets/2025-09-16/peakboard-bapi-count-data-source.png)
+![Peakboard-SAP-Datenquelle InventoryCountSubmit ruft BAPI_MATPHYSINV_COUNT mit CountTablePayload und danach den Commit auf](/assets/2025-09-16/peakboard-bapi-count-data-source.png)
 
 Der Button *Submit* durchläuft die Variablenliste und wandelt sie in eine XQL-taugliche Zeichenkette um. Diese Zeichenkette wird in der Variablen `CountTablePayload` gespeichert. Wird die Datenquelle ausgelöst, ersetzt die erzeugte Zeichenkette den Platzhalter, sodass der richtige SAP-Aufruf abgeschickt wird.
 
-![Bild](/assets/2025-09-16/peakboard-submit-count-script.png)
+![Peakboard-Tapped-Skript von Submit Count baut aus InventoryCountList die Variable CountTablePayload, lädt dann neu](/assets/2025-09-16/peakboard-submit-count-script.png)
 
 Im Refresh-Ereignis verarbeiten wir die Tabelle `RETURN`, lesen die Statusmeldung aus und zeigen sie dem Benutzer an. So sieht der Benutzer sofort, ob die Übermittlung erfolgreich war oder nicht.
 
-![Bild](/assets/2025-09-16/peakboard-inventory-return-processing.png)
+![Peakboard-Refreshed-Skript von InventoryCountSubmit zeigt die SAP-Spalte MESSAGE fünf Sekunden als Info-Benachrichtigung](/assets/2025-09-16/peakboard-inventory-return-processing.png)
 
 
 ## Ergebnis und Fazit
@@ -186,4 +186,4 @@ Wir haben gezeigt, wie wir einen Inventurbeleg aus SAP abfragen und neue Zahlen 
 - Bessere Prüfungen, ob der Benutzer alle Texteingaben korrekt ausgefüllt hat.
 - Eine saubere Behandlung von Fehlermeldungen, statt sie nur anzuzeigen.
 
-![Bild](/assets/2025-09-16/result.gif)
+![Animierte Peakboard-App SAP Inventory lädt Inventurbeleg 0100000008 für 2025, ändert Zählmengen und sendet mit Submit Count](/assets/2025-09-16/result.gif)

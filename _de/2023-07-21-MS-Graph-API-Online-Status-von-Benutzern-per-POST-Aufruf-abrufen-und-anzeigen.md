@@ -52,32 +52,32 @@ Es ist nicht nötig, für jeden Benutzer einen eigenen Aufruf abzusetzen. Stattd
 
 Als erste Datenquelle bauen wir die Abfrage der Benutzerliste. Für diesen Aufruf müssen wir keine URL angeben, da die Benutzerliste eine eingebaute Funktion der Graph-Extension ist.
 
-![Bild](/assets/2023-07-21/010.png)
+![Peakboard-App-Only-Liste ApplicationUserList mit Request Data Users und aktivem Trigger reload flows with data change](/assets/2023-07-21/010.png)
 
 Die zweite Datenquelle ist ein Aufruf mit einer eigenen URL (die URL steht im vorigen Abschnitt). Der Trick dabei: Im Request Body verwenden wir einen Platzhalter, der auf Variablen namens IDs verweist. Diese enthalten alle Benutzer-IDs in der Form `FirstUserID`, `SecondUserID` usw.
 
-![Bild](/assets/2023-07-21/020.png)
+![Peakboard-Liste GetMultiUserStatus mit Presence.Read.All, Custom Call auf getPresencesByUserId und Variable IDs im Body](/assets/2023-07-21/020.png)
 
 Wie füllen wir diese Variablen nun mit den Benutzer-IDs? Dafür nutzen wir das `Refereshed`-Skript der ersten Datenquelle. Im Screenshot ist zu sehen, dass eine Schleife über die Benutzerliste läuft. Jede ID wird in Apostrophe eingeschlossen. Außer bei der letzten ID wird ein Komma angehängt, damit der gesamte String gültiges JSON ergibt.
 
-![Bild](/assets/2023-07-21/030.png)
+![Peakboard-Refreshed-Skript im Block Mode durchläuft ApplicationUserList und baut eine kommagetrennte root_id-Liste in IDs](/assets/2023-07-21/030.png)
 
 Zum Schluss müssen wir sicherstellen, dass die zweite Datenquelle erst ausgeführt wird, nachdem *sowohl* die erste Datenquelle *als auch* das `Refereshed`-Skript erfolgreich ausgeführt wurden. Dafür brauchen wir einen Reload Flow, der die Ausführungsreihenfolge festlegt. Idealerweise wird dieser Reload Flow in der zweiten Datenquelle gepflegt, wie im Screenshot gezeigt.
 
-![Bild](/assets/2023-07-21/040.png)
+![Peakboard-Reload-Flow MyReloadFlow lädt erst ApplicationUserList, dann GetMultiUserStatus, mit Reload State On Reload Flow](/assets/2023-07-21/040.png)
 
 Der letzte Zauber passiert in einem Dataflow, der an die zweite Datenquelle angehängt wird. Zuerst verknüpfen wir beide Datenquellen über die ID.
 
-![Bild](/assets/2023-07-21/050.png)
+![Peakboard-Dataflow NameAndStatusJoin mit InnerJoin auf ApplicationUserList über die Spalte root_id beider Datenquellen](/assets/2023-07-21/050.png)
 
 Dann entfernen wir alle überflüssigen Spalten und behalten nur den Online-Status, die E-Mail-Adresse und natürlich den Namen des Benutzers.
 
-![Bild](/assets/2023-07-21/060.png)
+![Peakboard-Dialog Remove columns, nicht angehakt sind root_id, root_availability, root_activity, root_displayName, root_mail](/assets/2023-07-21/060.png)
 
 Im letzten Schritt filtern wir auf alle Benutzer, die weder offline noch unbekannt sind. Das war's!
 
-![Bild](/assets/2023-07-21/070.png)
+![Peakboard-Dataflow-Schritt Filter im Script Mode schließt Benutzer mit root_availability Offline oder PresenceUnknown aus](/assets/2023-07-21/070.png)
 
 Hier das Endergebnis:
 
-![Bild](/assets/2023-07-21/080.png)
+![Peakboard-Dashboard People Availability mit Tabelle aus Name, Availability und Activity für Benutzer mit Away und Available](/assets/2023-07-21/080.png)

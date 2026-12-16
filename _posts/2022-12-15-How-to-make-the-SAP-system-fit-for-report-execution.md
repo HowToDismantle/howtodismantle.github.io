@@ -28,14 +28,14 @@ Feel free to adjust the name of the function module or the name of the DDIC stru
 
 First, go to transaction `SE11`. Create a new DDIC structure with the name `ZTAB1024`, and with one component, as shown in the screenshot. Save and activate the object.
 
-![image](/assets/2022-12-15/010.png)
+![SAP SE11 structure ZTAB1024 with one component WA of type CHAR and length 1024 for Peakboard report output](/assets/2022-12-15/010.png)
 
 ## Setting up the function module
 
 In transaction `SE37` or transaction `SE80`, create a new function module with the name `Z_XTRACT_IS_REMOTE_REPORT`.
 Make sure that it has RFC enabled.
 
-![image](/assets/2022-12-15/020.png)
+![SE37 attributes of Z_XTRACT_IS_REMOTE_REPORT with short text Peakboard Remote Report Execution and Remote-Enabled Module set](/assets/2022-12-15/020.png)
 
 Here are the import parameters to be added. Feel free to just copy and paste them. There may be a warning saying that it is not recommended to use `LIKE` parameters. Just ignore this warning and hit Enter.
 
@@ -49,7 +49,7 @@ JOBCOUNT	LIKE	TBTCP-JOBCOUNT
 SPOOLDESTINATION	LIKE	PRI_PARAMS-PDEST	'LOCL'`
 {% endhighlight %}
 
-![image](/assets/2022-12-15/030.png)
+![Import tab of Z_XTRACT_IS_REMOTE_REPORT for Peakboard with LIKE parameters PROGRAM_NAME, VARIANT, JOBNAME and SPOOLID](/assets/2022-12-15/030.png)
 
 Here are the export parameters:
 
@@ -59,7 +59,7 @@ JOBSPOOLID	LIKE	TBTCP-LISTIDENT
 JOBSTATUS	LIKE	TBTCO-STATUS`
 {% endhighlight %}
 
-![image](/assets/2022-12-15/040.png)
+![Export tab of the Peakboard report function module with JOBNUMBER, JOBSPOOLID and JOBSTATUS typed on TBTCJOB, TBTCP, TBTCO](/assets/2022-12-15/040.png)
 
 And here are the tables. Please note that the second parameter refers to the new DDIC structure.
 
@@ -69,7 +69,7 @@ LIST_OUTPUT	LIKE	ZTAB1024
 TEXTELEMENTS	LIKE	TEXTPOOL`
 {% endhighlight %}
 
-![image](/assets/2022-12-15/050.png)
+![Tables tab of the Peakboard report function module with SELECTION_TABLE, LIST_OUTPUT based on ZTAB1024 and TEXTELEMENTS](/assets/2022-12-15/050.png)
 
 And here are the exceptions:
 
@@ -89,11 +89,11 @@ JOBID_NOT_FOUND_EXCEPTION
 JOBSTATUS_NOT_FOUND_EXCEPTION`
 {% endhighlight %}
 
-![image](/assets/2022-12-15/060.png)
+![Exceptions tab of the Peakboard report function module listing REPORT_NOT_FOUND, NOT_AUTHORIZED and other job exceptions](/assets/2022-12-15/060.png)
 
 For the source code, please refer to [this file](/assets/2022-12-15/Z_XTRACT_IS_REMOTE_REPORT.txt).
 
-![image](/assets/2022-12-15/070.png)
+![Source code tab of the remote report function module for Peakboard showing the local interface with its IMPORTING section](/assets/2022-12-15/070.png)
 
 Finally, make sure to save and activate the function module.
 
@@ -105,7 +105,7 @@ Now that you've successfully installed the function module, you can use it in yo
 EXECUTE REPORT 'RLT10010' USING 'VAR01'
 {% endhighlight %}
 
-![image](/assets/2022-12-15/080.png)
+![Peakboard SAP data source running EXECUTE REPORT RLT10010 USING VAR01 with a preview of storage types and their names](/assets/2022-12-15/080.png)
 
 If you chose to use your own name or namespace, just add the `With-Options` extension, as shown in this example:
  

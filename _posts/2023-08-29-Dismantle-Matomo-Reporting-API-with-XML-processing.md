@@ -27,7 +27,7 @@ To make the API calls, we will need an API token. You need to be a Matomo admini
 
 In the Matomo backend, go to *Administration* -> *Personal* -> *Security*, and scroll down to the bottom of the page. Here, you can issue a new token, by providing a small description. Store the token for later use.
 
-![image](/assets/2023-08-29/010.png)
+![Matomo Auth tokens page in the Security settings with the Create New Token button used for the Peakboard API connection](/assets/2023-08-29/010.png)
 
 The best way to find your bearings is to to use the API page in the administration backend: *Platform* -> *API*. There are several modules installed, each of which cover different topics in Matomo (e.g. goals, forms, pages).
 
@@ -36,7 +36,7 @@ The best way to find your bearings is to to use the API page in the administrati
 
 We will have a look at a very simple API module to start with. It's called **Live**. It returns the number of visitors and pages in the last `X` minutes. It can be used to get some basic, real-time traffic information about the site.
 
-![image](/assets/2023-08-29/020.png)
+![Matomo API overview of Module Live with the Live.getCounters method highlighted as the first call for the Peakboard board](/assets/2023-08-29/020.png)
 
 Here's the call for the counters of the last 30 minutes. For authentication, you have to provide the API token you created in the previous step (replace `MyToken` with your token). No further authentication is necessary, which is very convenient. You can play around with the API calls by clicking on the links provided in the API overview page.
 
@@ -89,24 +89,24 @@ In Peakboard Designer, we will process the data with a simple XML data source.
 
 The following screenshot shows the first call. The trick is to find the path that specifies the data you're interested in, within the XML. Just press the value help button for the path. You can explore the XML hierarchy and select the branch and values you're interested in.
 
-![image](/assets/2023-08-29/030.png)
+![Peakboard XML data source calling Live.getCounters with Select XML element dialog showing path ./result/row and four columns](/assets/2023-08-29/030.png)
 
 Now, we build a table with a single row:
 
-![image](/assets/2023-08-29/040.png)
+![Peakboard XML data source preview with one row of Matomo counters visits 5, actions 9, visitors 5 and visitsConverted 0](/assets/2023-08-29/040.png)
 
 We do the same for the second call:
 
-![image](/assets/2023-08-29/050.png)
+![Peakboard XML data source for VisitsSummary.getVisits with path ./results/result, date attribute and result element columns](/assets/2023-08-29/050.png)
 
 However, the nature of the XML is a little bit different, so we get a table back. The important thing here is that we need to change the data type of the visitors from *String* (which is the default) to *Number*. Later, we will use this table directly in a chart, and only numbers can be used for the y-axis.
 
-![image](/assets/2023-08-29/060.png)
+![Peakboard XML data source preview of daily Matomo visits with the result column data type changed from String to Number](/assets/2023-08-29/060.png)
 
 Preparing the canvas is straightforward. The number of real-time visitors is presented through a simple text field with a title and subtitle (see top-left corner). And the chart is a simple spline chart that is bound directly to the second data source. Feel free to download the PBMX file if you're interested in more details (see bottom of the page).
 
-![image](/assets/2023-08-29/070.png)
+![Peakboard Designer Edit chart series dialog binding a spline series to DailyVisits with X axis date and Y axis result](/assets/2023-08-29/070.png)
 
 And here's the final result:
 
-![image](/assets/2023-08-29/080.png)
+![Finished Peakboard Matomo dashboard with visitors of the last 60 minutes and a spline chart of daily visits June to August](/assets/2023-08-29/080.png)

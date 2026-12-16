@@ -26,30 +26,30 @@ https://graph.microsoft.com/beta/reports/microsoft.graph.getEmailActivityCounts(
 
 Mit dem zusätzlichen Parameter `period='D30'` geben wir an, dass wir nur die Daten der letzten 30 Tage haben wollen. Als Datenquelle verwenden wir eine _App-only_-Liste der Graph-Extension, die keine Benutzerdelegation erfordert. Je nachdem, wie die im AD registrierte App konfiguriert ist, muss dort die Berechtigung `Reports.Read.All` erteilt sein.
 
-![Bild](/assets/2023-07-02/010.png)
+![Peakboard-MS-Graph-App-Only-Liste mit Custom Call auf den Report getEmailActivityCounts und Vorschau von Send, Receive, Read](/assets/2023-07-02/010.png)
 
 ## Die Daten vorbereiten
 
 Alle Daten kommen als String-Datentypen an, deshalb lassen sie sich später nur schwer in einem Diagramm verwenden. Wir fügen unterhalb der Datenquelle einen Dataflow hinzu, um die Spalten für die spätere Verwendung anzupassen.
 
-![Bild](/assets/2023-07-02/020.png)
+![Peakboard-Designer-Explorer mit der benutzerdefinierten Liste EmailUsageReport und dem Dataflow AdjustEmailUsage darunter](/assets/2023-07-02/020.png)
 
 Wir wandeln die beiden Spalten `Send` und `Receive` in Zahlen um.
 
-![Bild](/assets/2023-07-02/030.png)
+![Peakboard-Dataflow AdjustEmailUsage mit Schritt Change column data type, der die Spalten Send und Receive in Number umwandelt](/assets/2023-07-02/030.png)
 
 Außerdem entfernen wir alle überflüssigen Spalten bis auf das Datum und die beiden Zahlen, die uns interessieren. Das war's.
 
-![Bild](/assets/2023-07-02/040.png)
+![Peakboard-Dataflow nach mehreren Remove-columns-Schritten, in der Vorschau bleiben nur Send, Receive und Report_Date übrig](/assets/2023-07-02/040.png)
 
 ## Das Diagramm bauen
 
 Ein Linien- und Flächendiagramm eignet sich gut, um die Daten darzustellen. In diesem Fall verwenden wir zwei Datenreihen: eine für die empfangenen und eine für die gesendeten E-Mails. Die x-Achse ist jeweils das Datum. Die Konfiguration ist unkompliziert, da wir die Daten bereits gut vorbereitet haben.
 
-![Bild](/assets/2023-07-02/050.png)
+![Peakboard-Dialog Edit chart series mit Flächen- und Linienserie, Quelle AdjustEmailUsage, X-Achse Report_Date, Y-Achse Send](/assets/2023-07-02/050.png)
 
 Werfen wir einen Blick auf das Endergebnis:
 
-![Bild](/assets/2023-07-02/title.png)
+![Peakboard-Dashboard Email Usage mit türkiser Fläche für gesendete und gelber Linie für empfangene E-Mails über 30 Tage](/assets/2023-07-02/title.png)
 
 * Download [GraphEmailUsageReport.pbmx](/assets/2023-07-02/GraphEmailUsageReport.pbmx)

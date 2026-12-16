@@ -25,15 +25,15 @@ Viele nutzen Peakboard als Medium, um Power-BI-Dashboards mit anderen Daten zusa
 
 Unser Beispielbericht enthält eine Tabelle der zehn größten Volkswirtschaften Asiens mit ihrem BIP. Neben der Tabelle stellt eine Karte die Daten dar. Jede Blase steht für ein Land. Die PBIX-Datei steht [hier](/assets/2023-04-24/GDPPerCountry.pbix) zum Download bereit.
 
-![Bild](/assets/2023-04-24/010.png)
+![Power-BI-Desktop-Bericht mit BIP-Tabelle von zehn asiatischen Ländern und Blasenkarte, später in Peakboard eingebettet](/assets/2023-04-24/010.png)
 
 Diesen Bericht laden wir in einen Power-BI-Arbeitsbereich hoch. Außerdem legen wir dort ein neues, leeres Dashboard an.
 
-![Bild](/assets/2023-04-24/020.png)
+![Power-BI-Arbeitsbereich DismantleWorkspace mit Dashboard DismantleDashboard und Bericht GDPPerCountry für Peakboard](/assets/2023-04-24/020.png)
 
 Wir öffnen den Bericht aus der Übersicht des Arbeitsbereichs und klicken auf die Pinnadel in der rechten oberen Ecke des Karten-Visuals. Dann heften wir es an das Dashboard an. Das war's! Das Visual muss nur irgendwo an einem Dashboard angeheftet sein, damit wir es später in Peakboard auswählen können. In der Sprache von Power BI heißt so etwas dann _Kachel_.
 
-![Bild](/assets/2023-04-24/025.png)
+![Power-BI-Dialog Pin to dashboard heftet das Kartenvisual an das bestehende DismantleDashboard für Peakboard an](/assets/2023-04-24/025.png)
 
 ## Voraussetzungen für das Einbetten von Power-BI-Artefakten
 
@@ -46,17 +46,17 @@ Neben der App-Registrierung ist also ein echter Benutzer nötig. Das ergibt nich
 
 Auf der Peakboard-Seite ziehen wir zunächst ein neues Power-BI-Control auf das Canvas. Das Control fragt nach den IDs, die wir bei der Einrichtung der App-Registrierung gesammelt haben. Außerdem fragt es nach einem Benutzer mit ausreichenden Berechtigungen für den Arbeitsbereich. Nachdem alle Angaben eingetragen sind, melden wir uns an.
 
-![Bild](/assets/2023-04-24/030.png)
+![Reiter Authentication des Peakboard-Power-BI-Controls mit Client-ID, Tenant-ID, Benutzername, Passwort und Log in](/assets/2023-04-24/030.png)
 
 Im nächsten Bereich lässt sich der Name des freigegebenen Arbeitsbereichs auswählen. Ist der Benutzer, der den Arbeitsbereich angelegt hat, derselbe wie der hier verwendete, handelt es sich möglicherweise um einen _privaten_ statt um einen _freigegebenen_ Arbeitsbereich.
 
 Peakboard kann zwei Arten von Objekten einbetten: Berichte oder Dashboard-Kacheln. In der Praxis bevorzugen die meisten eine einzelne Kachel eines Dashboards statt eines ganzen Berichts, weil das sauberer und einfacher ist. Die Entscheidung hängt aber vom Anwendungsfall ab. Wir bleiben bei unserem Beispiel-Dashboard, wie im Screenshot zu sehen.
 
-![Bild](/assets/2023-04-24/040.png)
+![Einstellungen des Peakboard-Power-BI-Controls mit Shared Workspace, Dashboard Tile, DismantleDashboard und Kachel Sum of GDP](/assets/2023-04-24/040.png)
 
 Und schon ist alles bereit, und unsere Dashboard-Kachel erscheint als Teil des Peakboard-Canvas.
 
-![Bild](/assets/2023-04-24/050.png)
+![Peakboard-Designer-Canvas mit Titel Asian Country's GDP und eingebetteter Power-BI-Blasenkarte asiatischer Volkswirtschaften](/assets/2023-04-24/050.png)
 
 ## Fehlerbehebung und Tipps
 

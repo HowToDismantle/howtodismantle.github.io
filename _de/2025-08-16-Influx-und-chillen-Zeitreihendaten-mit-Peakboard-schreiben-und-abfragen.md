@@ -53,11 +53,11 @@ Dort [legen wir eine Organisation an](https://docs.influxdata.com/influxdb/v2/ad
 
 Danach erstellen wir einen Bucket, in dem die Daten gespeichert werden:
 
-![Bild](/assets/2025-08-16/010.png)
+![InfluxDB-Seite Load Data im Reiter Buckets mit dem Button Create Bucket und dem neuen DismantleBucket für die Peakboard-Daten](/assets/2025-08-16/010.png)
 
 Als Nächstes klicken wir auf den Reiter *API TOKENS* und [erzeugen ein neues API-Token](https://docs.influxdata.com/influxdb/v2/admin/tokens/create-token/) für Lese- und Schreibzugriffe von außen.
 
-![Bild](/assets/2025-08-16/020.png)
+![InfluxDB-Seite Load Data im Reiter API Tokens mit dem Button Generate API Token und dem Token MyToken für die Peakboard-App](/assets/2025-08-16/020.png)
 
 Jetzt können wir Daten in unsere InfluxDB-Datenbank schreiben.
 
@@ -90,10 +90,10 @@ temperature,sensor=lab value=26.3
 
 In unserer Peakboard-Anwendung gibt der Anwender den Temperaturwert ein, der gespeichert werden soll:
 
-![Bild](/assets/2025-08-16/030.png)
+![Peakboard-Designer-Board Influx Test Board mit dem Textfeld Temperature Value mit Wert 26.3 und dem Button Write to Influx](/assets/2025-08-16/030.png)
 
 Hier die Building Blocks hinter dem Absenden-Button:
-![Bild](/assets/2025-08-16/040.png)
+![Peakboard-Building-Blocks-Skript sendet Line Protocol per POST an localhost:8086/api/v2/write mit Authorization-Token-Header](/assets/2025-08-16/040.png)
 
 Im Request-Body verwenden wir einen Platzhalter, den wir durch den tatsächlichen Wert des Anwenders ersetzen. Außerdem fügen wir zwei Header hinzu:
 - `Content-Type` mit dem Wert `text/plain`
@@ -101,7 +101,7 @@ Im Request-Body verwenden wir einen Platzhalter, den wir durch den tatsächliche
 
 Nach dem Absenden des Requests sehen wir den übermittelten Wert im Influx Data Explorer:
 
-![Bild](/assets/2025-08-16/050.png)
+![InfluxDB Data Explorer filtert DismantleBucket nach temperature, value und lab und zeigt den Peakboard-Wert 26.3](/assets/2025-08-16/050.png)
 
 ## Daten abfragen
 
@@ -134,7 +134,7 @@ Sie macht Folgendes:
 
 Der folgende Screenshot zeigt die Antwort auf unsere Abfrage. Es gibt zwei Zeitstempel für Beginn und Ende des Abfragezeitraums, und der eigentliche Wert steht in der Spalte `_value`. Unser Beispiel liefert eine einzige Zeile - weitere Felder oder Sensoren würden mehrere Zeilen erzeugen.
 
-![Bild](/assets/2025-08-16/060.png)
+![Peakboard-Datenquelle InfluxDbQueryCustomList MyInfluxQuery mit URL, Token und FluxQuery und _value 26.3 in der Vorschau](/assets/2025-08-16/060.png)
 
 ## Ergebnis
 

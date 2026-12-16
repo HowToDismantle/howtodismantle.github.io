@@ -35,7 +35,7 @@ For this article, we'll use an issue tracker list in SharePoint as an example. T
 
 It this article, we'll explain how to read, process, and write to all of these special columns.
 
-![image](/assets/2025-03-25/010.png)
+![SharePoint Issue tracker list with Issue, description, Priority, Status like Blocked, Assigned to and Date for Peakboard](/assets/2025-03-25/010.png)
 
 ## Configure the data source
 
@@ -43,7 +43,7 @@ After successfully authenticating with the Office 365 backend, we provide the na
 
 The first column of each SharePoint list always `ID`. It contains a unique number representing the row. We need the `ID` in order to modify or delete data.
 
-![image](/assets/2025-03-25/020.png)
+![Peakboard Edit SharePoint Lists data dialog with Dismantle Project Site, Issue tracker list and Show user display name](/assets/2025-03-25/020.png)
 
 ## Date values
 
@@ -51,13 +51,13 @@ The first special column is `DateReported`. The original date format depends on 
 
 To properly format the date in a control, we use the default Peakboard formatter. Peakboard automatically detects the date format and can handle it without any issues. The following screenshot shows a German date format used in the table:
 
-![image](/assets/2025-03-25/030.png)
+![Peakboard table column DateReported showing SharePoint dates in German format, such as 20.01.2025 and 08.01.2025](/assets/2025-03-25/030.png)
 
-![image](/assets/2025-03-25/035.png)
+![Peakboard table column editor with the format dropdown of the DateReported column set to Date dd.MM.yyyy](/assets/2025-03-25/035.png)
 
 The same thing works when setting a date during record creation, using Building Blocks. In the following example, we use a more technical format (`YYYY-MM-DD`):
 
-![image](/assets/2025-03-25/036.png)
+![Peakboard Building Blocks add row block for MyIssueTrackerList with DateReported set to the string 2025-02-28](/assets/2025-03-25/036.png)
 
 ## Links to users
 
@@ -88,25 +88,25 @@ If we only need the name, we can enable the setting, **Show user display name**,
 
 To get the information we want, we add a "Parse table data from JSON" transformation step within a data flow. The following screenshot shows how to extract the `FirstName` from the JSON string and put it in a separate column.
 
-![image](/assets/2025-03-25/040.png)
+![Peakboard dataflow step Parse table from JSON on column Assignedto0 with path FirstName, extracting the first name column](/assets/2025-03-25/040.png)
 
 To set the value of a SharePoint list, we can use the person's email address, display name, or internal ID. In most cases, the email address is the easiest method:
 
-![image](/assets/2025-03-25/045.png)
+![Peakboard Building Blocks add row block for MyIssueTrackerList with Assignedto0 set to a user e-mail address string](/assets/2025-03-25/045.png)
 
 ## Columns with symbols and functions
 
 In our example list, there are columns that are translated into symbols, or have other functions. The Status value `Blocked` turns the row red in SharePoint.
 
-![image](/assets/2025-03-25/050.png)
+![SharePoint list Priority and Status columns where the status Blocked colors the row red, unlike the New row, for Peakboard](/assets/2025-03-25/050.png)
 
 Internally, these columns are simple strings, and they will be treated as such by the Peakboard data source. So they won't have any color or formatting in the Peakboard table output:
 
-![image](/assets/2025-03-25/051.png)
+![Peakboard data source preview with Priority and Status as plain String columns, such as Normal, High, New and Blocked](/assets/2025-03-25/051.png)
 
 The same principle is applied when setting the content. It's important to match the value exactly, in order to trigger the translation into symbols or use other effects on the SharePoint side.
 
-![image](/assets/2025-03-25/055.png)
+![Peakboard Building Blocks add row parameters with Priority set to High, Status set to New and Title set to My Task](/assets/2025-03-25/055.png)
 
 ## Conclusion
 

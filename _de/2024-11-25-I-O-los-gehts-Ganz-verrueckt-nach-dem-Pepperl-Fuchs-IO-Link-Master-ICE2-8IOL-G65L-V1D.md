@@ -28,13 +28,13 @@ Der wesentliche Unterschied zwischen einem IO-Link-Master und anderen I/O-Module
 
 Der IO-Link-Master, den wir in diesem Artikel verwenden, ist der Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D.
 
-![Bild](/assets/2024-11-25/010.png)
+![Pepperl+Fuchs IO-Link-Master ICE2-8IOL-G65L-V1D im schwarzen Gehäuse mit acht M12-Sensorports, angebunden an Peakboard](/assets/2024-11-25/010.png)
 
 Als Sensor verwenden wir den Pepperl+Fuchs UC250-F77-EP-IO-V31. Das ist ein Ultraschall-Abstandssensor, der mithilfe von Ultraschallwellen den Abstand zum nächsten Objekt im Erfassungsbereich des Sensors misst.
 
 Er kann prüfen, ob ein Bereich belegt ist (z. B. ob eine Person in der Nähe steht). Außerdem erkennt er, ob ein Objekt vorbeikommt und wie weit es entfernt ist.
 
-![Bild](/assets/2024-11-25/020.png)
+![Pepperl+Fuchs Ultraschall-Distanzsensor der Serie F77 im grün-schwarzen Gehäuse mit M8-Stecker, per IO-Link für Peakboard](/assets/2024-11-25/020.png)
 
 ## Konfiguration des IO-Link-Masters
 
@@ -44,11 +44,11 @@ Am einfachsten kommen wir an die IODD-Datei für unseren Sensor, indem wir die [
 
 Danach öffnen wir die Weboberfläche des IO-Link-Masters und navigieren zu **Attached Devices > IODD FILES**. Dort laden wir die IODD-Datei auf den IO-Link-Master hoch.
 
-![Bild](/assets/2024-11-25/030.png)
+![Pepperl+Fuchs-Weboberfläche, Reiter IODD FILES mit hochgeladenen IODD-Dateien und Button Upload File, bereit für Peakboard](/assets/2024-11-25/030.png)
 
 Unseren Sensor haben wir am physischen Port 3 eingesteckt. Wechseln wir also auf den Tab **Port 3**, sehen wir die Details des Sensors, die der Hersteller in der IODD-Datei hinterlegt hat. Über die eindeutige Produkt-ID werden der physische Sensor und die IODD-Datei einander zugeordnet.
 
-![Bild](/assets/2024-11-25/040.png)
+![Pepperl+Fuchs-Seite IO-Link Device Port 3 mit Angaben zum Ultraschallsensor UC250-F77-EP-IO-V31, später von Peakboard gelesen](/assets/2024-11-25/040.png)
 
 ## Zugriff auf die Daten aus Peakboard
 
@@ -65,20 +65,20 @@ Unter dem jeweiligen Port und dem angeschlossenen Gerät werden die passenden Me
 
 Auch die richtigen Datentypen sind hier hinterlegt. Auf der rechten Seite sehen wir sogar eine kurze Beschreibung des jeweiligen Werts.
 
-![Bild](/assets/2024-11-25/050.png)
+![Peakboard-Dialog Select OPC UA nodes mit ausgewählten Knoten Distance in mm und State of switching output 1 unter Port 3](/assets/2024-11-25/050.png)
 
 So sieht die fertig eingerichtete Datenquelle aus:
 
-![Bild](/assets/2024-11-25/060.png)
+![Peakboard-OPC-UA-Datenquelle auf opc.tcp://192.168.20.110 mit Abos für Distanz und Schaltausgang, Vorschau zeigt 16383](/assets/2024-11-25/060.png)
 
 Das Board selbst ist schnell gebaut. Wir binden die OPC-UA-Quelle an ein Textfeld und an ein Icon, das sein Aussehen über eine Regel für bedingte Formatierung ändert.
 
-![Bild](/assets/2024-11-25/070.png)
+![Peakboard Designer mit Ultrasonic Distance Sensor Test, Distanztext und Icon Object found mit bedingter Formatierungsregel](/assets/2024-11-25/070.png)
 
 ## Ergebnis
 
 Die folgenden GIFs zeigen das Endergebnis. Bewegt sich eine Hand auf den Sensor zu und wieder von ihm weg, ändern sich die Werte für "Abstand" und "Objekt erkannt" entsprechend.
 
-![Bild](/assets/2024-11-25/result0.gif)
+![Pepperl+Fuchs-Ultraschallsensor an einem Holzbrett, eine Hand bewegt sich davor und ändert den Distanzwert in Peakboard](/assets/2024-11-25/result0.gif)
 
-![Bild](/assets/2024-11-25/result1.gif)
+![Peakboard-Bildschirm Ultrasonic Distance Sensor Test mit Distanz in mm und Icon Object found, die sich mit der Hand ändern](/assets/2024-11-25/result1.gif)

@@ -38,11 +38,11 @@ Um diesen PBI-Bericht in Peakboard einzubinden, sind folgende Schritte nötig:
     2. Mit den IDs und Zugangsdaten aus dem Peakboard Designer heraus auf den gehosteten Power-BI-Bericht zugreifen.
 3. Arbeitsbereich und Bericht auswählen.
 
-![Auswahl von Arbeitsbereich und Bericht im Power-BI-Control](/assets/2024-09-07/010.png)
+![Einstellungen des Peakboard-Power-BI-Controls mit Shared Workspace DismantleWorkspace und Bericht SalesReport](/assets/2024-09-07/010.png)
 
 Im Tab **Report settings** können wir Filter auf den Bericht anwenden. Die Filter werden als JSON-Strings aufgebaut.
 
-![Filtereinstellungen im Tab Report settings](/assets/2024-09-07/020.png)
+![Reiter Report settings des Peakboard-Power-BI-Controls mit JSON-Filter auf financials, Country In Canada und India](/assets/2024-09-07/020.png)
 
 ## Filter
 
@@ -128,22 +128,22 @@ Im ersten Beispiel machen wir das Land dynamisch:
 ]
 {% endhighlight %}
 
-![Filter-Eigenschaft mit dem Platzhalter für das Land](/assets/2024-09-07/030.png)
+![Peakboard-Power-BI-Filter als JSON mit dem Platzhalter der Variable CountryFilter für die Spalte Country](/assets/2024-09-07/030.png)
 
 Um den Filter zur Laufzeit zu setzen und zu aktivieren, setzen wir den Inhalt der Variable und rufen dann `UpdateFilters` auf, um das Control zu aktualisieren:
 
-![Building Blocks zum Setzen der Variable und Aufruf von UpdateFilters](/assets/2024-09-07/040.png)
+![Peakboard-Bausteine und Lua setzen CountryFilter auf Canada und rufen UpdateFilters am Power-BI-Control MyPBI auf](/assets/2024-09-07/040.png)
 
 Wird es anspruchsvoller als das bloße Austauschen einzelner Werte, können wir den ganzen JSON-String dynamisch machen:
 
-![Filter-Eigenschaft mit einem vollständig dynamischen JSON-String](/assets/2024-09-07/050.png)
+![Peakboard-Power-BI-Control, Report settings, das gesamte Filterfeld enthält nur den Platzhalter der Variable ComplexFilter](/assets/2024-09-07/050.png)
 
 Den ganzen JSON-String bauen wir dann mit Building Blocks oder LUA zusammen:
 
-![Building Blocks, die den JSON-String zusammensetzen](/assets/2024-09-07/060.png)
+![Peakboard-Skript des Buttons 2013 und 2014 setzt ComplexFilter auf einen JSON-Jahresfilter mit Or, dann UpdateFilters](/assets/2024-09-07/060.png)
 
 ## Fazit
 
 Dynamische Filter über JSON-Strings zu setzen, ist ein idealer Weg, Power-BI-Dashboards vollständig und dynamisch in Peakboard-Anwendungen zu integrieren. Den richtigen dynamischen JSON-String zu bauen, kann eine Herausforderung sein, vor allem weil die Filter-Engine von Power BI keinerlei Hinweise gibt, wenn das JSON fehlerhaft ist oder von der Engine nicht verstanden wird.
 
-![Animation: Der Power-BI-Bericht in Peakboard wird dynamisch gefiltert](/assets/2024-09-07/result.gif)
+![Peakboard-App mit eingebettetem Power-BI-Bericht My Sales Report und Filter-Buttons Canada, France, Germany](/assets/2024-09-07/result.gif)

@@ -33,7 +33,7 @@ But if you do need multifactor authentication, then this article will teach you 
 
 We will use a sample list, like the one shown in the screenshot. Beside the string columns, there is a numeric column for quantities. These are treated a little differently than strings.
 
-![image](/assets/2024-01-20/005.png)
+![SharePoint list MaterialList with columns MaterialNo, Description, Color and QuantityOnStock, later read by Peakboard](/assets/2024-01-20/005.png)
 
 ## Get the Sharepoint IDs
 
@@ -47,7 +47,7 @@ https://graph.microsoft.com/v1.0/sites?Search=*
 
 If we execute the call in the Graph Explorer, we will find the ID inside the response.
 
-![image](/assets/2024-01-20/010.png)
+![Graph Explorer GET call to sites?Search=* with the SharePoint site id highlighted in the response, needed for Peakboard](/assets/2024-01-20/010.png)
 
 We can get all the available lists in the site, with the following call. We just need to plug in the Site ID. [Here]( https://learn.microsoft.com/en-us/graph/api/list-list?view=graph-rest-1.0&tabs=http) is the documentation.
 
@@ -57,7 +57,7 @@ https://graph.microsoft.com/v1.0/sites/{site-id}/lists
 
 The following screenshot shows how to find the list ID within the response of the call.
 
-![image](/assets/2024-01-20/020.png)
+![Graph Explorer GET call to the lists of the SharePoint site with the id of MaterialList highlighted for use in Peakboard](/assets/2024-01-20/020.png)
 
 ## Set up the data source
 
@@ -79,11 +79,11 @@ Here's how it looks like in Peakboard Designer when using the UserAuthCustomList
 
 The columns we're looking for are all on the right end of the columns list. The first 10-12 columns only contain administrative information (creation date, creation user, etc.).
 
-![image](/assets/2024-01-20/030.png)
+![Peakboard MS Graph UserAuth list with Sites.Read.All and a custom call, previewing MaterialList fields like Color](/assets/2024-01-20/030.png)
 
 Finally, we can build a nice table control and bind the data source to it.
 
-![image](/assets/2024-01-20/040.png)
+![Peakboard table control bound to the MaterialList data source showing MaterialNo, Description, Color and Quantity rows](/assets/2024-01-20/040.png)
 
 ## Writing to the list
 
@@ -110,16 +110,16 @@ Next, we create a MsGraphCustomFunctionsList data source. We add a new function 
 
 Note that we replaced the actual values with placeholders like `$s_materialno$`. Because the quantity column in our list is numeric, the placeholder must start with `d` (for double): `$d_quantity$`.
 
-![image](/assets/2024-01-20/050.png)
+![Peakboard MS Graph Functions list with Sites.ReadWrite.All and function writeItem using $s_ and $d_ placeholders](/assets/2024-01-20/050.png)
 
 Next, we build a small form with input boxes that let the user provide the information for the row they want to add.
 
-![image](/assets/2024-01-20/060.png)
+![Peakboard input form with MaterialNo, Description, Color and Quantity On Stock text boxes, control name txtQuantity selected](/assets/2024-01-20/060.png)
 
 Now, let's have a look at the code behind the **Add...** button. We use an Extension Functions block. Because we used placeholders in the JSON body, the Building Blocks editor automatically offers the right sockets for our dynamic string from the text box. After the submission, we reload the list to update the data. That's it.
 
-![image](/assets/2024-01-20/070.png)
+![Peakboard Building Blocks running writeItem of SPFunctions with text box values, quantity as number, then reload](/assets/2024-01-20/070.png)
 
 Here's the final result in action:
 
-![image](/assets/2024-01-20/result.gif)
+![Peakboard app with the SharePoint MaterialList table and a form whose Add Item to List button writes a new row to the list](/assets/2024-01-20/result.gif)

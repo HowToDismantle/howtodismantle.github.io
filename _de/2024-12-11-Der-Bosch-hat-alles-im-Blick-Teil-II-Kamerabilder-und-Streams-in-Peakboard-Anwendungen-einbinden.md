@@ -52,7 +52,7 @@ http://service:Peakboard_2023@192.168.20.152/snap.jpg?JpegCam=1
 
 Die Aktualisierungszeit in Sekunden lässt sich als Eigenschaft des Controls festlegen. Für die automatische Aktualisierung ist also keinerlei Programmierung nötig.
 
-![Bild](/assets/2024-12-11/010.png)
+![Peakboard-Webseitenelement zeigt ein Standbild der Bosch-Kamera vom Parkplatz mit snap.jpg-URL und Aktualisierungszeit](/assets/2024-12-11/010.png)
 
 ## Den Stream konfigurieren
 
@@ -62,7 +62,7 @@ Die Standardwerte sind oft absurd hoch (Full HD oder sogar 4K-Auflösung mit ein
 
 Die Bosch-Kamera bietet 4 Streaming-Endpunkte für 4 unterschiedliche Stream-Einstellungen. Dieser Screenshot zeigt unsere Konfiguration als zweiten Stream:
 
-![Bild](/assets/2024-12-11/020.png)
+![Bosch FLEXIDOME indoor 5100i IR, Seite Encoder Streams mit Stream 2 auf 512x288 bei 6 fps für das Peakboard-RTSP-Video](/assets/2024-12-11/020.png)
 
 ## Den Stream in Peakboard einbetten
 
@@ -82,10 +82,10 @@ rtsp://service:Peakboard_2023@192.168.20.152/?inst=2&meta=1&vcd=1
 
 Mehr über die Parameter und ihre Verwendung steht in der [PDF-Dokumentation](https://community.boschsecurity.com/varuj77995/attachments/varuj77995/bt_community-tkb-video/241/1/RTSP%20usage%20with%20Bosch%20Video%20IP%20Devices.pdf).
 
-![Bild](/assets/2024-12-11/020.png)
+![Bosch FLEXIDOME indoor 5100i IR, Seite Encoder Streams mit Stream 2 auf 512x288 bei 6 fps für das Peakboard-RTSP-Video](/assets/2024-12-11/020.png)
 
 ## Ergebnis
 
 Hier ist das Ergebnis unseres Demo-Boards für den Parkplatz. Die Qualität des statischen Bildes ist tatsächlich besser als die des Streams, weil wir den Stream mit einer sehr niedrigen Auflösung konfiguriert haben.
 
-![Bild](/assets/2024-12-11/result.png)
+![Peakboard-Dashboard Parking Lot Monitoring mit Lot A bei 10 und Lot B bei 6 sowie Standbild und RTSP-Stream der Bosch-Kamera](/assets/2024-12-11/result.png)

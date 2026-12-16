@@ -34,19 +34,19 @@ For this article, we'll have a look at a sample RFC with an import parameter cal
 
 That means each row can have a cell that is itself another table. The most common use case for this are tables designed for dynamic data selection. Each row refers to a certain field, and the table per row refers to a set of select options. Multi-nested tables provide a complete generic selection without the need for changing the import parameters when an additional filter field is necessary.
 
-![image](/assets/2024-05-02/010.png)
+![Import tab of SAP function module Z_PB_MAT_SELECTION with table-like parameter I_SELOPTS of type ZTABRANGE for Peakboard](/assets/2024-05-02/010.png)
 
 Let's dig deeper into the associated type, `ZTABRANGE`. It points to the structure `ZSINGLERANGE`.
 
-![image](/assets/2024-05-02/020.png)
+![SAP table type ZTABRANGE with line type ZSINGLERANGE, part of the nested selection parameter called from Peakboard XQL](/assets/2024-05-02/020.png)
 
 Within the line type `ZSINGLERANGE`, we find the scalar field name called `FIELDNAME`, and also the table for the generic filter called `SELOP`.
 
-![image](/assets/2024-05-02/030.png)
+![SAP structure ZSINGLERANGE with FIELDNAME and the nested table SELOP of type ZTRSDSSELOPT, filled from Peakboard XQL](/assets/2024-05-02/030.png)
 
 The table type `ZTRSDSSELOPT` refers to the line type `RSDSSELOPT`.
 
-![image](/assets/2024-05-02/040.png)
+![SAP table type ZTRSDSSELOPT, Table of Select Options, with line type RSDSSELOPT for the inner Peakboard XQL filter table](/assets/2024-05-02/040.png)
 
 The standard line type `RSDSSELOPT` contains four single values to represent a filter line:
 - `SIGN`: `I` for *include*, `E` for *exclude*.
@@ -54,7 +54,7 @@ The standard line type `RSDSSELOPT` contains four single values to represent a f
 - `LOW`: the lower value.
 - `HIGH`: the optional upper value.
 
-![image](/assets/2024-05-02/050.png)
+![SAP structure RSDSSELOPT with components SIGN, OPTION, LOW and HIGH that form each filter row sent by Peakboard XQL](/assets/2024-05-02/050.png)
 
 ## How to build the XQL
 

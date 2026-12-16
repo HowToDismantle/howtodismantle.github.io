@@ -43,7 +43,7 @@ Da wir in HubSpot einen Kontakt anlegen wollen, müssen wir einen JSON-String im
 
 Zur Authentifizierung müssen wir ein API-Token mitschicken. Um ein Token zu bekommen, öffnen wir die Einstellungen unseres HubSpot-Accounts und legen eine Private App an. Das Token heben wir für später auf, wenn Peakboard den Aufruf auslöst.
 
-![Private App in den Einstellungen des HubSpot-Accounts](/assets/2024-01-12/010.png)
+![HubSpot-Einstellungen Private Apps mit der privaten App DismantleApp und dem Popup Access token für den Peakboard-REST-Aufruf](/assets/2024-01-12/010.png)
 
 ## Den Anwendungsbildschirm bauen
 
@@ -51,11 +51,11 @@ Jetzt bauen wir die Anwendung in Peakboard.
 
 Der Benutzer soll seine Sorte aus einer Combobox auswählen können. Damit die Combobox die passenden Werte enthält, legen wir eine Variablenliste mit allen verfügbaren Sorten an. Es ist eine einfache Liste mit nur einer Spalte.
 
-![Variablenliste mit den verfügbaren Eissorten](/assets/2024-01-12/020.png)
+![Peakboard-Variablenliste Icecreamflavors mit der String-Spalte Flavor und den Werten Vanilla, Chocolate und Strawberry](/assets/2024-01-12/020.png)
 
 Der Bildschirm ist einfach gehalten. Wir wählen ein schönes Hintergrundbild, fügen den Text hinzu und platzieren die interaktiven Elemente auf dem Bildschirm. Um die Combobox mit Werten zu füllen, verbinden wir sie mit der Variablenliste. Außerdem geben wir allen drei Eingabe-Controls einen sinnvollen Namen, damit wir sie aus unserem Code heraus ansprechen können.
 
-![Anwendungsbildschirm mit Eingabe-Controls und Combobox](/assets/2024-01-12/030.png)
+![Peakboard-Designer-Eisformular mit Textfeldern für E-Mail und Name und Dropdown-Liste cmdFlavor aus Icecreamflavors](/assets/2024-01-12/030.png)
 
 ## Den REST-Aufruf bauen
 
@@ -69,18 +69,18 @@ Sehen wir uns nun den Code hinter dem Submit-Button an. Folgendes passiert:
 
 Wäre das hier nicht nur ein Beispiel, würden wir die Antwort auf Fehler prüfen. Der Einfachheit halber schreiben wir die Antwort stattdessen nur ins Log.
 
-![Building Blocks hinter dem Submit-Button](/assets/2024-01-12/040.png)
+![Peakboard-Building-Blocks-Skript ersetzt Platzhalter im JSON und sendet einen POST-Request mit Bearer-Token an HubSpot](/assets/2024-01-12/040.png)
 
 ## Das Ergebnis
 
 So sieht das Board in voller Aktion aus.
 
-![Das fertige Formular in Aktion](/assets/2024-01-12/050.png)
+![Peakboard-Eisformular für das Gewinnspiel mit E-Mail, Name, Lieblingssorte Strawberry und dem Button Submit my Details](/assets/2024-01-12/050.png)
 
 Werfen wir einen Blick ins Log. Dort sehen wir das dynamisch aufgebaute JSON und die Antwort des HubSpot-API-Servers.
 
-![Log mit dem dynamisch erzeugten JSON und der Antwort der HubSpot API](/assets/2024-01-12/060.png)
+![Peakboard-Log mit dem dynamisch erzeugten Kontakt-JSON und der Antwort der HubSpot-API mit den Daten des neuen Kontakts](/assets/2024-01-12/060.png)
 
 Und hier ist das Ergebnis in HubSpot.
 
-![Neu angelegter Kontakt in HubSpot](/assets/2024-01-12/070.png)
+![HubSpot-Kontaktliste mit dem von Peakboard angelegten neuen Kontakt und Strawberry in der eigenen Spalte Favourite Ice Cream](/assets/2024-01-12/070.png)

@@ -37,7 +37,7 @@ Für unsere Demo verwenden wir den Drucker [Bixolon XD5-40](https://bixoloneu.co
 
 Wir verbinden den Drucker mit demselben Netzwerk, in dem auch unsere Peakboard-Anwendung läuft. Dann notieren wir die IP-Adresse des Druckers im lokalen Netzwerk (die brauchen wir später). Mit der Peakboard-Printer-Extension sind keine zusätzlichen Treiber nötig.
 
-![Bild](/assets/2025-05-12/010.png)
+![Bixolon XD5-40 Desktop-Etikettendrucker mit einem Versandetikett vorne im Ausgabeschacht, druckt ZPL-Etiketten aus Peakboard](/assets/2025-05-12/010.png)
 
 ## ZPL
 
@@ -68,17 +68,17 @@ Das perfekte Werkzeug für die Arbeit mit ZPL ist der [Labelary ZPL Designer](ht
 
 Später ersetzen wir in Peakboard die Platzhalter mit Building Blocks durch unsere tatsächlichen Daten.
 
-![Bild](/assets/2025-05-12/020.png)
+![Labelary Online Viewer mit ZPL-Code links und gerendertem Versandetikett in 4 x 6 Zoll mit Barcode, Vorlage für Peakboard](/assets/2025-05-12/020.png)
 
 ## Die Peakboard-Anwendung
 
 In unserer Peakboard-Anwendung fügen wir eine Datenquelle hinzu, die sich über die POS-Printer-Extension mit dem Drucker verbindet:
 
-![Bild](/assets/2025-05-12/030.png)
+![Peakboard-Datenquelle ZPLPrintCustomList MyPrinter mit IP 192.168.2.89 und Port 9100 für den Etikettendrucker Bixolon XD5-40](/assets/2025-05-12/030.png)
 
 Wir bauen eine einfache Oberfläche, in der der Benutzer eine Liefernummer, die Paketgröße und das Paketgewicht eingeben kann:
 
-![Bild](/assets/2025-05-12/040.png)
+![Peakboard-Designer-Bildschirm mit Logo von Peakcoffee Logistics, Eingaben Delivery No, Size und Weight und Button Print Label](/assets/2025-05-12/040.png)
 
 Unser Versandetikett enthält einige Elemente, etwa die Absenderadresse, die Empfängeradresse, ein Base64-kodiertes Firmenlogo und drei Peakboard-Platzhalter: `#[DeliveryNumber]#`, `#[Size]#` und `#[Weight]#`.
 Hier der ZPL-Code für unser Etikett:
@@ -125,7 +125,7 @@ Hier der ZPL-Code für unser Etikett:
 
 Hier der Building-Blocks-Code, der ausgeführt wird, wenn der Benutzer den Button **Print Label** drückt:
 
-![Bild](/assets/2025-05-12/050.png)
+![Peakboard-Baustein sendet ZPL-Code an MyPrinter mit Platzhaltern DeliveryNumber, Size und Weight aus den Bildschirmeingaben](/assets/2025-05-12/050.png)
 
 Er nimmt unseren ZPL-Code, ersetzt die drei Platzhalter durch die vom Benutzer eingegebenen Werte und schickt den resultierenden String an den Drucker.
 
@@ -137,4 +137,4 @@ Dieses Video zeigt, wie unsere Anwendung ein Etikett auf einem Bixolon XD5-40 dr
 
 {% include youtube.html id="XDnLkoAyqEw" %}
 
-![Bild](/assets/2025-05-12/060.png)
+![Gedrucktes Versandetikett von Peakcoffee Logistics mit Absender, Empfänger, Barcode, Größe XL und Gewicht aus Peakboard](/assets/2025-05-12/060.png)

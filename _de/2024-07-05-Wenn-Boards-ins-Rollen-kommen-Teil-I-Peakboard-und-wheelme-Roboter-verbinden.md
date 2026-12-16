@@ -29,30 +29,30 @@ Dieser Artikel zeigt, wie wir mit Peakboard eine Schnittstelle zum wheel.me-Back
 
 Die wheel.me-API ist nicht allzu kompliziert und lässt sich direkt in Peakboard verwenden. Um uns das Leben leichter zu machen, nutzen wir aber die wheel.me-Extension, die im Extension-Menü zur Verfügung steht. Wie eine Extension installiert wird, erklärt die Dokumentation [Manage extensions](https://help.peakboard.com/data_sources/Extension/en-ManageExtension.html).
 
-![Bild](/assets/2024-07-05/010.png)
+![Peakboard-Dialog Manage extensions mit installierter Wheel.me-Erweiterung neben Databricks, Dynamics 365, SICK und ChatGPT](/assets/2024-07-05/010.png)
 
 Nach der Installation stehen drei Listen zur Verfügung:
 * Eine für die Stockwerke
 * Eine für die Positionen auf einem bestimmten Stockwerk
 * Eine für die Roboter auf einem bestimmten Stockwerk
 
-![Bild](/assets/2024-07-05/020.png)
+![Peakboard-Menü der Wheel.Me Extension mit den Datenquellen Wheel.Me Floors, Wheel.Me Positions und Wheel.Me Robots](/assets/2024-07-05/020.png)
 
 Wir benötigen ein normales Benutzerkonto mit ausreichenden Berechtigungen für den Zugriff auf die API des wheel.me-Backbones. Alle drei Listen der Extension brauchen die Zugangsdaten (Benutzername und Passwort) sowie die Basis-URL, die üblicherweise die Form `https://XXX.wheelme-web.com/` hat. Wichtig: Die Basis-URL muss mit `/` enden.
 
 Der folgende Screenshot zeigt die Liste "floors". Nachdem die Grunddaten eingetragen sind, können wir alle verfügbaren Stockwerke auflisten. Die ID des Stockwerks sollten wir uns merken, denn wir brauchen sie später für die Roboter.
 
-![Bild](/assets/2024-07-05/030.png)
+![Peakboard-Datenquelle WheelMeFloors MyFloors mit verpixelter BaseURL und Zugangsdaten, Vorschau mit Production Floor A1, ID 2](/assets/2024-07-05/030.png)
 
 ## Die Positionen abfragen
 
 In unserer Beispielumgebung gibt es insgesamt sechs Positionen. Neben den fünf regulären Punkten gibt es noch einen Punkt zum Laden. Auf unserem Stockwerk befindet sich ein Roboter, und wie wir auf der Karte sehen, steht er auf der Position `WH1` und ist nach Norden ausgerichtet.
 
-![Bild](/assets/2024-07-05/040.png)
+![Etagenkarte im wheel.me-Portal mit den Positionen WP01 bis WP04 und WH1, verbunden durch Wege, Roboter an WH1, für Peakboard](/assets/2024-07-05/040.png)
 
 Sehen wir uns die Ausgabe der Datenquelle "position" an. Wir müssen die ID des Stockwerks angeben, um festzulegen, welches Stockwerk wir abfragen wollen. In der Liste sehen wir alle Positionen aus dem Screenshot oben, zusammen mit Metadaten wie den physischen Koordinaten und dem aktuellen Zustand. Der Zustand ist entweder `Free` oder `Reserved`. Außerdem sehen wir, dass die Position `WH1` von einem Roboter belegt ist.
 
-![Bild](/assets/2024-07-05/050.png)
+![Peakboard-Datenquelle WheelMePositions MyPositions für FloorID 2 mit WP01 bis WP04, vom Roboter reserviertem WH1 und CHARGE0](/assets/2024-07-05/050.png)
 
 ## Die Roboter abfragen
 
@@ -63,7 +63,7 @@ Zusätzlich können wir einen Filter auf den Namen setzen. Das kann wichtig sein
 Das gilt aber, wie gesagt, nur, wenn mehr als ein Roboter auf dem Stockwerk unterwegs ist.
 Neben den physischen Koordinaten sehen wir auch den Zustand (etwa `Navigating` oder `Idle`) und den Modus (etwa `Autonmous` oder `manual`). Am wichtigsten sind die Ortsinformationen: die Position, zu der der Roboter gerade navigiert, und die Position, an der er sich aktuell befindet (jeweils mit ID und Namen der Position).
 
-![Bild](/assets/2024-07-05/060.png)
+![Peakboard-Datenquelle WheelMeRobots MyRobots mit FloorID 2 und Namensfilter, Roboter fährt autonom zu WP03](/assets/2024-07-05/060.png)
 
 ## Ergebnis und Fazit
 

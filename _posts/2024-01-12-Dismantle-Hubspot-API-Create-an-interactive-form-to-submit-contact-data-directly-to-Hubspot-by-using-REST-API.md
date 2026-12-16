@@ -44,7 +44,7 @@ Because we want to create a contact in HubSpot, we need to submit a JSON string 
 
 For authentication, we need to submit an API token. To get a token, we go to the settings section of our HubSpot account and create a private app. We store the token for later usage, when Peakboard is initiating the call.
 
-![image](/assets/2024-01-12/010.png)
+![HubSpot Private Apps settings with the DismantleApp private app and its Access token popup, used for the Peakboard REST call](/assets/2024-01-12/010.png)
 
 ## Build the application screen
 
@@ -52,11 +52,11 @@ Now let's build the application in Peakboard.
 
 We want to give the user the option of choosing their flavour from a combo box. To fill the combo box with the appropriate values, we create a variable list with all the possible flavors. It's a simple list with only one column.
 
-![image](/assets/2024-01-12/020.png)
+![Peakboard Designer variable list Icecreamflavors with the String column Flavor and values Vanilla, Chocolate and Strawberry](/assets/2024-01-12/020.png)
 
 The screen is simple. We choose a nice background image, add the text, and put the interactive elements on the screen. To fill the combo box with values, we connect it to the variable list. We also give all three input controls a proper name, so we can address them from within our code.
 
-![image](/assets/2024-01-12/030.png)
+![Peakboard Designer ice cream form with email and name text boxes and the cmdFlavor drop down bound to Icecreamflavors Flavor](/assets/2024-01-12/030.png)
 
 ## Build the REST call
 
@@ -70,19 +70,19 @@ Let's have a look now at the code behind the submit button. Here's what happens:
 
 If this were not just an example, we would check the return message for any errors. To keep it simple, we'll instead just write the response to the log.
 
-![image](/assets/2024-01-12/040.png)
+![Peakboard Building Blocks script replacing JSON placeholders and sending a POST request with Authorization header to HubSpot](/assets/2024-01-12/040.png)
 
 ## The result
 
 Here's the board in full swing.
 
-![image](/assets/2024-01-12/050.png)
+![Peakboard ice cream lucky draw form with email, name, favorite flavor Strawberry and the Submit my Details button](/assets/2024-01-12/050.png)
 
 Let's check the log. We can see the JSON that is built dynamically. We can also see the response from the HubSpot API server.
 
-![image](/assets/2024-01-12/060.png)
+![Peakboard log with the dynamically built contact JSON and the HubSpot API response containing the new contact properties](/assets/2024-01-12/060.png)
 
 And here's the result in HubSpot.
 
-![image](/assets/2024-01-12/070.png)
+![HubSpot Contacts list with the new contact created by Peakboard and Strawberry in the custom column Favourite Ice Cream](/assets/2024-01-12/070.png)
 
