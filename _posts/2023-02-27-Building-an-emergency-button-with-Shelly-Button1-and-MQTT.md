@@ -28,13 +28,13 @@ In this article, we will use a Shelly Button1 to build an alarming system. The b
 Please refer to the [official documentation](https://www.shelly.cloud/documents/user_guide/shelly_button_1.pdf) for how to integrate the Shelly Button into your local Wi-Fi. Then, access the web interface of the Button for the configuration.
 When you click on _Actions_, you can put HTTP calls behind the different button press events (single, double, triple, long). This would be perfect for letting the Shelly Button call an external Peakboard function—then, we'd be done within minutes. The problem is: When calling an external Peakboard function, we must use an HTTP POST call, but Shelly only supports sending HTTP GET calls. Unfortunately, this is an unsolvable problem, unless you use an additional layer that transforms the HTTP GET call into an HTTP POST call. So we look for another option and ignore this feature.
 
-![image](/assets/2023-02-27/010.png)
+![Shelly Button1 web interface with the Actions pane for HTTP calls, which cannot reach a Peakboard function directly](/assets/2023-02-27/010.png)
 
 ## Configuring Shelly's MQTT
 
 The second best option is to use MQTT to let Peakboard and Shelly communicate. In Shelly's web interface, you can access the MQTT pane through _Internet & Security_ and _ADVANCED - DEVELOPER SETTINGS_. As you can see in this screenshot, we are using the Mosquitto MQTT broker to exchange messages and enable MQTT.
 
-![image](/assets/2023-02-27/020.png)
+![Shelly Button1 MQTT settings with Enable MQTT checked and the broker test.mosquitto.org:1883 for sending events to Peakboard](/assets/2023-02-27/020.png)
 
 When MQTT is enabled, the button sends state messages to the MQTT broker. The topic is `shellies/shellybutton1-<deviceid>/input_event/0`. The device ID depends on the button; you can check _Settings_ -> _Device Info_ to find it. The JSON message looks like this:
 
@@ -51,14 +51,14 @@ The events can be _S_ for a single click, _SS_ for a double click, or _L_ for a 
 
 On the Peakboard side, the magic happens in an MQTT data source. We connect to the known MQTT broker. The topic to subscribe to is explained above, and we provide a path that points to the _event_-Node within the JSON, so we don't need to worry about how to turn the JSON into usable information. As you see in the preview data, the _SS_ value for the double click is extracted and shown.
 
-![image](/assets/2023-02-27/030.png)
+![Peakboard MQTT data source subscribed to the Shelly button topic with data path event and the MQTT Tester showing SS](/assets/2023-02-27/030.png)
 
 The actual visualization is done with an Icon control. The switching between the three states is done with Conditional Formatting, so there's no coding, no scripts, and no blocks.
 
-![image](/assets/2023-02-27/040.png)
-![image](/assets/2023-02-27/050.png)
-![image](/assets/2023-02-27/051.png)
-![image](/assets/2023-02-27/052.png)
+![Peakboard Designer with an icon control showing a green check mark and three conditional formatting rules applied](/assets/2023-02-27/040.png)
+![Peakboard conditional formatting rule Warning that shows a warning icon when the MQTT event equals S for a single press](/assets/2023-02-27/050.png)
+![Peakboard conditional formatting rule that shows an ambulance icon when the MQTT event equals SS for a double press](/assets/2023-02-27/051.png)
+![Peakboard conditional formatting rule that shows a green check mark when the MQTT event equals L for a long button press](/assets/2023-02-27/052.png)
 
 Finally, here you can see how the board works in real life....
 

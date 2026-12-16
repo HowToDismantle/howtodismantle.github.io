@@ -22,37 +22,37 @@ Wer dieses Tutorial nachbauen möchte, kann eine Testversion von n8n.io nutzen. 
 
 Hier ist der Workflow, den wir in n8n.io bauen. Der erste Trigger ist das Anlegen eines Zendesk-Tickets. Dann werden zusätzliche Informationen aus Zendesk abgefragt. Zum Schluss wird das Ticket an MQTT gesendet:
 
-![Bild](/assets/2023-03-27/010.png)
+![n8n-Workflow mit den Knoten Zendesk Trigger, Get Details und Send MQTT, der neue Tickets an ein Peakboard-Dashboard gibt](/assets/2023-03-27/010.png)
 
 ## Den Workflow in n8n.io bauen
 
 Dieser Screenshot zeigt, wie der Trigger konfiguriert ist. Wir hinterlegen den API-Schlüssel und verbinden n8n.io mit Zendesk. Dann definieren wir den Trigger. In unserem Fall lassen wir ihn einfach jedes Mal auslösen, wenn sich der Status des Tickets ändert. Für den Einsatz in der Praxis lässt er sich an die eigenen Anforderungen anpassen. Wie zu sehen ist, liefert der Trigger nur die Ticketnummer, sonst nichts.
 
-![Bild](/assets/2023-03-27/030.png)
+![Knoten Zendesk Trigger in n8n, der bei einer Statusänderung eines Tickets auslöst und die Ticket-ID für Peakboard liefert](/assets/2023-03-27/030.png)
 
 Im nächsten Schritt verwenden wir eine zweite Zendesk-Funktion, um die Details des Tickets zu holen. Der Screenshot zeigt, dass der JSON-String mit der Ticketnummer die Eingabe ist. Die Ticketnummer wird an Zendesk gesendet, und der Rückgabewert ist ein komplexer JSON-String, der alle Informationen zum Ticket enthält, die wir brauchen (z. B. Betreff, Absender usw.).
 
-![Bild](/assets/2023-03-27/035.png)
+![Knoten Get Details in n8n nimmt die Ticket-ID und liefert das vollständige Zendesk-Ticket als JSON mit Betreff für Peakboard](/assets/2023-03-27/035.png)
 
 Im letzten Schritt senden wir den gesamten JSON-String ohne jede Änderung an einen MQTT-Broker. In unserem Fall nutzen wir den öffentlichen Broker test.mosquitto.org, sodass kein Aufwand mit der Authentifizierung entsteht.
 
-![Bild](/assets/2023-03-27/040.png)
+![Knoten Send MQTT in n8n veröffentlicht das gesamte Zendesk-Ticket als JSON auf dem Topic /Dismantle/ für die Peakboard-App](/assets/2023-03-27/040.png)
 
 ## Das Board bauen und die MQTT-Nachricht verarbeiten
 
 Auf der Peakboard-Seite nutzen wir einfach eine normale MQTT-Datenquelle, um die Nodes vom Broker abzufangen. Wie im Screenshot zu sehen, verwenden wir Datenpfade, um die gewünschten Informationen aus dem komplexen JSON-String zu holen. In unserem Fall sind das Absender, Betreff und Beschreibung. Der Name des Absenders liegt hinter einem noch komplizierteren Pfad, der mehrere Hierarchieebenen tief in den JSON-String hinabführt.
 
-![Bild](/assets/2023-03-27/050.png)
+![Peakboard-MQTT-Datenquelle mit Datenpfaden für Betreff, Beschreibung und Absender, der MQTT Tester zeigt ein Ticket](/assets/2023-03-27/050.png)
 
 Jetzt kommt der einfache Teil. Auf dem Canvas platzieren wir eine Kachel, die Absender, Betreff und Beschreibung anzeigt, indem wir sie direkt mit der Datenquelle verknüpfen.
 
-![Bild](/assets/2023-03-27/060.png)
+![Peakboard-Designer mit Incoming Ticket Alert, Text gebunden an Betreff, Absender und Beschreibung aus der MQTT-Quelle](/assets/2023-03-27/060.png)
 
 ## Live-Test
 
 Bevor wir den ganzen Prozess testen, muss der n8n.io-Workflow laufen, entweder als `active` oder im Debug-Modus. Außerdem muss das Board mindestens im Vorschaumodus laufen. Dann können wir eine E-Mail an das Zendesk-Konto schicken und zusehen, wie das Ticket automatisch seinen Weg auf das Board findet. Wunderbar!
 
-![Bild](/assets/2023-03-27/100.png)
-![Bild](/assets/2023-03-27/110.png)
+![Test-E-Mail zu einem Spülmaschinenproblem an die Zendesk-Supportadresse, die ein Ticket für das Peakboard-Board erzeugt](/assets/2023-03-27/100.png)
+![Peakboard-Board zeigt den Incoming Ticket Alert mit dem Spülmaschinen-Ticket, Zeilenumbrüche erscheinen noch als \n](/assets/2023-03-27/110.png)
 
 PS: Wie im letzten Screenshot zu sehen ist, werden die Zeilenumbrüche nicht richtig verarbeitet. Darum kümmern wir uns in einem anderen Artikel :-)
