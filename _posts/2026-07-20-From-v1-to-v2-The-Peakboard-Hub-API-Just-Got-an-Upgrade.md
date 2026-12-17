@@ -34,7 +34,7 @@ The Peakboard Hub Public API is the remote-control layer of the Hub. It lets us 
 
 Since June there is a fresh release of the Hub API, and two of the additions are big enough to warrant their own walkthroughs: a brand new endpoint that returns a live screenshot of a running Box, and a complete FileManagement area that lets us upload, version, download and delete files on the Hub. The full Swagger UI lives at [api.peakboard.com/public-api](https://api.peakboard.com/public-api/index.html). The version selector in the top right of the page lets us switch between the V1 and V2 spec documents.
 
-![Peakboard Hub public API Swagger UI with the V1 and V2 version selector in the top right](/assets/2026-07-20/peakboard-hub-public-api-swagger-ui-v1-v2-version-selector.png)
+![Swagger UI of the Peakboard Hub public API with the Select a definition dropdown open on V1 and V2 above Alerts endpoints](/assets/2026-07-20/peakboard-hub-public-api-swagger-ui-v1-v2-version-selector.png)
 
 Before we look at the new endpoints, one small thing about authentication: the new `GET /v2/auth/token` returns a structured payload with both an `accessToken` and a `validUntil` timestamp, instead of the bare token string we got from the old `/v1/auth/token`. The token is still passed as `Authorization: Bearer <accessToken>` on every other call. Both samples in this article use the v2 auth flow and read the API key from a `PEAKBOARD_API_KEY` environment variable so it never lands in source control. In PowerShell we set the variable for the current session like this:
 
@@ -75,9 +75,9 @@ def fetch_screenshot(token: str, box_id: str) -> bytes:
 
 We run it with `PEAKBOARD_API_KEY=<key> python hub-screenshot.py <box-id> screenshot.png` and end up with a fresh `screenshot.png` of the actual running display. To prove this really is a live frame and not a cached image, we can compare the result against the same Box's thumbnail in the Hub UI: both show the same dashboard layout, the same KPI tiles, the same colours.
 
-![Live screenshot of Peakboard Box PB14982 returned by the public API, showing the Temperature Sensor Dashboard with REST API and MQTT panels](/assets/2026-07-20/peakboard-box-screenshot-via-public-api-temperature-sensor-dashboard.png)
+![Peakboard Box screenshot fetched via the Hub public API, showing the Temperature Sensor Dashboard with REST API and MQTT](/assets/2026-07-20/peakboard-box-screenshot-via-public-api-temperature-sensor-dashboard.png)
 
-![Peakboard Hub Boxes overview with the Dismantle group and Box PB14982 highlighted, showing the same dashboard in its tile thumbnail](/assets/2026-07-20/peakboard-hub-ui-dismantle-group-box-pb14982-thumbnail.png)
+![Peakboard Hub Boxes overview with the Dismantle group and Box PB14982 marked, online on 4.3.0.15 with a dashboard thumbnail](/assets/2026-07-20/peakboard-hub-ui-dismantle-group-box-pb14982-thumbnail.png)
 
 ## Files in, files out
 

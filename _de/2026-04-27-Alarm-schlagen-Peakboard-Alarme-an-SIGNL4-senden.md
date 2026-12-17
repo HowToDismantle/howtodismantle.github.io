@@ -36,7 +36,7 @@ In diesem Artikel gehen wir die komplette Einrichtung durch: ein SIGNL4-Team anl
 
 Unsere Reise beginnt im Portal unter [account.signl4.com](https://account.signl4.com/). Die Grundkonfiguration besteht aus einem Team mit einem oder mehreren Teammitgliedern. SIGNL4 bietet eine riesige Zahl an Möglichkeiten, Teams, Teammitglieder und alle zugehörigen Prozesse zu organisieren. Für unsere Zwecke ist der wichtigste Bereich unter `Integration` -> `Distribution Roles` zu finden. Hier richten wir den eingehenden Webhook ein, der als zentraler Einstiegspunkt dient, um Benachrichtigungen in die Verteilkette zu schicken. Der wichtigste Wert ist hier die Team-ID, die in der oberen Ecke steht, wie der Pfeil im Screenshot unten zeigt. Diese ID brauchen wir später, wenn wir die Peakboard-Seite konfigurieren.
 
-![SIGNL4-Portal mit Team-ID und Konfiguration des eingehenden Webhooks unter Distribution Roles](/assets/2026-04-27/signl4-portal-team-id-webhook-configuration.png)
+![SIGNL4-Portal, Integrations, Tab Distribution Rules mit einer Webhook-Regel namens Incoming Peakboard Messages](/assets/2026-04-27/signl4-portal-team-id-webhook-configuration.png)
 
 ## So funktioniert der Webhook
 
@@ -60,7 +60,7 @@ Der Screenshot unten zeigt die Building Blocks, die wir für den oben beschriebe
 
 Damit können wir alle nachgelagerten Prozesse auslösen, wie sie im SIGNL4-Portal definiert sind - zum Beispiel die Benachrichtigung an eine mobile App schicken, in der der diensthabende Techniker sie sofort sieht und darauf reagieren kann.
 
-![SIGNL4-App auf dem Smartphone mit einer von Peakboard ausgelösten Push-Benachrichtigung](/assets/2026-04-27/signl4-mobile-app-push-notification-alert.png)
+![Sperrbildschirm eines Smartphones mit SIGNL4-Push-Benachrichtigung Fire! aus Peakboard und dem Button Acknowledge darunter](/assets/2026-04-27/signl4-mobile-app-push-notification-alert.png)
 
 ## Die nächste Stufe: Bilder senden
 
@@ -96,7 +96,7 @@ Der nächste Screenshot zeigt die Building Blocks, die diese Multipart-Nachricht
 
 Und hier das Ergebnis: Das Bild erscheint in der Benachrichtigung der mobilen App zusammen mit Titel, Nachricht und Schweregrad - so hat der Empfänger auf einen Blick ein vollständiges Bild des Alarms.
 
-![SIGNL4-Benachrichtigung auf dem Smartphone mit angehängtem Kamerabild und Alarmdetails](/assets/2026-04-27/signl4-mobile-notification-with-camera-image.png)
+![Alarmdetails in der SIGNL4-App mit Severity 1 und Kamerabild einer brennenden Drehmaschine unter Attachments, aus Peakboard](/assets/2026-04-27/signl4-mobile-notification-with-camera-image.png)
 
 ## Noch eine Stufe weiter: Quittierung und Rückmeldung
 

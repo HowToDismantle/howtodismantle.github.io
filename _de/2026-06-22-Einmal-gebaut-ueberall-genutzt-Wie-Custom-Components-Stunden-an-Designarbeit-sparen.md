@@ -35,21 +35,21 @@ Für das Beispiel verwenden wir das Daten-Backend aus unserem [LoRaWAN-Artikel](
 
 In unserem Beispiel bauen wir eine kleine Komponente für eine KPI-Kachel. Sie besteht aus fünf Controls: einem Icon, einer Beschriftung, dem eigentlichen Wert, einem Feld für die Einheit und einem Rechteck, das als Hintergrund hinter allem anderen liegt. Sind alle fünf ausgewählt, öffnet ein Rechtsklick das Kontextmenü mit dem Eintrag **Create component**.
 
-![Alle Controls auswählen und das Kontextmenü öffnen, um eine Komponente anzulegen](/assets/2026-06-22/peakboard-designer-create-component-context-menu.png)
+![Kontextmenü im Peakboard Designer auf der markierten Kachel External Temp. mit dem Eintrag Create component und Ctrl+Q](/assets/2026-06-22/peakboard-designer-create-component-context-menu.png)
 
 Bis hierhin verhält sie sich wie eine normale Gruppe von Controls. Der Unterschied zeigt sich, nachdem wir der Komponente im folgenden Dialog einen Namen gegeben haben.
 
-![Die neue Custom Component im Dialog des Peakboard Designer benennen](/assets/2026-06-22/peakboard-designer-create-component-naming-dialog.png)
+![Dialog Create Component im Peakboard Designer mit Component Name ValueTile, Farbe #FF2196F3 und den Buttons OK und Cancel](/assets/2026-06-22/peakboard-designer-create-component-naming-dialog.png)
 
 Ab diesem Moment lebt die Komponente im Control-Bereich auf der linken Seite und kann wie jedes eingebaute Control auf jeden Bildschirm des Projekts gezogen werden.
 
-![Die neue Kachel-Komponente im Control-Bereich des Peakboard Designer, bereit zur Wiederverwendung](/assets/2026-06-22/peakboard-designer-control-pane-with-new-component.png)
+![Symbolleiste im Peakboard Designer mit neuem Tab Components, der das Icon der Custom Component ValueTile samt Tooltip zeigt](/assets/2026-06-22/peakboard-designer-control-pane-with-new-component.png)
 
 ## Die Komponente verwenden
 
 Sobald die Komponente existiert, ziehen wir sie wie jedes andere Control per Drag-and-drop auf einen Bildschirm. Dort landet sie als vollständige Kopie des Masters und verhält sich auf den ersten Blick wie eine normale Gruppe von Controls. Spannend ist, dass wir innerhalb einer Instanz weiterhin einzelne Controls auswählen und deren Eigenschaften lokal überschreiben können. In unserem Beispiel klicken wir in das Wert-Control einer Kachel und binden es an einen anderen Sensorwert, und dasselbe machen wir mit dem Icon, der Beschriftung, den Farben und allem anderen, was sich vom Master unterscheiden soll.
 
-![Eine Instanz der Custom Component auf dem Bildschirm, deren einzelne Controls überschrieben sind und andere Werte, Icons und Farben zeigen](/assets/2026-06-22/peakboard-designer-component-instances-with-property-overrides.png)
+![ValueTile-Instanz im Peakboard Designer auf dem Temperature Sensor Dashboard, Battery-Kachel an BatV gebunden, Wert 3.151](/assets/2026-06-22/peakboard-designer-component-instances-with-property-overrides.png)
 
 Jede Eigenschaft, die wir an einer Instanz ausdrücklich ändern, wird zu einer lokalen Überschreibung und bleibt so, wie wir sie gesetzt haben. Alles, was wir nicht anfassen, folgt weiterhin dem Master. Der Lohn zeigt sich in dem Moment, in dem wir zurückgehen und den Master bearbeiten: Jede Instanz übernimmt die Änderung automatisch, mit Ausnahme der Eigenschaften, die wir bereits überschrieben haben. Lokale Änderungen bleiben erhalten; der Rest bleibt synchron.
 
@@ -57,11 +57,11 @@ Jede Eigenschaft, die wir an einer Instanz ausdrücklich ändern, wird zu einer 
 
 Als zweites Beispiel bauen wir ein typisches Kopfzeilenmenü - eine Navigationsleiste, die auf jedem Bildschirm des Projekts identisch aussehen soll, bis auf einen kleinen visuellen Hinweis, auf welcher Seite wir uns gerade befinden. Das vollständige Projekt steht als `ReuseableMenuComponent.pbmx` zum Download bereit. Auf dem Übersichtsbildschirm legen wir die Menüzeile an und machen das Ganze zu einer Komponente.
 
-![Master-Kopfzeilenmenü auf dem Übersichtsbildschirm, umgewandelt in eine Custom Component](/assets/2026-06-22/peakboard-designer-header-menu-master-component.png)
+![HeaderMenu-Komponente im Peakboard Designer mit Overview, Orders, Machines und Announcements über Production KPI Overview](/assets/2026-06-22/peakboard-designer-header-menu-master-component.png)
 
 Auf jedem anderen Bildschirm setzen wir dieselbe Komponente an die gleiche Stelle. Layout, Schriften und Grundfarben werden vom Master übernommen und bleiben automatisch im Gleichschritt. Das Einzige, worin sich jeder Bildschirm unterscheiden muss, ist die Markierung der aktiven Seite. Auf dem Auftragsbildschirm überschreiben wir die Farbe des Eintrags **Order** mit Orange, damit der Werker auf einen Blick sieht, welche Seite er gerade vor sich hat. Die Überschreibung ist lokal; der Master behält seine ursprüngliche Farbe, und jeder Bildschirm ohne Überschreibung bleibt synchron.
 
-![Dieselbe Menü-Komponente auf einem anderen Bildschirm wiederverwendet, der Eintrag 'Order' ist orange überschrieben und markiert die aktive Seite](/assets/2026-06-22/peakboard-designer-header-menu-instance-with-order-highlighted.png)
+![HeaderMenu-Instanz im Peakboard Designer auf dem Screen Production Orders, Orders-Button mit Hintergrund #FFFF9D7A](/assets/2026-06-22/peakboard-designer-header-menu-instance-with-order-highlighted.png)
 
 ## Fazit
 

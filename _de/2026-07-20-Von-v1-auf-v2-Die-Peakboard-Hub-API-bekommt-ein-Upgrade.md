@@ -33,7 +33,7 @@ Die Peakboard Hub Public API ist die Fernsteuerungsschicht des Hub. Mit ihr kön
 
 Seit Juni gibt es ein neues Release der Hub API, und zwei der Neuerungen sind groß genug für eine eigene Anleitung: ein brandneuer Endpunkt, der einen Live-Screenshot einer laufenden Box liefert, und ein kompletter Bereich FileManagement, über den wir Dateien im Hub hochladen, versionieren, herunterladen und löschen können. Die vollständige Swagger-Oberfläche liegt unter [api.peakboard.com/public-api](https://api.peakboard.com/public-api/index.html). Über die Versionsauswahl oben rechts auf der Seite lässt sich zwischen der V1- und der V2-Spezifikation umschalten.
 
-![Swagger-Oberfläche der Peakboard Hub Public API mit der Versionsauswahl für V1 und V2 oben rechts](/assets/2026-07-20/peakboard-hub-public-api-swagger-ui-v1-v2-version-selector.png)
+![Swagger-Oberfläche der Peakboard Hub Public API mit geöffnetem Dropdown Select a definition für V1 und V2 über Alerts](/assets/2026-07-20/peakboard-hub-public-api-swagger-ui-v1-v2-version-selector.png)
 
 Bevor wir uns die neuen Endpunkte ansehen, noch eine Kleinigkeit zur Authentifizierung: Das neue `GET /v2/auth/token` liefert eine strukturierte Antwort mit einem `accessToken` und einem Zeitstempel `validUntil`, statt des nackten Token-Strings, den wir vom alten `/v1/auth/token` bekommen haben. Bei allen anderen Aufrufen wird das Token weiterhin als `Authorization: Bearer <accessToken>` übergeben. Beide Beispiele in diesem Artikel verwenden den v2-Authentifizierungsablauf und lesen den API-Key aus der Umgebungsvariablen `PEAKBOARD_API_KEY`, damit er nie in der Versionsverwaltung landet. In PowerShell setzen wir die Variable für die aktuelle Sitzung so:
 
@@ -74,9 +74,9 @@ def fetch_screenshot(token: str, box_id: str) -> bytes:
 
 Wir starten es mit `PEAKBOARD_API_KEY=<key> python hub-screenshot.py <box-id> screenshot.png` und haben danach eine frische `screenshot.png` der tatsächlich laufenden Anzeige. Um zu belegen, dass es wirklich ein Live-Bild und kein zwischengespeichertes Bild ist, können wir das Ergebnis mit dem Vorschaubild derselben Box in der Hub-Oberfläche vergleichen: Beide zeigen dasselbe Dashboard-Layout, dieselben KPI-Kacheln, dieselben Farben.
 
-![Live-Screenshot der Peakboard Box PB14982, geliefert von der Public API, mit dem Temperature Sensor Dashboard und den Bereichen REST API und MQTT](/assets/2026-07-20/peakboard-box-screenshot-via-public-api-temperature-sensor-dashboard.png)
+![Per Hub Public API abgerufener Screenshot einer Peakboard Box mit dem Temperature Sensor Dashboard, REST API und MQTT](/assets/2026-07-20/peakboard-box-screenshot-via-public-api-temperature-sensor-dashboard.png)
 
-![Boxen-Übersicht im Peakboard Hub mit hervorgehobener Gruppe Dismantle und Box PB14982, deren Kachel-Vorschaubild dasselbe Dashboard zeigt](/assets/2026-07-20/peakboard-hub-ui-dismantle-group-box-pb14982-thumbnail.png)
+![Boxen-Übersicht im Peakboard Hub mit Gruppe Dismantle und markierter Box PB14982, online mit 4.3.0.15 und Dashboard-Vorschau](/assets/2026-07-20/peakboard-hub-ui-dismantle-group-box-pb14982-thumbnail.png)
 
 ## Dateien rein, Dateien raus
 

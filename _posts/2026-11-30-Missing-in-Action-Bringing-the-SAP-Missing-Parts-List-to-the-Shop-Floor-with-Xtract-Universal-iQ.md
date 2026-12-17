@@ -38,28 +38,28 @@ Our example is a list that every production planner knows and nobody on the shop
 When a production order is released, SAP checks whether all components are available. Every component that can't be fully committed shows up as a missing part. The planner finds these shortages in transaction `CO24`, the *Missing Parts Info System*. Behind the transaction sits the ABAP report `PPCMP000`.
 
 The selection screen offers two blocks: one to select from the reservations and one to select from the orders. For our board we keep it simple and only restrict the plant to `1000`.
-![Selection screen of SAP transaction CO24 with plant 1000](/assets/2026-11-30/sap-co24-selection.png)
+![SAP CO24 selection screen MissingPartsInfoSyst with plant 1000 entered, the source of the Peakboard missing parts board](/assets/2026-11-30/sap-co24-selection.png)
 
 The result is a list with one line per missing component. In our sample system there are four of them, three belonging to production order `60004066`. The first line tells the whole story: the order needs 4,000 hexagon head screws, but only 1,207 could be committed. The other components can't be committed at all.
-![Missing parts list in SAP transaction CO24 with four shortages in plant 1000](/assets/2026-11-30/sap-co24-missing-parts.png)
+![SAP CO24 Missing Parts Info System list for plant 1000 with four shortages, the data later shown on a Peakboard screen](/assets/2026-11-30/sap-co24-missing-parts.png)
 
 Now let's think about how to get this into Peakboard. There's no released BAPI that returns this list. We could rebuild the logic by reading reservations, stock and order tables and calculating the commitments ourselves, but then we would reimplement the availability check, and that is a road nobody wants to go down. The far better source is the report itself: it already contains exactly the logic the planners trust. The only challenge is that a report doesn't return a table. It returns a printed list. And this is where XIQ comes in.
 
 ## Building the service in Xtract Universal.iQ
 
 In XIQ, every piece of SAP data is published as a **service**. A service has a source (the SAP connection), a type, and a destination. For our use case we create a new service called `MissingParts` with the type **Report** and the destination **http-json**, so the result is available as JSON over HTTP. With the **Select Report** button we search for `PPCMP000` and pick it.
-![Report service MissingParts in Xtract Universal.iQ with the ABAP report PPCMP000](/assets/2026-11-30/xiq-missingparts-report.jpg)
+![Xtract Universal.iQ Designer with Report service MissingParts, destination http-json and ABAP report PPCMP000 for Peakboard](/assets/2026-11-30/xiq-missingparts-report.jpg)
 
 Like Peakboard's own report support, the Report service relies on a small helper function module in SAP that executes the report in a background job and fetches the spool. If it isn't installed yet, have a look at [this article](/sap/report-execution/).
 
 Now comes the interesting part. A list report is just text, so XIQ has to know where one column ends and the next one starts. The **Detect Columns** button runs the report once and derives the columns from the list header, including their names and lengths. On top of that, we tell XIQ to skip the first three lines (the separator line, the column header and the line below it) and the last line (the closing separator). What's left are the pure data lines.
-![Output rows and output columns of the Report service in Xtract Universal.iQ](/assets/2026-11-30/xiq-missingparts-rows-columns.jpg)
+![Xtract Universal.iQ Report service for Peakboard with 3 rows skipped at top, 1 at bottom and detected output columns](/assets/2026-11-30/xiq-missingparts-rows-columns.jpg)
 
 The selection screen of the report becomes the **Selection Parameters** section. Every select option of `PPCMP000` is listed there, and we fill `S_WERKS` with plant `1000`. One small trap: the report insists on values in both fields, so we set **from** and **to** to `1000`.
-![Selection parameters of the Report service with plant 1000](/assets/2026-11-30/xiq-missingparts-selection.jpg)
+![Xtract Universal.iQ Selection Parameters of the report service with S_WERKS set to plant 1000 for the Peakboard board](/assets/2026-11-30/xiq-missingparts-selection.jpg)
 
 That's it. A click on **Run** executes the report in SAP and shows the output. Every line of the list is now a JSON object, and every column of the list is now a property with the column header as its name.
-![Output of the MissingParts service in Xtract Universal.iQ as JSON](/assets/2026-11-30/xiq-missingparts-run-output.jpg)
+![Xtract Universal.iQ Service Output of MissingParts as a JSON array with material, order and quantities, ready for Peakboard](/assets/2026-11-30/xiq-missingparts-run-output.jpg)
 
 Two details in the output are worth keeping in mind for later. First, the values still carry the padding of the list, like `"   4.000 "`. Second, the quantities are formatted the way SAP prints them for a German user: the dot is the thousands separator, so `4.000` means four thousand, not four.
 
@@ -78,14 +78,14 @@ The board is available for download at the top of this article. To try it, we re
 ### The data source
 
 On the Peakboard side, we don't need anything SAP-specific at all. The XIQ service is just a REST endpoint returning JSON, so we use a regular **JSON data source**. The base URL points to the XIQ server, and the URL path is the `run` endpoint of our service. We let it reload every 300 seconds, which is more than enough for a missing parts list. The preview shows the same four lines we saw in `CO24`.
-![JSON data source in the Peakboard Designer calling the XIQ service](/assets/2026-11-30/peakboard-json-datasource.png)
+![Peakboard JSON data source MyMissingParts calling the XIQ MissingParts run endpoint every 300 seconds, with a preview](/assets/2026-11-30/peakboard-json-datasource.png)
 
 Peakboard takes over the property names from the JSON as column names. Characters that aren't allowed in a column name are replaced, so `Comm. qty` becomes `Comm_ qty`.
 
 ### Converting the quantities in a dataflow
 
 Most of the raw data can go to the screen as it is. The values still carry some trailing blanks, but blanks at the end of a text are invisible in a table, so there's no need to trim them. The quantities are a different story: they are strings in SAP's list format, and we want real numbers to calculate with. A dataflow called `MissingPartsList` takes care of that with just four steps.
-![Dataflow in the Peakboard Designer that converts the XIQ quantities](/assets/2026-11-30/peakboard-dataflow.png)
+![Peakboard dataflow MissingPartsList that removes columns and adds numeric Required, Available and Missing columns](/assets/2026-11-30/peakboard-dataflow.png)
 
 The first step removes the columns we don't need, such as the storage location, the MRP controller and the reservation number. This step is more important than it looks. The report has a column called `Item`, and `item` is also the name of the variable that represents the current row in a dataflow script. Having both leads to a conflict, so we drop the column before any script runs.
 
@@ -118,14 +118,14 @@ return date.tostring(data.DateTime.getluadate(), 'HH:mm')
 ```
 
 We use Peakboard's date functions here instead of Lua's `os.date()`, because they work with the local time of the device.
-![KPI dataflow with an Aggregate step counting the shortages and distinct orders](/assets/2026-11-30/peakboard-kpi-dataflow.png)
+![Peakboard dataflow ShortageKPIs with an Aggregate step giving ShortageCount 4, OrderCount 2 and a LastUpdate column](/assets/2026-11-30/peakboard-kpi-dataflow.png)
 
 The result is a list with exactly one row. The text boxes on the screen are bound directly to its values, for example `{ShortageKPIs[0].ShortageCount}` for the number of open shortages. No variables and no scripts needed.
 
 ### The result
 
 The right side of the board is a styled table bound to the `MissingPartsList` dataflow, showing the need date, the order, the material, the description and the three quantities. Here's the final board with the four shortages from our sample system:
-![The finished Peakboard board showing the SAP missing parts list](/assets/2026-11-30/peakboard-missingparts-result.png)
+![Peakboard Shortage Monitor with 4 open shortages, 2 orders affected and a missing parts table for plant 1000 from SAP CO24](/assets/2026-11-30/peakboard-missingparts-result.png)
 
 ## Wrapping up
 

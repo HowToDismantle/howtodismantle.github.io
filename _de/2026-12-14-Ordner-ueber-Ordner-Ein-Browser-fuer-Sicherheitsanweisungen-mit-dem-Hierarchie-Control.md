@@ -63,7 +63,7 @@ SafetyInstructions/
 ```
 
 Ordner legen wir mit **New folder** an, die PDFs laden wir mit **Add file** hoch. Die Beispiel-PDFs, die wir hier verwenden, stehen im Download-Bereich am Ende des Artikels bereit, sodass sich derselbe Baum in wenigen Minuten nachbauen lässt.
-![Ordner SafetyInstructions mit seinen Unterordnern in der Dateiverwaltung des Peakboard Hub](/assets/2026-12-14/hub-file-management-folders.png)
+![Peakboard Hub Seite Files mit dem Ordnerbaum SafetyInstructions und dem Ordner Hall 2 mit Assembly Line und zwei PDFs](/assets/2026-12-14/hub-file-management-folders.png)
 
 ## Die Dateien aus dem Hub lesen
 
@@ -86,7 +86,7 @@ Ein Dataflow behebt alle drei Punkte. Er heißt `InstructionTree` und hat nach d
 2. **Add column** `TreePath`, der Pfad ohne den Wurzelordner.
 3. **Add column** `Title`, der Dateiname ohne Endung.
 
-![Der Dataflow InstructionTree mit seinen Schritten und den neuen Spalten TreePath und Title in der Vorschau](/assets/2026-12-14/dataflow-overview.png)
+![Peakboard-Dataflow InstructionTree mit den Schritten Sort und Add column und Vorschau der neuen Spalten TreePath und Title](/assets/2026-12-14/dataflow-overview.png)
 
 Beide neuen Spalten werden mit einem kurzen Lua-Ausdruck berechnet, der einmal pro Zeile läuft. Für `TreePath` schneiden wir den Wurzelordner vorne vom Pfad ab:
 
@@ -96,7 +96,7 @@ local treePath = item.Path:gsub('^/SafetyInstructions/', '')
 return treePath
 {% endhighlight %}
 
-![Lua-Skript der Spalte TreePath im Dataflow](/assets/2026-12-14/dataflow-treepath-column.png)
+![Peakboard-Dialog Add column für TreePath mit Lua-Skript, das das Präfix /SafetyInstructions/ aus item.Path entfernt](/assets/2026-12-14/dataflow-treepath-column.png)
 
 Die Spalte `Title` funktioniert genauso mit dem Dateinamen:
 
@@ -126,7 +126,7 @@ Für Dateien passt die zweite Variante perfekt, denn ein Dateipfad *ist* die Pos
 - **Display column**: `Title`
 - **Expand on start**: First level
 
-![Dateneigenschaften des Hierarchie-Controls mit Pfadspalte, Trennzeichen, Anzeigespalte und Expand on start](/assets/2026-12-14/hierarchy-properties.png)
+![Eigenschaften des Peakboard-Hierarchie-Controls mit Datenquelle InstructionTree, Pfadspalte TreePath und Expand on start](/assets/2026-12-14/hierarchy-properties.png)
 
 Hier kommen die Ordner zurück, die in den Daten fehlen. Das Control zerlegt jeden Pfad am Trennzeichen. Für `Production/Hall 2/Welding Station.pdf` braucht es einen Knoten *Production*, darunter einen Knoten *Hall 2* und darunter die Datei. Existiert ein Knoten noch nicht, legt das Control ihn einfach an. So entstehen alle Ordner auf dem Weg automatisch aus den Pfaden der Dateien, und jeder Ordner erscheint nur einmal, egal wie viele Dateien darin liegen. Das letzte Segment jedes Pfads ist die Zeile selbst, und für diese Knoten zeigt das Control die **Display column** an, der Werker liest also *Welding Station* statt des Dateinamens.
 
@@ -135,12 +135,12 @@ Das ist schon der ganze Trick. Der Baum auf dem Bildschirm hat genau die Form de
 **Expand on start** bestimmt, was der Werker zuerst sieht: alles zugeklappt, nur die erste Ebene offen oder der komplette Baum. Mit *First level* sind die vier Bereiche offen, und die tieferen Ordner wie *Warehouse* oder *Hall 2* warten auf einen Tipp.
 
 Auch die Darstellungseinstellungen lohnen einen Blick. Das Hierarchie-Control hat drei Schriftarten: eine für Dateien, eine für Ordner und eine für den ausgewählten Knoten. In unserem Board sind die Ordner fett, die Dateien normal, und die ausgewählte Datei erscheint dunkel auf der gelben **Selection color**. Eine **Row height** von 52 macht die Knoten groß genug für einen Finger auf einem Touchscreen.
-![Das Board im Designer mit ausgewähltem Hierarchie-Control und dem bereits aus dem Hub gefüllten Baum](/assets/2026-12-14/designer-hierarchy-selected.png)
+![Peakboard Designer mit ausgewähltem Hierarchie-Control InstructionBrowser, Hub-Ordnerbaum und PDF Emergency Procedures](/assets/2026-12-14/designer-hierarchy-selected.png)
 
 ## Der PDF-Viewer
 
 Neben den Baum setzen wir einen PDF-Viewer namens `SafetyDocument`. Damit beim Start des Boards schon ein Dokument angezeigt wird, geben wir ihm eine Hub-Ressource: Im Explorer klicken wir mit der rechten Maustaste auf **Resources**, wählen **Add Peakboard Hub resource** und nehmen `/SafetyInstructions/General/Emergency Procedures.pdf`. **Fit to screen** steht auf *Fit Height*, damit die ganze Seite sichtbar ist. Und weil ein Skript das Dokument ändern wird, muss **Used in scripting** eingeschaltet sein.
-![Eigenschaften des PDF-Viewers mit der Hub-Ressource und der Option Used in scripting](/assets/2026-12-14/pdf-viewer-properties.png)
+![Peakboard-PDF-Control SafetyDocument mit Quelltyp Resource, Hub-Pfad /SafetyInstructions/General und Used in scripting](/assets/2026-12-14/pdf-viewer-properties.png)
 
 ## Die beiden verbinden
 
@@ -158,17 +158,17 @@ screens['Screen1'].SafetyDocument.source = row.Path
 {% endhighlight %}
 
 `selectedrow` liefert uns die komplette Zeile des Dataflows hinter dem ausgewählten Knoten, mit allen Spalten. Wir nehmen die ursprüngliche Spalte `Path` und übergeben sie an den PDF-Viewer. Weil der Viewer mit einer Hub-Ressource eingerichtet wurde, wird eine neue Quelle mit einem vollständigen Pfad wie `/SafetyInstructions/Production/Hall 2/Welding Station.pdf` direkt aus dem Hub geladen. Es gibt keinen Download-Schritt und keine Ressourcenliste, die synchron gehalten werden müsste.
-![Das SelectionChanged-Skript des Hierarchie-Controls im Skripteditor](/assets/2026-12-14/selection-changed-script.png)
+![Peakboard-Skripteditor mit dem SelectionChanged-Skript von InstructionBrowser, das die PDF-Quelle auf row.Path setzt](/assets/2026-12-14/selection-changed-script.png)
 
 Neben `selectedrow` bietet das Hierarchie-Control noch ein paar weitere Member für Skripte. `selectedkey`, `selectedtext` und `selectedpath` liefern den ausgewählten Knoten in anderer Form, und `select`, `expand`, `collapse`, `expandall`, `collapseall` und `clearselection` steuern den Baum aus einem Skript heraus, zum Beispiel um direkt zu einer bestimmten Anweisung zu springen, wenn eine Maschine eine Störung meldet.
 
 ## Das Ergebnis
 
 Hier ist das Board in Aktion. Der Werker öffnet *Production*, dann *Hall 2*, dann *Assembly Line* und tippt drei Ebenen tiefer auf *Torque Tools*. Rechts erscheint die Anweisung.
-![Das fertige Board mit der drei Ebenen tief im Baum ausgewählten Anweisung Torque Tools](/assets/2026-12-14/runtime-torque-tools.png)
+![Peakboard-Board Safety Instructions mit ausgewähltem Torque Tools unter Production, Hall 2, Assembly Line samt PDF](/assets/2026-12-14/runtime-torque-tools.png)
 
 Ein Tipp auf *Welding Station* eine Ebene höher, und das PDF rechts wechselt.
-![Das fertige Board mit der ausgewählten Anweisung Welding Station](/assets/2026-12-14/runtime-welding-station.png)
+![Peakboard-Board Safety Instructions mit ausgewählter Welding Station im Ordner Hall 2 und dem zugehörigen PDF rechts](/assets/2026-12-14/runtime-welding-station.png)
 
 Das Beste ist, was passiert, wenn die Sicherheitsfachkraft eine neue Anweisung hinzufügt. Sie lädt ein PDF in einen neuen Ordner im Hub hoch, etwa `Logistics/Warehouse/Cold Store/`. Beim nächsten Reload der Datenquelle läuft der Dataflow erneut, und das Hierarchie-Control hat unter *Warehouse* einen neuen Ordner *Cold Store* mit der neuen Anweisung darin. Das Board selbst wird nie angefasst.
 

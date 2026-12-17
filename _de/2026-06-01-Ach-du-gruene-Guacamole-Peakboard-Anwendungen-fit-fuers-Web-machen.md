@@ -47,7 +47,7 @@ Das Schöne an diesem Ansatz: Der Benutzer im Browser merkt nie, dass er eine RD
 
 So sieht die Ressourcengruppe im Azure-Portal mit beiden VMs und den zugehörigen Ressourcen aus:
 
-![Die Azure-Ressourcengruppe mit der PeakboardVM und dem GuacServer samt allen Netzwerkkomponenten.](/assets/2026-06-01/azure-resource-group-peakboard-guacamole-vms.png)
+![Azure-Ressourcengruppe in East US mit zwei virtuellen Maschinen für Peakboard und Guacamole samt Disks, NSGs, IPs und VNET](/assets/2026-06-01/azure-resource-group-peakboard-guacamole-vms.png)
 
 Wir brauchen eine Linux-VM. Nichts Besonderes, eine Standard_B2s (2 vCPUs, 4 GB RAM) mit Ubuntu 24.04 LTS reicht völlig aus. Nachdem die VM angelegt ist, installieren wir Docker:
 
@@ -229,7 +229,7 @@ Set-ItemProperty `
 
 Sobald die Peakboard-Management-Ports offen sind, erscheint die VM im Peakboard Designer wie jede andere Box. Wir können Anwendungen hochladen, die Runtime überwachen und alles aus der Ferne verwalten, während Guacamole unabhängig davon die Browserseite übernimmt.
 
-![Die PeakboardVM im Peakboard Designer mit einer Live-Vorschau des laufenden Dashboards.](/assets/2026-06-01/peakboard-designer-remote-vm-box-settings.png)
+![Peakboard Box Settings mit ausgewählter Azure-VM und Live-Vorschau des Andon-Dashboards Station 5 neben dem Bereich Actions](/assets/2026-06-01/peakboard-designer-remote-vm-box-settings.png)
 
 ## Firewall und Netzwerksicherheit
 

@@ -230,7 +230,7 @@ Set-ItemProperty `
 
 Once the Peakboard management ports are open, the VM shows up in the Peakboard Designer just like any other box. We can upload applications, monitor the runtime, and manage everything remotely, while Guacamole handles the browser-facing side independently.
 
-![The PeakboardVM appearing in the Peakboard Designer with a live preview of the running dashboard.](/assets/2026-06-01/peakboard-designer-remote-vm-box-settings.png)
+![Peakboard Box Settings with the Azure VM selected and a live preview of the Station 5 Andon dashboard beside the Actions](/assets/2026-06-01/peakboard-designer-remote-vm-box-settings.png)
 
 ## Firewall and network security
 

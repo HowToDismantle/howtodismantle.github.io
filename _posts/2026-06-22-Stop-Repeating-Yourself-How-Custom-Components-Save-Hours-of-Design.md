@@ -36,21 +36,21 @@ For the example we reuse the data backend from our [LoRaWAN article](/hardware/l
 
 In our example we build a small KPI tile component. It holds five controls: an icon, a caption, the value itself, a unit field, and a rectangle sitting behind everything else as the background. With all five selected, a right-click opens the context menu with the **Create component** entry.
 
-![Selecting all controls and opening the context menu to create a component](/assets/2026-06-22/peakboard-designer-create-component-context-menu.png)
+![Peakboard Designer context menu on a selected External Temp. tile with Create component, shortcut Ctrl+Q, under the cursor](/assets/2026-06-22/peakboard-designer-create-component-context-menu.png)
 
 So far it behaves like a normal group of controls. The difference shows up after we give the component a name in the dialog that follows.
 
-![Naming the new custom component in the Peakboard Designer dialog](/assets/2026-06-22/peakboard-designer-create-component-naming-dialog.png)
+![Peakboard Designer Create Component dialog with Component Name ValueTile, blue color #FF2196F3 and the OK and Cancel buttons](/assets/2026-06-22/peakboard-designer-create-component-naming-dialog.png)
 
 From that moment the component lives in the control pane on the left, ready to be dropped onto any screen in the project like any built-in control.
 
-![The new tile component listed in the Peakboard Designer control pane, ready to be reused](/assets/2026-06-22/peakboard-designer-control-pane-with-new-component.png)
+![Peakboard Designer toolbar with the new Components tab showing the ValueTile custom component icon and its tooltip on hover](/assets/2026-06-22/peakboard-designer-control-pane-with-new-component.png)
 
 ## Using the component
 
 Once the component exists, we drag and drop it onto a screen like any other control. It lands as a complete copy of the master and behaves, at first glance, like a normal group of controls. The interesting part is that we can still pick individual controls inside an instance and override their properties locally. In our example we click into the value control of one tile and rebind it to a different sensor reading, and we do the same for the icon, the caption, the colours, and anything else that should differ from the master.
 
-![A custom component instance on the screen with individual controls overridden to show different values, icons and colours](/assets/2026-06-22/peakboard-designer-component-instances-with-property-overrides.png)
+![Peakboard Designer ValueTile instance on the Temperature Sensor Dashboard with a Battery tile bound to BatV, value 3.151 V](/assets/2026-06-22/peakboard-designer-component-instances-with-property-overrides.png)
 
 Any property we explicitly touch on an instance becomes a local override and stays the way we set it. Everything we leave alone continues to follow the master. The payoff lands the moment we go back and edit the master: every slave inherits the change automatically, except for the properties we have already overridden. Local edits stick; the rest stays in sync.
 
@@ -58,11 +58,11 @@ Any property we explicitly touch on an instance becomes a local override and sta
 
 For a second example we build a typical header menu - a navigation strip that should look identical on every screen of the project, except for a small visual hint of which page we are currently on. The full project is attached as `ReuseableMenuComponent.pbmx`. On the overview screen we lay out the menu row and turn the whole thing into a component.
 
-![Master header menu on the overview screen, turned into a custom component](/assets/2026-06-22/peakboard-designer-header-menu-master-component.png)
+![Peakboard Designer HeaderMenu component with Overview, Orders, Machines and Announcements above the Production KPI Overview](/assets/2026-06-22/peakboard-designer-header-menu-master-component.png)
 
 On every other screen we drop the same component in place. The layout, fonts and base colours are inherited from the master and stay in lockstep automatically. The one thing each screen needs to differ on is the active page indicator. On the orders screen we override the colour of the **Order** entry to orange so the operator can see at a glance which page they are looking at. The override is local; the master keeps its original colour, and every screen that has not been overridden stays in sync.
 
-![The same menu component reused on another screen with the 'Order' entry overridden to orange to mark the active page](/assets/2026-06-22/peakboard-designer-header-menu-instance-with-order-highlighted.png)
+![Peakboard Designer HeaderMenu instance on the Production Orders screen, Orders button background overridden to #FFFF9D7A](/assets/2026-06-22/peakboard-designer-header-menu-instance-with-order-highlighted.png)
 
 ## Conclusion
 

@@ -36,7 +36,7 @@ In this article, we'll walk through the complete setup: creating a SIGNL4 team, 
 
 We start our journey in the portal at [account.signl4.com](https://account.signl4.com/). The basic configuration consists of one team with one or multiple team members. SIGNL4 offers a huge number of different options to organize teams, team members, and all related processes. For our purposes, the most important section can be found under `Integration` -> `Distribution Roles`. This is where we set up the incoming webhook, which serves as the main entry point for sending notifications into the distribution pipeline. The most important value here is the Team ID, which can be found in the upper corner as indicated by the arrow in the screenshot below. We will need this ID later when we configure the Peakboard side.
 
-![SIGNL4 portal showing the team ID and incoming webhook configuration under Distribution Roles](/assets/2026-04-27/signl4-portal-team-id-webhook-configuration.png)
+![SIGNL4 portal Integrations page, Distribution Rules tab with an incoming webhook rule named Incoming Peakboard Messages](/assets/2026-04-27/signl4-portal-team-id-webhook-configuration.png)
 
 ## How the webhook works
 
@@ -56,11 +56,11 @@ The `Title` and `Message` fields define what the recipient sees in the notificat
 
 The screenshot below shows the Building Blocks needed to call the HTTP POST as described above. We use a placeholder string to build the JSON body with variable content, so the alert message can be assembled dynamically at runtime.
 
-![Peakboard Building Blocks sending an HTTP POST request with JSON payload to the SIGNL4 webhook](/assets/2026-04-27/peakboard-building-blocks-signl4-http-post.png)
+![Peakboard Building Blocks sending a POST request to the SIGNL4 webhook with a JSON body holding Title, Message and Severity](/assets/2026-04-27/peakboard-building-blocks-signl4-http-post.png)
 
 With this in place, we can trigger all subsequent processes as defined in the SIGNL4 portal — for example, sending the notification to a mobile app where the on-duty technician can immediately see and respond to it.
 
-![SIGNL4 mobile app displaying a push notification alert triggered by Peakboard](/assets/2026-04-27/signl4-mobile-app-push-notification-alert.png)
+![Smartphone lock screen with a SIGNL4 push notification titled Fire! sent from Peakboard, with an Acknowledge button below](/assets/2026-04-27/signl4-mobile-app-push-notification-alert.png)
 
 ## Next level: Sending images
 
@@ -96,7 +96,7 @@ The next screenshot shows the Building Blocks that create this multipart message
 
 And here's the result: the image shows up in the mobile app notification along with the title, message, and severity — giving the recipient a complete picture of the alert at a single glance.
 
-![SIGNL4 mobile notification showing an attached camera image alongside alert details](/assets/2026-04-27/signl4-mobile-notification-with-camera-image.png)
+![SIGNL4 app alert details with Severity 1 and a camera picture of a burning lathe under Attachments, sent from a Peakboard app](/assets/2026-04-27/signl4-mobile-notification-with-camera-image.png)
 
 ## One more next level: Acknowledgment and Feedback
 
@@ -105,5 +105,5 @@ The best approach for building this is to let the Peakboard Hub expose a publish
 
 The same pattern can be applied from SIGNL4 by using its "remote actions" feature. We simply call the exposed endpoint and can even parameterize the call to pass along additional context, such as who acknowledged the alert and when.
 
-![SIGNL4 remote action configuration calling a Peakboard Hub webhook for alert acknowledgment](/assets/2026-04-27/signl4-remote-action-peakboard-hub-webhook.png)
+![SIGNL4 portal Remote Actions page with an HTTP Request action named Send Message Back to Peakboard instance being configured](/assets/2026-04-27/signl4-remote-action-peakboard-hub-webhook.png)
 

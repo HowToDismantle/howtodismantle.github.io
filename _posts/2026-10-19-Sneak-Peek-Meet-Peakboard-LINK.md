@@ -39,15 +39,15 @@ Once the pbmx file is in the Hub, every single one of them can be turned into a 
 
 After activating LINK, the application shows up in the "Peakboard LINK" section of the Hub. Here we see the running instance together with its URL. Anyone who wants to use the application just opens this link in a browser. For mobile access, there is also a QR code, so a quick scan with a phone or tablet is enough to get there.
 
-![Peakboard LINK section of the Hub with the running AGV Monitoring instance, its QR code and URL](/assets/2026-10-19/peakboard-link-instance-url-qr-code.png)
+![Peakboard LINK page in the Hub with the AGV Monitoring app, running instance AGV Monitoring #1, its QR code and URL](/assets/2026-10-19/peakboard-link-instance-url-qr-code.png)
 
 However, when we open the link for the first time, the application does not show up right away. Instead, we see a screen telling us that this screen is not licensed. Every client that shows a Peakboard LINK application needs a license, and there are two ways to get one: either the device itself is licensed, or the user signs in with a Hub account that holds a Peakboard LINK user license. For device licensing, the page shows a short screen code that identifies the device.
 
-![Not licensed screen with the screen code on the left and the user sign-in on the right](/assets/2026-10-19/peakboard-link-screen-not-licensed.png)
+![Peakboard LINK page This screen is not licensed with steps and a screen code on the left and a Hub sign-in form on the right](/assets/2026-10-19/peakboard-link-screen-not-licensed.png)
 
 To license the device, we go back to the Peakboard LINK section in the Hub and click on the available device licenses at the top right. The dialog lists all devices that tried to open a LINK application. We find our device by its screen code and switch its license on. The page in the browser updates by itself, and as soon as the license is assigned, the application appears.
 
-![Peakboard LINK devices dialog with the device code and the license checkbox switched on](/assets/2026-10-19/peakboard-link-device-license-assignment.png)
+![Peakboard LINK devices dialog in the Hub with 9 of 10 device licenses available and the License checkbox ticked for Device 1](/assets/2026-10-19/peakboard-link-device-license-assignment.png)
 
 Even if our Hub instance is not licensed yet, we can try this right away: every Peakboard Hub comes with one built-in LINK license.
 
@@ -67,7 +67,7 @@ The screenshot below shows two applications. The first one, "AGV Monitoring", ha
 
 The screenshot below shows the "Daily Huddle Meetings" application running in a regular browser. It is a real web application: completely interactive, with exactly the same look and feel as a normal Peakboard application on a box.
 
-![The Daily Huddle Meeting application running as Peakboard LINK in a Chrome browser](/assets/2026-10-19/peakboard-link-application-in-browser.png)
+![Daily Huddle Meeting Inpatient Unit dashboard for October 2026 running as Peakboard LINK in Chrome with KPI calendars](/assets/2026-10-19/peakboard-link-application-in-browser.png)
 
 Because all we need is a browser, we can use LINK applications on almost any device, including devices without a Windows OS. iPads, Raspberry Pis, any kind of low budget tablet or even much smaller devices can now show and interact with a Peakboard application.
 

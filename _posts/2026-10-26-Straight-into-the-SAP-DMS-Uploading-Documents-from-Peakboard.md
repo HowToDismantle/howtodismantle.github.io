@@ -45,12 +45,12 @@ All steps happen in transaction `SE37`. If you want to skip the typing, the comp
 ### Step 1: Create the function module
 
 Enter the name `Z_PB_DOC_CREATE_BASE64` and click **Create**. SAP asks for a function group and a short text. Any function group in your customer namespace works; we use `ZPEAKBOARD`, the same group as our download module. If your system asks for a transport request, assign the module to one.
-![Creating the function module Z_PB_DOC_CREATE_BASE64 in SAP transaction SE37](/assets/2026-10-26/se37-create-function-module.png)
+![SAP SE37 Create Function Module dialog with Z_PB_DOC_CREATE_BASE64, function group ZPEAKBOARD and a short text for Peakboard](/assets/2026-10-26/se37-create-function-module.png)
 
 ### Step 2: Make it remote-enabled
 
 On the **Attributes** tab, set the processing type to **Remote-Enabled Module**. Without this setting, Peakboard can't call the module over RFC. As a consequence, all import and export parameters must be passed by value, so tick **Pass Value** for every one of them in the next steps.
-![Processing type Remote-Enabled Module on the Attributes tab in SE37](/assets/2026-10-26/se37-attributes-remote-enabled.png)
+![SAP SE37 Attributes tab of Z_PB_DOC_CREATE_BASE64 with Remote-Enabled Module selected so Peakboard can call it via RFC](/assets/2026-10-26/se37-attributes-remote-enabled.png)
 
 ### Step 3: Import parameters
 
@@ -67,7 +67,7 @@ The import parameters tell the module where the document belongs and what it is 
 | `IV_STORAGE_CAT` | LIKE | `CVAPI_DOC_FILE-STORAGE_CAT` | `'DMS_C1_ST'` | yes |
 
 `IV_DOKOB` and `IV_OBJKY` identify the business object: `MARA` plus a material number for a material, but an equipment or a customer works the same way. `IV_DOKAR` is the document type of the new record. `IV_FILENAME` is the name the file gets in SAP, and its extension is also used to determine the workstation application (`.pdf` becomes `PDF`, `.jpg` becomes `JPG`) unless you pass `IV_DAPPL` explicitly. `IV_STORAGE_CAT` is the storage category on the content server. Check the categories that are set up in your system; `DMS_C1_ST` is the SAP standard.
-![Import parameters of Z_PB_DOC_CREATE_BASE64 in SE37](/assets/2026-10-26/se37-import-parameters.png)
+![SAP SE37 Import tab of Z_PB_DOC_CREATE_BASE64 with seven parameters from IV_DOKOB to IV_STORAGE_CAT that Peakboard fills](/assets/2026-10-26/se37-import-parameters.png)
 
 ### Step 4: Export parameters
 
@@ -79,7 +79,7 @@ The export parameters return the key of the document the module has just created
 | `EV_DOKVR` | TYPE | `DOKVR` |
 | `EV_DOKTL` | TYPE | `DOKTL_D` |
 
-![Export parameters of Z_PB_DOC_CREATE_BASE64 in SE37](/assets/2026-10-26/se37-export-parameters.png)
+![SAP SE37 Export tab of Z_PB_DOC_CREATE_BASE64 with EV_DOKNR, EV_DOKVR and EV_DOKTL returned to Peakboard after the upload](/assets/2026-10-26/se37-export-parameters.png)
 
 ### Step 5: Tables parameters
 
@@ -91,19 +91,19 @@ Two tables complete the interface: the document content coming in, and the messa
 | `ET_RETURN` | LIKE | `BAPIRET2` |
 
 `SOLI` is a standard structure with a single character field of 255 characters, which is why we cut the Base64 string into pieces of that length. `ET_RETURN` uses the usual BAPI message structure, so Peakboard can check the message type to tell success from failure.
-![Tables parameters of Z_PB_DOC_CREATE_BASE64 in SE37](/assets/2026-10-26/se37-tables-parameters.png)
+![SAP SE37 Tables tab of Z_PB_DOC_CREATE_BASE64 with IT_BASE64 LIKE SOLI and ET_RETURN LIKE BAPIRET2 for the Peakboard upload](/assets/2026-10-26/se37-tables-parameters.png)
 
 ### Step 6: Source code
 
 Download the source code [Z_PB_DOC_CREATE_BASE64.abap](/assets/2026-10-26/Z_PB_DOC_CREATE_BASE64.abap) and paste everything between the generated interface comment and `ENDFUNCTION` into the **Source code** tab. Then run the syntax check (**Ctrl+F2**) and activate the module (**Ctrl+F3**).
 
 The code runs through six steps. It decodes the Base64 string and stops right away if nothing arrived, so an empty call never leaves an empty document behind. It pads numeric material numbers with leading zeros, because that's how SAP stores them in the object link. It derives the workstation application from the file extension. It creates the document info record and the object link with `BAPI_DOCUMENT_CREATE2` and commits it. It splits the binary content into blocks of 2550 bytes, which is the size of the `DRAO` data field. And finally it checks the content in with `CVAPI_DOC_CHECKIN`, telling it with `PF_CONTENT_PROVIDE = 'TBL'` that the file comes as an internal table.
-![Source code of Z_PB_DOC_CREATE_BASE64 after activation in SE37](/assets/2026-10-26/se37-source-code-activated.png)
+![SAP SE37 Source code tab of Z_PB_DOC_CREATE_BASE64 for Peakboard with ABAP interface and No syntax errors found](/assets/2026-10-26/se37-source-code-activated.png)
 
 ### Step 7: Test it in SE37
 
 Before we move to Peakboard, a quick test in `SE37` (**F8**) is worth the minute. There is one trap here: tick **Uppercase/Lowercase** on the test screen. Without it, SAP converts all input to uppercase, and a Base64 string in capital letters decodes to garbage. From Peakboard this doesn't matter, as RFC calls keep the case untouched.
-![Test screen of Z_PB_DOC_CREATE_BASE64 in SE37 with the Uppercase/Lowercase option](/assets/2026-10-26/se37-test-uppercase-lowercase.png)
+![SAP SE37 test screen of Z_PB_DOC_CREATE_BASE64 with Uppercase/Lowercase ticked and test values, before using Peakboard](/assets/2026-10-26/se37-test-uppercase-lowercase.png)
 
 A note on `CVAPI_DOC_CHECKIN`: unlike the BAPIs, it isn't released by SAP for customer use. It works reliably and has been around for many releases, but SAP doesn't guarantee its interface across upgrades. After a major upgrade, it's worth running the test above once more.
 
@@ -112,7 +112,7 @@ A note on `CVAPI_DOC_CHECKIN`: unlike the BAPIs, it isn't released by SAP for cu
 The sample application is available for download at the top of this article. It shows an inspection photo, lets the user enter a material number, and uploads the photo to SAP at the push of a button. The SAP connection in the download is anonymized, so enter your own system and user before you try it.
 
 The structure is simple. There is one SAP data source called `MySAPDocument`, and a handful of variables: `MaterialNr` is bound to the text box, `DocNr`, `DocType`, `FileName` and `FileSize` show the result, and `Base64Table` carries the document to SAP. The photo itself is a resource called `inspection_photo_jpg`, and an image control shows it on the screen.
-![Structure of the Peakboard upload application with variables and the image resource](/assets/2026-10-26/peakboard-upload-app-structure.png)
+![Peakboard Designer project SAPDMSUpload with MySAPDocument, variables like Base64Table and resource inspection_photo_jpg](/assets/2026-10-26/peakboard-upload-app-structure.png)
 
 The data source calls our function module. The material number and the file name come from variables through the `#[...]#` placeholder syntax, and so does the whole content table:
 
@@ -131,12 +131,12 @@ EXECUTE FUNCTION 'Z_PB_DOC_CREATE_BASE64'
       ET_RETURN INTO @RETVAL
 ```
 
-![XQL statement calling Z_PB_DOC_CREATE_BASE64 in the Peakboard Designer](/assets/2026-10-26/peakboard-upload-xql-statement.png)
+![Peakboard Edit statement dialog with XQL that calls Z_PB_DOC_CREATE_BASE64, passing MaterialNr, FileName and the Base64Table](/assets/2026-10-26/peakboard-upload-xql-statement.png)
 
 `IT_BASE64 = #[Base64Table]#` is the interesting line. A table parameter in XQL is written as a list of rows, where the first row holds the column names: `(('LINE'),('first chunk'),('second chunk'),...)`. We let a script build this literal and store it in the variable `Base64Table`, and Peakboard puts it into the statement right before the call. The table `ET_RETURN` becomes the result of the data source, so we can read the SAP message from it afterwards.
 
 Set the reload state of the data source to **Manual**. Every reload creates a new document in SAP, so you only want it to run when the user explicitly asks for it. For the same reason, the variable `Base64Table` has the default value `(('LINE'),(''))`: a table with one empty row. If the data source ever reloads by accident, the function module finds no content and returns an error before it creates anything. The preview in the screenshot shows exactly that case. Note that a header without any row, `(('LINE'))`, doesn't work; the XQL parser needs at least one row.
-![SAP data source in the Peakboard Designer with manual reload and the safe default call](/assets/2026-10-26/peakboard-upload-datasource.png)
+![Peakboard SAP data source MySAPDocument with Reload state Manual and XQL calling Z_PB_DOC_CREATE_BASE64](/assets/2026-10-26/peakboard-upload-datasource.png)
 
 The upload itself happens in the `Tapped` script of the **UPLOAD IMAGE** button:
 
@@ -183,12 +183,12 @@ data.Base64Table = "(('LINE'),(''))"
 The first line does the heavy lifting: `file.readbase64()` reads a resource and returns its content as a Base64 string. The ID in the parentheses belongs to your resource, and you don't have to look it up. In the script editor, open **Resources** on the right, expand your resource and double-click **Read Base64**, and the Designer inserts the line with the correct ID for you.
 
 The rest is string handling. The loop cuts the string into pieces of 255 characters and wraps each one in `('...')`, then `table.concat()` joins them into the table literal. `reloadandawait()` runs the call and waits for SAP to answer, and afterwards we show the message type and text from `ET_RETURN` on the screen. The last line resets `Base64Table` to the safe default we talked about.
-![Lua script of the UPLOAD IMAGE button in the Peakboard script editor](/assets/2026-10-26/peakboard-upload-script.png)
+![Peakboard Lua script on UPLOAD IMAGE that reads the photo as Base64, splits it into 255 character chunks and reloads](/assets/2026-10-26/peakboard-upload-script.png)
 
 ## Trying it out
 
 Start the preview, enter a material number and tap **UPLOAD IMAGE**. After a moment, the application shows the number of the new document, the status message from SAP, the file name and the size. Our 36 KB photo travelled to SAP as 193 chunks and arrived with exactly 36,776 bytes, the size of the original file.
-![The Peakboard application after a successful upload of the inspection photo to material R-1340](/assets/2026-10-26/peakboard-upload-app-result.png)
+![Peakboard SAP DMS UPLOAD app after uploading inspection_photo.jpg to material R-1340, with new document number and size](/assets/2026-10-26/peakboard-upload-app-result.png)
 
 To see the result on the SAP side, open the document in `CV03N`, or run the application from our [last article](/sap/sap-dms/) with the same material number: it downloads the photo you have just uploaded. The document number comes back in SAP's internal format with leading zeros, just as in the download article.
 

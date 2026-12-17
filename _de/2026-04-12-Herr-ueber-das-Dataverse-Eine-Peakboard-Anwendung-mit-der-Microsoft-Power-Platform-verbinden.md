@@ -29,19 +29,19 @@ Einer der wichtigsten Unterschiede: Die neue Extension unterstützt zur Authenti
 
 Die Sicherheitsschicht von Dataverse basiert auf Microsoft Entra ID. Dort müssen wir eine registrierte App anlegen.
 
-![Beispiel für die Einrichtung einer Verbindung zu Microsoft Dataverse](/assets/2026-04-12/dataverse-connection-setup-example.png)
+![Liste App registrations in Microsoft Entra ID, der Button New registration ist markiert, um eine App für Peakboard anzulegen](/assets/2026-04-12/dataverse-connection-setup-example.png)
 
 In der registrierten App legen wir ein neues Client-Secret an und notieren uns den Wert des Secrets für später.
 
-![Beispiel für die Authentifizierungseinstellungen von Dataverse](/assets/2026-04-12/dataverse-authentication-settings-example.png)
+![Seite Certificates & secrets der App-Registrierung für Peakboard in Entra ID, der Button New client secret ist hervorgehoben](/assets/2026-04-12/dataverse-authentication-settings-example.png)
 
 Neben dem Client-Secret brauchen wir außerdem die Client-ID und die Tenant-ID.
 
-![Beispiel für eine Dataverse-Datenquelle in Peakboard](/assets/2026-04-12/peakboard-dataverse-data-source-example.png)
+![Übersicht der App-Registrierung für Peakboard in Entra ID mit markierter Application (client) ID und Directory (tenant) ID](/assets/2026-04-12/peakboard-dataverse-data-source-example.png)
 
 Bei den API-Berechtigungen müssen wir "user_impersonation" aus dem Bereich "Dynamics CRM" hinzufügen.
 
-![Beispiel für die Tabellenauswahl in Dataverse](/assets/2026-04-12/dataverse-table-selection-example.png)
+![Seite API permissions der Peakboard-App in Entra ID mit markierter Berechtigung user_impersonation für Dynamics CRM](/assets/2026-04-12/dataverse-table-selection-example.png)
 
 Im letzten Schritt setzen wir die richtigen Berechtigungen und Rollen in Power Apps. Mit den folgenden Schritten verknüpfen wir die Entra-ID-App mit einer bestimmten Umgebung und vergeben die nötigen Berechtigungen:
 
@@ -63,7 +63,7 @@ Im letzten Schritt setzen wir die richtigen Berechtigungen und Rollen in Power A
 1. Security Roles: Wir klicken auf das Edit-Symbol (Bleistift) neben Security roles und wählen die Rollen, die die nötigen Berechtigungen gewähren (z. B. System Administrator für vollen Zugriff oder eine eigene Rolle für eingeschränkten Zugriff).
 1. Wir klicken auf Save und dann auf Create.
 
-![Beispiel für die Datenvorschau von Dataverse](/assets/2026-04-12/dataverse-data-preview-example.png)
+![Liste Application users im Power Platform admin center mit der App-Registrierung für Peakboard als aktivem Anwendungsbenutzer](/assets/2026-04-12/dataverse-data-preview-example.png)
 
 ## Erste Schritte mit der Dataverse-Extension
 
@@ -72,15 +72,15 @@ Die Dataverse-Extension lässt sich im Extension-Bereich des Datenquellen-Dialog
 - Die Liste `Dataverse Entities` lädt die Daten einer Entität mit den festgelegten Attributen herunter. Sie eignet sich ideal für Entitäten, die nicht allzu viele Daten enthalten.
 - Die Liste `Dataverse FetchXML` ist für komplexe Abfragen gedacht, die mehrere Entitäten umfassen oder erweiterte Filter benötigen.
 
-![Beispiel für einen Peakboard-Dataflow mit Dataverse](/assets/2026-04-12/peakboard-dataflow-dataverse-example.png)
+![Peakboard-Katalog der Extensions mit der Kachel Microsoft Dataverse und den Optionen Dataverse Entities und FetchXML](/assets/2026-04-12/peakboard-dataflow-dataverse-example.png)
 
 Wir beginnen mit der einfacheren Variante: `Dataverse Entities`. Dafür brauchen wir drei Werte aus der Einrichtung von vorhin: Client-ID, Tenant-ID und Client-Secret. Zusätzlich müssen wir die URL des Backends angeben. Bei einem Dynamics-CRM-Backend lautet die gängigste URL `MyCompany.crm4.dynamics.com`. Ist die URL unklar, findet sie sich in den Einstellungen der Umgebung, in der wir den App-Benutzer hinzugefügt haben.
 
-![Beispiel für eine Dataflow-Transformation mit Dataverse](/assets/2026-04-12/dataverse-dataflow-transformation-example.png)
+![Eigenschaften der Dataverse-Datenquelle in Peakboard mit MaxRows 20, DataverseURL auf crm4.dynamics.com und App-Zugangsdaten](/assets/2026-04-12/dataverse-dataflow-transformation-example.png)
 
 Für die Datendefinition geben wir den Namen der Entität und die herunterzuladenden Attribute an. Wichtig ist, dass wir die logischen Namen dieser Artefakte verwenden - das sind technische Namen in Kleinbuchstaben. Bei den Werten wird zwischen Groß- und Kleinschreibung unterschieden. Die Attribute werden durch Kommas getrennt, ohne Leerzeichen dazwischen.
 
-![Beispiel für die Ausgabe eines Dataflows mit Dataverse](/assets/2026-04-12/dataverse-dataflow-output-example.png)
+![Peakboard-Datendialog DataverseEntities mit Entität account und den Attributen accountid, name, emailaddress1, telephone1](/assets/2026-04-12/dataverse-dataflow-output-example.png)
 
 Alle Dataverse-Datentypen werden auf Peakboard-Datentypen abgebildet. Verknüpfte Entitäten werden durch ihre GUID dargestellt, sodass wir ganz einfach eine zweite Datenquelle mit der verknüpften Entität anlegen und beide anschließend über einen Dataflow verbinden können. Bei Optionssätzen wird der Klartextwert als Nutzdaten verwendet, nicht der zugrunde liegende numerische Wert.
 
@@ -88,7 +88,7 @@ Alle Dataverse-Datentypen werden auf Peakboard-Datentypen abgebildet. Verknüpft
 
 Für anspruchsvollere Abfragen steht die zweite Datenquelle der Dataverse-Extension bereit. Beim Datenzugriff funktioniert sie ähnlich wie die Entitätenliste, aber statt Entitäten und Attribute auszuwählen, bietet sie ein mehrzeiliges Textfeld, in das wir FetchXML eingeben, um die Abfrage zu definieren. FetchXML unterstützt mehrere Entitäten, Sortierung und Aggregation. Eine gute Einführung bietet [dieses Tutorial](https://www.youtube.com/watch?v=d1-WWXND0x0&t=22s).
 
-![Beispiel für eine Peakboard-Anwendung mit Dataverse-Integration](/assets/2026-04-12/peakboard-app-dataverse-integration-example.png)
+![Peakboard-Datendialog DataverseFetchXML mit Fenster Edit property und einer FetchXML-Abfrage auf die Entität account](/assets/2026-04-12/peakboard-app-dataverse-integration-example.png)
 
 ## Fazit
 

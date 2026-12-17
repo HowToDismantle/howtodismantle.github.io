@@ -26,7 +26,7 @@ We have discussed [OPC UA](/opc-ua/) extensively. It is one of the top five most
 
 In the [sample pbmx](/assets/2026-05-04/ComplexOPCUANodes.pbmx), we connect to the OPC UA server at `opc.tcp://opcuademo.sterfive.com:26543`. The nodes we are interested in are `Position` and `Server/ServerStatus`.
 
-![OPC UA Position Node Array Example](/assets/2026-05-04/opc-ua-position-node-array-example.png)
+![Peakboard Edit OPC UA data dialog subscribing to the Position and Server/ServerStatus nodes, preview with raw JSON values](/assets/2026-05-04/opc-ua-position-node-array-example.png)
 
 
 The `Position` node contains a simple array of numbers. The number of array items can vary depending on the server state or configuration.
@@ -74,7 +74,7 @@ This payload is also embedded in the same JSON layer: `{"_peakboard_value_":<Ori
 
 To extract the value and make it available for later use, we build a dataflow to turn the JSON value into a usable data table. We only need one dataflow step called `Parse table from JSON`, which transforms our JSON into a completely new table. The screenshot shows this step. In the preview, we can see that all array elements are now rows in the new table. All the magic happens automatically, without any coding required.
 
-![OPC UA Dataflow Parse Array JSON Example](/assets/2026-05-04/opc-ua-dataflow-parse-array-json-example.png)
+![Peakboard Edit dataflow with a Parse Table from JSON step on the Position column, turning the array into rows 1 to 4](/assets/2026-05-04/opc-ua-dataflow-parse-array-json-example.png)
 
 
 
@@ -82,7 +82,7 @@ To extract the value and make it available for later use, we build a dataflow to
 
 The same approach we used for the one-dimensional array works for the second, multi-nested object as well. Here, we can use the path attribute to point to a specific position within the JSON. The screenshot shows the path `BuildInfo`. The result can be seen in the preview. As the `BuildInfo` is a collection of scalar attributes, it is turned into a table with one row. Again, no coding is necessary.
 
-![OPC UA Dataflow Parse Multi-Nested Object Example](/assets/2026-05-04/opc-ua-dataflow-parse-multinested-object-example.png)
+![Peakboard Parse Table from JSON step on ServerStatus with path BuildInfo, preview with ProductName and SoftwareVersion](/assets/2026-05-04/opc-ua-dataflow-parse-multinested-object-example.png)
 
 
 ## Conclusion

@@ -34,13 +34,13 @@ Gehen wir sie der Reihe nach durch!
 
 Wer bisher an mehr als einem Peakboard-Projekt gleichzeitig arbeiten wollte, musste eine zweite Instanz des Peakboard Designers öffnen, dann eine dritte, und verlor irgendwann den Überblick, welches Fenster welche Anwendung enthielt. Mit 4.4 können wir mehrere Projekte als Tabs in einem einzigen Designer-Fenster öffnen und mit einem Klick zwischen ihnen wechseln. Das klingt nach einer Kleinigkeit, verändert den Arbeitsalltag aber spürbar. Eine Gruppe von Controls aus einem Referenzprojekt in das Projekt zu kopieren, an dem wir gerade tatsächlich arbeiten, ist nur noch ein Tabwechsel, statt Fenster auf dem Desktop anzuordnen. Dasselbe gilt für den Vergleich zweier Versionen einer Anwendung oder dafür, ein Vorlagenprojekt neben dem eigentlichen Projekt offen zu halten, während wir arbeiten.
 
-![Peakboard Designer mit mehreren Projekten, die als Tabs in einem einzigen Fenster geöffnet sind](/assets/2026-09-14/peakboard-designer-projects-as-tabs.gif)
+![Animation des Peakboard Designers 4.4 mit mehreren Projekten wie DailyHuddle als Tabs in einem Fenster, per Klick gewechselt](/assets/2026-09-14/peakboard-designer-projects-as-tabs.gif)
 
 ## Überarbeiteter Datepicker und Timepicker
 
 Die Controls Datepicker und Timepicker wurden gründlich überarbeitet. Das Popup ist optisch an den Rest des Designers angeglichen, der Eckenradius passt jetzt zu den anderen Controls, und zwischen dem Auswahlfeld und seinem Popup liegt ein sauberer Abstand von 5 Pixeln, sodass die beiden nicht mehr wie zusammengeklebt aussehen. Noch wichtiger für alle, die mehrsprachige Anwendungen bauen: Die bedingte Formatierung bietet jetzt eine Eigenschaft für die Farbe des Icons und eine Formateinstellung für die Ausgabesprache. Damit kann ein Datumsfeld seine Monatsnamen in der Sprache des Werks anzeigen, in dem es läuft, ohne Umweg über ein Skript. Außerdem verhalten sich transparente Hintergründe und Rahmenfarben wieder korrekt, und das Springen per Tab-Taste zum nächsten Element in einem Formular funktioniert wie erwartet.
 
-![Überarbeiteter Datepicker und Timepicker in Peakboard mit dem angepassten Popup](/assets/2026-09-14/peakboard-designer-datepicker-timepicker-revised.gif)
+![Animation des überarbeiteten Peakboard-Datepickers mit 24.08.2026 und des Timepickers mit 17:18, die ihr neues Popup öffnen](/assets/2026-09-14/peakboard-designer-datepicker-timepicker-revised.gif)
 
 ## Performance-Verbesserungen für Web Browser und PDF
 
@@ -50,13 +50,13 @@ Nicht jede Verbesserung kommt mit einem Screenshot daher. Peakboard 4.4 bringt e
 
 Das ist das Hauptfeature von 4.4. Das neue Step-Control zeigt 3D-CAD-Modelle direkt in einer Peakboard-Anwendung an. Wir ziehen das Control einfach auf die Arbeitsfläche, verweisen auf eine STEP-Datei, und das Modell erscheint, dreh- und zoombar, direkt neben unseren Produktionskennzahlen. Wer Montageanleitungen, Wartungshandbücher oder Bildschirme für die Qualitätsprüfung baut, spart sich damit einen umständlichen Umweg. Statt eine Reihe statischer Bilder aus dem CAD-System zu exportieren und zu hoffen, dass niemand im nächsten Monat das Teil ändert, zeigen wir das echte Modell. Ein Werker am Montageplatz kann das Bauteil auf dem Bildschirm drehen und den Befestigungspunkt aus genau dem Winkel sehen, auf den es ihm ankommt.
 
-![Peakboard Step-Control mit einem drehbaren 3D-CAD-Modell](/assets/2026-09-14/peakboard-step-control-3d-cad-model.gif)
+![Animation des Peakboard Step-Controls mit drehbarem 3D-CAD-Modell eines Box-PCs neben einer Teileliste mit Visible und Active](/assets/2026-09-14/peakboard-step-control-3d-cad-model.gif)
 
 ## Der Data Debugger
 
 Der Dialog Box Management enthält jetzt einen Data Debugger, mit dem wir die Daten einer laufenden Peakboard Box aus der Ferne untersuchen können. Das ist eines dieser Features, von denen wir nicht wussten, dass sie uns fehlen, bis wir sie hatten. Wenn ein Dashboard am anderen Ende der Fabrik eine Zahl anzeigt, die falsch aussieht, stellt sich immer dieselbe Frage: Liefert die Datenquelle falsche Werte, oder verarbeitet die Anwendung richtige Werte falsch? Um das zu beantworten, waren bisher ein Gang zur Box, eine Remote-Sitzung oder ein Neubau mit zusätzlicher Debug-Ausgabe nötig. Jetzt öffnen wir Box Management vom Schreibtisch aus, sehen uns die Daten so an, wie die Box sie gerade hält, und wissen innerhalb von Sekunden, auf welcher Seite des Zauns das Problem liegt.
 
-![Data Debugger im Dialog Box Management von Peakboard mit Live-Daten einer laufenden Box](/assets/2026-09-14/peakboard-box-management-data-debugger.gif)
+![Animation des Dialogs Peakboard Box Settings mit Box-Liste, Reiter General und dem neuen Reiter Data debugger für Live-Daten](/assets/2026-09-14/peakboard-box-management-data-debugger.gif)
 
 ## Und noch viel mehr
 

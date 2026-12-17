@@ -79,7 +79,7 @@ First, **the client registers itself**. There is no client ID to create by hand 
 
 So far, no human has been involved. The human part is the next step, and it is where the Peakboard Hub does something slightly unusual: the authorization page does not ask for a user name and a password. It asks for an **API key**.
 
-![The Peakboard Hub authorization page asking for an API key](/assets/2026-11-23/hub-oauth-authorize.jpg)
+![Peakboard HUB Authorization Required page showing application details, an API Key field and Authorize Access buttons](/assets/2026-11-23/hub-oauth-authorize.jpg)
 
 The page names the application that is asking and the redirect URI it will return to, and warns, quite rightly, to authorize only applications we trust. The API key is what identifies us, and more importantly, the API key is what carries the **scopes**. The Hub logs it plainly: the scopes of the issued token come from the key, and when the assistant later asks for the tool list, every tool whose required scope is missing is silently filtered out of the answer. A key with only `read:box` produces an assistant that can see boxes and cannot write to a single list, and the model never even learns that the other tools exist.
 
@@ -87,7 +87,7 @@ The ten scopes come in read and write pairs over five areas, matching the table 
 
 Where do those keys come from? From the Hub, under **Users**, on the user group, in the **Api Keys** tab.
 
-![The Api Keys tab of a user group in Peakboard Hub](/assets/2026-11-23/hub-api-keys.png)
+![Peakboard Hub Users page with the AdminGroup selected and its Api Keys tab listing one masked key that never expires](/assets/2026-11-23/hub-api-keys.png)
 
 A new key is created with the Add button, with its scopes picked from the same list and an expiry in days. The key belongs to the user group, so everything the assistant does, it does with that group's reach into the landscape, not with ours personally. Existing keys can be shown, copied, re-scoped or deleted here at any time, and deleting one cuts off whatever was using it.
 

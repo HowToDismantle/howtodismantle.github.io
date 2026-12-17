@@ -44,7 +44,7 @@ Das Control liest auch glTF (`.glb`, `.gltf`), und wo wir die Wahl haben, ist da
 
 Das Control findet sich in der Toolbar unter "Others".
 
-![Toolbar des Peakboard Designers mit dem Step-Control in der Kategorie Others](/assets/2026-09-21/peakboard-designer-step-control-in-others-toolbar.png)
+![Toolbar des Peakboard Designers mit aufgeklapptem Menü Others, das Step-Control-Symbol neben QR-Code-, Web- und HTML-Control](/assets/2026-09-21/peakboard-designer-step-control-in-others-toolbar.png)
 
 ## Ein Modell in die Anwendung laden
 
@@ -52,7 +52,7 @@ Sobald wir das Control auf die Arbeitsfläche ziehen, fragt es nach der Modellda
 
 In einer echten Installation lassen wir die Ressource auf den Ort zeigen, an dem die CAD-Daten tatsächlich liegen. Das Menü "Add resource" bietet die volle Auswahl: eine Netzwerkfreigabe, die mit einem Domänenbenutzer gelesen wird, eine einfache Web-URL, Dropbox, Google Drive, Office 365 und den Peakboard Hub. Das Modell auf dem Bildschirm in der Fertigung bleibt dann synchron mit der Konstruktion, ohne dass jemand das Peakboard-Projekt noch einmal öffnen muss.
 
-![Dialog zur Auswahl einer Ressource, um eine STEP-Datei zu einem Peakboard-Projekt hinzuzufügen](/assets/2026-09-21/peakboard-designer-step-viewer-select-resource.png)
+![Peakboard Designer mit STEP Viewer auf der Arbeitsfläche und geöffnetem Dialog Select resource mit Add first resource](/assets/2026-09-21/peakboard-designer-step-viewer-select-resource.png)
 
 Für diesen Artikel verwenden wir eine kleine Lagereinheit als Baugruppe: eine Grundplatte, einen Stützwinkel, ein Lagergehäuse, eine Antriebswelle, einen Abschlussdeckel und vier Sechskantschrauben. Neun Teile, jedes davon ein benanntes Produkt in der STEP-Datei. Die Namen sind wichtiger, als man vielleicht erwartet, und darauf kommen wir gleich zurück.
 
@@ -64,7 +64,7 @@ Sobald die Ressource zugewiesen ist, erscheint das Modell direkt auf der Arbeits
 
 Das ist der Teil, der aus einem hübschen 3D-Viewer ein echtes Assistenzsystem macht. Das Control zeichnet das Modell nicht nur, es stellt jedes seiner Teile als Zeile in einer ganz normalen Peakboard-Liste bereit. Ein Klick auf "Create parts list", und der Designer durchläuft die Baugruppenstruktur der STEP-Datei und erzeugt eine Variablenliste mit vier Spalten.
 
-![Erzeugte Teileliste mit einer Zeile pro Teil des STEP-Modells](/assets/2026-09-21/peakboard-designer-step-viewer-generated-parts-list.png)
+![Peakboard-Dialog Edit variable für StepViewerParts mit einer Zeile pro STEP-Teil wie PL-1001 Base Plate und Spalte Visible](/assets/2026-09-21/peakboard-designer-step-viewer-generated-parts-list.png)
 
 - **Name** ist der Produktname aus der STEP-Datei. Das ist der Schlüssel, der die Geometrie mit allem anderen verbindet.
 - **Assembly** (gespeichert in der Spalte Group) ist der Knoten, in dem das Teil sitzt. In einer sauber strukturierten CAD-Baugruppe können wir damit eine ganze Unterbaugruppe auf einmal ansprechen.
@@ -89,7 +89,7 @@ Die Trennung zwischen den letzten beiden ergibt sich genau aus der Regel mit dem
 
 Eine einzige gemeinsame Funktion, `ApplyStep`, erledigt die ganze Arbeit. Für jedes Teil im Modell schlägt sie nach, zu welchem Schritt es gehört, und entscheidet dann zwei Dinge: Teile aus früheren Schritten bleiben sichtbar, damit der Werker sieht, was bereits gebaut ist, und das führende Teil des aktuellen Schritts wird hervorgehoben.
 
-![Die Funktion ApplyStep im Peakboard-Skripteditor](/assets/2026-09-21/peakboard-designer-applystep-script.png)
+![Peakboard-Skripteditor mit der Lua-Funktion ApplyStep, die Visible und Active für jedes Teil in StepViewerParts setzt](/assets/2026-09-21/peakboard-designer-applystep-script.png)
 
 ```lua
 local i = 0
@@ -131,7 +131,7 @@ if data.CurrentStep < data.WorkSteps.count then
 end
 ```
 
-![Explorer-Ansicht des fertigen Projekts mit Listen, Timer und Funktion](/assets/2026-09-21/peakboard-designer-assembly-assistant-project.png)
+![Peakboard Designer mit Projekt AssemblyAssistant: Listen, Timer SyncModel, Funktion ApplyStep und Screen bei Step 1 of 5](/assets/2026-09-21/peakboard-designer-assembly-assistant-project.png)
 
 ## Interaktiver Modus und Performance-Modus
 
@@ -147,15 +147,15 @@ Die **Active color** rundet das Bild ab. Voreingestellt ist DarkOrange, und blei
 
 Hier ist das Ergebnis. Schritt eins: Nur die Grundplatte ist vorhanden, hervorgehoben, mit der Anweisung und dem Anzugsdrehmoment daneben.
 
-![Montageassistent bei Schritt eins, nur die hervorgehobene Grundplatte ist zu sehen](/assets/2026-09-21/peakboard-runtime-assembly-step-1-base-plate.png)
+![Peakboard-Montageassistent für ASM-4400 Bearing Unit bei Step 1 of 5, Mount base plate, nur die hervorgehobene Platte in 3D](/assets/2026-09-21/peakboard-runtime-assembly-step-1-base-plate.png)
 
 Bei Schritt drei sind Platte und Stützwinkel bereits an ihrem Platz und in ihrer normalen Farbe dargestellt, während das Lagergehäuse, das jetzt montiert werden muss, hervorgehoben ist.
 
-![Montageassistent bei Schritt drei mit hervorgehobenem Lagergehäuse](/assets/2026-09-21/peakboard-runtime-assembly-step-3-bearing-housing.png)
+![Peakboard-Montageassistent bei Step 3 of 5, Insert bearing housing, Platte und Halter grau, das Lagergehäuse hervorgehoben](/assets/2026-09-21/peakboard-runtime-assembly-step-3-bearing-housing.png)
 
 Und bei Schritt fünf ist die Einheit komplett: Der Abschlussdeckel und seine vier Schrauben sind erschienen, und der Deckel trägt die Hervorhebung.
 
-![Montageassistent bei Schritt fünf mit der kompletten Einheit und hervorgehobenem Abschlussdeckel](/assets/2026-09-21/peakboard-runtime-assembly-step-5-end-cover.png)
+![Peakboard-Montageassistent bei Step 5 of 5, Close with end cover, mit kompletter Einheit und hervorgehobenem Deckel](/assets/2026-09-21/peakboard-runtime-assembly-step-5-end-cover.png)
 
 Der Werker kann das Modell jederzeit drehen, um eine Montagestelle aus einem anderen Blickwinkel anzusehen, und das Ganze läuft auf einer Peakboard Box, ohne CAD-Lizenz, ohne Viewer-Installation und ohne Browser-Plugin.
 

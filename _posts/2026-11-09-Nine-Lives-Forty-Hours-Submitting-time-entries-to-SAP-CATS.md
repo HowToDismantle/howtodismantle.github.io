@@ -44,12 +44,12 @@ In this article we build that terminal. We look at how a time entry works in `CA
 Everything in CATS starts with a **data entry profile**. The profile is a piece of customizing that decides what a time sheet looks like: which columns the user sees, which fields are mandatory, whether the hours are released immediately, and which receiver objects are allowed at all. A profile for a project member looks completely different from one for a maintenance technician, and that is the point.
 
 When you start `CAT2`, SAP asks for exactly two things: the profile, and the personnel number of the employee whose times you want to record.
-![Initial screen of SAP transaction CAT2 with the data entry profile and the personnel number](/assets/2026-11-09/cat2-data-entry-profile.png)
+![SAP CAT2 initial screen with data entry profile CO, key date and personnel number 1440, used for the Peakboard CATS app](/assets/2026-11-09/cat2-data-entry-profile.png)
 
 We use the standard profile `CO` - "CO: Cost allocation cost centers". It covers the classic case: an employee books hours from their own cost centre onto a receiver object, and the costs move along with them.
 
 The entry screen itself is a grid. One row per receiver object, one column per day of the week. In our example the receiver is production order `60003785`, and the hours go into the column of the day they were worked.
-![Time sheet entry in SAP transaction CAT2 with hours booked on a production order](/assets/2026-11-09/cat2-time-sheet.png)
+![SAP CAT2 data entry view for week 45 with activity type 1410 rows booked on order 60003785, the target of Peakboard posts](/assets/2026-11-09/cat2-time-sheet.png)
 
 Two pieces of master data have to exist before any of this works, and both of them bite the first time.
 
@@ -60,7 +60,7 @@ The combination of sending cost centre and activity type also needs a price in t
 ## The BAPI
 
 SAP exposes the time sheet through `BAPI_CATIMESHEETMGR_INSERT`. It is released, RFC-enabled, and it does exactly what `CAT2` does when you press Save - including all the checks.
-![Interface of BAPI_CATIMESHEETMGR_INSERT in SAP transaction SE37](/assets/2026-11-09/se37-bapi-catimesheetmgr-insert.png)
+![SAP SE37 Import tab of BAPI_CATIMESHEETMGR_INSERT with PROFILE, TESTRUN and RELEASE_DATA, as called later from Peakboard](/assets/2026-11-09/se37-bapi-catimesheetmgr-insert.png)
 
 Three import parameters matter:
 
@@ -91,7 +91,7 @@ One last thing, and it is the classic BAPI trap: the module does not commit. Wit
 The sample application is available for download at the top of this article. The SAP connection in it is anonymized, so enter your own system and user before you try it.
 
 The structure is deliberately small. One SAP data source called `MySAPTimeEntry`, and five variables: `Pernr`, `OrderNo` and `Hours` are bound to the three text boxes, `StatusMsg` is bound to the text block under *STATUS*, and `CatsRecord` carries the time record to SAP.
-![Structure of the Peakboard CATS application in the Designer with its variables](/assets/2026-11-09/peakboard-cats-app-structure.png)
+![Peakboard Designer with the SAP TIME ENTRY form, the MySAPTimeEntry data source and variables CatsRecord, Hours, OrderNo](/assets/2026-11-09/peakboard-cats-app-structure.png)
 
 ### One record, hard-coded
 
@@ -149,7 +149,7 @@ EXECUTE FUNCTION 'BAPI_TRANSACTION_COMMIT'
 then SAP receives character for character the same statement we wrote by hand above. Nothing clever happens in between; the only difference is who writes that text.
 
 Set the reload state to **Manual**. Every reload posts hours in SAP, so this data source must never run on a timer. For the same reason, `CatsRecord` has the default value `(('EMPLOYEENUMBER'),(''))`: a table with a single empty row. If the data source ever reloads by accident, the BAPI finds no personnel number and answers with an error instead of booking anything. The preview in the screenshot shows exactly that case.
-![SAP data source in the Peakboard Designer with the XQL call and the manual reload state](/assets/2026-11-09/peakboard-cats-datasource.png)
+![Peakboard SAP data source MySAPTimeEntry with Manual reload state and an XQL call to BAPI_CATIMESHEETMGR_INSERT and commit](/assets/2026-11-09/peakboard-cats-datasource.png)
 
 ### Building the record in a script
 
@@ -196,12 +196,12 @@ data.CatsRecord = "(('EMPLOYEENUMBER'),(''))"
 ```
 
 Three details are worth a word. `string.addleadingcharacters()` pads the personnel number and the order number to their internal SAP length - CATS stores them that way, and a short key simply does not match. The weekday check exists because CATS validates the date against the employee's work schedule and refuses hours on a day off; on a real terminal you would take the date from the order confirmation instead of from the clock. And `reloadandawait()` reloads synchronously, so the lines below are guaranteed to see the answer to this call and not the one from the previous tap.
-![Lua script of the POST TIME button in the Peakboard script editor](/assets/2026-11-09/peakboard-cats-script.png)
+![Peakboard script editor with the Lua Tapped script of btnPostTime building the CatsRecord table and reloading the SAP source](/assets/2026-11-09/peakboard-cats-script.png)
 
 ## Trying it out
 
 Start the preview, enter a personnel number, an order number and the hours, and tap **POST TIME**. A moment later the status line shows what SAP had to say.
-![The Peakboard application after posting two hours to production order 60003785](/assets/2026-11-09/peakboard-cats-app-result.png)
+![Peakboard SAP TIME ENTRY (CATS) form after posting 2 hours to order 60003785, with a warning about exceeded target hours](/assets/2026-11-09/peakboard-cats-app-result.png)
 
 The screenshot shows a warning rather than silence, and that is not a failure: `W: Number of hours recorded 18,00 exceeds target hours 5,00`. Our test employee already had plenty of hours on that day, so the total went well past the daily target of the work schedule. The record was posted anyway - a `W` is a remark, not a rejection. This is exactly why the script looks at the message type instead of assuming the best: an `E` would mean nothing reached the database at all.
 

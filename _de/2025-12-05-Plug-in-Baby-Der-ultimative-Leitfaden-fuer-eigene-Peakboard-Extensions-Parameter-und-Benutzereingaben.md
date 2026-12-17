@@ -62,7 +62,7 @@ protected override CustomListDefinition GetDefinitionOverride()
 
 So sieht unser Parameter im Peakboard Designer aus:
 
-![Texteingabeparameter einer eigenen Liste in Peakboard](/assets/2025-12-05/peakboard-text-parameter-configuration.png)
+![Peakboard-Datenquelle MyBigCats einer eigenen Liste mit Dialog Edit property für den Textparameter CatsName mit Wert BigGirl](/assets/2025-12-05/peakboard-text-parameter-configuration.png)
 
 ## Den Parameterwert auslesen
 
@@ -114,7 +114,7 @@ new CustomListPropertyDefinition { Name = "Age", Value = "4", TypeDefinition = T
 
 Wie zuvor müssen wir auch die neuen Parameter zur Collection `PropertyInputDefaults` hinzufügen. So sehen unsere neuen Parameter aus. Der Peakboard Designer behandelt ihre Datentypen korrekt.
 
-![Einstellungen für boolesche und numerische Parameter in Peakboard](/assets/2025-12-05/peakboard-boolean-number-parameter-settings.png)
+![Eigenschaften einer Peakboard-Extension-Datenquelle mit Checkbox für den booleschen Wert IsItARealCat und der Zahl Age](/assets/2025-12-05/peakboard-boolean-number-parameter-settings.png)
 
 ## Einen Parameter mit Auswahlwerten hinzufügen
 
@@ -127,7 +127,7 @@ new CustomListPropertyDefinition { Name = "MaximumOfSomething", Value = "5",
 {% endhighlight %}
 
 Und so sieht das im Peakboard Designer aus. Der Benutzer bekommt eine Dropdown-Liste, aus der er den gewünschten Wert auswählt:
-![Dropdown mit Auswahlwerten eines Parameters in Peakboard](/assets/2025-12-05/peakboard-selectable-values-dropdown.png)
+![Peakboard-Dialog Edit property für MaximumOfSomething mit Dropdown der Auswahlwerte von 2 bis 100, aktuell ist 5 ausgewählt](/assets/2025-12-05/peakboard-selectable-values-dropdown.png)
 
 ## Einen maskierten Parameter hinzufügen
 

@@ -29,26 +29,26 @@ In diesem Artikel geht es um das Debug-Panel, das sich perfekt eignet, um die Da
 
 Zur Erinnerung für alle, die neu im Peakboard-Debugging sind: Alle Anwendungsmeldungen sind im Vorschaumodus über den entsprechenden Button erreichbar. Auf der rechten Seite erscheint ein Panel, in dem sich alle Anwendungsmeldungen filtern lassen, die die Peakboard-Anwendung zuletzt erzeugt hat. Ein schöner Profi-Tipp: Ganz rechts oben gibt es einen Button, mit dem sich das Panel von seiner Position am rechten Rand lösen lässt. Danach können wir das Panel frei verschieben, wenn wir es lieber an einer anderen Stelle haben möchten.
 
-![Panel mit den Log-Meldungen in Peakboard](/assets/2026-02-07/peakboard-log-messages-panel.png)
+![Symbolleiste der Peakboard Runtime, ein roter Pfeil zeigt auf das Warndreieck, das das Panel mit Log-Meldungen öffnet](/assets/2026-02-07/peakboard-log-messages-panel.png)
 
-![Abgelöstes Log-Panel in Peakboard](/assets/2026-02-07/peakboard-detached-log-panel.png)
+![LOG-Panel der Peakboard Runtime mit Filtern und einem Skriptfehler, ein Pfeil zeigt auf den Button zum Abdocken](/assets/2026-02-07/peakboard-detached-log-panel.png)
 
 ## Das Debug-Panel
 
 Wirklich neu seit Version 4.1 ist das Debug-Panel, das über den entsprechenden Button erreichbar ist.
 
-![Button für das Debug-Panel in Peakboard](/assets/2026-02-07/peakboard-debug-panel-button.png)
+![Symbolleiste der Peakboard Runtime im Preview, ein roter Pfeil zeigt auf das Tabellensymbol, das das neue Debug-Panel öffnet](/assets/2026-02-07/peakboard-debug-panel-button.png)
 
 In einem hierarchischen Baum finden wir alle Datenartefakte wie Datenquellen, Dataflows unterhalb der Datenquellen, skalare Variablen und Variablenlisten. Bei Datenquellen sehen wir einige Metadaten, etwa den letzten Ladevorgang und, noch wichtiger, die Zeit, die das Laden der Daten gedauert hat, und natürlich die Daten selbst. Mit dem Refresh-Button können wir die Datenquelle erneut anstoßen. Eventuelle Fehlermeldungen erscheinen direkt unterhalb der Datentabelle.
 
-![Details einer Datenquelle im Peakboard-Debug-Panel](/assets/2026-02-07/peakboard-debug-data-source-details.png)
+![Peakboard-Debug-Panel mit der Datenquelle MyPositions: Ladezeiten, letzter Reload, Zeilenanzahl und Vorschau der Daten](/assets/2026-02-07/peakboard-debug-data-source-details.png)
 
 Skalare Variablen werden gesammelt in einer eigenen Tabelle angezeigt. Bei Variablenlisten funktioniert alles genauso wie bei Datenquellen.
 
-![Skalare Variablen im Peakboard-Debug-Panel](/assets/2026-02-07/peakboard-debug-scalar-variables.png)
+![Peakboard-Debug-Panel listet skalare Variablen wie MyFloorID und LastPosition mit Typ, Wert und letzter Änderung auf](/assets/2026-02-07/peakboard-debug-scalar-variables.png)
 
 ## Funktionen
 
 Funktionen können wir manuell ausführen, indem wir auf den Play-Button klicken. Bei Funktionen mit Parametern lassen sich die Werte über die zugehörigen Textfelder eintragen. Alle Fehlermeldungen erscheinen direkt unterhalb der Funktion. Wichtig zu wissen: Refresh-Skripte, die manuell ausgelöst werden, aktualisieren die Datenquelle nicht. Sie führen nur das Refresh-Skript erneut auf den Daten aus, die bereits vorhanden sind.
 
-![Manuelle Ausführung von Funktionen im Peakboard-Debug-Panel](/assets/2026-02-07/peakboard-debug-functions-execution.png)
+![Peakboard-Debug-Panel führt die Funktion NextGoal mit Parameterfeld FromPosition aus, darunter steht ein Skriptfehler](/assets/2026-02-07/peakboard-debug-functions-execution.png)

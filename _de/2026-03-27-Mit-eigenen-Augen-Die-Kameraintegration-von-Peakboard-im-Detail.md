@@ -29,7 +29,7 @@ Die Auflösung der Kamera will mit Bedacht gewählt sein. Die höchste Auflösun
 
 Mit der Option `Show camera settings` kann der Endanwender direkt auf dem Board zwischen mehreren Kameras wechseln. Je nach Anwendungsfall kann es sinnvoll sein, diese Option anzubieten. Zum Schluss braucht das Control noch einen Namen, damit wir es später aus Building Blocks heraus ansprechen können.
 
-![Kamera-Eigenschaften des Video-Controls in Peakboard](/assets/2026-03-27/peakboard-video-control-camera-properties.png)
+![Peakboard-Video-Control mit Typ Capture device, Kameraindex 0, Auflösung 800 x 600 und dem Control-Namen CamControl](/assets/2026-03-27/peakboard-video-control-camera-properties.png)
 
 ## Das Bild weiterverarbeiten
 
@@ -37,19 +37,19 @@ Das Kamerabild nur als Teil der Anwendung anzuzeigen, ist erst dann wirklich nü
 
 Die einfachste Möglichkeit ist eine E-Mail. Von Haus aus wird das Versenden einer E-Mail unterstützt, bei der das aufgenommene Bild direkt im Text der E-Mail eingebettet ist, wie im Screenshot unten zu sehen. Das Bild als Anhang zu verschicken, geht ebenfalls; was besser passt, hängt vom Anwendungsfall und von den Bedürfnissen des Empfängers ab.
 
-![Building Block in Peakboard zum Versenden des Kamerabilds per E-Mail](/assets/2026-03-27/peakboard-camera-send-image-email-building-block.png)
+![Peakboard Building Block Send screenshot of CamControl per E-Mail mit Betreff Problem Report und Auflösung 1280 x 720](/assets/2026-03-27/peakboard-camera-send-image-email-building-block.png)
 
 Das Bild lässt sich auch direkt in eine SharePoint-Dokumentbibliothek oder einen OneDrive-Ordner hochladen. In Unternehmensumgebungen dürfte SharePoint die häufigere Wahl sein, weil es sich nahtlos in bestehende Abläufe der Dokumentenverwaltung einfügt. Bevor der passende Building Block aus dem Screenshot unten verwendet werden kann, muss eine gültige Office-365-SharePoint-Verbindung eingerichtet sein, wie [in diesem Artikel](/de/microsoft-365/office-365-datenquellen/) beschrieben.
 
-![Building Block in Peakboard zum Hochladen des Kamerabilds nach SharePoint](/assets/2026-03-27/peakboard-camera-upload-image-sharepoint-building-block.png)
+![Peakboard Building Block lädt einen Screenshot von CamControl per SharePoint Library mit Zeitstempel als .png-Namen hoch](/assets/2026-03-27/peakboard-camera-upload-image-sharepoint-building-block.png)
 
 Wer die Dateiverwaltung des Peakboard Hub nutzt, findet einen eigenen Building Block, der das aufgenommene Bild direkt in den Hub-Speicher hochlädt:
 
-![Building Block in Peakboard zum Hochladen des Kamerabilds in den Hub](/assets/2026-03-27/peakboard-camera-upload-image-hub-building-block.png)
+![Peakboard Building Block speichert einen Screenshot von CamControl im Hub-Ordner mit Zeitstempel als .jpg-Dateinamen](/assets/2026-03-27/peakboard-camera-upload-image-hub-building-block.png)
 
 Die letzte Möglichkeit besteht darin, das Bild in einen Base64-codierten String umzuwandeln, damit es an externe APIs übergeben werden kann, meistens an KI-gestützte Backends. Praktisch jedes KI-Vision-System akzeptiert Base64-codierte Bilddaten und weiß, wie es sie für die Analyse decodiert. Das eröffnet eine breite Palette an Möglichkeiten, etwa Fehlererkennung, OCR, Objekterkennung oder Qualitätskontrolle, alles direkt aus der Peakboard-Anwendung mit einem einzigen Building-Block-Aufruf ausgelöst.
 
-![Building Block in Peakboard zur Base64-Codierung des Kamerabilds für eine API](/assets/2026-03-27/peakboard-camera-image-base64-api-building-block.png)
+![Peakboard Building Block wandelt einen Screenshot von CamControl mit 800 x 600 in Base64 um und schreibt ihn in txtBase64](/assets/2026-03-27/peakboard-camera-image-base64-api-building-block.png)
 
 ## Fazit
 

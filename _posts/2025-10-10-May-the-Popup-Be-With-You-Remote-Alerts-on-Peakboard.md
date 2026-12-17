@@ -41,7 +41,7 @@ To make the button control work, we configure its *Tapped* script to do the foll
 1. Make the text control hidden.
 1. Make the button control hidden.
 
-![Peakboard app layout showing hidden notification controls](/assets/2025-10-10/peakboard-notification-controls.png)
+![Peakboard canvas with N/A message text and Confirm button whose Tapped script sets txtMessage and btnConfirm to not visible](/assets/2025-10-10/peakboard-notification-controls.png)
 
 ### Add notification function
 
@@ -52,7 +52,7 @@ Now, let's create a function that external apps can use to send a notification. 
 
 We also mark the function as a *Shared function*, so that external apps can call it.
 
-![Shared function settings for SubmitNotification in Peakboard](/assets/2025-10-10/peakboard-shared-function-settings.png)
+![Peakboard function SubmitNotification with a Message parameter, Shared function enabled and its API call URL on port 40405](/assets/2025-10-10/peakboard-shared-function-settings.png)
 
 ### Deploy it
 
@@ -64,7 +64,7 @@ In order for our external application to call the `SubmitNotification`, it needs
 
 Instead, we go to our Peakboard Box settings and we [create a new user with a new role](https://help.peakboard.com/administration/en-user-administration.html) that only lets them call functions. Calling a function a part of the *Read Data* and *Write Data* permissions.
 
-![Peakboard Box user permissions configured for API access](/assets/2025-10-10/peakboard-box-user-permissions.png)
+![Peakboard Box Settings, Users and roles tab: user ExternalCaller with role Caller that only has Read data and Write data](/assets/2025-10-10/peakboard-box-user-permissions.png)
 
 ## Create an external application
 

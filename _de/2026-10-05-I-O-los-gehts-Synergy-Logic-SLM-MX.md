@@ -47,7 +47,7 @@ Das Rack, das wir bekommen haben:
 | **SLM-RLY-16** | 16 Relaisausgänge. | $126 |
 | **SLM-AI4-AO2-mA** | 4x 0-20 mA Analogeingang, 2x 4-20 mA Analogausgang. | $191 |
 
-![Synergy Logic SLM-MX Buskoppler neben dem Eingangssimulator SLM-SIM-8, dem Relaismodul SLM-RLY-16 und dem Analogmodul SLM-AI4-AO2-mA](/assets/2026-10-05/synergy-logic-slm-mx-rack-slm-sim-8-rly-16-ai4-ao2.jpg)
+![Foto des Synergy Logic SLM-MX Kopplers mit SIM-8-Kippschaltern, RLY-16-Relais und AI4-AO2-mA für den Einsatz mit Peakboard](/assets/2026-10-05/synergy-logic-slm-mx-rack-slm-sim-8-rly-16-ai4-ao2.jpg)
 
 Von links nach rechts: der Koppler mit seinem Ethernet-Port und den LEDs PWR / RUN / CPU, danach die drei Module in Steckplatzreihenfolge.
 
@@ -95,7 +95,7 @@ Das Werkzeug ist der **SLM-MX Configurator**, eine Windows-Desktop-Anwendung, di
 
 Der Configurator zeichnet eine Karte pro erkanntem Modul, in der Reihenfolge auf der Schiene, und einen **Configure**-Button, der alles auf einmal übernimmt. Hier ist unser Rack: der Koppler, dann SIM-8 in Steckplatz 1, RLY-16 in Steckplatz 2 und AI4-AO2-mA in Steckplatz 3. Auffällig sind die acht kleinen Kippschalter, die auf dem SIM-8 gezeichnet sind - die sind echt, und sie werden gleich unsere ganzen Tests für uns erledigen.
 
-![SLM-MX Configurator mit dem erkannten Rack: SLM-MX Koppler, Eingangssimulator SLM-SIM-8, Relaismodul SLM-RLY-16 und Analogmodul SLM-AI4-AO2-mA, eine Karte pro Steckplatz](/assets/2026-10-05/synergy-logic-slm-mx-configurator-module-configuration.png)
+![SLM-MX Configurator, Module Configuration mit Karten für SLM-MX, SIM-8, RLY-16 und AI4-AO2-mA, das Rack für Peakboard](/assets/2026-10-05/synergy-logic-slm-mx-configurator-module-configuration.png)
 
 Dieses Bild sollten wir im Kopf behalten, denn die naheliegende Schlussfolgerung, zu der es verleitet, ist die falsche - dazu gleich mehr.
 
@@ -176,11 +176,11 @@ Jetzt kommt die einfache Hälfte. Peakboard spricht Modbus TCP nativ, wir brauch
 
 Die Verbindung besteht aus drei Feldern: der IP-Adresse, Port 502 und einer Unit ID. Der SLM-MX **ignoriert die Unit ID vollständig** - 0, 1, 2 und 255 verhalten sich alle gleich. Peakboard möchte einen Wert, also tragen wir `1` ein und messen dem keine Bedeutung bei.
 
-![Peakboard-Modbus-Datenquelle, die acht digitale Eingänge vom Modul Synergy Logic SLM-SIM-8 liest](/assets/2026-10-05/peakboard-modbus-data-source-discrete-inputs-slm-sim-8.png)
+![Peakboard-Modbus-Datenquelle SIM_Inputs auf Port 502, Unit ID 1, Funktionscode Read discrete inputs 0x02, 8 Datenpunkte](/assets/2026-10-05/peakboard-modbus-data-source-discrete-inputs-slm-sim-8.png)
 
 Der Relaisblock ist derselbe Dialog mit dem Funktionscode `Read coils (0x01)` und 16 Datenpunkten:
 
-![Peakboard-Modbus-Datenquelle, die sechzehn Coils vom Relaismodul Synergy Logic SLM-RLY-16 liest](/assets/2026-10-05/peakboard-modbus-data-source-coils-slm-rly-16.png)
+![Peakboard-Modbus-Datenquelle RLY_Coils auf Port 502, Unit ID 1, Funktionscode Read coils 0x01 mit 16 Datenpunkten](/assets/2026-10-05/peakboard-modbus-data-source-coils-slm-rly-16.png)
 
 Ein Detail in diesem Screenshot überrascht viele: Die Vorschau zeigt **eine Spalte, immer mit dem Namen `Data_From_0`, und eine Zeile pro Datenpunkt** - nicht eine Spalte pro Register. Acht digitale Eingänge kommen als acht Zeilen zurück, nullbasiert indiziert wie jede andere Liste:
 
@@ -257,7 +257,7 @@ Ein einzelner Bildschirm mit 1920x1080: links acht Anzeigen, die die Kippschalte
 
 Legen wir die Schalter am Modul um, aktualisiert sich das Dashboard innerhalb einer Sekunde:
 
-![Kippschalter am Synergy Logic SLM-SIM-8 umlegen und die Zustände live in Peakboard erscheinen sehen](/assets/2026-10-05/synergy-logic-slm-sim-8-discrete-inputs-live-in-peakboard.gif)
+![Animation des Peakboard-Panels SLM-SIM-8, in dem CH1 bis CH8 zwischen off und on wechseln, wenn Schalter umgelegt werden](/assets/2026-10-05/synergy-logic-slm-sim-8-discrete-inputs-live-in-peakboard.gif)
 
 Und ein Tippen auf die Buttons schreibt die Coils direkt auf das Relaismodul, was wir nicht nur sehen, sondern auch hören:
 

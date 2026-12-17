@@ -35,7 +35,7 @@ CAS PDN scales are industrial and commercial scales from the Korean manufacturer
 
 Our first step is to install the [CAS extension](https://templates.peakboard.com/extensions/CAS/index). We do this directly from Peakboard Designer:
 
-![CAS Extension Setup - PDN and PB2 Scale Types with ECR Protocols](/assets/2026-01-30/cas-extension-scale-setup.png)
+![Peakboard Add data source dialog, Extensions tab, with the CAS Scale Add menu listing PDN ECR Typ 12, Typ 14 and PB2 types](/assets/2026-01-30/cas-extension-scale-setup.png)
 
 To see the extension's documentation and source code, visit the [CAS extension GitHub](https://github.com/Peakboard/PeakboardExtensions/tree/master/CAS).
 
@@ -53,7 +53,7 @@ As of early 2026, the CAS extension supports four different CAS data sources---p
 
 For our demo, we choose the PDN ECR Typ 14 data source.
   
-![CAS Extension Setup - PDN and PB2 Scale Types with ECR Protocols](/assets/2026-01-30/cas-extension-scale-setup.png)
+![Peakboard Add data source dialog, Extensions tab, with the CAS Scale Add menu listing PDN ECR Typ 12, Typ 14 and PB2 types](/assets/2026-01-30/cas-extension-scale-setup.png)
 
 ### Identify the scale's port ID
 
@@ -61,13 +61,13 @@ When we plug our scale into a USB port, the scale automatically emulates a virtu
 
 To do this, we open Windows Device Manager and look for the virtual COM port that the scale created. There may be other virtual or physical COM ports, so the correct COM port ID can change based on the system. 
 
-![Windows Device Manager - CAS USB Scale COM Port Detection](/assets/2026-01-30/windows-device-manager-cas-com-port.png)
+![Windows Device Manager, Ports COM and LPT, with the CAS scale listed as USB Serial Port COM9, the port entered in Peakboard](/assets/2026-01-30/windows-device-manager-cas-com-port.png)
 
 Then, we enter the port ID into the data source dialog and click on the preview button.
 
 Note: The scale continuously sends the current weight to the data source. That's why the reload state is set to *Push Only*.
 
-![CAS Extension Parameters - COM Port Configuration in Peakboard](/assets/2026-01-30/cas-extension-com-port-settings.png)
+![Peakboard Custom list PdnEcr14 dialog for MyPDNScale with SerialPort COM9, Baudrate 9600, Parity Odd and Push Only reload](/assets/2026-01-30/cas-extension-com-port-settings.png)
 
 Note: You can also connect the scale to a physical COM port, if the Peakboard app is running on a machine with a physical COM port.
 
@@ -79,13 +79,13 @@ For our demo, we're using ECR 14. ECR 14 is a basic protocol where the scale con
 
 The more sophisticated ECR 12 protocol (which is also supported by the CAS extension) doesn't stream the weight continuously. Instead, it requires the host device to manually ask the scale for the current weight. In Peakboard Designer, you can do this by using the `GetData` function. (Again, this is only for ECR 12. This is **not** necessary with ECR 14). You can also zero the scale with the `SetZero` function.
 
-![CAS PDN Scale Protocol Selection - ECR 12 vs ECR 14 Configuration](/assets/2026-01-30/cas-scale-ecr-protocol-selection.png)
+![Peakboard Building Block run function on data source MyECR12Scale with a dropdown offering the functions SetZero and GetData](/assets/2026-01-30/cas-scale-ecr-protocol-selection.png)
 
 ## Simple demo app
 
 Now, let's build a simple demo app that displays the weight measured by the scale. All we need to do is bind the data source to a text field and format the number properly:
 
-![Peakboard Weight Display - Data Binding Text Field from CAS Scale](/assets/2026-01-30/peakboard-weight-data-binding.png)
+![Peakboard Designer text control under Scale Weight showing 0 Kg, bound in the Data Text property to MyPDNScale, Weight, row 0](/assets/2026-01-30/peakboard-weight-data-binding.png)
 
 The following video shows our app in action. As you can see, the data transfer happens instantly.
 
@@ -97,11 +97,11 @@ Finally, let's take a look at a baking scale app. This app lets the user weigh t
 
 Now, let's go over how the app works. **First, the user chooses a recipe.** By default, the recipes are for Austrian desserts. But you can imagine how the "recipes" could be changed to all sorts of things. For example, you might have a recipe that calls for 2 kg of screws and 0.5 kg of O-rings.
 
-![Peakboard Recipe Selection Interface - Austrian Dessert Baking Application](/assets/2026-01-30/peakboard-recipe-selection-interface.png)
+![Peakboard baking scale app Today's Orders screen with Kaiserschmarrn, Apfelstrudel, Marillenknödel and Start weighing](/assets/2026-01-30/peakboard-recipe-selection-interface.png)
 
 **After the user chooses a recipe,** the application displays the first ingredient and the required weight for that ingredient. The scale on screen shows the current weight measured by the scale. The user must then add the appropriate amount of the ingredient onto the scale. Once they are done, they confirm and move onto the next ingredient. They keep doing this until all the ingredients are measured.
 
-![CAS Scale Real-Time Ingredient Weighing - Peakboard Recipe Instruction Display](/assets/2026-01-30/cas-scale-ingredient-weighing-recipe.png)
+![Peakboard baking scale app weighing Kaiserschmarrn ingredients: Eggs at 20 g of 40 g on the scale with a progress bar](/assets/2026-01-30/cas-scale-ingredient-weighing-recipe.png)
 
 ## Conclusion
 

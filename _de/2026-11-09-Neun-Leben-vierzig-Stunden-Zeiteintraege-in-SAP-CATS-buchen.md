@@ -44,12 +44,12 @@ In diesem Artikel bauen wir dieses Terminal. Wir sehen uns an, wie ein Zeiteintr
 Alles in CATS beginnt mit einem **Datenerfassungsprofil**. Das Profil ist ein Stück Customizing, das festlegt, wie ein Zeitblatt aussieht: welche Spalten der Benutzer sieht, welche Felder Pflicht sind, ob die Stunden sofort freigegeben werden und welche Empfängerobjekte überhaupt erlaubt sind. Ein Profil für ein Projektmitglied sieht völlig anders aus als eines für einen Instandhaltungstechniker, und genau darum geht es.
 
 Wenn wir `CAT2` starten, fragt SAP nach genau zwei Dingen: dem Profil und der Personalnummer des Mitarbeiters, dessen Zeiten wir erfassen wollen.
-![Einstiegsbild der SAP-Transaktion CAT2 mit Datenerfassungsprofil und Personalnummer](/assets/2026-11-09/cat2-data-entry-profile.png)
+![SAP-Einstiegsbild CAT2 mit Datenerfassungsprofil CO, Stichtag und Personalnummer 1440 als Basis für die Peakboard-App](/assets/2026-11-09/cat2-data-entry-profile.png)
 
 Wir verwenden das Standardprofil `CO` - "CO: Cost allocation cost centers". Es deckt den klassischen Fall ab: Ein Mitarbeiter bucht Stunden von seiner eigenen Kostenstelle auf ein Empfängerobjekt, und die Kosten wandern mit.
 
 Das Erfassungsbild selbst ist ein Raster. Eine Zeile pro Empfängerobjekt, eine Spalte pro Wochentag. In unserem Beispiel ist der Empfänger der Fertigungsauftrag `60003785`, und die Stunden kommen in die Spalte des Tages, an dem gearbeitet wurde.
-![Zeiterfassung in der SAP-Transaktion CAT2 mit Stunden auf einen Fertigungsauftrag](/assets/2026-11-09/cat2-time-sheet.png)
+![SAP CAT2 Erfassungssicht für Woche 45 mit Leistungsart 1410 auf Auftrag 60003785, dem Ziel der Peakboard-Buchungen](/assets/2026-11-09/cat2-time-sheet.png)
 
 Zwei Stammdaten müssen vorhanden sein, bevor irgendetwas davon funktioniert, und beide schlagen beim ersten Mal zu.
 
@@ -60,7 +60,7 @@ Die Kombination aus sendender Kostenstelle und Leistungsart braucht außerdem ei
 ## Der BAPI
 
 SAP stellt das Zeitblatt über `BAPI_CATIMESHEETMGR_INSERT` bereit. Er ist freigegeben, RFC-fähig und tut genau das, was `CAT2` beim Sichern tut - inklusive aller Prüfungen.
-![Schnittstelle von BAPI_CATIMESHEETMGR_INSERT in der SAP-Transaktion SE37](/assets/2026-11-09/se37-bapi-catimesheetmgr-insert.png)
+![SE37-Reiter Import von BAPI_CATIMESHEETMGR_INSERT mit PROFILE, TESTRUN und RELEASE_DATA, den Peakboard später aufruft](/assets/2026-11-09/se37-bapi-catimesheetmgr-insert.png)
 
 Drei Importparameter sind wichtig:
 
@@ -91,7 +91,7 @@ Ein letzter Punkt, und das ist die klassische BAPI-Falle: Der Baustein macht kei
 Die Beispielanwendung steht oben in diesem Artikel zum Download bereit. Die SAP-Verbindung darin ist anonymisiert, deshalb müssen vor dem Ausprobieren das eigene System und der eigene Benutzer eingetragen werden.
 
 Der Aufbau ist bewusst klein. Eine SAP-Datenquelle namens `MySAPTimeEntry` und fünf Variablen: `Pernr`, `OrderNo` und `Hours` sind an die drei Textfelder gebunden, `StatusMsg` ist an den Textblock unter *STATUS* gebunden, und `CatsRecord` transportiert den Zeitsatz zu SAP.
-![Aufbau der Peakboard-CATS-Anwendung im Designer mit ihren Variablen](/assets/2026-11-09/peakboard-cats-app-structure.png)
+![Peakboard Designer mit dem Formular SAP TIME ENTRY, der Datenquelle MySAPTimeEntry und Variablen wie CatsRecord und Hours](/assets/2026-11-09/peakboard-cats-app-structure.png)
 
 ### Ein Satz, fest verdrahtet
 
@@ -149,7 +149,7 @@ EXECUTE FUNCTION 'BAPI_TRANSACTION_COMMIT'
 enthält, bekommt SAP Zeichen für Zeichen dieselbe Anweisung, die wir oben von Hand geschrieben haben. Dazwischen passiert nichts Raffiniertes; der einzige Unterschied ist, wer diesen Text schreibt.
 
 Den Reload-Status setzen wir auf **Manual**. Jeder Reload bucht Stunden in SAP, deshalb darf diese Datenquelle nie per Timer laufen. Aus demselben Grund hat `CatsRecord` den Standardwert `(('EMPLOYEENUMBER'),(''))`: eine Tabelle mit einer einzigen leeren Zeile. Lädt die Datenquelle doch einmal versehentlich neu, findet der BAPI keine Personalnummer und antwortet mit einem Fehler, statt etwas zu buchen. Die Vorschau im Screenshot zeigt genau diesen Fall.
-![SAP-Datenquelle im Peakboard Designer mit dem XQL-Aufruf und dem manuellen Reload-Status](/assets/2026-11-09/peakboard-cats-datasource.png)
+![Peakboard-SAP-Datenquelle MySAPTimeEntry mit Reload-Status Manual und XQL-Aufruf von BAPI_CATIMESHEETMGR_INSERT samt Commit](/assets/2026-11-09/peakboard-cats-datasource.png)
 
 ### Den Satz im Skript zusammenbauen
 
@@ -196,12 +196,12 @@ data.CatsRecord = "(('EMPLOYEENUMBER'),(''))"
 ```
 
 Drei Details verdienen ein Wort. `string.addleadingcharacters()` füllt Personalnummer und Auftragsnummer auf ihre interne SAP-Länge auf - CATS speichert sie so, und ein zu kurzer Schlüssel passt schlicht nicht. Die Wochentagsprüfung gibt es, weil CATS das Datum gegen den Arbeitszeitplan des Mitarbeiters prüft und Stunden an einem freien Tag ablehnt; auf einem echten Terminal würden wir das Datum aus der Auftragsrückmeldung nehmen statt von der Uhr. Und `reloadandawait()` lädt synchron neu, sodass die Zeilen darunter garantiert die Antwort auf diesen Aufruf sehen und nicht die vom vorherigen Tippen.
-![Lua-Skript des Buttons POST TIME im Peakboard-Skripteditor](/assets/2026-11-09/peakboard-cats-script.png)
+![Peakboard-Skripteditor mit dem Lua-Skript Tapped von btnPostTime, das die Tabelle CatsRecord baut und SAP neu lädt](/assets/2026-11-09/peakboard-cats-script.png)
 
 ## Ausprobieren
 
 Wir starten die Vorschau, geben eine Personalnummer, eine Auftragsnummer und die Stunden ein und tippen auf **POST TIME**. Einen Moment später zeigt die Statuszeile, was SAP zu sagen hatte.
-![Die Peakboard-Anwendung nach dem Buchen von zwei Stunden auf den Fertigungsauftrag 60003785](/assets/2026-11-09/peakboard-cats-app-result.png)
+![Peakboard-Formular SAP TIME ENTRY (CATS) nach dem Buchen von 2 Stunden auf Auftrag 60003785 mit Warnung zu Sollstunden](/assets/2026-11-09/peakboard-cats-app-result.png)
 
 Der Screenshot zeigt eine Warnung statt Stille, und das ist kein Fehlschlag: `W: Number of hours recorded 18,00 exceeds target hours 5,00`. Unser Testmitarbeiter hatte an diesem Tag schon reichlich Stunden, die Summe lag also deutlich über dem Tagessoll des Arbeitszeitplans. Der Satz wurde trotzdem gebucht - ein `W` ist ein Hinweis, keine Ablehnung. Genau deshalb wertet das Skript den Meldungstyp aus, statt vom Besten auszugehen: Ein `E` würde bedeuten, dass überhaupt nichts in der Datenbank angekommen ist.
 

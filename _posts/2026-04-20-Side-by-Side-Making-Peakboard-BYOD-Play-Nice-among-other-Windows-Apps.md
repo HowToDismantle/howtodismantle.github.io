@@ -37,7 +37,7 @@ To gain control over the window of the Peakboard application, there are several 
 
 If we want the application to start in non-full-screen mode, we just place the corresponding Building Block into the activation script of the startup screen.
 
-![Peakboard Building Blocks for switching the application window from full screen to window mode](/assets/2026-04-20/peakboard-building-blocks-switch-window-fullscreen-mode.png)
+![Peakboard Script editor for a Tapped button event with a block that switches the app from window mode to full screen mode](/assets/2026-04-20/peakboard-building-blocks-switch-window-fullscreen-mode.png)
 
 In case we need to bring the Peakboard application to the foreground, there is also a corresponding Building Block for that.
 

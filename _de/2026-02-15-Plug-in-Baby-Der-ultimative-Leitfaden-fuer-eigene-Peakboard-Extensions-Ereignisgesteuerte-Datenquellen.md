@@ -171,7 +171,7 @@ private void OnTimer(object? state)
 
 So sieht unsere Datenquelle in Aktion aus, wenn sie an ein Tabellen-Control gebunden ist:
 
-![Push-Nachrichten in Aktion](/assets/2026-02-15/result.gif)
+![Peakboard-Tabelle, gebunden an eine eigene Push-Extension-Datenquelle, zeigt eingehende Zeilen mit TimeStamp und Message an](/assets/2026-02-15/result.gif)
 
 Dass wir keine tatsächliche Quelle haben, ist natürlich nicht realistisch. Unsere Demo zeigt aber alle grundlegenden Schritte zum Anlegen einer ereignisgesteuerten Datenquelle. Und [der Code der Demo](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-02-15/PushExtension/) eignet sich als Vorlage für eigene ereignisgesteuerte Datenquellen.
 

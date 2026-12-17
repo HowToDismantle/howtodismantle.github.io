@@ -25,17 +25,17 @@ Peakboard ist dafür gemacht, dass Anwendungen vollständig auf einem physischen
 
 Grundlage für unser Beispiel ist eines der offiziellen Templates: [Your dashboard for strategic warehouse management](https://templates.peakboard.com/Strategic-Logistics-Board/en). Die für diesen Artikel angepasste Version steht [hier](/assets/2026-03-11/ScreenshotDemo.pbmx) zum Download bereit. Wir haben ein paar kleine Änderungen vorgenommen, um zu zeigen, was mit Screenshots alles möglich ist. Sehen wir uns die Kachel in der Mitte des oberen Dashboard-Bereichs an, die die Reklamationsgründe anzeigt. Aus UI-Sicht besteht sie aus einem Diagramm und mehreren Textfeldern, die die Legende und die Beschriftungen des Diagramms bilden. Alle diese Elemente sind in einem einzigen Container namens `ComplaintReasonGroup` gruppiert. Normalerweise werden Gruppen verwendet, um Controls auf dem Bildschirm zu ordnen und sie gemeinsam zu sperren oder ein- und auszublenden. Diese Gruppe können wir später für unseren Screenshot nutzen. Außerdem brauchen wir ein Druckersymbol, das den Screenshot auslöst.
 
-![Peakboard-Dashboard mit der Kachel für Reklamationsgründe](/assets/2026-03-11/peakboard-dashboard-complaint-reasons.png)
+![Peakboard-Dashboard Warehouse Overview mit Tortendiagramm Complaint Reasons und der ComplaintReasonGroup im Explorer](/assets/2026-03-11/peakboard-dashboard-complaint-reasons.png)
 
 ## Licht - Kamera - Action
 
 Sehen wir uns den Code hinter dem Button an. Auf der rechten Seite, im Baum der Bildschirmelemente, finden sich Blöcke für den Umgang mit Bildschirmgruppen. Wir verwenden den Block `Send Screenshot via Email`, um eine E-Mail zusammenzustellen und zu versenden. Der Screenshot wird zusammen mit dem angegebenen Text in den E-Mail-Text eingebettet.
 
-![Peakboard-Block für den Screenshot-Versand per E-Mail im Editor](/assets/2026-03-11/peakboard-screenshot-email-block.png)
+![Peakboard-Block Send screenshot of ComplaintReasonGroup mit Empfänger, Betreff und Inhalt neben den Blöcken unter Groups](/assets/2026-03-11/peakboard-screenshot-email-block.png)
 
 Und so sieht die versendete E-Mail am Ende aus.
 
-![Beispiel einer E-Mail mit eingebettetem Screenshot](/assets/2026-03-11/peakboard-email-screenshot-result.png)
+![Empfangene E-Mail Latest Complaint Reasons mit dem Tortendiagramm aus Peakboard als eingebettetem Screenshot](/assets/2026-03-11/peakboard-email-screenshot-result.png)
 
 ## Was wir mit einem Screenshot anfangen können
 

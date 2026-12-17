@@ -48,7 +48,7 @@ For our example Hub Flows, we will use [data from a temperature sensor](/peakboa
 
 The raw temperature data is stored in a Hub list called `TemperatureActual`. Every 6 minutes, the sensor adds a new row to the table, with the timestamp in the `TS` column, and the current temperature in the `Temperature` column.
 
-![Peakboard Hub list showing raw TemperatureActual data](/assets/2025-10-18/peakboard-hub-temperature-actual-raw-data.png)
+![Peakboard Hub Lists page showing TemperatureActual with ID, TS and Temperature columns and sensor readings every six minutes](/assets/2025-10-18/peakboard-hub-temperature-actual-raw-data.png)
 
 ## Build the data aggregation Hub Flow
 
@@ -65,11 +65,11 @@ First, we create the [Peakboard Hub list](/peakboard-hub/hub-lists/sensor-data/)
 * The maximum temperature
 * The average temperature
 
-![Peakboard Hub list definition for TemperatureDaily columns](/assets/2025-10-18/peakboard-hub-temperature-daily-columns.png)
+![Peakboard Hub Edit Variable List dialog for TemperatureDaily with String column Date and Number columns MinTemp, MaxTemp](/assets/2025-10-18/peakboard-hub-temperature-daily-columns.png)
 
 Next, in our Hub Flow project, we add a data source for this Hub list, so that we can write to it later on:
 
-![Hub Flow data source configured for the TemperatureDaily list](/assets/2025-10-18/hub-flow-temperature-daily-data-source.png)
+![Peakboard Edit data dialog for the TemperatureDaily data source with the Hub list TemperatureDaily selected and a preview](/assets/2025-10-18/hub-flow-temperature-daily-data-source.png)
 
 ### Create the data source for the aggregate data
 
@@ -85,7 +85,7 @@ group by left(TS, 10)
 order by 1
 {% endhighlight %}
 
-![SQL query configuring the TemperatureForAggregation data source](/assets/2025-10-18/hub-flow-temperature-aggregation-query.png)
+![Peakboard data source TemperatureForAggregation with SQL grouping TemperatureActual by day into MinTemp, MaxTemp and AvTemp](/assets/2025-10-18/hub-flow-temperature-aggregation-query.png)
 
 This SQL statement gets the raw data from the `TemperatureActual` table. It uses the `where` clause to do two things:
 * Only get data from before the current date (because the current date's temperatures are still being recorded).
@@ -97,14 +97,14 @@ To actually aggregate the data, it uses SQL's built-in `min`, `max`, and `avg` f
 
 Next, we create a function called `AggregateAndStoreTemperature`. This function takes the aggregate data from our `TemperatureForAggregation` data source and writes it to the `TemperatureDaily` Hub list. Here's what it looks like:
 
-![Hub Flow function AggregateAndStoreTemperature](/assets/2025-10-18/hub-flow-aggregate-and-store-function.png)
+![Peakboard Building Blocks function AggregateAndStoreTemperature adding TemperatureDaily rows with AvTemp, MinTemp, MaxTemp](/assets/2025-10-18/hub-flow-aggregate-and-store-function.png)
 
 It loops over the `TemperatureForAggregation` data source and writes each line to the `TemperatureDaily` Hub list. Usually, this only writes one line per day, but if the function misses a day for whatever reason, then the missing row will be added the next day.
 
 ### Create the Flow
 
 Finally, we create the Flow itself. Here's what it looks like:
-![Daily aggregation Hub Flow overview](/assets/2025-10-18/hub-flow-daily-aggregation-overview.png)
+![Peakboard Hub Flow AggregateTemperature with Schedule trigger at 23:00, Reload of TemperatureForAggregation and Run function](/assets/2025-10-18/hub-flow-daily-aggregation-overview.png)
 
 The trigger is a schedule that runs the Flow every day at 11 PM.
 
@@ -116,7 +116,7 @@ If the `TemperatureDaily` Hub list is completely empty---which it is the case wh
 
 This screenshot shows what the Hub list looks like. You can see that January 10 is the first day that the sensor produced data, so it's the first row of our list.
 
-![TemperatureDaily Hub list populated with aggregated values](/assets/2025-10-18/peakboard-hub-temperature-daily-list.png)
+![Peakboard Hub list TemperatureDaily filled with one row per day from 2025-01-10, showing MinTemp, MaxTemp and AvTemp values](/assets/2025-10-18/peakboard-hub-temperature-daily-list.png)
 
 ## Build the data archival Hub Flow
 
@@ -134,11 +134,11 @@ where TS < FORMAT(GETDATE() - 7, 'yyyy-MM-dd')
 
 It selects all the data from `TemperatureActual` that's older than 7 days and not yet in our `TemperatureArchive` Hub list.
 
-![SQL query configuring the TemperatureForArchive data source](/assets/2025-10-18/hub-flow-archive-query.png)
+![Peakboard Edit data dialog for TemperatureForArchive with an SQL statement selecting old TemperatureActual rows and a preview](/assets/2025-10-18/hub-flow-archive-query.png)
 
 Next, we create the function that modifies the Hub lists:
 
-![Hub Flow function ArchiveTemperature](/assets/2025-10-18/hub-flow-archive-function.png)
+![Peakboard function ArchiveTemperature adding each row to Hub list TemperatureArchive and removing it from TemperatureActual](/assets/2025-10-18/hub-flow-archive-function.png)
 
 It loops over each row in the `TemperatureForArchive` data source. For each one, it does the following:
 * Write the row to the `TemperatureArchive` Hub list.
@@ -146,7 +146,7 @@ It loops over each row in the `TemperatureForArchive` data source. For each one,
 
 Finally, we add the Flow itself. It works similarly to our other Flow. It runs daily. It reloads the data source and then runs the `ArchiveTemperature` function:
 
-![Daily archival Hub Flow overview](/assets/2025-10-18/hub-flow-archive-overview.png)
+![Peakboard Hub Flow ArchiveTemperature with a Schedule trigger at 23:15, Reload of TemperatureForArchive and Run function step](/assets/2025-10-18/hub-flow-archive-overview.png)
 
 ## Result and conclusion
 

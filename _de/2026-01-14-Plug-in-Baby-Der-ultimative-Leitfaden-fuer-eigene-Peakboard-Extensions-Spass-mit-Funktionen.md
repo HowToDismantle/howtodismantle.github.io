@@ -149,7 +149,7 @@ Anders als eingebaute Datenquellenfunktionen erscheinen eigene Datenquellenfunkt
 * *Run function with return value*
 
 In unserem Fall hat `AddMyNumbers` einen Rückgabewert, also verwenden wir den Building Block *Run function with return value*. Darin wählen wir unsere Datenquelle und die eigene Funktion aus und tragen die Argumente für die Funktion ein:
-![Peakboard Building Block, der die eigene Funktion aufruft](/assets/2026-01-14/peakboard-custom-function-building-block.png)
+![Peakboard Building Block Run function with return value ruft AddMyNumbers auf MyCats mit 5 und 7 auf, Ausgabe in txtOutput](/assets/2026-01-14/peakboard-custom-function-building-block.png)
 
 ## Eine Funktion mit Tabellenparameter anlegen
 
@@ -199,11 +199,11 @@ Um diese Funktion in einem Skript zu verwenden, brauchen wir LUA, denn Building 
 
 Für unser Demo-Skript legen wir ein Tabellenliteral namens `MyTab` an. Dann rufen wir unsere Funktion `PrintMyTableToLog` auf und übergeben `MyTab` als Argument.
 
-![LUA-Skript, das den Tabellenparameter für die Extension-Funktion aufbaut](/assets/2026-01-14/lua-table-parameter-function.png)
+![Peakboard-LUA-Skript baut die Tabelle MyTab mit zwei Einträgen aus MessageType und Message und übergibt sie der Funktion](/assets/2026-01-14/lua-table-parameter-function.png)
 
 Anschließend binden wir das Skript an das Tapped-Event eines Buttons. Tippen wir dann auf den Button, schreibt das Skript unsere Tabelle `MyTab` ins Log:
 
-![Peakboard Test-Cockpit mit Log-Einträgen, die von der Extension erzeugt wurden](/assets/2026-01-14/peakboard-test-cockpit-logging.png)
+![Peakboard-Test-Cockpit der Extension: Der Button Send a table to extension loggt Perfectly Processed und Memory Low](/assets/2026-01-14/peakboard-test-cockpit-logging.png)
 
 ## Eine Funktion anlegen, die ein Objekt zurückgibt
 
@@ -256,11 +256,11 @@ Auch diese Funktion verwenden wir in einem Skript wieder über LUA. Unser Demo-S
 1. Es ruft die Funktion `GetACat` auf und speichert den Rückgabewert in `MyCat` (einer generischen LUA-Objektvariablen).
 1. Es zeigt die Felder Name und Alter von `MyCat` auf dem Bildschirm an.
 
-![LUA-Skript, das das komplexe Rückgabeobjekt ausliest](/assets/2026-01-14/lua-handle-complex-return.png)
+![Peakboard-LUA-Skript ruft data.MyCats.GetACat auf und schreibt die Felder Name und Age des Rückgabeobjekts in txtOutput](/assets/2026-01-14/lua-handle-complex-return.png)
 
 So sieht das Skript in Aktion aus:
 
-![Peakboard Test-Cockpit mit dem komplexen Rückgabewert](/assets/2026-01-14/peakboard-test-cockpit-return.png)
+![Peakboard-Test-Cockpit nach Klick auf Get multiple returns from extension mit dem Ergebnistext Cat Name: Tom, Age: 7](/assets/2026-01-14/peakboard-test-cockpit-return.png)
 
 ## Fazit
 

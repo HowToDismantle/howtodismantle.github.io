@@ -78,7 +78,7 @@ Erstens: **Der Client registriert sich selbst**. Im Hub muss keine Client-ID von
 
 Bis hierhin war kein Mensch beteiligt. Der menschliche Teil ist der nächste Schritt, und hier macht der Peakboard Hub etwas leicht Ungewöhnliches: Die Autorisierungsseite fragt nicht nach Benutzername und Passwort. Sie fragt nach einem **API-Key**.
 
-![Die Autorisierungsseite des Peakboard Hub fragt nach einem API-Key](/assets/2026-11-23/hub-oauth-authorize.jpg)
+![Peakboard-HUB-Seite Authorization Required mit Anwendungsdetails, einem Feld für den API Key und Authorize Access](/assets/2026-11-23/hub-oauth-authorize.jpg)
 
 Die Seite nennt die anfragende Anwendung und die Redirect-URI, zu der sie zurückkehren wird, und warnt völlig zu Recht davor, Anwendungen zu autorisieren, denen wir nicht vertrauen. Der API-Key ist das, was uns identifiziert, und noch wichtiger: Der API-Key ist das, was die **Scopes** trägt. Der Hub protokolliert das ganz offen: Die Scopes des ausgestellten Tokens stammen aus dem Key, und wenn der Assistent später nach der Tool-Liste fragt, wird jedes Tool, dessen erforderlicher Scope fehlt, stillschweigend aus der Antwort herausgefiltert. Ein Key mit nur `read:box` ergibt einen Assistenten, der Boxen sehen, aber in keine einzige Liste schreiben kann, und das Modell erfährt nicht einmal, dass es die anderen Tools gibt.
 
@@ -86,7 +86,7 @@ Die zehn Scopes kommen als Lese- und Schreibpaare über fünf Bereiche, passend 
 
 Woher kommen diese Keys? Aus dem Hub, unter **Users**, bei der Benutzergruppe, im Tab **Api Keys**.
 
-![Der Tab Api Keys einer Benutzergruppe im Peakboard Hub](/assets/2026-11-23/hub-api-keys.png)
+![Peakboard Hub Seite Users mit der gewählten AdminGroup und dem Tab Api Keys, der einen maskierten Key ohne Ablauf zeigt](/assets/2026-11-23/hub-api-keys.png)
 
 Ein neuer Key wird mit dem Add-Button angelegt, die Scopes werden aus derselben Liste ausgewählt, dazu eine Gültigkeit in Tagen. Der Key gehört zur Benutzergruppe, also tut der Assistent alles mit der Reichweite dieser Gruppe in der Landschaft und nicht mit unserer persönlichen. Bestehende Keys lassen sich hier jederzeit anzeigen, kopieren, mit anderen Scopes versehen oder löschen, und wer einen löscht, kappt alles, was ihn benutzt hat.
 

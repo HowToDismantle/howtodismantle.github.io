@@ -26,17 +26,17 @@ Peakboard is designed for applications to run entirely on one physical screen, p
 
 The foundation for our example is one of the official templates: [Your dashboard for strategic warehouse management](https://templates.peakboard.com/Strategic-Logistics-Board/en). You can download the modified version for this article [here](/assets/2026-03-11/ScreenshotDemo.pbmx). We made a few small adjustments to demonstrate the power of screenshotting. Let's examine the tile in the middle of the upper section of the dashboard, which displays complaint reasons. From a UI perspective, it consists of a chart and several text boxes that form the chart legend and captions. All these elements are grouped into a single container called `ComplaintReasonGroup`. Typically, groups are used to organize controls on the screen for locking or hiding/showing them collectively. We can leverage this group for our screenshot later. Additionally, we need a printer icon to trigger the screenshot.
 
-![Peakboard dashboard showing complaint reasons tile](/assets/2026-03-11/peakboard-dashboard-complaint-reasons.png)
+![Peakboard Warehouse Overview dashboard with the Complaint Reasons pie chart tile and its ComplaintReasonGroup in the explorer](/assets/2026-03-11/peakboard-dashboard-complaint-reasons.png)
 
 ## Light - Camera - Action
 
 Let's examine the code behind the button. On the right side, in the tree of screen elements, you'll find blocks for handling screen groups. We're using the `Send Screenshot via Email` block to compose and send an email. The screenshot is embedded in the email body along with the provided text.
 
-![Peakboard screenshot email block in the editor](/assets/2026-03-11/peakboard-screenshot-email-block.png)
+![Peakboard Building Block Send screenshot of ComplaintReasonGroup with recipient, subject and content, next to Groups blocks](/assets/2026-03-11/peakboard-screenshot-email-block.png)
 
 Here's the final result of the sent email.
 
-![Example of email with embedded screenshot](/assets/2026-03-11/peakboard-email-screenshot-result.png)
+![Received email titled Latest Complaint Reasons containing the Peakboard Complaint Reasons pie chart embedded as a screenshot](/assets/2026-03-11/peakboard-email-screenshot-result.png)
 
 ## What to Do with a Screenshot
 

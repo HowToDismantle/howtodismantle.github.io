@@ -29,13 +29,13 @@ Mit [Peakboard 4.3](/de/administration/releases/peakboard-4-3/) haben wir einen 
 
 Vibe Coding findet direkt auf der Startseite des Peakboard Designers statt, in einem Bereich namens "Create with AI". Wir geben eine freie Beschreibung der Anwendung ein, die wir bauen wollen, wählen optional ein Theme und eine Zielauflösung und klicken auf Generate. Im Beispiel unten skizzieren wir ein Selbstbedienungsterminal für die Kantine: Mitarbeiter blättern nach Kategorien durch den Tagesspeiseplan, sehen Allergene und Nährwerte in einem Popup, wählen ein Abholzeitfenster und bestätigen die Bestellung mit ihrer Ausweisnummer. Dazu kommt eine PIN-geschützte Küchenansicht, die eingehende Bestellungen in der Reihenfolge der Zubereitung anzeigt.
 
-![Startseite des Peakboard Designers mit dem Bereich Create with AI und einem ausführlichen Prompt für ein Kantinen-Selbstbedienungsterminal](/assets/2026-06-15/peakboard-designer-create-with-ai-panel-cafeteria-prompt.png)
+![Startseite des Peakboard Designer mit Create with AI, Prompt für ein Kantinenterminal, Theme Dark und Größe 1920 mal 1080](/assets/2026-06-15/peakboard-designer-create-with-ai-panel-cafeteria-prompt.png)
 
 ## Peakbot fragt nach
 
 Wer schon mit Claude oder ChatGPT gearbeitet hat, erkennt wieder, was als Nächstes passiert. Bevor Peakbot das Projekt blind erzeugt, stellt er ein paar Rückfragen, um die mehrdeutigen Teile des Prompts zu klären. In unserem Kantinenszenario drehen sich die beiden offenen Fragen um Daten: Woher kommen Gerichte, Kategorien, Allergene und Nährwerte, und wo sollen die bestätigten Bestellungen gespeichert werden, damit die Küchenansicht sie abholen kann?
 
-![Peakbot stellt Rückfragen zur Datenquelle des Speiseplans und zur Speicherung der Bestellungen, mit Antwortvorschlägen zum Anklicken](/assets/2026-06-15/peakbot-clarifying-questions-data-source-order-storage.png)
+![Peakbot fragt nach Speiseplandaten und Bestellspeicherung im Peakboard Hub, mit Antwortchips wie Static list und SQL Server](/assets/2026-06-15/peakbot-clarifying-questions-data-source-order-storage.png)
 
 Für einen ersten Wurf ist es fast immer eine gute Idee, bei lokalen Listen und Beispieldaten zu bleiben. Die Anwendung nimmt so viel schneller Gestalt an, und den echten SQL Server, die REST-API oder die Peakboard-Hub-Liste können wir später einsetzen, sobald Layout und Logik stimmen.
 
@@ -49,21 +49,21 @@ Wenige Augenblicke nachdem wir unsere Auswahl bestätigt haben, übergibt uns Pe
 
 Vibe Coding ist nach der ersten Generierung nicht vorbei. Wir sprechen weiter mit Peakbot, um die Anwendung zu verfeinern, genau so, wie wir in jedem anderen KI-Assistenten ein Stück Code verfeinern würden. Ein kurzer Blick auf den Bestellbildschirm zeigt ein kleines, aber störendes Problem: Die "Add"-Buttons auf den Gerichtskarten haben einen unschönen Zeilenumbruch, mit dem Pluszeichen in der einen Zeile und dem Wort "Add" in der nächsten.
 
-![Erzeugte Gerichtskarten mit Add-Buttons, die einen unschönen Zeilenumbruch zwischen Pluszeichen und Beschriftung zeigen](/assets/2026-06-15/peakboard-cafeteria-add-button-word-wrap-issue.png)
+![Erzeugte Peakboard-Kantinenkarten der Kategorie Sides, deren Add-Buttons das Pluszeichen über den Text umbrechen](/assets/2026-06-15/peakboard-cafeteria-add-button-word-wrap-issue.png)
 
 Statt die Eigenschaften der Buttons zu öffnen und von Hand anzupassen, sagen wir Peakbot einfach, was wir geändert haben wollen. Ein einziger Satz im Chat genügt: nur das Pluszeichen verwenden, kein Text.
 
-![Peakbot-Chat mit einem Folge-Prompt, der den Text von den Add-Buttons entfernt und nur das Pluszeichen behält](/assets/2026-06-15/peakbot-chat-prompt-fix-add-button-plus-symbol-only.png)
+![Peakbot-Chat im Peakboard Designer mit Folge-Prompt: Umbruch der Add-Buttons beheben und nur das Pluszeichen verwenden](/assets/2026-06-15/peakbot-chat-prompt-fix-add-button-plus-symbol-only.png)
 
 Peakbot bearbeitet das Projekt direkt, und beim nächsten Blick in die Vorschau sind die Buttons sauber, kompakt und auf allen Gerichtskarten einheitlich.
 
-![Aktualisierte Gerichtskarten mit sauberen Add-Buttons, die nach dem Folge-Prompt nur noch das Pluszeichen zeigen](/assets/2026-06-15/peakboard-cafeteria-add-buttons-fixed-plus-symbol-only.png)
+![Peakboard-Kantinenkarten der Kategorie Mains wie Grilled Chicken mit korrigierten Buttons, die nur ein Pluszeichen zeigen](/assets/2026-06-15/peakboard-cafeteria-add-buttons-fixed-plus-symbol-only.png)
 
 ## Projektdokumentation erzeugen
 
 Sobald das Projekt Form annimmt, können wir Peakbot bitten, die Dokumentation für uns zu schreiben. Ein kurzer Prompt wie "Can you generate a documentation for me?" reicht aus, und Peakbot stellt eine umfassende Beschreibung zusammen, die sowohl den fachlichen Zweck der Anwendung als auch den technischen Hintergrund abdeckt. Wir bekommen eine Beschreibung dessen, was der Kiosk tut, welche Bildschirme es gibt, welche Variablen welchen Teil des Zustands halten und wie die Skripte zusammenspielen.
 
-![Peakbot-Chat, der eine umfassende Projektdokumentation für den Kantinen-Selbstbedienungskiosk erzeugt](/assets/2026-06-15/peakbot-generated-project-documentation-cafeteria-self-service-kiosk.png)
+![Peakbot beantwortet die Bitte um Dokumentation mit der Projektdokumentation Cafeteria Self-Service Kiosk der Peakboard-App](/assets/2026-06-15/peakbot-generated-project-documentation-cafeteria-self-service-kiosk.png)
 
 Dass Peakbot einen so stimmigen Überblick liefern kann, liegt daran, dass er nicht nur das fertige XML des Projekts betrachtet. Während des Designprozesses nutzt er die im Peakboard Designer eingebaute Beschreibungsfunktion, um jede Entität, die er anlegt, zu benennen und zu erklären. Jede Variable, jedes Skript und jedes Control bekommt eine verständliche Beschreibung, die wir über das kleine Info-Symbol neben dem Eintrag im Explorer einsehen können. Die ersten Beschreibungen schreibt Peakbot, aber wir können sie jederzeit bearbeiten, und die nächste Vibe-Coding-Runde greift unsere Änderungen als zusätzlichen Kontext auf.
 

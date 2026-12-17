@@ -32,7 +32,7 @@ Closing that gap used to be a scripting exercise. Since [Peakboard 4.4](/adminis
 
 Our sample application fakes what a data source would normally deliver. `LIST_MachineEvents` holds three columns and nothing else: a timestamp, a machine name, and an event name. Three machines report into the same list, and the rows are in chronological order, which means the events of the individual machines are interleaved.
 
-![Raw machine event list with timestamp, machine name and event columns](/assets/2026-10-12/peakboard-raw-machine-event-list.png)
+![Peakboard variable list LIST_MachineEvents with Timestamp, MachineName and Event for CNC Mill 02, Press 01, Robot Cell 03](/assets/2026-10-12/peakboard-raw-machine-event-list.png)
 
 This is the shape that an OPC UA subscription or an MQTT topic typically produces, and it is worth looking at closely for a moment. Row three says Robot Cell 03 went into Setup at 06:00. The next Robot Cell 03 row, two rows further down, says Running at 06:15. So the setup took fifteen minutes. The information is in there, but it is spread across two rows that are not even adjacent.
 
@@ -40,7 +40,7 @@ This is the shape that an OPC UA subscription or an MQTT topic typically produce
 
 The Duration step turns exactly that reasoning into a configuration dialog. We add it to a dataflow, point it at the timestamp column, and it writes a new column holding the number of seconds from each row to the following one.
 
-![Configuration dialog of the Duration dataflow step](/assets/2026-10-12/peakboard-dataflow-duration-step-settings.png)
+![Peakboard Duration dataflow step with Timestamp column, new column DurationSec and reference column MachineName](/assets/2026-10-12/peakboard-dataflow-duration-step-settings.png)
 
 Four settings matter, and the third one is the one that makes the step useful in the real world.
 
@@ -58,11 +58,11 @@ One rule is easy to overlook: the step always measures from one row to the next 
 
 With the step in place, the dataflow carries a `DurationSec` column, and every row now states how long that state lasted. The rest of the dataflow is ordinary housekeeping: two calculated columns turn the seconds into minutes and into a readable "2 h 25 min" text, a filter drops the technical "Shift end" rows, and a sort brings the machines back together for display.
 
-![The dataflow step list with the resulting preview data](/assets/2026-10-12/peakboard-dataflow-steps-and-preview.png)
+![Peakboard dataflow DF_EventDurations with Duration, Add column, Filter and Sort steps and a preview with durations](/assets/2026-10-12/peakboard-dataflow-steps-and-preview.png)
 
 From there it is a short hop to the things people actually want to see. A second dataflow, `DF_DurationByMachine`, groups the rows by machine and event and sums the minutes, which is all a stacked bar chart needs to show how the shift was spent.
 
-![Finished dashboard with the event log and a stacked bar chart per machine](/assets/2026-10-12/peakboard-duration-dashboard.png)
+![Peakboard dashboard with an event log and calculated durations plus a stacked bar chart of minutes per state and machine](/assets/2026-10-12/peakboard-duration-dashboard.png)
 
 The formatting helpers, the chart configuration and the aggregation are all in the sample application at the top of this article, and they are worth a look if that part is new. But none of it is the interesting bit. The interesting bit is that the step above replaced what used to be a nested loop in Lua, comparing each row against the next one of the same machine and hoping the sort order holds.
 

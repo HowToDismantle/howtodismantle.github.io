@@ -33,27 +33,27 @@ Die Kamera bringt ein typisches Webportal für jede Art von Konfiguration mit. W
 
 In unserem Beispiel verbinden wir die Kamera mit einem MQTT-Server. Die Einstellungen erklären sich größtenteils von selbst.
 
-![MQTT-Broker-Konfiguration im Webportal der Axis Q3556 mit Einstellungen für Host, Port und Topic](/assets/2026-05-18/axis-q3556-mqtt-broker-configuration.png)
+![MQTT-Client der Axis Q3556 mit aktivem Connect, Host test.mosquitto.org, Port 1883 und Device topic prefix für Peakboard](/assets/2026-05-18/axis-q3556-mqtt-broker-configuration.png)
 
 Außerdem verwenden wir in unserem Beispiel eine App für die Objekterkennung, die als Plugin für die integrierte KI-Engine der Kamera läuft. Im Menü `Apps` können wir prüfen, ob die App korrekt installiert und einsatzbereit ist.
 
-![Menü Apps der Axis Q3556 mit installierter und laufender AXIS Object Analytics](/assets/2026-05-18/axis-q3556-object-analytics-app-installed.png)
+![Apps-Seite der Axis Q3556 mit installierter und aktiver AXIS Object Analytics 1.24.67, rot markiert, als Quelle für Peakboard](/assets/2026-05-18/axis-q3556-object-analytics-app-installed.png)
 
 Die App selbst lässt sich dann im Portal im Bereich `Analytics` öffnen.
 
-![Menü Analytics der Axis Q3556 mit geöffneter und laufender AXIS Object Analytics](/assets/2026-05-18/axis-q3556-analytics-menu-object-analytics.png)
+![Menü Analytics der Axis Q3556 mit AXIS Object Analytics, Status Running, Version 1.24.67 und Button Open, Basis für Peakboard](/assets/2026-05-18/axis-q3556-analytics-menu-object-analytics.png)
 
 In der Analytics-App legen wir ein sogenanntes Szenario an. Ein Szenario kann man sich als eine bestimmte Aktion vorstellen, die in der Kamera überwacht wird. Später lassen sich natürlich auch mehrere Szenarien kombinieren. Für unser Beispiel wählen wir `Line crossing` und dann `Human`, weil wir überwachen wollen, wie viele Personen eine gedachte Linie im Kamerabild überqueren.
 
-![Szenarioauswahl in Axis Object Analytics mit hervorgehobenem Line crossing](/assets/2026-05-18/axis-q3556-line-crossing-scenario-selection.png)
+![Szenarioauswahl in AXIS Object Analytics mit rot markierter Kachel Line crossing, deren Ereignisse später Peakboard zählt](/assets/2026-05-18/axis-q3556-line-crossing-scenario-selection.png)
 
 Im letzten Schritt konfigurieren wir die eigentliche Linie und die Überquerungsrichtung, die überwacht wird. Wir können die Linie im Kamerabild frei verschieben und anpassen und sie zum Schluss speichern.
 
-![Konfiguration von Richtung und Position der Linienüberquerung im Kamerabild der Axis Q3556](/assets/2026-05-18/axis-q3556-line-crossing-direction-configuration.png)
+![Szenario Line Crossing der Axis mit gelber Linie, roten Richtungspfeilen und aktivem Humans im Kamerabild, für Peakboard](/assets/2026-05-18/axis-q3556-line-crossing-direction-configuration.png)
 
 Sobald das Szenario aktiv ist, erzeugt es ein Event. Das Event allein führt aber noch nicht zu einer MQTT-Nachricht. Deshalb müssen wir beides miteinander verknüpfen, indem wir im entsprechenden Bereich des Konfigurationsportals eine Regel anlegen. Beim Anlegen einer neuen Regel müssen wir eine Bedingung angeben. Zu den verfügbaren Bedingungen gehören auch die Object-Analytics-Szenarien, die wir vorhin angelegt haben.
 
-![Event-Regel der Axis Q3556, die die Linienüberquerung aus Object Analytics mit einer MQTT-Publish-Aktion verknüpft](/assets/2026-05-18/axis-q3556-event-rule-mqtt-publish.png)
+![Events-Seite der Axis Q3556 mit Regel LineCross: Line Crossing löst Send MQTT publish message aus, die Peakboard empfängt](/assets/2026-05-18/axis-q3556-event-rule-mqtt-publish.png)
 
 ## Die Peakboard-Anwendung bauen
 
@@ -63,11 +63,11 @@ Die Peakboard-Anwendung zu bauen ist unkompliziert. Die Datenquelle ist ein ganz
 
 Mehr ist nicht nötig, um das Event zu abonnieren und die nachgelagerten Prozesse aufzubauen, z.B. im Refreshed-Skript der Datenquelle. In unserem Fall erhöhen wir einfach einen Zähler, wenn die MQTT-Nachricht eintrifft, weil jemand die Linie überquert hat.
 
-![Peakboard-Skripteditor, der bei jedem MQTT-Event einer Linienüberquerung eine Zählervariable erhöht](/assets/2026-05-18/peakboard-script-increment-counter-on-line-crossing.png)
+![Peakboard-Skripteditor für das Refresh-Event von Axis_Cam mit Block change number variable Counter by 1 pro Überquerung](/assets/2026-05-18/peakboard-script-increment-counter-on-line-crossing.png)
 
 Für den Kamerastream verwenden wir einfach ein Video-Control. Der RTSP-Stream wird unter der Adresse `rtsp://<UserName>:<Password>@192.168.20.173:554/axis-media/media.amp` bereitgestellt.
 
-![Peakboard Designer mit RTSP-Video-Control, das das Livebild der Axis Q3556 zeigt](/assets/2026-05-18/peakboard-rtsp-video-stream-axis-q3556.png)
+![Video-Control im Peakboard Designer vom Typ Stream mit RTSP-URL zur Axis Q3556 neben dem Zähler People crossed the line](/assets/2026-05-18/peakboard-rtsp-video-stream-axis-q3556.png)
 
 ## Ergebnis
 

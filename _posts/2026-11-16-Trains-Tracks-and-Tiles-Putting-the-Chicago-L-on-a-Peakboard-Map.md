@@ -79,7 +79,7 @@ One detail decides how the rest of the application looks: the list holds **one r
 
 In the Designer this is an ordinary JSON data source on a URL connection pointing at `https://lapi.transitchicago.com`. The path with its three parameters goes into the data source, the JSON path `ctatt.route[0].train` picks the train array out of the envelope, and the columns come straight from the preview.
 
-![JSON data source in the Peakboard Designer reading the CTA train positions](/assets/2026-11-16/peakboard-map-data-source.png)
+![Peakboard JSON data source loading CTA Blue Line train positions every 10 seconds, with run numbers and destinations](/assets/2026-11-16/peakboard-map-data-source.png)
 
 Every column arrives as a string, `lat` and `lon` included, and that is fine; the map control parses them itself. The reload state is **Periodic** at ten seconds, which keeps the pins moving without hammering the API. Polling faster would not help, because the trains do not report their position any faster than that.
 
@@ -98,7 +98,7 @@ end
 return '#FFC2185B'
 ```
 
-![The Color column script in the Peakboard script editor](/assets/2026-11-16/peakboard-map-color-script.png)
+![Peakboard Add column dialog for the Color column with a Lua script returning one hex color per train direction trDr](/assets/2026-11-16/peakboard-map-color-script.png)
 
 The second is **Label**, the text that rides along next to each pin:
 
@@ -106,7 +106,7 @@ The second is **Label**, the text that rides along next to each pin:
 return item.rn .. ' to ' .. item.destNm
 ```
 
-![Dataflow in the Peakboard Designer adding the Color and Label columns](/assets/2026-11-16/peakboard-map-dataflow.png)
+![Peakboard dataflow BlueLine with steps Add column Color and Label and a preview of eight trains to Forest Park and O'Hare](/assets/2026-11-16/peakboard-map-dataflow.png)
 
 The reload state of the dataflow is **Triggered by source**, so every time the JSON source brings fresh positions, the two columns are rebuilt and the map redraws. Nothing else needs to be wired.
 
@@ -116,7 +116,7 @@ It is worth noticing what this buys us. Two trains sitting at the same platform,
 
 Now the control goes on the screen and the data source goes into it. `Source` points at the dataflow, `Latitude` and `Longitude` at the `lat` and `lon` columns, `Label` and `Color` at the two we just built.
 
-![Properties of the map control in the Peakboard Designer](/assets/2026-11-16/peakboard-map-control-properties.png)
+![Peakboard Designer with the Chicago map control selected, data source BlueLine, lat and lon columns, Label and zoom 12](/assets/2026-11-16/peakboard-map-control-properties.png)
 
 The rest is framing. The centre is set near the middle of the line and the zoom to 12, which fits the Blue Line from O'Hare in the north-west to Forest Park in the west on one screen. **Fit to pins** stays off on purpose: it would reframe the map on every reload as trains appear and disappear, and a map that jumps around every ten seconds is unreadable. The pin style is **Point**, a plain dot rather than the classic needle pin, because at this zoom a needle covers half a neighbourhood, and the pin size is 36 so that a train is clearly bigger than a station.
 
@@ -130,7 +130,7 @@ The first layer, `chicago_blue_line.geojson`, holds the 34 track segments of the
 
 Both files go into the resources of the application and are then added as layers on the map control, each with its own colour.
 
-![GeoJSON layers of the map control in the Peakboard Designer](/assets/2026-11-16/peakboard-map-geojson-layers.png)
+![Peakboard Edit GeoJSON layers dialog with the layers Blue Line and Stations, each linked to a GeoJSON file and a color](/assets/2026-11-16/peakboard-map-geojson-layers.png)
 
 Two things about GeoJSON in this control are worth writing down, because both of them cost us time.
 
@@ -150,7 +150,7 @@ Two things about GeoJSON in this control are worth writing down, because both of
 
 The application reloads every ten seconds, and the trains crawl along the line in both directions, orange towards O'Hare and magenta towards Forest Park, with their run number and destination next to them.
 
-![The finished map application showing live Blue Line trains on track and stations](/assets/2026-11-16/peakboard-map-result.png)
+![Finished Peakboard map of Chicago with the Blue Line track, station dots and labeled live trains to O'Hare and Forest Park](/assets/2026-11-16/peakboard-map-result.png)
 
 It is worth watching for a minute. Trains bunch up on the approach to the Loop, the gaps on the Forest Park branch are visibly longer than on the O'Hare side, and every so often a pin disappears because the run has ended. None of that is in the data as a number, and all of it is obvious on the map.
 

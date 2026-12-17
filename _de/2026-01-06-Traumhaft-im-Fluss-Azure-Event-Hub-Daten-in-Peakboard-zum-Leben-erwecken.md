@@ -36,7 +36,7 @@ In diesem Artikel erklären wir, wie beides funktioniert, indem wir einen Hub Fl
 
 Als Erstes [legen wir einen Event-Hubs-Namespace an](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create). Ein [Event-Hubs-Namespace](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features#namespace) ist eine Sammlung aus einer oder mehreren Event-Hub-Instanzen. Der Namespace enthält die eigentliche Event-Hub-Instanz, die wir verwenden werden. So sieht unser Namespace `DismantleEvents` aus:
 
-![Übersicht des Azure-Event-Hub-Namespace](/assets/2026-01-06/azure-event-hub-namespace-overview.png)
+![Azure-Portal mit Übersicht eines Event-Hubs-Namespace im Tarif Basic und Diagrammen zu Requests und Messages für Peakboard](/assets/2026-01-06/azure-event-hub-namespace-overview.png)
 
 Als Nächstes legen wir eine Zugriffsrichtlinie an, damit sich unsere Peakboard-Anwendung mit dem Event Hub verbinden darf:
 1. In der Seitenleiste gehen wir zu *Settings > Shared access policies.* 
@@ -51,7 +51,7 @@ Dann gehen wir in der Seitenleiste zu *Security + networking > Access keys* und 
 
 Im Speicherkonto legen wir die [Stream-Offsets](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features#stream-offsets) der Partitionen unseres Event Hub ab. Diese Offsets halten für jede Partition fest, wo das neueste Event liegt.
 
-![Connection String des Azure-Speicherkontos](/assets/2026-01-06/azure-storage-account-connection-string.png)
+![Azure-Speicherkonto, Seite Access keys unter Security + networking mit maskiertem Connection string für Peakboard](/assets/2026-01-06/azure-storage-account-connection-string.png)
 
 ## Die Demo im Überblick
 
@@ -65,7 +65,7 @@ Für beide Projekte ist der erste Schritt derselbe: eine Event-Hub-Datenquelle a
 
 Zur Konfiguration der Datenquelle tragen wir die Connection Strings für den Event Hub und für das Speicherkonto ein. Außerdem geben wir den Namen des Event Hub und den Namen des Speicherkontos an.
 
-![Einstellungen der Azure-Event-Hub-Datenquelle in Peakboard](/assets/2026-01-06/peakboard-azure-event-hub-data-source-settings.png)
+![Peakboard-Dialog Edit Event Hub data mit Connection string, Entity path, Storage connection string und Storage container name](/assets/2026-01-06/peakboard-azure-event-hub-data-source-settings.png)
 
 ## Einen Event-Publisher erstellen
 
@@ -75,13 +75,13 @@ Jetzt erstellen wir einen Hub Flow, der als Event-Publisher fungiert. Dieser Hub
 
 Zuerst legen wir eine OPC-UA-Datenquelle an. Wir abonnieren zwei OPC UA Nodes - einen für den Zähler jeder Lichtschranke. Diese Zähler halten fest, wie viele Waren die Lichtschranken passiert haben. Da es zwei Zähler gibt, liefert unsere Datenquelle zwei Spalten - eine pro Zähler.
 
-![OPC-UA-Datenquelle für die Lichtschranken in Peakboard](/assets/2026-01-06/peakboard-opc-ua-light-barrier-data-source.png)
+![Peakboard-Dialog Edit OPC UA data für MyMachine mit Subscriptions auf zwei Lichtschrankenzähler als LB1Count und LB2Count](/assets/2026-01-06/peakboard-opc-ua-light-barrier-data-source.png)
 
 ### Das Hub-Flow-Skript erstellen
 
 Der folgende Screenshot zeigt unseren fertigen Hub Flow. Ausgelöst wird der Flow durch die OPC-UA-Datenquelle. Jedes Mal, wenn eine unserer beiden Lichtschranken einen neuen Wert sendet, startet der Flow und ruft die Funktion `SendToAzure` auf.
 
-![Übersicht des Peakboard Flows mit SendToAzure](/assets/2026-01-06/peakboard-flow-sendtoazure-overview.png)
+![Peakboard Hub Flow MyMainFLow mit Trigger After data reload auf der OPC-UA-Quelle MyMachine und Run function SendToAzure](/assets/2026-01-06/peakboard-flow-sendtoazure-overview.png)
 
 ### Die Funktion `SendToAzure` erstellen
 
@@ -91,7 +91,7 @@ Im letzten Schritt erstellen wir die Funktion `SendToAzure`, die die aktualisier
 1. Die zu sendende Nachricht. In unserem Fall ist das ein JSON-String mit den beiden Zählerständen der Lichtschranken.
 1. Eine Reihe von Properties mit den Metadaten der Nachricht. Diese Properties lassen sich im Event Hub für Message-Routing oder andere Logik nutzen. Hinweis: Im folgenden Screenshot setzen wir eine Property `SendBy` auf `Peakboard`. Diese Property dient nur der Demonstration und bewirkt eigentlich nichts.
 
-![Skript der Peakboard-Funktion SendToAzure](/assets/2026-01-06/peakboard-sendtoazure-function-script.png)
+![Peakboard-LUA-Funktion SendToAzure baut eine JSON-Nachricht mit beiden Lichtschrankenwerten und ruft MyEventHub.sendevent auf](/assets/2026-01-06/peakboard-sendtoazure-function-script.png)
 
 Sobald wir unseren Flow in den Peakboard Hub deployen, beginnt er sofort zu arbeiten und sendet alle abonnierten Lichtschrankenwerte an unseren Event Hub.
 
@@ -105,7 +105,7 @@ Alternativ können wir ein spezielles Event nutzen, das für jede eintreffende N
 
 Dieser Ansatz hält die Consumer-Logik flexibel und offen für künftige Erweiterungen - etwa um auf zusätzliche Properties im Payload des Events zu reagieren.
 
-![Consumer-Skript für Event-Hub-Nachrichten in Peakboard](/assets/2026-01-06/peakboard-event-hub-message-consumer-script.png)
+![Peakboard-Skript für Event-Hub-Nachrichten setzt txtLB1 und txtLB2 über die JSON-Pfade LightBarrier1 und LightBarrier2](/assets/2026-01-06/peakboard-event-hub-message-consumer-script.png)
 
 ## Ergebnis
 
@@ -113,4 +113,4 @@ Im folgenden Screenshot ist zu sehen, wie unsere Peakboard-Anwendung aussieht. D
 
 Das Beispiel zeigt auch, wie schnell Produktionsdaten durch mehrere Systeme fließen können, wenn die Verbindungen sauber konfiguriert sind.
 
-![Endergebnis der Azure-Event-Hub-Integration in Peakboard](/assets/2026-01-06/result.gif)
+![Animierte Peakboard-App mit Tabelle der Event-Hub-Nachrichten nach Zeitstempel und Zählerständen von Lichtschranke 1 und 2](/assets/2026-01-06/result.gif)

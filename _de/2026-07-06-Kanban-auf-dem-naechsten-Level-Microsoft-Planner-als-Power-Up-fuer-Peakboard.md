@@ -31,23 +31,23 @@ Bevor wir überhaupt mit der Graph API sprechen können, brauchen wir eine App-R
 
 Der entscheidende Teil der App-Registrierung sind die API-Berechtigungen, die wir ihr erteilen. Für unser Planner-Szenario brauchen wir eine Handvoll Microsoft-Graph-Berechtigungen. `Tasks.Read.All` und `Tasks.ReadWrite.All` geben uns Lese- und Schreibzugriff auf die Planner-Aufgaben und Aufgabenlisten, und das ist der Kern dessen, was wir vorhaben. `Group.Read.All` wird benötigt, weil Planner-Pläne innerhalb von Microsoft-365-Gruppen liegen und wir diese Gruppen daher auflösen können müssen. `User.Read` und `User.Read.All` schließlich erlauben es uns, die Benutzer aufzulösen, denen Aufgaben zugewiesen sind, sodass wir auf unserem Board echte Namen statt kryptischer IDs anzeigen können. Alle Anwendungsberechtigungen erfordern die Zustimmung eines Administrators, daher müssen wir sicherstellen, dass sie als erteilt angezeigt werden, bevor es weitergeht.
 
-![App-Registrierung in Azure Entra mit den Microsoft-Graph-API-Berechtigungen für Planner-Aufgaben, Gruppen und Benutzer, Administratorzustimmung erteilt](/assets/2026-07-06/azure-entra-app-graph-api-permissions-planner-tasks.png)
+![API-Berechtigungen einer Entra-App für Peakboard mit erteilten Graph-Rechten wie Group.Read.All und Tasks.ReadWrite.All](/assets/2026-07-06/azure-entra-app-graph-api-permissions-planner-tasks.png)
 
 ## Das Objektmodell von Planner verstehen
 
 Bevor wir Daten abrufen, hilft es zu verstehen, wie die Planner-Objekte zueinander in Beziehung stehen. Ganz oben steht die Microsoft-365-**Gruppe** - jeder Plan gehört zu genau einer Gruppe. Ein **Plan** ist das eigentliche Kanban-Board, und innerhalb eines Plans heißen die Spalten, die wir sehen, **Buckets** (im Screenshot unten: Initiating, Planning, Executing und so weiter). Die einzelnen Karten sind die **Aufgaben** (Tasks), und jede Aufgabe ist genau einem Bucket zugeordnet. Die Hierarchie lautet also einfach Gruppe → Plan → Bucket → Aufgabe. Die Graph-Extension bildet dieses Modell direkt ab: Sie stellt für jedes dieser Objekte eine eigene Liste bereit - Gruppen, Pläne, Buckets und Aufgaben. So können wir sie einzeln abfragen und dann in Peakboard zusammenführen. Um einen bestimmten Plan anzusprechen, brauchen wir seine Plan-ID, die wir bequem direkt aus der URL ablesen können, wenn wir das Board in der Planner-Web-App öffnen.
 
-![Microsoft-Planner-Board mit Buckets und Aufgaben, die Plan-ID in der Browser-URL hervorgehoben](/assets/2026-07-06/microsoft-planner-board-buckets-tasks-plan-id-in-url.png)
+![Microsoft-Planner-Board Project Management mit Buckets von Initiating bis Closing, Plan-ID in der URL für Peakboard markiert](/assets/2026-07-06/microsoft-planner-board-buckets-tasks-plan-id-in-url.png)
 
 ## Die Datenquelle einrichten
 
 Mit der Plan-ID in der Hand können wir jetzt die eigentlichen Datenquellen verdrahten. Wir beginnen mit den Buckets und verwenden dafür die Liste `MicrosoftGraphPlannerBuckets` aus der Extension. Wir füllen nur die vier Eigenschaften aus - Tenant-ID, Client-ID, Client-Secret und die Plan-ID, die wir aus der URL geholt haben. Die Vorschau zeigt uns sofort die Buckets unseres Plans mit ihrer internen ID, dem Anzeigenamen und einem Order Hint.
 
-![Konfiguration der Datenquelle für Microsoft-Graph-Planner-Buckets in Peakboard mit den Eigenschaften für Tenant, Client und Plan-ID sowie der Bucket-Vorschau](/assets/2026-07-06/peakboard-microsoft-graph-planner-buckets-data-source-configuration.png)
+![Peakboard-Datenquelle MyBuckets vom Typ MicrosoftGraphPlannerBuckets mit TenantId, ClientId, PlanId und Bucket-Vorschau](/assets/2026-07-06/peakboard-microsoft-graph-planner-buckets-data-source-configuration.png)
 
 Die Aufgaben selbst funktionieren genauso, diesmal mit der Liste `MicrosoftGraphPlannerTasks` und denselben Verbindungseigenschaften. Die Vorschau liefert uns alle Metadaten der Aufgaben, die uns interessieren - den Titel, die Notizen, die Checkliste und noch eine ganze Menge mehr, eine Zeile pro Karte auf dem Board.
 
-![Konfiguration der Datenquelle für Microsoft-Graph-Planner-Aufgaben in Peakboard mit Vorschau der Aufgabenmetadaten wie Titel, Notizen und Checkliste](/assets/2026-07-06/peakboard-microsoft-graph-planner-tasks-data-source-configuration.png)
+![Peakboard-Datenquelle MyTasks, Typ MicrosoftGraphPlannerTasks, mit Eigenschaften und Vorschau von id, title, notes, checklist](/assets/2026-07-06/peakboard-microsoft-graph-planner-tasks-data-source-configuration.png)
 
 Die rohen Aufgabendaten sind technisch vollständig, aber noch nicht besonders angenehm zu verarbeiten. Deshalb setzen wir einen kleinen Dataflow auf die Aufgabenliste, um die Daten in eine besser nutzbare Form zu bringen. Ein gutes Beispiel ist der Bucket: Eine Aufgabe trägt nur eine `bucketId`, und das ist für den Endanwender eine bedeutungslose Zeichenkette. Mit einem einfachen Lookup-Schritt gegen unsere Bucket-Liste übersetzen wir diese ID in den richtigen Bucket-Namen, sodass wir später "Executing" anzeigen können statt einer kryptischen Kennung.
 
@@ -55,7 +55,7 @@ Die rohen Aufgabendaten sind technisch vollständig, aber noch nicht besonders a
 
 Dieselbe Idee wenden wir auf ein paar weitere Felder an. Die Priorität zum Beispiel kommt als nackte Zahl an, die niemand auf einem Dashboard sehen will. Mit einer kurzen Skriptspalte übersetzen wir sie in eine aussagekräftige Bezeichnung - Urgent, Important oder Normal - und stellen sogar ein farbiges Symbol davor, damit die Priorität auf einen Blick ins Auge springt.
 
-![Skriptspalte im Peakboard-Dataflow, die die numerische Planner-Priorität in einen beschrifteten Wert mit farbigen Symbolen übersetzt](/assets/2026-07-06/peakboard-dataflow-translate-planner-priority-to-label-with-symbols.png)
+![Peakboard-Dataflow DF_Tasks mit Schritt Add column priorityLabel, Lua-Skript übersetzt in Urgent, Important oder Normal](/assets/2026-07-06/peakboard-dataflow-translate-planner-priority-to-label-with-symbols.png)
 
 ## Mit Checklisten arbeiten
 
@@ -77,7 +77,7 @@ Wie die aufbereiteten Daten am Ende dargestellt werden, hängt ganz vom Anwendun
 
 Bisher haben wir nur Daten gelesen, aber mit der Extension können wir auch nach Planner zurückschreiben. Mit der Funktion `createTask` legen wir direkt aus einer Peakboard-Anwendung eine ganz neue Aufgabe an. Wir rufen die Funktion einfach als Building Block auf und übergeben die relevanten Parameter - den Titel, die Notizen, die ID des Ziel-Buckets, ein Fälligkeitsdatum, die IDs der zugewiesenen Personen und die Priorität.
 
-![Peakboard Building Blocks, die die Funktion createTask mit den Parametern Titel, Notizen, Bucket, Fälligkeitsdatum, zugewiesene Person und Priorität aufrufen](/assets/2026-07-06/peakboard-building-blocks-create-planner-task-function.png)
+![Peakboard Building Blocks rufen createTask für MyTasks mit title, notes, bucketId, dueDateTime, assigneeIds, priority auf](/assets/2026-07-06/peakboard-building-blocks-create-planner-task-function.png)
 
 Einen Moment später erscheint die neue Aufgabe in Planner genau dort, wo wir sie hingelegt haben, mit allen Werten, die wir übergeben haben. Von da an verhält sie sich wie jede andere Aufgabe auf dem Board.
 

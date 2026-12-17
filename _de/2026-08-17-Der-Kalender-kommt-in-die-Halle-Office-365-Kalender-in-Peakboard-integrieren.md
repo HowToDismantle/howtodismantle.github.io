@@ -32,11 +32,11 @@ Ein Kalender wirkt wie das bürotypischste aller Bürowerkzeuge - etwas für Bes
 
 Office-365-Kalender gibt es in zwei Varianten, und Peakboard kann beide lesen. Die erste ist der persönliche Kalender, der an einem Benutzerkonto hängt - der, den wir sehen, wenn wir Outlook öffnen und uns eine Reihe von Meetings entgegenstarrt. Die zweite ist ein gemeinsamer Kalender, der zu einer Microsoft-365-Gruppe gehört, die wiederum hinter jeder SharePoint-Teamwebsite und jedem Team in Teams steht. Für einen Bildschirm an der Linie interessiert uns in der Regel nicht der Terminkalender einer einzelnen Person; wir wollen den gemeinsamen Terminplan, der die Linie selbst abbildet. In unserem Beispiel ist das der Gruppenkalender einer Microsoft-365-Gruppe namens **Factory Floor**, in dem Schichtübergaben, Wartungsfenster und Schulungen nebeneinander gebucht sind.
 
-![Der Gruppenkalender Factory Floor in Outlook mit sichtbaren Schichtübergaben, Wartungsfenstern und Schulungen](/assets/2026-08-17/office-365-factory-floor-group-calendar.png)
+![Outlook-Monatsansicht eines Office-365-Gruppenkalenders für August 2026 mit Baustellenterminen, die Peakboard später ausliest](/assets/2026-08-17/office-365-factory-floor-group-calendar.png)
 
 Um diesen Kalender im Designer anzubinden, fügen wir eine Office-365-Kalender-Datenquelle hinzu und wählen den Gruppenkalender aus der Dropdown-Liste aus.
 
-![Office-365-Kalender-Datenquelle im Peakboard Designer mit ausgewähltem Gruppenkalender Factory Floor und konfiguriertem dynamischem Zeitraum](/assets/2026-08-17/peakboard-designer-office-365-calendar-data-source-configuration.png)
+![Peakboard-Datenquelle für Office-365-Kalender mit gewählter Calendar Group und Select timeframe per Skript für 60 Tage](/assets/2026-08-17/peakboard-designer-office-365-calendar-data-source-configuration.png)
 
 Das Detail, bei dem es sich lohnt innezuhalten, ist der Zeitraum. Die Datenquelle muss wissen, wie weit zurück und wie weit voraus sie Einträge abrufen soll; mit einem fest eingetragenen Datum verliert sie still und leise an Relevanz, sobald wir das Projekt aus der Hand geben. Die Lösung besteht darin, die Grenzen als dynamische Lua-Ausdrücke anzugeben, die bei jeder Aktualisierung der Datenquelle neu ausgewertet werden. Für unseren Kalender setzen wir das Feld **from** auf vorgestern und das Feld **to** auf zwei Monate in der Zukunft, sodass sowohl vergangene als auch kommende Termine im Blick bleiben:
 
@@ -54,7 +54,7 @@ Das andere Feld, das wir vor dem Speichern prüfen sollten, ist die Zeitzone. Of
 
 Sobald die Datenquelle konfiguriert ist, zeigt der Vorschaubereich des Designers genau das, was wir zur Laufzeit bekommen werden - eine Zeile pro Termin, nach Datum sortiert, mit fünf Spalten, die jeden Eintrag beschreiben.
 
-![Vorschaubereich der Office-365-Kalender-Datenquelle mit den Spalten Subject, Start, End, Body und Location für die Einträge des Gruppenkalenders Factory Floor](/assets/2026-08-17/peakboard-designer-office-365-calendar-data-source-preview.png)
+![Vorschau der Peakboard-Datenquelle für Office-365-Kalender mit den Spalten Subject, Start, End, Body und Location pro Termin](/assets/2026-08-17/peakboard-designer-office-365-calendar-data-source-preview.png)
 
 Die Spalten entsprechen dem, was wir von jeder Kalender-App kennen:
 

@@ -33,11 +33,11 @@ A calendar feels like the most office-y of office tools - a thing for meeting ro
 
 Office 365 calendars come in two flavours, and Peakboard can read either. The first is the personal calendar attached to a user account - the one we see when we open Outlook and have a row of meetings staring back at us. The second is a shared calendar that belongs to a Microsoft 365 group, which in turn is what backs every SharePoint team site and every Teams team. For a screen on the line we are usually not interested in any individual person's diary; we want the shared schedule that represents the line itself. In our example that is the group calendar of a Microsoft 365 group called **Factory Floor**, where shift handovers, maintenance windows and training sessions are all booked side by side.
 
-![The Factory Floor group calendar in Outlook with shift handovers, maintenance windows and training sessions visible](/assets/2026-08-17/office-365-factory-floor-group-calendar.png)
+![Outlook month view of an Office 365 group calendar for August 2026 with site meetings and tasks, later read by Peakboard](/assets/2026-08-17/office-365-factory-floor-group-calendar.png)
 
 Picking that calendar up in the Designer is a matter of adding an Office 365 calendar data source and selecting the group calendar from the drop-down.
 
-![Office 365 calendar data source in the Peakboard Designer with the Factory Floor group calendar selected and the dynamic timeframe configured](/assets/2026-08-17/peakboard-designer-office-365-calendar-data-source-configuration.png)
+![Peakboard Office 365 calendar data source with Calendar Group selected and Select timeframe using a script that adds 60 days](/assets/2026-08-17/peakboard-designer-office-365-calendar-data-source-configuration.png)
 
 The detail worth pausing on is the timeframe. The data source needs to know how far back and how far ahead it should fetch entries; left at a hardcoded date, it will quietly drift out of relevance the moment we walk away from the project. The fix is to express the bounds as dynamic Lua expressions that evaluate every time the data source refreshes. For our calendar we set the **from** field to the day before yesterday and the **to** field to two months out, so that recent and upcoming events both stay in view:
 
@@ -55,7 +55,7 @@ The other field worth checking before we save is the time zone. Office 365 store
 
 Once the data source is configured, the Designer's preview pane shows exactly what we are going to get at runtime - one row per event, ordered by date, with five columns describing each entry.
 
-![Preview pane of the Office 365 calendar data source showing Subject, Start, End, Body and Location columns for the Factory Floor group calendar entries](/assets/2026-08-17/peakboard-designer-office-365-calendar-data-source-preview.png)
+![Preview of the Peakboard Office 365 calendar data source with Subject, Start, End, Body and Location columns for each event](/assets/2026-08-17/peakboard-designer-office-365-calendar-data-source-preview.png)
 
 The columns map onto what we already know from any calendar app:
 

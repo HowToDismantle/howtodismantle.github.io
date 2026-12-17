@@ -28,7 +28,7 @@ Microsoft Dynamics 365 Business Central is where a lot of mid-market manufacture
 
 Before Peakboard can call the Business Central API we need an identity to call it as. In the Microsoft Entra admin center we register a new application - we called ours **Peakboard-BC** - and under **API permissions** add two entries: **Dynamics 365 Business Central > API.ReadWrite.All** as an *Application* permission (which gives Peakboard full read/write access to the BC web services API) and **Microsoft Graph > User.Read** as a *Delegated* permission for sign-in. Both need an admin to click **Grant admin consent for the tenant** before the green ticks land next to them.
 
-![Microsoft Entra app registration Peakboard-BC on the API permissions page, showing Dynamics 365 Business Central API.ReadWrite.All granted with admin consent alongside Microsoft Graph User.Read](/assets/2026-08-31/microsoft-entra-app-registration-business-central-api-permissions.png)
+![Entra app registration Peakboard-BC with granted API permissions Business Central API.ReadWrite.All and Graph User.Read](/assets/2026-08-31/microsoft-entra-app-registration-business-central-api-permissions.png)
 
 While we are still in the portal we generate a client secret under **Certificates & secrets > New client secret** and copy the value straight away - it is only shown once. That secret, together with the tenant ID and the application (client) ID from the Overview page, is what Peakboard will use to authenticate against the API in the next section.
 
@@ -36,7 +36,7 @@ While we are still in the portal we generate a client secret under **Certificate
 
 Entra now knows about the app, but Business Central does not - and until it does, no amount of valid tokens will get us in. Inside the Business Central client we open the search bar and type **Microsoft Entra Applications**. That opens the list of external apps that BC will accept API calls from. We add a new row, paste the client ID from our Entra app, set **State** to **Enabled**, and click **Grant Consent** to approve the two-way trust from the BC side as well.
 
-![The Microsoft Entra Application card in Business Central for Peakboard-BC, showing the Enabled state and a User Permission Sets table with role-based permission sets attached](/assets/2026-08-31/business-central-entra-application-card-with-permission-sets.png)
+![Business Central Microsoft Entra Application Card for Peakboard-BC with State Enabled and a User Permission Sets table](/assets/2026-08-31/business-central-entra-application-card-with-permission-sets.png)
 
 The half that is easy to forget is the **User Permission Sets** table further down the card. Anything the app is allowed to do inside Business Central runs through those sets: leave the table empty and every API call authenticates fine and then comes back with nothing but "insufficient permissions" errors.
 
@@ -51,7 +51,7 @@ With the app registered on both sides and the client credentials in hand, we can
 
 Hit **Request token**, get an Authorized state back, and the hard part is behind us.
 
-![The Peakboard OData data source editor with the OAuth configuration dialog open, showing the client-credentials grant, the Microsoft login token URL, the client ID and secret, and the Business Central .default scope](/assets/2026-08-31/peakboard-designer-odata-business-central-oauth-configuration.png)
+![Peakboard OData data source with OAuth configuration dialog: client credentials grant, token URL, client ID, .default scope](/assets/2026-08-31/peakboard-designer-odata-business-central-oauth-configuration.png)
 
 The **URL path** on the data source becomes `/v2.0/<tenant-ID>/<environment-name>/ODataV4` - the environment name is whatever the target Business Central instance is called (a sandbox in our case). Business Central also needs a company hint on every request, which the Designer takes as a request header. Under **Headers** we add a **Company** key with the company code as its value.
 
@@ -59,4 +59,4 @@ The **URL path** on the data source becomes `/v2.0/<tenant-ID>/<environment-name
 
 From here the data source behaves like every other OData source in the Designer. Clicking **Load** in the Entity section pulls the `$metadata` document and populates the **Entity sets** dropdown with everything Business Central exposes to us. In our example we pick `KVSKBAProductionOrder`, choose the columns we care about (`No`, `Status`, `Description`), and drop a standard OData filter into the **Filter string** box - `Status eq 'Released' and contains(Description,'wagen')` in our screenshot, narrowing the preview to released production orders whose description contains the word "wagen". The Preview panel on the right fills in with real rows straight from Business Central.
 
-![The Peakboard OData data source configured against Business Central, showing the KVSKBAProductionOrder entity loaded with a filter string and a preview of released production orders](/assets/2026-08-31/peakboard-designer-odata-business-central-entity-load-and-preview.png)
+![Peakboard OData data source for Business Central with entity set KVSKBAProductionOrder, a filter and released orders](/assets/2026-08-31/peakboard-designer-odata-business-central-entity-load-and-preview.png)

@@ -36,17 +36,17 @@ Um das Fenster der Peakboard-Anwendung zu steuern, stehen mehrere Building Block
 
 Soll die Anwendung nicht im Vollbildmodus starten, legen wir einfach den entsprechenden Building Block in das Aktivierungsskript des Startbildschirms.
 
-![Peakboard Building Blocks zum Umschalten des Anwendungsfensters von Vollbild in den Fenstermodus](/assets/2026-04-20/peakboard-building-blocks-switch-window-fullscreen-mode.png)
+![Peakboard Script editor für ein Tapped-Event mit einem Block, der die App vom Fenstermodus in den Vollbildmodus schaltet](/assets/2026-04-20/peakboard-building-blocks-switch-window-fullscreen-mode.png)
 
 Falls wir die Peakboard-Anwendung in den Vordergrund holen müssen, gibt es auch dafür einen passenden Building Block.
 
-![Peakboard Building Blocks mit Steuerelementen für das Anwendungsfenster wie in den Vordergrund holen, minimieren, Fenstermodus und Vollbild](/assets/2026-04-20/peakboard-building-blocks-application-window-controls.png)
+![Kategorie Application der Peakboard Building Blocks mit den Blöcken Bring to front, Minimize, Window mode und Fullscreen](/assets/2026-04-20/peakboard-building-blocks-application-window-controls.png)
 
 ## Die Desktop-Toolbox-Extension
 
 Um mehr über die Betriebssystemumgebung des Endanwenders zu erfahren, können wir die [Desktop-Toolbox-Extension](https://templates.peakboard.com/extensions/Desktop-Toolbox/index) verwenden. Wie der Name schon sagt, bietet sie eine Reihe von Werkzeugen und Funktionen rund um den Einsatz einer Peakboard-Anwendung neben anderen Anwendungen. Die Datenquelle selbst liefert den aktuellen Windows-Benutzernamen und die Version des Betriebssystems. Weitere Funktionen kommen in Zukunft voraussichtlich hinzu.
 
-![Konfiguration der Datenquelle der Desktop-Toolbox-Extension im Peakboard Designer mit Vorschau von Windows-Benutzername und Betriebssystemversion](/assets/2026-04-20/peakboard-desktop-toolbox-extension-data-source-configuration.png)
+![Peakboard-Datendialog DesktopInformation der Desktop-Toolbox-Extension mit Vorschau der Spalten WindowsUserName und OSVersion](/assets/2026-04-20/peakboard-desktop-toolbox-extension-data-source-configuration.png)
 
 ## Einen Browser öffnen
 
@@ -54,4 +54,4 @@ Um einen Browser außerhalb der Peakboard-Anwendung zu öffnen, können wir die 
 
 Weitere Custom Functions der Toolbox sind in der GitHub-Dokumentation der Extension beschrieben: [Desktop-Toolbox-Extension auf GitHub](https://github.com/Peakboard/PeakboardExtensions/tree/master/DesktopToolbox).
 
-![Peakboard Building Blocks, die die Custom Function OpenURLInBrowser aufrufen, um aus der Anwendung heraus einen externen Browser zu starten](/assets/2026-04-20/peakboard-building-blocks-open-url-external-browser.png)
+![Peakboard-Button-Skript ruft OpenURLInBrowser der Datenquelle MyDesktop auf, um eine URL im externen Browser zu öffnen](/assets/2026-04-20/peakboard-building-blocks-open-url-external-browser.png)

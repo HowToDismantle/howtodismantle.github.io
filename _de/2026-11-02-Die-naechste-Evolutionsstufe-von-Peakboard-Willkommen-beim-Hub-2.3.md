@@ -34,7 +34,7 @@ Bisher brauchte eine Peakboard-Anwendung Hardware, auf der sie leben konnte: ein
 
 Jede pbmx-Datei im Dateispeicher des Hub lässt sich in eine LINK-Instanz verwandeln, und wir können mehrere Instanzen derselben Anwendung anlegen, jede mit eigenem Board-Link und eigenem QR-Code. Die Übersicht zeigt auf einen Blick, wie viele Clients mit jeder Instanz verbunden sind, und ein optionaler fünfstelliger Zugangscode verhindert, dass ein Board von jedem geöffnet wird, der zufällig die URL hat.
 
-![Peakboard-LINK-Übersicht im Hub mit Instanzen, verbundenen Clients, Board-Links und QR-Codes](/assets/2026-11-02/peakboard-hub-link-overview.png)
+![Peakboard-LINK-Seite im Hub mit zwei Boards, laufenden Instanzen, QR-Codes, View-Links und 8 von 10 Gerätelizenzen](/assets/2026-11-02/peakboard-hub-link-overview.png)
 
 Die Lizenzierung folgt derselben Idee: LINK-Geräte- und Benutzerlizenzen werden direkt im Hub zugewiesen, und die Kopfzeile zeigt, wie viele noch frei sind. Und weil der Hub weiß, aus welcher Datei eine Instanz stammt, bemerkt er, wenn eine neuere Version dieser pbmx hochgeladen wird, und bietet an, das laufende Board zu aktualisieren.
 
@@ -50,7 +50,7 @@ Die gute Nachricht: Die Migration ist kein Projekt. Läuft das neue Setup auf ei
 
 Zusammen mit den Diensten kommt der neue **Peakboard Hub Configurator** im Startmenü, und er ist die zentrale Stelle für alles Administrative rund um die beiden Dienste. Die Seite Services zeigt den aktuellen Zustand beider Dienste, alle paar Sekunden aktualisiert, mit Buttons zum Starten, Stoppen und Neustarten und einem Hinweis, dass das Stoppen des Hub auch jeden laufenden Hub Flow stoppt. Die Bereiche daneben decken die Web-Endpunkte, die Datenbankverbindung und die Authentifizierungseinstellungen ab, dazu einen Rohdaten-Editor für den seltenen Fall, dass etwas von Hand korrigiert werden muss.
 
-![Peakboard Hub Configurator mit den Windows-Diensten Peakboard Hub und Peakboard Hub API, ihrem Zustand und den Bedienelementen](/assets/2026-11-02/peakboard-hub-configurator-windows-services.png)
+![Peakboard Hub Configurator 2.3.2.0 auf der Seite Services, die Windows-Dienste Hub und Hub API laufen beide (Running)](/assets/2026-11-02/peakboard-hub-configurator-windows-services.png)
 
 Mit anderen Worten: Ports, Zertifikate, die Datenbankverbindung und Single Sign-on werden alle hier geändert, statt die `appsettings.json` zu bearbeiten und mit dem IIS-Manager zu jonglieren. Genau so ein Werkzeug hätte es von Anfang an geben sollen.
 

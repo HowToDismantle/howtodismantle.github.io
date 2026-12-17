@@ -35,7 +35,7 @@ Until now, a Peakboard application needed hardware to live on: a Peakboard Box n
 
 Every pbmx file in the Hub file storage can be turned into a LINK instance, and we can create several instances of the same application, each with its own board link and QR code. The overview shows at a glance how many clients are connected to each one, and an optional five digit access code keeps a board from being opened by anyone who happens to have the URL.
 
-![Peakboard LINK overview in the Hub with instances, connected clients, board links and QR codes](/assets/2026-11-02/peakboard-hub-link-overview.png)
+![Peakboard LINK page in the Hub with two boards, their running instances, QR codes, view links and 8 of 10 device licenses](/assets/2026-11-02/peakboard-hub-link-overview.png)
 
 Licensing follows the same idea: LINK device and user licenses are assigned directly in the Hub, and the header tells us how many are still free. And because the Hub knows which file an instance came from, it notices when a newer version of that pbmx is uploaded and offers to update the running board.
 

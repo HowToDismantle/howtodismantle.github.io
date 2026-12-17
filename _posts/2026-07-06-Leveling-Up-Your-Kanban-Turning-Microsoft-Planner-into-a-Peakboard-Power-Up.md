@@ -32,23 +32,23 @@ Before we can talk to the Graph API at all, we need an Azure Entra app registrat
 
 The crucial part of the app registration is the set of API permissions we grant it. For our Planner scenario we need a handful of Microsoft Graph permissions. `Tasks.Read.All` and `Tasks.ReadWrite.All` give us read and write access to the Planner tasks and task lists, which is the core of what we want to do. `Group.Read.All` is needed because Planner plans live inside Microsoft 365 groups, so we have to be able to resolve those groups. Finally, `User.Read` and `User.Read.All` let us resolve the users that tasks are assigned to, so we can display real names on our board instead of cryptic IDs. All of the application permissions require admin consent, so we need to make sure they show up as granted before moving on.
 
-![Azure Entra app registration showing the Microsoft Graph API permissions for Planner tasks, groups, and users with admin consent granted](/assets/2026-07-06/azure-entra-app-graph-api-permissions-planner-tasks.png)
+![Entra app API permissions for Peakboard with Microsoft Graph Group.Read.All, Tasks.ReadWrite.All and User.Read.All granted](/assets/2026-07-06/azure-entra-app-graph-api-permissions-planner-tasks.png)
 
 ## Understanding the Planner object model
 
 Before we start pulling data, it helps to understand how the Planner objects relate to each other. At the top sits the Microsoft 365 **group** - every plan belongs to exactly one group. A **plan** is the actual Kanban board, and within a plan the columns we see are called **buckets** (in the screenshot below: Initiating, Planning, Executing, and so on). The individual cards are the **tasks**, and each task is assigned to exactly one bucket. So the hierarchy is simply group → plan → bucket → task. The Graph extension mirrors this model directly: it provides a separate list for each of these objects - groups, plans, buckets, and tasks - so we can query them individually and then join them together in Peakboard. To address a specific plan we need its plan ID, which we can conveniently read straight from the URL when we open the board in the Planner web app.
 
-![Microsoft Planner board with buckets and tasks, the plan ID highlighted in the browser URL](/assets/2026-07-06/microsoft-planner-board-buckets-tasks-plan-id-in-url.png)
+![Microsoft Planner board Project Management with buckets Initiating to Closing and the plan ID marked in the URL for Peakboard](/assets/2026-07-06/microsoft-planner-board-buckets-tasks-plan-id-in-url.png)
 
 ## Setting up the data source
 
 With the plan ID in hand, we can now wire up the actual data sources. We start with the buckets, using the `MicrosoftGraphPlannerBuckets` list from the extension. We just fill in the four properties - tenant ID, client ID, client secret, and the plan ID we grabbed from the URL - and the preview immediately shows us the buckets of our plan with their internal ID, the display name, and an order hint.
 
-![Peakboard Microsoft Graph Planner buckets data source configuration with tenant, client, and plan ID properties and bucket preview](/assets/2026-07-06/peakboard-microsoft-graph-planner-buckets-data-source-configuration.png)
+![Peakboard MicrosoftGraphPlannerBuckets data source MyBuckets with TenantId, ClientId and PlanId plus a bucket preview](/assets/2026-07-06/peakboard-microsoft-graph-planner-buckets-data-source-configuration.png)
 
 The tasks themselves work exactly the same way, this time with the `MicrosoftGraphPlannerTasks` list and the very same connection properties. The preview gives us all the task metadata we care about - the title, notes, the checklist, and a whole lot more - one row per card on the board.
 
-![Peakboard Microsoft Graph Planner tasks data source configuration with task metadata preview including title, notes, and checklist](/assets/2026-07-06/peakboard-microsoft-graph-planner-tasks-data-source-configuration.png)
+![Peakboard MicrosoftGraphPlannerTasks data source MyTasks with plan properties and a preview of id, title, notes, checklist](/assets/2026-07-06/peakboard-microsoft-graph-planner-tasks-data-source-configuration.png)
 
 The raw task data is technically complete, but not very friendly to work with yet. That is why we put a small dataflow on top of the tasks list to massage the data into something more usable. A good example is the bucket: a task only carries a `bucketId`, which is a meaningless string for the end user. With a simple lookup step against our buckets list, we translate that ID into the proper bucket name, so we can later show "Executing" instead of a cryptic identifier.
 
@@ -78,11 +78,11 @@ How the prepared data is finally presented is completely up to the use case - th
 
 So far we have only read data, but the extension also lets us write back to Planner. With the `createTask` function we can create a brand new task right from a Peakboard application. We just call the function as a Building Block and pass in the relevant parameters - the title, notes, the target bucket ID, a due date, the assignee IDs, and the priority.
 
-![Peakboard Building Blocks calling the createTask function with title, notes, bucket, due date, assignee, and priority parameters](/assets/2026-07-06/peakboard-building-blocks-create-planner-task-function.png)
+![Peakboard Building Blocks running createTask on MyTasks with title, notes, bucketId, dueDateTime, assigneeIds and priority 2](/assets/2026-07-06/peakboard-building-blocks-create-planner-task-function.png)
 
 A moment later the new task shows up in Planner exactly where we put it, with all the values we passed in. From here on it behaves like any other task on the board.
 
-![New Planner task created from a Peakboard application showing up in the Initiating bucket](/assets/2026-07-06/microsoft-planner-new-task-created-from-peakboard.png)
+![Planner Initiating bucket with the card My New Task, note Do something useful, urgent flag and due date 6/1 sent by Peakboard](/assets/2026-07-06/microsoft-planner-new-task-created-from-peakboard.png)
 
 Creating tasks is not the only write operation. The extension offers a second Planner function that lets us move a task from one bucket to another - perfect for building a touch-friendly board where an operator can advance a task to the next stage with a single tap.
 

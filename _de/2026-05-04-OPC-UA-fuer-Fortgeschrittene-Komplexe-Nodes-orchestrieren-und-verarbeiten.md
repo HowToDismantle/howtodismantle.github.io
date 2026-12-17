@@ -26,7 +26,7 @@ Komplexe OPC-UA-Datentypen liefern mehrere Werte in einem einzigen Knoten, zum B
 
 In der [Beispiel-pbmx](/assets/2026-05-04/ComplexOPCUANodes.pbmx) verbinden wir uns mit dem OPC UA Server unter `opc.tcp://opcuademo.sterfive.com:26543`. Uns interessieren die Nodes `Position` und `Server/ServerStatus`.
 
-![Beispiel für den OPC UA Node Position mit einem Array](/assets/2026-05-04/opc-ua-position-node-array-example.png)
+![Peakboard-Dialog Edit OPC UA data mit Subscriptions auf Position und Server/ServerStatus, Vorschau mit rohen JSON-Werten](/assets/2026-05-04/opc-ua-position-node-array-example.png)
 
 
 Der Node `Position` enthält ein einfaches Array aus Zahlen. Die Anzahl der Array-Elemente kann je nach Zustand oder Konfiguration des Servers variieren.
@@ -74,7 +74,7 @@ Auch dieser Payload wird für die weitere Verarbeitung in dieselbe JSON-Schicht 
 
 Um den Wert zu extrahieren und für die spätere Verwendung verfügbar zu machen, bauen wir einen Dataflow, der den JSON-Wert in eine brauchbare Datentabelle umwandelt. Dafür brauchen wir nur einen einzigen Dataflow-Schritt namens `Parse table from JSON`, der unser JSON in eine komplett neue Tabelle überführt. Der Screenshot zeigt diesen Schritt. In der Vorschau ist zu sehen, dass alle Array-Elemente jetzt Zeilen der neuen Tabelle sind. Die ganze Magie passiert automatisch, ganz ohne Code.
 
-![Beispiel für einen OPC-UA-Dataflow, der ein JSON-Array parst](/assets/2026-05-04/opc-ua-dataflow-parse-array-json-example.png)
+![Peakboard Edit dataflow mit Schritt Parse Table from JSON auf der Spalte Position, der das Array in Zeilen 1 bis 4 zerlegt](/assets/2026-05-04/opc-ua-dataflow-parse-array-json-example.png)
 
 
 
@@ -82,7 +82,7 @@ Um den Wert zu extrahieren und für die spätere Verwendung verfügbar zu machen
 
 Derselbe Ansatz, den wir für das eindimensionale Array verwendet haben, funktioniert auch für das zweite, mehrfach verschachtelte Objekt. Hier können wir über das Attribut für den Pfad auf eine bestimmte Stelle innerhalb des JSON zeigen. Der Screenshot zeigt den Pfad `BuildInfo`. Das Ergebnis ist in der Vorschau zu sehen. Da `BuildInfo` eine Sammlung skalarer Attribute ist, wird daraus eine Tabelle mit einer Zeile. Auch hier ist kein Code nötig.
 
-![Beispiel für einen OPC-UA-Dataflow, der ein mehrfach verschachteltes Objekt parst](/assets/2026-05-04/opc-ua-dataflow-parse-multinested-object-example.png)
+![Peakboard-Schritt Parse Table from JSON auf ServerStatus mit Pfad BuildInfo, Vorschau mit ProductName und SoftwareVersion](/assets/2026-05-04/opc-ua-dataflow-parse-multinested-object-example.png)
 
 
 ## Fazit

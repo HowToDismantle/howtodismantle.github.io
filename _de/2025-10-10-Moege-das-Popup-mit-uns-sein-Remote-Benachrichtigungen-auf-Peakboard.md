@@ -40,7 +40,7 @@ Damit der Button funktioniert, konfigurieren wir sein *Tapped*-Skript so, dass e
 1. Das Text-Control ausblenden.
 1. Das Button-Control ausblenden.
 
-![Layout der Peakboard-Anwendung mit den ausgeblendeten Controls für die Benachrichtigung](/assets/2025-10-10/peakboard-notification-controls.png)
+![Peakboard-Canvas mit Meldungstext N/A und Button Confirm, dessen Tapped-Skript txtMessage und btnConfirm unsichtbar schaltet](/assets/2025-10-10/peakboard-notification-controls.png)
 
 ### Benachrichtigungsfunktion hinzufügen
 
@@ -51,7 +51,7 @@ Jetzt legen wir eine Funktion an, über die externe Anwendungen eine Benachricht
 
 Außerdem markieren wir die Funktion als *Shared function*, damit externe Anwendungen sie aufrufen können.
 
-![Einstellungen der Shared function SubmitNotification in Peakboard](/assets/2025-10-10/peakboard-shared-function-settings.png)
+![Peakboard-Funktion SubmitNotification mit Parameter Message, aktivierter Shared function und API-Aufruf über Port 40405](/assets/2025-10-10/peakboard-shared-function-settings.png)
 
 ### Deployment
 
@@ -63,7 +63,7 @@ Damit unsere externe Anwendung `SubmitNotification` aufrufen kann, muss sie sich
 
 Stattdessen gehen wir in die Einstellungen unserer Peakboard Box und [legen einen neuen Benutzer mit einer neuen Rolle an](https://help.peakboard.com/administration/en-user-administration.html), die nur das Aufrufen von Funktionen erlaubt. Das Aufrufen einer Funktion gehört zu den Berechtigungen *Read Data* und *Write Data*.
 
-![Berechtigungen des Peakboard-Box-Benutzers für den API-Zugriff](/assets/2025-10-10/peakboard-box-user-permissions.png)
+![Peakboard Box Settings, Reiter Users and roles: Benutzer ExternalCaller mit Rolle Caller, nur mit Read data und Write data](/assets/2025-10-10/peakboard-box-user-permissions.png)
 
 ## Eine externe Anwendung erstellen
 

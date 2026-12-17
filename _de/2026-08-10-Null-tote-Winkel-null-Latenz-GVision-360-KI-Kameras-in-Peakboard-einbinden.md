@@ -37,13 +37,13 @@ Die meisten Kameras in Fabriken und im Handel liefern im Grunde nur einen flache
 
 Der einfachste Teil ist das Livebild. Peakboard bringt von Haus aus ein Video-Control mit. Wir ziehen es auf den Bildschirm, lassen es auf die RTSP-URL der Kamera zeigen, und fertig. Die GVision stellt ihren zusammengesetzten Panoramastream per RTSP nach der Konvention von ONVIF Profile S bereit; die Eigenschaft am Control sieht dann etwa so aus: `rtsp://<camera-ip>/<stream-path>`. Sobald wir das Projekt speichern, erscheint das vollständige 360°-Bild in nativer Bildrate im Control, und ab da verhält es sich wie jede andere Peakboard-Fläche: Wir können Markierungen, Overlays oder interaktive Zonen darüberlegen.
 
-![Peakboard Designer mit dem Video-Control, das auf den RTSP-Stream der GVision konfiguriert ist](/assets/2026-08-10/peakboard-designer-video-control-rtsp-stream.png)
+![Peakboard Designer mit Video-Control, Typ Stream und RTSP-URL auf dem Screen GVision Camera Demo mit Umschalter Night Mode](/assets/2026-08-10/peakboard-designer-video-control-rtsp-stream.png)
 
 ## Die Kamera über die ONVIF-API steuern
 
 Ein Livebild ist nur die halbe Geschichte; die andere Hälfte ist, der Kamera auch etwas zu sagen. Die GVision spricht ONVIF über SOAP, und genau das brauchen wir, um Einstellungen wie Bildprofil, Helligkeit, Kontrast oder, in unserem Beispiel, das Tag-/Nachtprofil zu ändern, ohne Peakboard zu verlassen. Wir bauen den SOAP-Umschlag als einfachen XML-String, schicken ihn per POST an den Endpunkt `/onvif/Imaging` der Kamera, mit dem Header `Content-Type: application/soap+xml`, und lesen den HTTP-Status zurück, um zu bestätigen, dass der Aufruf angekommen ist.
 
-![Aufbau des ONVIF-SOAP-Umschlags SetImagingSettings, mit dem die Kamera in den Nachtmodus geschaltet wird](/assets/2026-08-10/peakboard-onvif-soap-envelope.png)
+![Peakboard-Skript am Checked-Event des Night-Mode-Schalters, das einen ONVIF-SOAP-Umschlag SetImagingSettings aufbaut](/assets/2026-08-10/peakboard-onvif-soap-envelope.png)
 
 Im Projekt hängen wir das an ein Lua-Skript im `Checked`-Event eines Toggles: Wird der Toggle eingeschaltet, schickt er das Nachtprofil an die Kamera, und das `Unchecked`-Event führt die gespiegelte Version mit den Tageswerten aus. Der folgende Code ist der vollständige Zweig für den Nachtmodus, einschließlich der genauen Bildwerte, bei denen wir für unsere Testkamera gelandet sind:
 

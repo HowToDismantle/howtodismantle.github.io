@@ -89,7 +89,7 @@ Einige Tools erleichtern das Erstellen von Regexes:
 
 Auch ein KI-Chatbot wie ChatGPT kann einen Regex generieren. Dazu genügen ein Beispieltext, der erkannt werden soll, und eine Beschreibung des Musters in natürlicher Sprache. Den gelieferten Regex sollten wir allerdings unbedingt überprüfen.
 
-![ChatGPT schlägt ein Regex-Muster vor](/assets/2025-10-02/chatgpt.png)
+![ChatGPT-Antwort mit dem Regex ^PB\d{4,5}$ für eine Peakboard-Box-Seriennummer wie PB1234 samt Erklärung der einzelnen Teile](/assets/2025-10-02/chatgpt.png)
 
 ## Regex in Peakboard-Anwendungen
 
@@ -97,11 +97,11 @@ Sehen wir uns nun an, wie wir Regex in Peakboard einsetzen.
 
 Das [Textbox-Control](https://help.peakboard.com/controls/Input/en-textbox.html) bietet eine Option zur Datenvalidierung. Ist sie aktiviert, lässt sich ein Regex-Muster hinterlegen. Gibt der Benutzer Text ein, der nicht auf den Regex passt, ändert sich die Rahmenfarbe der Textbox.
 
-![Peakboard-Textbox mit Rückmeldung der Regex-Validierung](/assets/2025-10-02/peakboard-textbox-regex-validation.png)
+![Eigenschaften einer Peakboard-Textbox mit aktivierter Data validation, Regex pattern ^PB\d{4,5}$ und roter Invalid text color](/assets/2025-10-02/peakboard-textbox-regex-validation.png)
 
 Was aber, wenn jede Eingabe, die nicht auf den Regex passt, abgewiesen werden soll? Das erledigen wir mit Building Blocks. Wir fragen die Eigenschaft `IsValid` der Textbox ab. Sie gibt zurück, ob die Eingabe auf den Regex passt oder nicht. Ist die Eingabe ungültig, können wir zum Beispiel die Textbox wackeln lassen, um den Benutzer darauf aufmerksam zu machen. Ist die Eingabe gültig, verarbeiten wir sie wie gewohnt.
 
-![Building-Blocks-Ablauf zur Behandlung ungültiger Eingaben in Peakboard](/assets/2025-10-02/peakboard-building-blocks-regex-flow.png)
+![Peakboard Building Blocks prüfen Is valid von txtUserInput, schütteln die Textbox bei FALSE, sonst folgt eine Meldung](/assets/2025-10-02/peakboard-building-blocks-regex-flow.png)
 
 ## Ergebnis
 

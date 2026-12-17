@@ -78,7 +78,7 @@ Ein Detail entscheidet darüber, wie der Rest der Anwendung aussieht: Die Liste 
 
 Im Designer ist das eine gewöhnliche JSON-Datenquelle auf einer URL-Verbindung, die auf `https://lapi.transitchicago.com` zeigt. Der Pfad mit seinen drei Parametern kommt in die Datenquelle, der JSON-Pfad `ctatt.route[0].train` holt das Zug-Array aus dem Umschlag, und die Spalten kommen direkt aus der Vorschau.
 
-![JSON-Datenquelle im Peakboard Designer, die die CTA-Zugpositionen liest](/assets/2026-11-16/peakboard-map-data-source.png)
+![Peakboard-JSON-Datenquelle lädt alle 10 Sekunden die Zugpositionen der CTA Blue Line mit Zugnummern und Zielen](/assets/2026-11-16/peakboard-map-data-source.png)
 
 Jede Spalte kommt als String an, `lat` und `lon` eingeschlossen, und das ist in Ordnung; das Karten-Control parst sie selbst. Der Reload-Status ist **Periodic** mit zehn Sekunden, was die Pins in Bewegung hält, ohne die API zu überlasten. Schnelleres Abfragen würde nichts bringen, denn die Züge melden ihre Position nicht häufiger.
 
@@ -97,7 +97,7 @@ end
 return '#FFC2185B'
 ```
 
-![Das Skript der Spalte Color im Peakboard-Skripteditor](/assets/2026-11-16/peakboard-map-color-script.png)
+![Peakboard-Dialog Add column für die Spalte Color mit Lua-Skript, das je Fahrtrichtung trDr eine eigene Hex-Farbe liefert](/assets/2026-11-16/peakboard-map-color-script.png)
 
 Die zweite ist **Label**, der Text, der neben jedem Pin mitfährt:
 
@@ -105,7 +105,7 @@ Die zweite ist **Label**, der Text, der neben jedem Pin mitfährt:
 return item.rn .. ' to ' .. item.destNm
 ```
 
-![Dataflow im Peakboard Designer, der die Spalten Color und Label hinzufügt](/assets/2026-11-16/peakboard-map-dataflow.png)
+![Peakboard-Dataflow BlueLine mit Add column Color und Label und Vorschau mit acht Zügen Richtung Forest Park und O'Hare](/assets/2026-11-16/peakboard-map-dataflow.png)
 
 Der Reload-Status des Dataflows ist **Triggered by source**, sodass bei jedem Mal, wenn die JSON-Quelle frische Positionen bringt, die beiden Spalten neu aufgebaut werden und die Karte neu zeichnet. Sonst muss nichts verdrahtet werden.
 
@@ -115,7 +115,7 @@ Es lohnt sich, festzuhalten, was uns das bringt. Zwei Züge am selben Bahnsteig,
 
 Jetzt kommt das Control auf den Bildschirm und die Datenquelle hinein. `Source` zeigt auf den Dataflow, `Latitude` und `Longitude` auf die Spalten `lat` und `lon`, `Label` und `Color` auf die beiden, die wir gerade gebaut haben.
 
-![Eigenschaften des Karten-Controls im Peakboard Designer](/assets/2026-11-16/peakboard-map-control-properties.png)
+![Peakboard Designer mit ausgewähltem Karten-Control über Chicago, Datenquelle BlueLine, Spalten lat und lon, Label, Zoom 12](/assets/2026-11-16/peakboard-map-control-properties.png)
 
 Der Rest ist Bildausschnitt. Das Zentrum liegt nahe der Mitte der Linie und der Zoom auf 12, womit die Blue Line von O'Hare im Nordwesten bis Forest Park im Westen auf einen Bildschirm passt. **Fit to pins** bleibt bewusst aus: Es würde die Karte bei jedem Reload neu ausrichten, wenn Züge auftauchen und verschwinden, und eine Karte, die alle zehn Sekunden herumspringt, ist unlesbar. Der Pin-Stil ist **Point**, ein einfacher Punkt statt der klassischen Stecknadel, denn bei diesem Zoom verdeckt eine Stecknadel ein halbes Stadtviertel, und die Pin-Größe ist 36, damit ein Zug deutlich größer ist als eine Station.
 
@@ -129,7 +129,7 @@ Die erste Ebene, `chicago_blue_line.geojson`, enthält die 34 Streckenabschnitte
 
 Beide Dateien kommen in die Ressourcen der Anwendung und werden dann als Ebenen zum Karten-Control hinzugefügt, jede mit ihrer eigenen Farbe.
 
-![GeoJSON-Ebenen des Karten-Controls im Peakboard Designer](/assets/2026-11-16/peakboard-map-geojson-layers.png)
+![Peakboard-Dialog Edit GeoJSON layers mit den Ebenen Blue Line und Stations, jeweils mit GeoJSON-Datei und eigener Farbe](/assets/2026-11-16/peakboard-map-geojson-layers.png)
 
 Zwei Dinge über GeoJSON in diesem Control sind es wert, aufgeschrieben zu werden, denn beide haben uns Zeit gekostet.
 
@@ -149,7 +149,7 @@ Zwei Dinge über GeoJSON in diesem Control sind es wert, aufgeschrieben zu werde
 
 Die Anwendung lädt alle zehn Sekunden neu, und die Züge kriechen in beide Richtungen die Linie entlang, orange Richtung O'Hare und magenta Richtung Forest Park, mit Run Number und Fahrtziel daneben.
 
-![Die fertige Kartenanwendung zeigt die Live-Züge der Blue Line auf Strecke und Stationen](/assets/2026-11-16/peakboard-map-result.png)
+![Fertige Peakboard-Karte von Chicago mit Blue-Line-Strecke, Stationspunkten und beschrifteten Live-Zügen Richtung O'Hare](/assets/2026-11-16/peakboard-map-result.png)
 
 Es lohnt sich, eine Minute zuzuschauen. Vor dem Loop drängen sich die Züge, die Lücken auf dem Ast nach Forest Park sind sichtbar größer als auf der Seite nach O'Hare, und hin und wieder verschwindet ein Pin, weil die Fahrt zu Ende ist. Nichts davon steht als Zahl in den Daten, und alles davon ist auf der Karte offensichtlich.
 

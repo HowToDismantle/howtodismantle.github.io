@@ -34,11 +34,11 @@ The [SCORPION 6X V2](https://www.scorpion-rugged.de/6-modelle/scorpion-6x-v2-win
 
 When designing Peakboard apps for the SCORPION 6X V2, one critical factor to keep in mind is the screen resolution. The device has a display with a resolution of **700x1600 pixels**. This narrow, portrait-oriented format is quite different from traditional dashboard displays, so you'll need to design your apps accordingly. The images below show how content should be laid out to make the best use of this vertical screen real estate:
 
-![SCORPION 6X V2 app layout with 700x1600 resolution - landscape example](/assets/2026-03-03/screen-resolution-landscape.png)
+![Peakboard Designer Screens context menu with the options Add screen, Edit screen size and Paste, used to adapt the resolution](/assets/2026-03-03/screen-resolution-landscape.png)
 
-![SCORPION 6X V2 portrait display layout example for Peakboard apps](/assets/2026-03-03/screen-resolution-portrait.png)
+![Peakboard Edit screen resolution dialog with width 700 and height 1600 to match the portrait display of the SCORPION 6X V2](/assets/2026-03-03/screen-resolution-portrait.png)
 
-![SCORPION 6X V2 Peakboard Designer screenshot in design mode](/assets/2026-03-03/peakboard-designer-design-mode.png)
+![Peakboard Designer in design mode with a narrow portrait maintenance log screen and blue buttons for the SCORPION 6X V2](/assets/2026-03-03/peakboard-designer-design-mode.png)
 
 The screenshot above shows the SCORPION 6X V2 screen in Peakboard Designer's design mode. This view helps you optimize your app layout for the device's unique resolution and orientation.
 
@@ -51,19 +51,19 @@ One of the most powerful features of the SCORPION 6X V2 is its integrated barcod
 
 Before you can use the scanner, you need to activate it and install the driver, which can be found [here](https://sps-support.honeywell.com/s/article/Where-to-download-the-latest-HSM-USB-Serial-Driver?tabset-3dec3=2). After completing the setup in admin mode, scan the following barcode to finish the configuration. Once you reboot the device, the scanner will be ready to use.
 
-![Barcode](/assets/2026-03-03/barcode.png)
+![Configuration barcode for the SCORPION 6X V2 scanner that is scanned once to finish setup before using it with Peakboard apps](/assets/2026-03-03/barcode.png)
 
 To leverage this hardware piece, you can use the [Barcode Scanner Extension](https://templates.peakboard.com/extensions/barcode-scanner/en) for Peakboard. The extension seamlessly integrates the device's scanner into your app, allowing users to capture barcodes with a single click.
 
-![Peakboard Barcode Scanner Extension configuration on SCORPION 6X V2](/assets/2026-03-03/barcode-extension-setup.png)
+![Peakboard Add data source dialog under Extensions with the Barcode Scanner tile highlighted and its Scanner Data option open](/assets/2026-03-03/barcode-extension-setup.png)
 
-![Barcode scanning workflow in Peakboard BYOD application](/assets/2026-03-03/barcode-scanning-workflow.png)
+![Peakboard data dialog of the barcode scanner list with serial port COM8, baud rate 9600, parity and stop bit settings](/assets/2026-03-03/barcode-scanning-workflow.png)
 
 Once you've installed the extension and added it to your app, capturing barcode data is straightforward. Users can trigger the scanner and have the result automatically populated into your app's logic, allowing for rapid data entry and real-time decision-making on the shop floor.
 
 Every time a barcode is scanned, the processing of the scanned value happens in the refreshed event. The scanned value is then available for your building blocks, enabling you to trigger workflows, update data sources, or modify the UI based on what was scanned:
 
-![Peakboard refreshed event handler for barcode scanner data processing](/assets/2026-03-03/barcode-refreshed-event-handler.png)
+![Peakboard Refreshed script of the Scanner data source: an if block checks the scanned string and shows the InfoCockpit screen](/assets/2026-03-03/barcode-refreshed-event-handler.png)
 
 ## Machine Maintenance Use Case
 

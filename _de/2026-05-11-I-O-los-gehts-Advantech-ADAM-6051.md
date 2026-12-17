@@ -32,23 +32,23 @@ Im heutigen Artikel sehen wir uns den ADAM-6051 von Advantech an. Der ADAM-6051 
 
 Es gibt zwei Wege, das Gerät zu konfigurieren: über eine Weboberfläche, wie bei den meisten anderen I/O-Adaptern, und über ein Desktop-Tool. Wir sehen uns das Desktop-Tool an, das [hier](https://www.advantech.com/en-us/support/details/utility?id=1-9VJDY) heruntergeladen werden kann. Es benötigt eine .NET Runtime 2.0, was sich ein wenig wie eine Zeitreise in die 90er anfühlt. Nach der Installation klicken wir mit der rechten Maustaste auf den Ethernet-Knoten und wählen `Find Devices`. Die Chancen stehen gut, dass das Tool unser ADAM-Gerät automatisch findet und dem Baum hinzufügt. Auf der rechten Seite gibt es mehrere Konfigurations-Tabs.
 
-![Advantech ADAM-6051 im Desktop-Konfigurationstool gefunden, mit Gerätebaum und Einstellungs-Tabs](/assets/2026-05-11/advantech-adam-6051-desktop-discovery-tool.png)
+![Advantech I/O Module Utility mit dem gefundenen ADAM-6051 im Ethernet-Baum und dem Tab Information, vorbereitet für Peakboard](/assets/2026-05-11/advantech-adam-6051-desktop-discovery-tool.png)
 
 Als Erstes prüfen wir, ob das Gerät eine statische IP-Adresse verwenden oder eine dynamische IP-Adresse per DHCP beziehen soll. Wenn wir nicht sicher sind, welche Konfiguration für unser Netzwerk die richtige ist, fragen wir den Systemadministrator oder probieren einfach beide Varianten aus und sehen, welche funktioniert.
 
-![Statische oder DHCP-IP-Adresse für das Modul Advantech ADAM-6051 konfigurieren](/assets/2026-05-11/advantech-adam-6051-static-dhcp-ip-configuration.png)
+![Tab Network des ADAM-6051 mit IP-Adresse, Subnetz, Gateway und IP Mode auf DHCP, um das Modul für Peakboard vorzubereiten](/assets/2026-05-11/advantech-adam-6051-static-dhcp-ip-configuration.png)
 
 Für die MQTT-Verbindung wählen wir den Tab `Cloud`, stellen den Service auf `MQTT` um und tragen die Adresse unseres MQTT-Brokers ein. Es lässt sich einstellen, wie und welche MQTT-Topics veröffentlicht werden, wenn sich der I/O-Status ändert. Für unsere Experimente funktioniert der Standardmodus aber wunderbar.
 
-![Cloud-Tab des Advantech ADAM-6051 mit Adresse des MQTT-Brokers und Topic-Konfiguration](/assets/2026-05-11/advantech-adam-6051-mqtt-broker-cloud-tab-configuration.png)
+![Tab Cloud des ADAM-6051 mit Pub/Sub Service ADAM MQTT, Port 1883 und Publish-Topics wie data, die Peakboard später abonniert](/assets/2026-05-11/advantech-adam-6051-mqtt-broker-cloud-tab-configuration.png)
 
 Wechseln wir auf die Peakboard-Seite. Als Datenquelle verwenden wir einfach eine normale MQTT-Datenquelle und abonnieren das Topic `Advantech/74FE48BE369F/data`, wobei `74FE48BE369F` die MAC-Adresse unseres Geräts ist. Jedes Mal, wenn das ADAM-Modul ein Update veröffentlicht, liefert es einen JSON-String mit den Werten aller Ein- und Ausgangskanäle sowie einigen zusätzlichen Statusinformationen.
 
-![Peakboard-MQTT-Datenquelle, die das Daten-Topic des Advantech ADAM-6051 abonniert](/assets/2026-05-11/peakboard-mqtt-data-source-subscribing-adam-6051-topic.png)
+![Peakboard-Dialog Edit MQTT data mit Broker test.mosquitto.org, Subscription auf das Daten-Topic des ADAM-6051 und MQTT Tester](/assets/2026-05-11/peakboard-mqtt-data-source-subscribing-adam-6051-topic.png)
 
 Das JSON müssen wir nicht von Hand parsen. Wir fügen einfach einen Dataflow hinzu, der mit der Aktivität `Parse JSON` den rohen Payload in eine brauchbare Peakboard-Tabelle mit genau einer Zeile und einer Spalte pro Attribut umwandelt. So können wir einzelne Kanalwerte direkt an visuelle Elemente auf unserer Arbeitsfläche binden.
 
-![Peakboard-Dataflow, der mit Parse JSON den MQTT-Payload des ADAM-6051 in eine Tabelle umwandelt](/assets/2026-05-11/peakboard-dataflow-parse-json-adam-6051-payload.png)
+![Peakboard Edit dataflow Adam6051Data mit Schritt Parse table from JSON, Vorschau mit einer Zeile samt ipaddr und di1](/assets/2026-05-11/peakboard-dataflow-parse-json-adam-6051-payload.png)
 
 Für unser Demo-Board färben wir die Anzeigekreise per bedingter Formatierung standardmäßig rot und schalten sie auf Grün um, wenn der Kanalwert `True` ist. So sehen wir sofort, welche Eingänge gerade aktiv sind.
 
@@ -64,11 +64,11 @@ Die Ausgangskanäle zu setzen ist eigentlich unkompliziert. Das MQTT-Topic für 
 
 Wenn wir kein MQTT verwenden wollen - zum Beispiel, weil wir keinen MQTT-Broker im Einsatz haben - können wir stattdessen ganz einfach per Modbus/TCP mit unserem ADAM-6051 kommunizieren. Die Modbus-Registeradressen lassen sich im Modbus-Tab des Admin-Tools nachschlagen. Sehen wir uns als Beispiel den ersten Ausgangskanal an. Dort steht, dass die Ausgangskanäle bei Base 17 beginnen, wir müssen in der Peakboard-Datenquelle also die Ordinalzahl 16 adressieren (weil die Modbus-Adressierung nullbasiert ist).
 
-![Modbus-Registeradresstabelle des Advantech ADAM-6051 mit den Basisadressen der Ausgangskanäle](/assets/2026-05-11/advantech-adam-6051-modbus-register-address-configuration.png)
+![Tab Modbus Address des ADAM-6051 mit Basisadressen für Coils und Holding Register, DO status bei 0017, genutzt in Peakboard](/assets/2026-05-11/advantech-adam-6051-modbus-register-address-configuration.png)
 
 Und so ist die entsprechende Modbus-Datenquelle im Peakboard Designer konfiguriert. Wir richten sie einfach auf die IP-Adresse unseres ADAM-Geräts und geben den Registerbereich an, den wir lesen wollen.
 
-![Peakboard-Modbus-TCP-Datenquelle, konfiguriert zum Lesen vom ADAM-6051](/assets/2026-05-11/peakboard-modbus-tcp-data-source-adam-6051.png)
+![Peakboard-Dialog Edit modbus data für AdamModbus mit Port 502, Funktionscode Read coils, Startadresse 16 und einem Datenpunkt](/assets/2026-05-11/peakboard-modbus-tcp-data-source-adam-6051.png)
 
 ## Ergebnis
 

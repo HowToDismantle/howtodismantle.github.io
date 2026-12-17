@@ -63,7 +63,7 @@ SafetyInstructions/
 ```
 
 Folders are created with **New folder**, and the PDFs are uploaded with **Add file**. The sample PDFs we use here are available in the download section at the end of the article, so the same tree can be rebuilt in a few minutes.
-![Folder SafetyInstructions with its subfolders in the file management of the Peakboard Hub](/assets/2026-12-14/hub-file-management-folders.png)
+![Peakboard Hub Files page with the SafetyInstructions folder tree and the Hall 2 folder holding Assembly Line and two PDFs](/assets/2026-12-14/hub-file-management-folders.png)
 
 ## Reading the files from the Hub
 
@@ -86,7 +86,7 @@ A dataflow fixes all three. It is called `InstructionTree` and has three steps a
 2. **Add column** `TreePath`, which is the path without the root folder.
 3. **Add column** `Title`, which is the file name without the extension.
 
-![The InstructionTree dataflow with its steps and the new TreePath and Title columns in the preview](/assets/2026-12-14/dataflow-overview.png)
+![Peakboard dataflow InstructionTree with Sort and Add column steps and a preview of the new TreePath and Title columns](/assets/2026-12-14/dataflow-overview.png)
 
 Both new columns are calculated with a short Lua expression that runs once per row. For `TreePath` we cut the root folder off the front of the path:
 
@@ -96,7 +96,7 @@ local treePath = item.Path:gsub('^/SafetyInstructions/', '')
 return treePath
 {% endhighlight %}
 
-![Lua script of the TreePath column in the dataflow](/assets/2026-12-14/dataflow-treepath-column.png)
+![Peakboard Add column dialog for TreePath with a Lua script that strips the /SafetyInstructions/ prefix from item.Path](/assets/2026-12-14/dataflow-treepath-column.png)
 
 The `Title` column works the same way with the file name:
 
@@ -126,7 +126,7 @@ For files, the second option is a perfect fit, because a file path *is* the posi
 - **Display column**: `Title`
 - **Expand on start**: First level
 
-![Data properties of the hierarchy control with path column, separator, display column and expand on start](/assets/2026-12-14/hierarchy-properties.png)
+![Peakboard hierarchy control properties with data source InstructionTree, path column TreePath, separator and Expand on start](/assets/2026-12-14/hierarchy-properties.png)
 
 This is where the folders that are missing from the data come back. The control splits every path at the separator. For `Production/Hall 2/Welding Station.pdf` it needs a node *Production*, below it a node *Hall 2*, and below that the file. If a node doesn't exist yet, the control simply creates it. So all folders on the way are created automatically from the paths of the files, and each folder appears only once, no matter how many files are in it. The last segment of each path is the row itself, and for these nodes the control shows the **Display column**, so the operator reads *Welding Station* instead of the file name.
 
@@ -135,12 +135,12 @@ That is the whole trick. The tree on the screen has exactly the shape of the fol
 **Expand on start** decides what the operator sees first: everything closed, only the first level open, or the complete tree. With *First level*, the four areas are open and the deeper folders such as *Warehouse* or *Hall 2* wait for a tap.
 
 The appearance settings are worth a look as well. The hierarchy control has three fonts: one for files, one for folders and one for the selected node. In our board the folders are bold, the files are regular, and the selected file is dark on the yellow **Selection color**. A **Row height** of 52 makes the nodes big enough for a finger on a touch screen.
-![The board in the Designer with the hierarchy control selected and the tree already filled from the Hub](/assets/2026-12-14/designer-hierarchy-selected.png)
+![Peakboard Designer with the hierarchy control InstructionBrowser selected, a Hub folder tree and the Emergency Procedures PDF](/assets/2026-12-14/designer-hierarchy-selected.png)
 
 ## The PDF viewer
 
 Next to the tree we place a PDF viewer called `SafetyDocument`. To have a document showing when the board starts, we give it a Hub resource: in the Explorer we right-click **Resources**, choose **Add Peakboard Hub resource** and pick `/SafetyInstructions/General/Emergency Procedures.pdf`. **Fit to screen** is set to *Fit Height*, so the whole page is visible. And because a script will change the document, **Used in scripting** must be turned on.
-![Properties of the PDF viewer with the Hub resource and the Used in scripting option](/assets/2026-12-14/pdf-viewer-properties.png)
+![Peakboard PDF control SafetyDocument with source type Resource, Hub path /SafetyInstructions/General and Used in scripting](/assets/2026-12-14/pdf-viewer-properties.png)
 
 ## Connecting the two
 
@@ -158,17 +158,17 @@ screens['Screen1'].SafetyDocument.source = row.Path
 {% endhighlight %}
 
 `selectedrow` gives us the complete row of the dataflow behind the selected node, with all its columns. We take the original `Path` column and hand it to the PDF viewer. Because the viewer was set up with a Hub resource, a new source that contains a full path like `/SafetyInstructions/Production/Hall 2/Welding Station.pdf` is loaded straight from the Hub. There is no download step and no list of resources to keep in sync.
-![The SelectionChanged script of the hierarchy control in the script editor](/assets/2026-12-14/selection-changed-script.png)
+![Peakboard script editor with the SelectionChanged script of InstructionBrowser setting the PDF source to the row Path](/assets/2026-12-14/selection-changed-script.png)
 
 Besides `selectedrow`, the hierarchy control has a few more members for scripting. `selectedkey`, `selectedtext` and `selectedpath` return the selected node in other forms, and `select`, `expand`, `collapse`, `expandall`, `collapseall` and `clearselection` control the tree from a script, for example to jump to a specific instruction when a machine reports a fault.
 
 ## The result
 
 Here is the board in action. The operator opens *Production*, then *Hall 2*, then *Assembly Line*, and taps *Torque Tools* three levels down. The instruction appears on the right.
-![The finished board with the Torque Tools instruction selected three levels deep in the tree](/assets/2026-12-14/runtime-torque-tools.png)
+![Peakboard Safety Instructions board with Torque Tools selected under Production, Hall 2, Assembly Line and its PDF shown](/assets/2026-12-14/runtime-torque-tools.png)
 
 One tap on *Welding Station* one level higher, and the PDF on the right changes.
-![The finished board with the Welding Station instruction selected](/assets/2026-12-14/runtime-welding-station.png)
+![Peakboard Safety Instructions board with Welding Station selected in the Hall 2 folder and its safety PDF on the right](/assets/2026-12-14/runtime-welding-station.png)
 
 The best part is what happens when the safety officer adds a new instruction. They upload a PDF to a new folder, say `Logistics/Warehouse/Cold Store/`, in the Hub. With the next reload of the data source, the dataflow runs again, and the hierarchy control has a new folder *Cold Store* below *Warehouse* with the new instruction in it. The board itself is never touched.
 

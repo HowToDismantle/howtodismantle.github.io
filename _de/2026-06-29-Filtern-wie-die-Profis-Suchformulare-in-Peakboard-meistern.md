@@ -33,25 +33,25 @@ Der erste Ansatz filtert Daten, die bereits in der Anwendung geladen sind. Die v
 
 Das vollständige Beispiel für diesen Abschnitt steht oben im Artikel als [SearchFormLocalData.pbmx](/assets/2026-06-29/SearchFormLocalData.pbmx) zur Verfügung. In unserer ersten Demo liegen die Daten komplett innerhalb der Anwendung. Wir verwenden eine Variablenliste namens `Orders` mit ein paar Dutzend Auftragszeilen und Spalten für Auftragsnummer, Material, Menge, Datum und Priorität. Genauso gut könnte es eine statische Excel-Datei, eine feste CSV-Datei oder jede andere nicht-dynamische Datenquelle sein. Entscheidend ist, dass die gesamte Ergebnismenge bereits im Speicher liegt, wenn der Benutzer den Bildschirm öffnet. Direkt neben `Orders` sehen wir außerdem `DF_FilteredOrders`, den Dataflow, an den die Auftragstabelle auf dem Hauptbildschirm tatsächlich gebunden ist. Immer wenn dieser Dataflow läuft, aktualisiert sich die Tabelle rechts mit dem gefilterten Ergebnis.
 
-![Peakboard Designer mit der lokalen Variablenliste Orders, die über den Dataflow DF_FilteredOrders den Bildschirm Order Management versorgt](/assets/2026-06-29/peakboard-designer-local-orders-variable-list-and-order-management-screen.png)
+![Peakboard Designer mit der Variablenliste Orders als Quelle der Tabelle Order Management mit Auftragsnummern und Filter](/assets/2026-06-29/peakboard-designer-local-orders-variable-list-and-order-management-screen.png)
 
 Das Filterformular selbst liegt auf einem eigenen Bildschirm. Jedes Eingabe-Control auf diesem Bildschirm ist an eine eigene Variable gebunden: Das Suchtextfeld schreibt in `FilterText`, der Mengen-Schieberegler in `FilterMinQuantity` und das Prioritäts-Dropdown in `FilterPriority`. Der Button "Apply Filters" enthält überhaupt keine Geschäftslogik. Er stößt lediglich den Dataflow `DF_FilteredOrders` an und wechselt zurück zum Hauptbildschirm. Die eigentliche Filterarbeit passiert vollständig im Dataflow.
 
-![Filterbildschirm im Peakboard Designer mit Such-, Mengen- und Prioritäts-Controls, die jeweils an eine eigene Filtervariable gebunden sind](/assets/2026-06-29/peakboard-designer-filter-screen-with-controls-bound-to-variables.png)
+![Screen Filter Orders im Peakboard Designer, Suchfeld, Slider Min. Quantity und Dropdown Priority an Filtervariablen gebunden](/assets/2026-06-29/peakboard-designer-filter-screen-with-controls-bound-to-variables.png)
 
 Öffnen wir `DF_FilteredOrders`, sehen wir die Liste `Orders` als Basis-Datenquelle und darüber gestapelt je einen Filter-Schritt pro Filterkriterium. Der interessanteste ist der Textfilter, denn von einem einzelnen Suchfeld wird erwartet, dass es über mehr als eine Spalte hinweg sucht: Der Benutzer tippt vielleicht eine Auftragsnummer ein, genauso gut aber auch einen Materialnamen. Das kleine Lua-Snippet im Schritt wandelt sowohl den Suchbegriff als auch die betreffenden Spalten in Kleinbuchstaben um, gibt sofort `true` zurück, wenn der Suchtext leer ist, und liefert ansonsten `true`, sobald der Begriff in der Auftragsnummer oder im Material vorkommt. Wer lieber gar keinen Code schreiben möchte, kann genau dieselbe Logik auch mit Building Blocks abbilden.
 
-![Dataflow DF_FilteredOrders mit gestapelten Filter-Schritten und dem Lua-Skript für eine Textsuche über mehrere Spalten](/assets/2026-06-29/peakboard-designer-dataflow-filter-step-with-lua-script-multi-column-text-search.png)
+![Peakboard-Dataflow DF_FilteredOrders mit drei Filter-Schritten, einer mit Lua-Skript für die Suche in OrderNo und Material](/assets/2026-06-29/peakboard-designer-dataflow-filter-step-with-lua-script-multi-column-text-search.png)
 
 ## Im Quellsystem filtern
 
 Das vollständige Beispiel für diesen Abschnitt steht oben im Artikel als [SearchFormRemoteData.pbmx](/assets/2026-06-29/SearchFormRemoteData.pbmx) zur Verfügung. Auf den ersten Blick sieht der Aufbau ähnlich aus wie im lokalen Fall. Wir haben einen Bildschirm Production Orders mit einem Textfeld Material No und einem Dropdown Status am oberen Rand, jedes Control ist an eine Variable gebunden (`FilterMaterialNo` und `FilterStatus`), und daneben befindet sich ein Search-Button. Der entscheidende Unterschied: Die Tabelle auf diesem Bildschirm ist nicht an eine lokale Liste gebunden, sondern direkt an eine SQL-Server-Datenquelle namens `MyProductionOrders`, und der Search-Button macht genau eine Sache: Er stößt einen Reload dieser Datenquelle an.
 
-![Bildschirm Production Orders mit Filterfeldern, die an FilterMaterialNo und FilterStatus gebunden sind, und einem Search-Button, der die SQL-Datenquelle neu lädt](/assets/2026-06-29/peakboard-designer-production-orders-screen-with-filter-fields-bound-to-variables.png)
+![Screen Production Orders im Peakboard Designer, Felder Material No und Status an FilterMaterialNo und FilterStatus gebunden](/assets/2026-06-29/peakboard-designer-production-orders-screen-with-filter-fields-bound-to-variables.png)
 
 Ein Blick in `MyProductionOrders` zeigt eine ganz normale SQL-Server-Verbindung, allerdings ist die Abfrage kein statisches Stück SQL. Sie wird von einem kleinen Lua-Skript erzeugt, das bei jedem Reload der Datenquelle läuft. Das Skript beginnt mit einer Basisabfrage und hängt dann für jede Filtervariable, die tatsächlich gefüllt ist, eine zusätzliche `WHERE`-Bedingung an. So muss die Datenbank keine unnötigen Zeilen durchsuchen.
 
-![SQL-Server-Datenquellendialog mit einem dynamischen Lua-Skript, das die SQL-Abfrage aus den aktuellen Filtervariablen zusammenbaut](/assets/2026-06-29/peakboard-designer-sql-server-data-source-with-dynamic-lua-query-script.png)
+![Peakboard-Dialog Edit SQL Server data mit Lua-Statement, das LIKE-Bedingungen für FilterMaterialNo und FilterStatus anhängt](/assets/2026-06-29/peakboard-designer-sql-server-data-source-with-dynamic-lua-query-script.png)
 
 Hier das vollständige Skript zum Nachlesen:
 
@@ -74,4 +74,4 @@ Der Trick mit `WHERE 1=1` ist der bequeme Teil: Damit können wir jede Bedingung
 
 Das letzte Puzzleteil ist, wie das zur Laufzeit aussieht. Der Benutzer tippt eine Materialnummer ein, wählt einen Status, klickt auf Search, und Peakboard baut das SQL neu auf, schickt es an die Datenbank und bindet die Tabelle neu. Die passenden Zeilen erscheinen ohne spürbare Verzögerung.
 
-![Peakboard-Laufzeit mit dem Bildschirm Production Orders, während der Benutzer nach Materialnummer und Status filtert und sich die Tabelle aus einer dynamisch erzeugten SQL-Abfrage aktualisiert](/assets/2026-06-29/peakboard-runtime-dynamic-sql-filter-in-action.gif)
+![Tabelle Production Orders in der Peakboard Runtime, nach Material No und Status gefiltert und per dynamischem SQL neu geladen](/assets/2026-06-29/peakboard-runtime-dynamic-sql-filter-in-action.gif)

@@ -38,13 +38,13 @@ Most factory and retail cameras are essentially flat slices of the world: point 
 
 The simplest piece is the live picture. Peakboard ships with a video control out of the box, so we drop it onto the screen, point it at the camera's RTSP URL, and we are done. The GVision exposes its stitched panoramic stream over RTSP following the ONVIF Profile S convention - the property on the control ends up looking like `rtsp://<camera-ip>/<stream-path>`. As soon as we save the project, the full 360° image renders inside the control at native frame rate, and from there it behaves like any other Peakboard surface: we can layer markers, overlays, or interactive zones on top of it.
 
-![Peakboard Designer with the video control configured against the GVision RTSP stream](/assets/2026-08-10/peakboard-designer-video-control-rtsp-stream.png)
+![Peakboard Designer with a Video control of type Stream and an RTSP URL on the GVision Camera Demo screen](/assets/2026-08-10/peakboard-designer-video-control-rtsp-stream.png)
 
 ## Driving the camera through the ONVIF API
 
 A live picture is half the story; the other half is talking back to the camera. The GVision speaks ONVIF over SOAP, which is exactly what we need in order to change settings like image profile, brightness, contrast, or - in our example - the day/night profile, all without leaving Peakboard. We build the SOAP envelope as a plain XML string, post it to the camera's `/onvif/Imaging` endpoint with a `Content-Type: application/soap+xml` header, and read the HTTP status back to confirm the call landed.
 
-![Anatomy of the ONVIF SetImagingSettings SOAP envelope used to switch the camera into night mode](/assets/2026-08-10/peakboard-onvif-soap-envelope.png)
+![Peakboard script on the Night Mode toggle's Checked event that builds an ONVIF SetImagingSettings SOAP envelope](/assets/2026-08-10/peakboard-onvif-soap-envelope.png)
 
 In the project we wire this to a Lua script attached to a toggle's `Checked` event - flipping the toggle on pushes the night-mode profile to the camera, and the `Unchecked` event runs the mirror version with the daytime values. The code below is the night-mode branch in full, including the exact imaging values we landed on for our test camera:
 

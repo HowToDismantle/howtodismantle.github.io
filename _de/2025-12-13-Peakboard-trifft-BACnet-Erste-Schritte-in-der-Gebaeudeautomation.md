@@ -30,7 +30,7 @@ Dafür verwenden wir den [Yet Another BACnet Explorer (YABE)](https://sourceforg
 Für unser Beispiel verwenden wir den Simulator für einen Raumregler. Er simuliert eine Heiz- und Kühlanlage. Wir gehen zu *Options > User commands* und starten ihn. Kurz darauf findet YABE das simulierte Gerät automatisch und listet alle seine Eigenschaften im Bereich unten links auf. Einzelne Eigenschaften lassen sich abonnieren, und die abonnierten Eigenschaften lassen sich im Bereich oben in der Mitte verfolgen.
 
 Hier ist links der YABE Explorer und rechts der Simulator zu sehen:
-![Oberfläche des YABE-Raumregler-Simulators und des Explorers](/assets/2025-12-13/bacnet-yabe-room-controller-simulator.png)
+![YABE-Explorer mit Subscription auf Temperature.Indoor des BACnet-Raumregler-Simulators bei 20,7 °C, später in Peakboard](/assets/2025-12-13/bacnet-yabe-room-controller-simulator.png)
 
 ## Die Peakboard-Anwendung erstellen
 
@@ -48,11 +48,11 @@ Um uns mit unserem BACnet-Gerät zu verbinden, haben wir zwei Möglichkeiten:
 
 Die Option *Multi Devices* ist meistens die richtige Wahl (selbst wenn wir nur ein Gerät haben), weil sie einfacher zu bedienen ist. Wir setzen *Subscriptions* also auf *Multi Devices* und klicken auf *Manage subscriptions*. Dann wählen wir alle Eigenschaften unseres simulierten Geräts aus.
 
-![Peakboard-Dialog für BACnet-Subscriptions mit den verfügbaren Geräten](/assets/2025-12-13/peakboard-manage-bacnet-subscriptions.png)
+![Peakboard Manage subscriptions öffnet den Dialog Select BACnet Type mit RoomController.Simulator und all seinen Eigenschaften](/assets/2025-12-13/peakboard-manage-bacnet-subscriptions.png)
 
 Nachdem die Subscription eingerichtet ist, klicken wir auf den Aktualisieren-Button und prüfen, ob das Vorschaufenster jetzt Daten vom simulierten Gerät enthält:
 
-![Peakboard-Vorschau der BACnet-Daten mit Testwerten](/assets/2025-12-13/peakboard-bacnet-data-preview.png)
+![Peakboard-Dialog Add BACnet data für MyRoomController mit Subscription Multi Devices und Vorschau von 13 Eigenschaften](/assets/2025-12-13/peakboard-bacnet-data-preview.png)
 
 ### Einen Dataflow hinzufügen
 
@@ -62,7 +62,7 @@ Wir können bestimmte Eigenschaften deshalb nicht über die Zeilennummer abrufen
 
 So sieht der Dataflow für die Innentemperatur aus. Wir filtern auf `ObjectName == Temperature.Indoor`. Außerdem ändern wir den Datentyp der Spalte `Value` auf *Number*, weil wir wissen, dass die Temperatur eine Zahl und kein String ist.
 
-![Peakboard-Dataflow, der die Werte der Innentemperatur filtert](/assets/2025-12-13/peakboard-dataflow-filter-temperature.png)
+![Peakboard-Dialog Edit dataflow IndoorTemperature mit Filter ObjectName == Temperature.Indoor auf der BACnet-Datenquelle](/assets/2025-12-13/peakboard-dataflow-filter-temperature.png)
 
 Für `Setpoint1` fügen wir einen weiteren Dataflow hinzu. Das ist die Temperatur, auf die der Raum am Gerät eingestellt ist. Wir brauchen sie später noch.
 
@@ -71,7 +71,7 @@ Für `Setpoint1` fügen wir einen weiteren Dataflow hinzu. Das ist die Temperatu
 
 Damit ist die gesamte Datenverarbeitung erledigt, und es fehlt nur noch das Dashboard. Wir fügen ein Text-Control hinzu, das die aktuelle Temperatur anzeigt, und binden es an unseren Dataflow von vorhin.
 
-![Peakboard-Control-Bindung für die BACnet-Innentemperatur](/assets/2025-12-13/peakboard-control-binding-example.png)
+![Peakboard-Textcontrol für die Raumtemperatur, in der Eigenschaft Data Text an IndoorTemperature, Value, Zeile 0 gebunden](/assets/2025-12-13/peakboard-control-binding-example.png)
 
 ### Auf das BACnet-Gerät schreiben
 
@@ -79,7 +79,7 @@ Als Nächstes erstellen wir einen Button, der die Raumtemperatur auf 15°C setzt
 
 Das Skript nutzt die BACnet-Datenquelle, um einen Befehl zurück an das BACnet-Gerät zu senden. Wir wählen die Eigenschaft, die wir ändern wollen, den Datentyp, die Instanz-ID und den neuen Wert aus. Welcher Datentyp und welche Instanz-ID die richtigen sind, verrät ein Blick in das Vorschaufenster der Datenquelle, denn die Beispieldaten enthalten alle nötigen Informationen.
 
-![Peakboard Building Block, der einen BACnet-Attributwert schreibt](/assets/2025-12-13/peakboard-building-block-write-attribute.png)
+![Peakboard Building Block für den Button Set to cold schreibt 15 in Analog Value, Instanz 1 der BACnet-Liste MyRoomController](/assets/2025-12-13/peakboard-building-block-write-attribute.png)
 
 Zum Schluss fügen wir einen sehr ähnlichen Button hinzu, der die Temperatur auf 30°C setzt.
 
@@ -87,4 +87,4 @@ Zum Schluss fügen wir einen sehr ähnlichen Button hinzu, der die Temperatur au
 
 Das Video zeigt unsere fertige Anwendung in Aktion! Neben den besprochenen Controls listen wir zusätzlich alle Eigenschaften in einem Tabellen-Control auf, um die Rohdaten zu zeigen. Die Werte ändern sich gleichzeitig. Und wenn wir auf die Buttons zum Setzen der Temperatur klicken, passt sich die Temperatur im Simulator rechts entsprechend an.
 
-![Vorschauvideo der Peakboard-BACnet-Beispielanwendung](/assets/2025-12-13/result.gif)
+![Animierte Peakboard-App als Raumregler mit Temperatur, Sollwert, Buttons für kalt und warm und einer BACnet-Rohdatentabelle](/assets/2025-12-13/result.gif)

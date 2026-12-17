@@ -31,7 +31,7 @@ Diese Lücke zu schließen war früher eine Skript-Übung. Seit [Peakboard 4.4](
 
 Unsere Beispielanwendung simuliert, was eine Datenquelle normalerweise liefern würde. `LIST_MachineEvents` enthält drei Spalten und sonst nichts: einen Zeitstempel, einen Maschinennamen und einen Ereignisnamen. Drei Maschinen melden in dieselbe Liste, und die Zeilen stehen in chronologischer Reihenfolge, die Ereignisse der einzelnen Maschinen sind also ineinander verschachtelt.
 
-![Rohe Liste der Maschinenereignisse mit den Spalten Zeitstempel, Maschinenname und Ereignis](/assets/2026-10-12/peakboard-raw-machine-event-list.png)
+![Peakboard-Variablenliste LIST_MachineEvents mit Timestamp, MachineName und Event für CNC Mill 02, Press 01, Robot Cell 03](/assets/2026-10-12/peakboard-raw-machine-event-list.png)
 
 Das ist die Form, die eine OPC-UA-Subscription oder ein MQTT-Topic typischerweise erzeugt, und es lohnt sich, sie einen Moment genau anzusehen. Zeile drei sagt, dass Robot Cell 03 um 06:00 in Setup ging. Die nächste Zeile von Robot Cell 03, zwei Zeilen weiter unten, sagt Running um 06:15. Das Rüsten hat also fünfzehn Minuten gedauert. Die Information ist vorhanden, aber sie verteilt sich auf zwei Zeilen, die nicht einmal direkt aufeinander folgen.
 
@@ -39,7 +39,7 @@ Das ist die Form, die eine OPC-UA-Subscription oder ein MQTT-Topic typischerweis
 
 Der Duration-Schritt macht aus genau dieser Überlegung einen Konfigurationsdialog. Wir fügen ihn zu einem Dataflow hinzu, verweisen ihn auf die Zeitstempel-Spalte, und er schreibt eine neue Spalte mit der Anzahl der Sekunden von jeder Zeile bis zur nächsten.
 
-![Konfigurationsdialog des Dataflow-Schritts Duration](/assets/2026-10-12/peakboard-dataflow-duration-step-settings.png)
+![Peakboard-Dataflow-Schritt Duration mit Timestamp-Spalte, neuer Spalte DurationSec und Referenzspalte MachineName](/assets/2026-10-12/peakboard-dataflow-duration-step-settings.png)
 
 Vier Einstellungen sind wichtig, und die dritte ist diejenige, die den Schritt in der Praxis nützlich macht.
 
@@ -57,11 +57,11 @@ Eine Regel übersieht man leicht: Der Schritt misst immer von einer Zeile zur n�
 
 Mit dem Schritt an seinem Platz trägt der Dataflow eine Spalte `DurationSec`, und jede Zeile gibt jetzt an, wie lange dieser Zustand gedauert hat. Der Rest des Dataflows ist gewöhnliche Routinearbeit: Zwei berechnete Spalten machen aus den Sekunden Minuten und einen lesbaren Text wie "2 h 25 min", ein Filter wirft die technischen Zeilen "Shift end" heraus, und eine Sortierung bringt die Maschinen für die Anzeige wieder zusammen.
 
-![Die Liste der Dataflow-Schritte mit den resultierenden Vorschaudaten](/assets/2026-10-12/peakboard-dataflow-steps-and-preview.png)
+![Peakboard-Dataflow DF_EventDurations mit den Schritten Duration, Add column, Filter und Sort und Vorschau der Dauern](/assets/2026-10-12/peakboard-dataflow-steps-and-preview.png)
 
 Von dort ist es nur ein kleiner Schritt zu dem, was die Leute eigentlich sehen wollen. Ein zweiter Dataflow, `DF_DurationByMachine`, gruppiert die Zeilen nach Maschine und Ereignis und summiert die Minuten, und mehr braucht ein gestapeltes Balkendiagramm nicht, um zu zeigen, wie die Schicht verbracht wurde.
 
-![Fertiges Dashboard mit dem Ereignisprotokoll und einem gestapelten Balkendiagramm pro Maschine](/assets/2026-10-12/peakboard-duration-dashboard.png)
+![Peakboard-Dashboard mit Ereignisprotokoll, berechneter Dauer und gestapeltem Balkendiagramm der Minuten pro Zustand](/assets/2026-10-12/peakboard-duration-dashboard.png)
 
 Die Formatierungshelfer, die Diagrammkonfiguration und die Aggregation stecken alle in der Beispielanwendung oben in diesem Artikel, und ein Blick darauf lohnt sich, falls dieser Teil neu ist. Aber das Interessante ist nichts davon. Das Interessante ist, dass der Schritt oben ersetzt, was früher eine verschachtelte Schleife in Lua war, die jede Zeile mit der nächsten derselben Maschine verglich, in der Hoffnung, dass die Sortierung hält.
 

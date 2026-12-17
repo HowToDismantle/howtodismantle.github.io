@@ -33,7 +33,7 @@ Diesmal lesen wir also. Wir erweitern dieselbe Anwendung um eine zweite Karte, d
 ## Was SAP anzeigt
 
 Bevor wir irgendetwas per RFC lesen, lohnt sich ein Blick darauf, was wir eigentlich nachbilden wollen. Die Transaktion `CAT3` zeigt ein Zeitblatt im selben Raster wie `CAT2`: eine Zeile pro Empfängerobjekt, eine Spalte pro Wochentag, darüber die Sollstunden des Tages und darunter die Ist-Summe.
-![Zeitblatt eines Mitarbeiters für eine Woche in der SAP-Transaktion CAT3](/assets/2026-12-07/cat3-time-sheet-week.png)
+![SAP-Zeitblatt für Woche 45 mit sechs Zeilen Leistungsart 1410 auf Auftrag 60003785, die Peakboard aus CATS zurückliest](/assets/2026-12-07/cat3-time-sheet-week.png)
 
 Zwei Dinge ziehen sich durch alles, was folgt. Erstens denkt CATS immer in **Zeiträumen**, nie in einzelnen Sätzen - wir fragen nach einem Mitarbeiter und einem Datumsbereich und bekommen, was dazwischen liegt. Zweitens hat jeder Satz einen **Bearbeitungsstatus**, und dieser Status erzählt die ganze Geschichte des Satzes. Die Werte sind in der Domäne `CATSSTATUS` festgelegt:
 
@@ -51,7 +51,7 @@ Ein Satz, den jemand in `CAT2` erfasst und gesichert hat, steht auf `10`. Unser 
 ## Der BAPI
 
 Das Gegenstück zu `BAPI_CATIMESHEETMGR_INSERT` ist **`BAPI_CATIMESHEETRECORD_GETLIST`**. Er gehört zur Funktionsgruppe `BAPICATSRECORD`, ist seit 1999 freigegeben und remotefähig - alles, was wir brauchen.
-![Schnittstelle von BAPI_CATIMESHEETRECORD_GETLIST in der SAP-Transaktion SE37](/assets/2026-12-07/se37-bapi-catimesheetrecord-getlist.png)
+![SE37-Reiter Tables von BAPI_CATIMESHEETRECORD_GETLIST mit SEL_EMPLOYEE, CATSRECORDS_OUT und RETURN für Peakboard](/assets/2026-12-07/se37-bapi-catimesheetrecord-getlist.png)
 
 Die Importseite ist erfreulich kurz. `FROMDATE` und `TODATE` sind Pflicht und legen den Zeitraum fest; `GET_LONGTEXT` und `TEXT_FORMAT_EXP` sind optional und nur dann wichtig, wenn wir die Langtexte zu den Sätzen haben wollen.
 
@@ -115,7 +115,7 @@ EXECUTE FUNCTION 'BAPI_CATIMESHEETRECORD_GETLIST'
 Das ist dieselbe `#[...]#`-Ersetzung wie beim letzten Mal, nur diesmal auf einzelne Werte statt auf ein ganzes Tabellenliteral angewendet - Peakboard ersetzt den Platzhalter unmittelbar bevor die Anweisung an SAP geht durch den Inhalt der Variablen als reinen Text, und es ist ihm egal, ob dieser Text ein Wort oder fünfzig Zeilen lang ist. `PernrKey` enthält die Personalnummer, bereits auf acht Stellen aufgefüllt, `FromDate` und `ToDate` enthalten den Zeitraum im SAP-Format `YYYYMMDD`.
 
 Der Reload-Status dieser Datenquelle ist **Manual**. Es passiert nichts Schlimmes, wenn sie per Timer läuft - es ist ein Lesezugriff - aber ein Terminal, das SAP alle neunzig Sekunden nach einer Liste fragt, die sich nur ändert, wenn jemand einen Button drückt, erzeugt unnötigen Verkehr. Wir laden genau dann neu, wenn es einen Grund dafür gibt.
-![SAP-Datenquelle im Peakboard Designer, die den CATS-Lese-BAPI aufruft](/assets/2026-12-07/peakboard-cats-datasource-bapi.png)
+![Peakboard-SAP-Datenquelle MySAPTimeList ruft BAPI_CATIMESHEETRECORD_GETLIST mit FromDate und ToDate auf, mit Vorschau](/assets/2026-12-07/peakboard-cats-datasource-bapi.png)
 
 Die Vorschau in diesem Screenshot zeigt die zweite Hälfte des Deals mit `BAPICATS2`: Wir bekommen alle 92 Spalten, ob wir wollen oder nicht. Einen BAPI nach einer Teilmenge seiner Ausgabestruktur zu fragen, geht nicht. Das ist kein Problem - die Datenquelle behält sie, das Tabellen-Control auf dem Bildschirm zeigt die fünf, die wir binden - aber es führt direkt zur Alternative.
 
@@ -132,7 +132,7 @@ SELECT WORKDATE, RAUFNR, LSTAR, CATSHOURS, STATUS
 ```
 
 Fünf Spalten angefragt, fünf Spalten zurück, und die Feldnamen sind die ABAP-Namen statt der englischen Aliase des BAPI: `RAUFNR` statt `REC_ORDER`, `LSTAR` statt `ACTTYPE`, `PERNR` statt `EMPLOYEENUMBER`.
-![SAP-Datenquelle im Peakboard Designer, die die Tabelle CATSDB per SELECT liest](/assets/2026-12-07/peakboard-cats-datasource-select.png)
+![Peakboard-SAP-Datenquelle MySAPTimeListSQL mit einem SELECT auf die Tabelle CATSDB für WORKDATE, RAUFNR und CATSHOURS](/assets/2026-12-07/peakboard-cats-datasource-select.png)
 
 Welchen Weg nehmen wir also? Die Beispielanwendung enthält beide, als `MySAPTimeList` und `MySAPTimeListSQL`, und sie versorgen dasselbe Tabellen-Control - wir tauschen die Bindung, und der Bildschirm sieht identisch aus. Gleichwertig sind sie trotzdem nicht, und der BAPI ist die bessere Voreinstellung:
 
@@ -145,7 +145,7 @@ Was uns das `SELECT` dafür gibt, ist Präzision und etwas Geschwindigkeit: gena
 ## Einbau in die Anwendung
 
 Der Bildschirm wächst um eine Karte: einen Titel, ein Tabellen-Control, das an `MySAPTimeList` gebunden ist, und eine kleine Zeile darunter, die den angezeigten Zeitraum nennt.
-![Die erweiterte CATS-Anwendung im Peakboard Designer](/assets/2026-12-07/peakboard-cats-app-structure.png)
+![Peakboard Designer mit erweitertem CATS-Bildschirm, neuer Tabelle BOOKED IN CATS und Datenquellen MySAPTimeList und ListSQL](/assets/2026-12-07/peakboard-cats-app-structure.png)
 
 Die Tabelle zeigt fünf Spalten - Datum, Empfängerauftrag, Leistungsart, Stunden und Status. Hier wird bewusst nichts verschönert: `20261106` ist genau das, was der BAPI zurückgegeben hat, und die Auftragsnummer kommt auf ihre internen zwölf Stellen aufgefüllt zurück. Auf einem echten Terminal würden wir das im Event `DataRowLoaded` oder in einem Dataflow aufräumen, aber für einen Artikel ist es ehrlicher zu zeigen, was SAP tatsächlich liefert.
 
@@ -167,7 +167,7 @@ data.MySAPTimeList.reload()
 ```
 
 Nur die Wochentagsrechnung verdient einen zweiten Blick. `os.date('%w')` liefert `0` für Sonntag bis `6` für Samstag, also ist `(wday + 6) % 7` die Zahl der Tage zurück bis Montag: null an einem Montag, sechs an einem Sonntag. Ziehen wir so viele Tage ab, sind wir am ersten Tag der Woche, die CATS in `CAT2` zeigen würde, addieren wir sechs, sind wir am letzten.
-![Aktivierungsskript des Bildschirms im Peakboard-Skripteditor](/assets/2026-12-07/peakboard-cats-activation-script.png)
+![Peakboard-Skripteditor mit dem Aktivierungsskript von Screen1, das FromDate, ToDate und PernrKey setzt und die Liste lädt](/assets/2026-12-07/peakboard-cats-activation-script.png)
 
 Die zweite Hälfte der Verdrahtung sind zwei Zeilen am Ende des **POST TIME**-Skripts aus dem letzten Artikel:
 
@@ -182,7 +182,7 @@ Die erste Zeile ist nicht überflüssig: Der Werker hat seit dem Erscheinen des 
 ## Ausprobieren
 
 Wir starten die Vorschau, buchen ein paar Stunden wie beim letzten Mal, und einen Moment später erscheint der neue Satz in der Listenkarte - aus SAP zurückgelesen, nicht lokal simuliert.
-![Die Peakboard-Anwendung zeigt die gebuchten CATS-Sätze neben dem Erfassungsformular](/assets/2026-12-07/peakboard-cats-app-after-post.png)
+![Peakboard-CATS-App mit dem Erfassungsformular links und der Tabelle BOOKED IN CATS mit den Sätzen der Woche rechts](/assets/2026-12-07/peakboard-cats-app-after-post.png)
 
 Der Screenshot lohnt einen genauen Blick. Alle Sätze, die unser Terminal geschrieben hat, stehen auf Status `30` - genehmigt, und in `CATSDB` tragen sie bereits eine Controlling-Belegnummer. Die eine Zeile mit `10` ist der Satz, der von Hand in `CAT2` erfasst und ohne Freigabe gesichert wurde - derselbe Mitarbeiter, derselbe Tag, derselbe Auftrag, und eine völlig andere Stelle im Prozess. Genau so etwas erkennt ein Werker auf einem Bildschirm in zwei Sekunden und in einem Zeitblatt-Raster, auf das er keinen Zugriff hat, nie.
 

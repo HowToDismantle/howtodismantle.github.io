@@ -28,7 +28,7 @@ Microsoft Dynamics 365 Business Central ist das System, bei dem viele mittelstä
 
 Bevor Peakboard die Business-Central-API aufrufen kann, brauchen wir eine Identität, unter der der Aufruf läuft. Im Microsoft Entra Admin Center registrieren wir eine neue Anwendung - unsere heißt **Peakboard-BC** - und fügen unter **API permissions** zwei Einträge hinzu: **Dynamics 365 Business Central > API.ReadWrite.All** als *Application*-Berechtigung (sie gibt Peakboard vollen Lese- und Schreibzugriff auf die Webservice-API von BC) und **Microsoft Graph > User.Read** als *Delegated*-Berechtigung für die Anmeldung. Für beide muss ein Administrator auf **Grant admin consent for the tenant** klicken, bevor die grünen Haken daneben erscheinen.
 
-![Microsoft-Entra-App-Registrierung Peakboard-BC auf der Seite API permissions mit erteilter Administratorzustimmung für Dynamics 365 Business Central API.ReadWrite.All neben Microsoft Graph User.Read](/assets/2026-08-31/microsoft-entra-app-registration-business-central-api-permissions.png)
+![Entra-App-Registrierung Peakboard-BC mit erteilten API-Berechtigungen Business Central API.ReadWrite.All und User.Read](/assets/2026-08-31/microsoft-entra-app-registration-business-central-api-permissions.png)
 
 Solange wir noch im Portal sind, erzeugen wir unter **Certificates & secrets > New client secret** einen geheimen Clientschlüssel und kopieren den Wert sofort - er wird nur einmal angezeigt. Dieser Schlüssel ist zusammen mit der Mandanten-ID und der Anwendungs-ID (Client-ID) von der Übersichtsseite das, womit sich Peakboard im nächsten Abschnitt an der API authentifiziert.
 
@@ -36,7 +36,7 @@ Solange wir noch im Portal sind, erzeugen wir unter **Certificates & secrets > N
 
 Entra kennt die App jetzt, Business Central aber noch nicht - und solange das so ist, bringt uns auch das gültigste Token nicht hinein. Im Business-Central-Client öffnen wir die Suchleiste und geben **Microsoft Entra Applications** ein. Damit öffnet sich die Liste der externen Apps, von denen BC API-Aufrufe annimmt. Wir legen eine neue Zeile an, fügen die Client-ID unserer Entra-App ein, setzen **State** auf **Enabled** und klicken auf **Grant Consent**, um die gegenseitige Vertrauensstellung auch von BC-Seite aus zu bestätigen.
 
-![Die Karte Microsoft Entra Application in Business Central für Peakboard-BC mit dem Status Enabled und einer Tabelle User Permission Sets mit zugeordneten rollenbasierten Berechtigungssätzen](/assets/2026-08-31/business-central-entra-application-card-with-permission-sets.png)
+![Microsoft Entra Application Card in Business Central für Peakboard-BC mit State Enabled und Tabelle User Permission Sets](/assets/2026-08-31/business-central-entra-application-card-with-permission-sets.png)
 
 Die Hälfte, die man leicht vergisst, ist die Tabelle **User Permission Sets** weiter unten auf der Karte. Alles, was die App in Business Central tun darf, läuft über diese Berechtigungssätze: Bleibt die Tabelle leer, authentifiziert sich jeder API-Aufruf zwar problemlos, liefert dann aber nichts als Fehler wegen fehlender Berechtigungen ("insufficient permissions").
 
@@ -51,7 +51,7 @@ Mit der auf beiden Seiten registrierten App und den Client-Anmeldedaten in der H
 
 Ein Klick auf **Request token**, der Status wechselt auf Authorized, und der schwierige Teil liegt hinter uns.
 
-![Der Editor der Peakboard-OData-Datenquelle mit geöffnetem OAuth-Konfigurationsdialog: Client-Credentials-Grant, Microsoft-Token-URL, Client-ID und Secret sowie der Business-Central-Scope .default](/assets/2026-08-31/peakboard-designer-odata-business-central-oauth-configuration.png)
+![Peakboard-OData-Datenquelle mit Dialog OAuth configuration: Client Credentials Grant, Token-URL, Client-ID und Scope .default](/assets/2026-08-31/peakboard-designer-odata-business-central-oauth-configuration.png)
 
 Der **URL path** der Datenquelle lautet `/v2.0/<tenant-ID>/<environment-name>/ODataV4` - der Umgebungsname ist der Name der Ziel-Instanz von Business Central (in unserem Fall eine Sandbox). Business Central erwartet außerdem bei jeder Anfrage einen Hinweis auf das Unternehmen, den der Designer als Request-Header entgegennimmt. Unter **Headers** fügen wir einen Schlüssel **Company** mit dem Unternehmenscode als Wert hinzu.
 
@@ -59,4 +59,4 @@ Der **URL path** der Datenquelle lautet `/v2.0/<tenant-ID>/<environment-name>/OD
 
 Ab hier verhält sich die Datenquelle wie jede andere OData-Quelle im Designer. Ein Klick auf **Load** im Bereich Entity lädt das `$metadata`-Dokument und füllt das Dropdown **Entity sets** mit allem, was Business Central uns bereitstellt. In unserem Beispiel wählen wir `KVSKBAProductionOrder`, wählen die Spalten aus, die uns interessieren (`No`, `Status`, `Description`), und tragen einen normalen OData-Filter in das Feld **Filter string** ein - in unserem Screenshot `Status eq 'Released' and contains(Description,'wagen')`, was die Vorschau auf freigegebene Fertigungsaufträge eingrenzt, deren Beschreibung das Wort "wagen" enthält. Der Bereich Preview rechts füllt sich mit echten Zeilen direkt aus Business Central.
 
-![Die Peakboard-OData-Datenquelle, konfiguriert gegen Business Central, mit geladener Entität KVSKBAProductionOrder, einem Filter-String und einer Vorschau freigegebener Fertigungsaufträge](/assets/2026-08-31/peakboard-designer-odata-business-central-entity-load-and-preview.png)
+![Peakboard-OData-Datenquelle für Business Central mit Entity Set KVSKBAProductionOrder, Filter und freigegebenen Aufträgen](/assets/2026-08-31/peakboard-designer-odata-business-central-entity-load-and-preview.png)

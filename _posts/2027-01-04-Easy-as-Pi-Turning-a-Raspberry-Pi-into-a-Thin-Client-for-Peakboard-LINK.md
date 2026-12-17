@@ -84,13 +84,13 @@ As an alternative, `flash-sdcard.ps1` from the zip writes the uncompressed `.img
 
 After writing, Windows shows a new drive called **bootfs**. This is the boot partition of the SD card, and it is formatted with FAT32, so every PC can read and write it. In it we find the file `kiosk.txt`. We open it with Notepad, and this is all the configuration there is:
 
-![The kiosk.txt configuration file on the bootfs drive, opened in Notepad](/assets/2027-01-04/kiosk-txt-in-notepad.png)
+![kiosk.txt of the Peakboard Thin Client open in Notepad with the LINK URL, zoom, rotation, host name and Wi-Fi settings](/assets/2027-01-04/kiosk-txt-in-notepad.png)
 
 The format is simple: one `KEY=value` per line, and lines that start with `#` are comments. These are the settings that matter for a first start:
 
 **URL** is the address of our LINK application. We find it in the **Peakboard LINK** section of the Hub, next to the instance, as described in the [LINK sneak peek](/peakboard-hub/peakboard-link/). Every Pi should get its own LINK instance, because all clients of one instance share the same screen and state.
 
-![Peakboard LINK section of the Hub with the instance URL](/assets/2026-10-19/peakboard-link-instance-url-qr-code.png)
+![Peakboard LINK page in the Hub with the AGV Monitoring app, running instance AGV Monitoring #1, its QR code and URL](/assets/2026-10-19/peakboard-link-instance-url-qr-code.png)
 
 **HOSTNAME** is the network name of the Pi. When we run several thin clients, a name like `pb-assembly-01` makes it much easier to find the right device in the router or on the network.
 
@@ -104,13 +104,13 @@ After saving the file, we eject the card, put it into the Pi, connect the monito
 
 The first thing we see on the screen is a small start page. It shows the URL it is trying to reach, together with the host name and the IP address of the Pi. As long as there is no network or the Hub doesn't answer, it stays on this page and tries again every three seconds. As soon as the Hub answers, it switches to the LINK application.
 
-![The Connecting page of the thin client, showing the target URL, the device name and its IP address](/assets/2027-01-04/thin-client-connecting-splash.png)
+![Peakboard Thin Client start page with a spinner and Connecting text, plus the LINK target URL, device name and IP address](/assets/2027-01-04/thin-client-connecting-splash.png)
 
 This start page is more than a cosmetic detail. Without it, Chromium would show its own error page if the Pi boots faster than the Wi-Fi connects, and it would stay on that error page forever. This happens more often than we would think, for example after a power failure, when all devices start at the same time and the Hub server is not ready yet.
 
 When the LINK application loads for the first time, it shows the **not licensed** screen with a screen code. Just like in the [LINK sneak peek](/peakboard-hub/peakboard-link/), we go to the Peakboard LINK section of the Hub, open the device licenses, find the device by its screen code and switch its license on. The Pi switches to the application by itself.
 
-![Peakboard LINK devices dialog with the device code and the license checkbox switched on](/assets/2026-10-19/peakboard-link-device-license-assignment.png)
+![Peakboard LINK devices dialog in the Hub with 9 of 10 device licenses available and the License checkbox ticked for Device 1](/assets/2026-10-19/peakboard-link-device-license-assignment.png)
 
 If the browser crashes for whatever reason, systemd restarts it after three seconds. And when we change `kiosk.txt` while the Pi is running (more on that below), the browser restarts with the new settings within a few seconds.
 

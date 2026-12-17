@@ -42,11 +42,11 @@ Nach dem Aktivieren von LINK erscheint die Anwendung im Bereich "Peakboard LINK"
 
 Wenn wir den Link zum ersten Mal öffnen, erscheint die Anwendung allerdings nicht sofort. Stattdessen sehen wir einen Bildschirm, der uns mitteilt, dass dieser Bildschirm nicht lizenziert ist. Jeder Client, der eine Peakboard-LINK-Anwendung anzeigt, braucht eine Lizenz, und es gibt zwei Wege, eine zu bekommen: Entweder ist das Gerät selbst lizenziert, oder der Benutzer meldet sich mit einem Hub-Konto an, das eine Peakboard-LINK-Benutzerlizenz besitzt. Für die Gerätelizenzierung zeigt die Seite einen kurzen Screen-Code an, der das Gerät identifiziert.
 
-![Bildschirm "nicht lizenziert" mit dem Screen-Code links und der Benutzeranmeldung rechts](/assets/2026-10-19/peakboard-link-screen-not-licensed.png)
+![Peakboard-LINK-Seite This screen is not licensed mit Anleitung und Screen-Code links und Anmeldeformular für den Hub rechts](/assets/2026-10-19/peakboard-link-screen-not-licensed.png)
 
 Um das Gerät zu lizenzieren, gehen wir zurück in den Bereich Peakboard LINK im Hub und klicken oben rechts auf die verfügbaren Gerätelizenzen. Der Dialog listet alle Geräte auf, die versucht haben, eine LINK-Anwendung zu öffnen. Wir finden unser Gerät anhand seines Screen-Codes und schalten seine Lizenz ein. Die Seite im Browser aktualisiert sich von selbst, und sobald die Lizenz zugewiesen ist, erscheint die Anwendung.
 
-![Dialog für Peakboard-LINK-Geräte mit dem Gerätecode und der aktivierten Lizenz-Checkbox](/assets/2026-10-19/peakboard-link-device-license-assignment.png)
+![Dialog Peakboard LINK devices im Hub mit 9 von 10 verfügbaren Gerätelizenzen und aktivierter License-Checkbox für Device 1](/assets/2026-10-19/peakboard-link-device-license-assignment.png)
 
 Auch wenn unsere Hub-Instanz noch nicht lizenziert ist, können wir das sofort ausprobieren: Jeder Peakboard Hub bringt eine eingebaute LINK-Lizenz mit.
 
@@ -66,7 +66,7 @@ Der Screenshot unten zeigt zwei Anwendungen. Die erste, "AGV Monitoring", hat ei
 
 Der Screenshot unten zeigt die Anwendung "Daily Huddle Meetings" in einem gewöhnlichen Browser. Es ist eine echte Webanwendung: vollständig interaktiv, mit exakt demselben Look and Feel wie eine normale Peakboard-Anwendung auf einer Box.
 
-![Die Anwendung Daily Huddle Meeting läuft als Peakboard LINK in einem Chrome-Browser](/assets/2026-10-19/peakboard-link-application-in-browser.png)
+![Dashboard Daily Huddle Meeting Inpatient Unit für Oktober 2026 als Peakboard LINK in Chrome, mit KPI-Kalendern und Diagrammen](/assets/2026-10-19/peakboard-link-application-in-browser.png)
 
 Da wir nur einen Browser brauchen, können wir LINK-Anwendungen auf nahezu jedem Gerät nutzen, auch auf Geräten ohne Windows-Betriebssystem. iPads, Raspberry Pis, jede Art von günstigem Tablet oder sogar deutlich kleinere Geräte können jetzt eine Peakboard-Anwendung anzeigen und mit ihr interagieren.
 

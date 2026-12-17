@@ -171,7 +171,7 @@ private void OnTimer(object? state)
 
 Here's what our data source looks like in action, when it's bound to a table control:
 
-![Push messages in action](/assets/2026-02-15/result.gif)
+![Peakboard table control bound to a custom push extension data source, showing a new TimeStamp and Message row as it arrives](/assets/2026-02-15/result.gif)
 
 Again, the fact that we don't have an actual source is not realistic. However, our demo does show all the basic steps to creating an event-triggered data source. And you can use [the code for the demo](https://github.com/HowToDismantle/howtodismantle.github.io/tree/main/assets/2026-02-15/PushExtension/) as a template, when building your own event-triggered data source.
 

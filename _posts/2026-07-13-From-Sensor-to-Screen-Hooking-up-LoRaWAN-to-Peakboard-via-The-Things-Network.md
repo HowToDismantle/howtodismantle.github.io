@@ -40,11 +40,11 @@ In this article we walk through how to connect a sensor to The Things Network an
 
 Once the Dragino LHT65SE3 is registered as an end device on The Things Network, the device overview page in the TTN console is the first place we go to verify that everything is healthy. A correctly added device shows a green "last seen" indicator, basic info like the EUIs and the chosen frequency plan, and most importantly a "Latest decoded payload" block on the right that contains real values. In our case we already see temperature and humidity readings coming in, which means the radio side of the chain is doing its job.
 
-![The Things Network device overview for the Dragino LHT65SE3 with latest decoded payload showing temperature and humidity values](/assets/2026-07-13/the-things-network-end-device-overview-temperature-humidity-sensor.png)
+![The Things Network device overview of temp01 with the latest decoded payload BatV, Hum_SHT and TempC_DS read by Peakboard](/assets/2026-07-13/the-things-network-end-device-overview-temperature-humidity-sensor.png)
 
 There is one important piece that does not happen automatically: TTN receives the uplink as a sequence of raw hex bytes, and somebody has to tell it how to interpret those bytes as temperature, humidity, battery voltage and so on. That somebody is the payload formatter. For Dragino devices, we do not need to write our own. Dragino publishes ready-to-use JavaScript decoders for every product on their [website](https://www.dragino.com/), so we just copy the snippet for the LHT65SE3, head into the device's "Payload formatters" tab in TTN, switch the formatter type to "Custom Javascript formatter", and paste the code in. The screenshot below shows the formatter in place, with the start of the `decodeUplink` function and the sensor type map that turns the bytes into the friendly field names we will later read from Peakboard.
 
-![The Things Network payload formatter tab with the Dragino custom JavaScript decodeUplink function in place](/assets/2026-07-13/the-things-network-payload-formatter-custom-javascript-decode-uplink.png)
+![The Things Network Payload formatters tab for temp01 with a Custom Javascript formatter and decodeUplink code for Peakboard](/assets/2026-07-13/the-things-network-payload-formatter-custom-javascript-decode-uplink.png)
 
 From this point on, every uplink that arrives at TTN is automatically decoded into a clean JSON object, which is exactly the format we want before we leave the TTN side of the world and switch over to Peakboard.
 
@@ -54,11 +54,11 @@ There are two fundamentally different ways to bring TTN data into a Peakboard ap
 
 Before we can query anything, we have to tell TTN that we actually want it to remember the uplinks. Out of the box, TTN happily routes incoming messages but does not persist them. We go into the application settings, open "Message storage", and flip the "Activate message storage" toggle to on. From that moment on every uplink lands in a persistent database that we can query later. The screenshot below shows the toggle in its enabled state, with a few stored messages already visible at the bottom of the page.
 
-![The Things Network message storage page with the activation toggle switched on and stored uplink messages listed below](/assets/2026-07-13/the-things-network-message-storage-activated-with-stored-uplink-messages.png)
+![The Things Network Message storage with Activate message storage on and stored temp01 uplinks that Peakboard queries via REST](/assets/2026-07-13/the-things-network-message-storage-activated-with-stored-uplink-messages.png)
 
 The second prerequisite is an API key. TTN protects the storage API with bearer tokens, so we head into "API keys" in the same application, click "Add API key", and create one with read access to the application traffic. We copy the token somewhere safe immediately, because TTN only shows it once.
 
-![The Things Network application API keys list with the Add API key button highlighted](/assets/2026-07-13/the-things-network-application-api-keys-list-with-add-api-key-button.png)
+![The Things Network API keys page of the application listing two keys, with the Add API key button marked for Peakboard access](/assets/2026-07-13/the-things-network-application-api-keys-list-with-add-api-key-button.png)
 
 With message storage on and the API key in hand, the actual call is a simple HTTPS GET against:
 
@@ -68,7 +68,7 @@ https://eu1.cloud.thethings.network/api/v3/as/applications/my-dismantle-applicat
 
 The `limit=1` and `order=-received_at` query parameters make sure we only get the single most recent uplink instead of the whole history. In Peakboard we set this up as a regular URL/JSON data source: base URL `https://eu1.cloud.thethings.network`, the path above, GET, and the authentication type set to Bearer with the API key we just created. The interesting bit is the JSON path: we point Peakboard at `result.uplink_message.decoded_payload`, which is exactly where the formatter we configured earlier writes the friendly field names. The preview on the right confirms that we get back a tidy little table with `BatV`, `Ext_sensor`, `Hum_SHT` and `TempC_DS` columns, ready to be bound to any control on a screen.
 
-![Peakboard Designer JSON data source pointing at the TTN storage API with bearer token authentication and a JSON path of result.uplink_message.decoded_payload](/assets/2026-07-13/peakboard-designer-json-data-source-the-things-network-storage-api-bearer-token.png)
+![Peakboard Designer JSON data source for the TTN storage API with Bearer auth and path result.uplink_message.decoded_payload](/assets/2026-07-13/peakboard-designer-json-data-source-the-things-network-storage-api-bearer-token.png)
 
 This is more than enough for dashboards that refresh once every few minutes. If we want to react to a fresh value the very moment the sensor sends it, however, we need a different mechanism, which is exactly what we look at in the next section.
 
@@ -78,7 +78,7 @@ The REST approach is pull-based. We ask, TTN answers, and the application has no
 
 The connection details for the MQTT broker live in the same TTN console as everything else. Under "Other integrations" we open the "MQTT" page and find the server host (in our case `eu1.cloud.thethings.network` on port `1883`, or `8883` for TLS), the username, which is the application ID with `@ttn` appended, and a password field. The password is not a separate concept here, it is just another API key. We click "Generate new API key" right next to the password field, copy the token immediately, and we have a full set of MQTT credentials.
 
-![The Things Network MQTT integration page showing the server host, username and a Generate new API key button for the password](/assets/2026-07-13/the-things-network-mqtt-integration-page-with-server-host-and-credentials.png)
+![The Things Network MQTT integration with port 1883, TLS port 8883, a username and Generate new API key, used by Peakboard](/assets/2026-07-13/the-things-network-mqtt-integration-page-with-server-host-and-credentials.png)
 
 On the Peakboard side we add a new MQTT data source and feed it those exact connection parameters: broker `eu1.cloud.thethings.network`, port `1883`, basic authentication with the `my-dismantle-application@ttn` username and the freshly generated API key as the password. The topic we want to subscribe to is the per-device uplink stream:
 
@@ -88,7 +88,7 @@ v3/my-dismantle-application@ttn/devices/temp01/up
 
 Every uplink arrives on this topic as a JSON document, with the actual sensor readings tucked away under `uplink_message.decoded_payload` (the same shape we already saw via REST). Rather than pulling the whole document into memory and parsing it in script, we let Peakboard do the work by enabling the "Use data paths" option and listing one subscription entry per field we care about. In our example we add three entries, all pointing at the same topic, with data paths `uplink_message.decoded_payload.TempC_DS`, `uplink_message.decoded_payload.TempC_SHT` and `uplink_message.decoded_payload.Hum_SHT`. Each becomes a column in the resulting list, and the MQTT tester on the right confirms that the values show up in real time as soon as the sensor sends them.
 
-![Peakboard Designer MQTT data source subscribed to the TTN uplink topic with three data path entries for the decoded payload fields](/assets/2026-07-13/peakboard-designer-mqtt-data-source-subscribed-to-ttn-uplink-topic-with-data-paths.png)
+![Peakboard Designer MQTT data source on eu1.cloud.thethings.network, Basic auth and three uplink subscriptions with data paths](/assets/2026-07-13/peakboard-designer-mqtt-data-source-subscribed-to-ttn-uplink-topic-with-data-paths.png)
 
 From here on, anything we can do with a regular Peakboard data source is on the table: bind the values to gauges and tiles, trigger a script when a new message arrives, or push the readings into a Peakboard Hub list for historical analysis. The latency between the sensor sending a value and the screen reflecting it is essentially network speed.
 
@@ -96,6 +96,6 @@ From here on, anything we can do with a regular Peakboard data source is on the 
 
 To make the difference between the two integration styles tangible, our demo application puts them right next to each other on a single screen. On the left we have a "REST API (Latest Reading)" panel that is fed by the JSON data source from the storage API, and on the right we have an "MQTT (Live Stream)" panel that is fed by the MQTT subscription. Both panels show the same four readings: external temperature, built-in temperature, humidity and battery voltage. The values are almost identical, but the MQTT side updates the instant a new uplink arrives, while the REST side refreshes on its own schedule.
 
-![Peakboard dashboard with REST API and MQTT panels side by side, each showing temperature, humidity and battery values from the Dragino LHT65SE3](/assets/2026-07-13/peakboard-temperature-sensor-dashboard-rest-api-and-mqtt-side-by-side.png)
+![Peakboard Temperature Sensor Dashboard with REST API and MQTT panels showing external and built-in temp, humidity and battery](/assets/2026-07-13/peakboard-temperature-sensor-dashboard-rest-api-and-mqtt-side-by-side.png)
 
 The complete sample, including both data sources, the screen layout and the bindings, is available as [LoranTemperatureSensor.pbmx](/assets/2026-07-13/LoranTemperatureSensor.pbmx) at the top of the article. Drop in our own TTN application ID, device ID and API keys, and we are good to go.

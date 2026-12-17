@@ -36,7 +36,7 @@ Vibe coding lives right on the Peakboard Designer start page in a panel called "
 
 Anyone who has worked with Claude or ChatGPT will recognise what happens next. Before Peakbot blindly generates the project, it asks a few clarifying questions to nail down the parts of the prompt that are ambiguous. In our cafeteria scenario, the two open questions are about data: where do the menu items, categories, allergens and nutritional values come from, and where should the confirmed orders be stored so the kitchen view can pick them up?
 
-![Peakbot asking clarifying questions about menu data source and order storage with quick reply options](/assets/2026-06-15/peakbot-clarifying-questions-data-source-order-storage.png)
+![Peakbot asks about menu data and order storage in the Peakboard Hub, offering chips like Static list and SQL Server](/assets/2026-06-15/peakbot-clarifying-questions-data-source-order-storage.png)
 
 For a first cut, it is almost always a good idea to stay with local lists and sample data. The application takes shape much faster that way, and we can swap in the real SQL Server, REST API or Peakboard Hub list later once the layout and logic feel right.
 
@@ -50,21 +50,21 @@ A few moments after we confirm the choices, Peakbot hands us a complete project.
 
 Vibe coding does not stop after the first generation. We keep talking to Peakbot to refine the application, exactly the same way we would refine a piece of code in any other AI assistant. A quick look at the order screen shows a small but annoying issue: the "Add" buttons on the item cards have an awkward word wrap, with the plus symbol on one line and the word "Add" on the next.
 
-![Generated item cards with Add buttons that show an ugly word wrap between the plus symbol and the label](/assets/2026-06-15/peakboard-cafeteria-add-button-word-wrap-issue.png)
+![Generated Peakboard cafeteria Sides cards like French Fries whose Add buttons wrap the plus sign above the label text](/assets/2026-06-15/peakboard-cafeteria-add-button-word-wrap-issue.png)
 
 Instead of opening the button properties and tweaking them by hand, we just tell Peakbot what we want changed. A single sentence in the chat is enough: use the plus symbol only, no text.
 
-![Peakbot chat with a follow-up prompt asking to remove the text from the Add buttons and keep only the plus symbol](/assets/2026-06-15/peakbot-chat-prompt-fix-add-button-plus-symbol-only.png)
+![Peakbot chat in Peakboard Designer with a follow-up prompt asking to fix the Add button wrap and use only the plus symbol](/assets/2026-06-15/peakbot-chat-prompt-fix-add-button-plus-symbol-only.png)
 
 Peakbot edits the project in place, and the next time we look at the preview the buttons are clean, compact and consistent across all item cards.
 
-![Updated item cards with clean plus-only Add buttons after the follow-up prompt](/assets/2026-06-15/peakboard-cafeteria-add-buttons-fixed-plus-symbol-only.png)
+![Peakboard cafeteria Mains cards like Grilled Chicken and Beef Schnitzel with fixed buttons that show only a plus symbol](/assets/2026-06-15/peakboard-cafeteria-add-buttons-fixed-plus-symbol-only.png)
 
 ## Generating project documentation
 
 Once the project takes shape, we can ask Peakbot to write the documentation for us. A short prompt like "Can you generate a documentation for me?" is enough, and Peakbot pulls together a comprehensive write-up that covers both the functional purpose of the application and the technical background behind it. We get a description of what the kiosk does, which screens exist, which variables hold which pieces of state, and how the scripts interact with each other.
 
-![Peakbot chat generating a comprehensive project documentation for the cafeteria self-service kiosk](/assets/2026-06-15/peakbot-generated-project-documentation-cafeteria-self-service-kiosk.png)
+![Peakbot answers a request for documentation with the Cafeteria Self-Service Kiosk project documentation for the Peakboard app](/assets/2026-06-15/peakbot-generated-project-documentation-cafeteria-self-service-kiosk.png)
 
 The reason Peakbot can produce such a coherent overview is that it does not just look at the final XML of the project. During the design process it uses the description function built into Peakboard Designer to name and explain every entity it creates. Each variable, script and control gets a human-readable description attached to it, which we can inspect by clicking the small info icon next to the entry in the explorer. The initial descriptions are written by Peakbot, but we can edit them at any time, and the next round of vibe coding will pick up our changes as additional context.
 

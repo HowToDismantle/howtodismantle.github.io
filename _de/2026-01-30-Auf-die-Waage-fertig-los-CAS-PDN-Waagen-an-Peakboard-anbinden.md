@@ -35,7 +35,7 @@ CAS-PDN-Waagen sind Industrie- und Ladenwaagen des koreanischen Herstellers CAS,
 
 Der erste Schritt ist die Installation der [CAS-Extension](https://templates.peakboard.com/extensions/CAS/index). Das erledigen wir direkt im Peakboard Designer:
 
-![Einrichtung der CAS-Extension - Waagentypen PDN und PB2 mit ECR-Protokollen](/assets/2026-01-30/cas-extension-scale-setup.png)
+![Peakboard-Dialog Add data source, Bereich Extensions, mit Add-Menü von CAS Scale: PDN ECR Typ 12, Typ 14 und PB2-Typen](/assets/2026-01-30/cas-extension-scale-setup.png)
 
 Die Dokumentation und den Quellcode der Extension gibt es im [GitHub-Repository der CAS-Extension](https://github.com/Peakboard/PeakboardExtensions/tree/master/CAS).
 
@@ -53,7 +53,7 @@ Stand Anfang 2026 unterstützt die CAS-Extension vier verschiedene CAS-Datenquel
 
 Für unsere Demo wählen wir die Datenquelle PDN ECR Typ 14.
   
-![Einrichtung der CAS-Extension - Waagentypen PDN und PB2 mit ECR-Protokollen](/assets/2026-01-30/cas-extension-scale-setup.png)
+![Peakboard-Dialog Add data source, Bereich Extensions, mit Add-Menü von CAS Scale: PDN ECR Typ 12, Typ 14 und PB2-Typen](/assets/2026-01-30/cas-extension-scale-setup.png)
 
 ### Die Port-ID der Waage ermitteln
 
@@ -61,13 +61,13 @@ Wenn wir die Waage an einen USB-Port anschließen, emuliert sie automatisch eine
 
 Dazu öffnen wir den Windows-Geräte-Manager und suchen den virtuellen COM-Port, den die Waage angelegt hat. Es kann weitere virtuelle oder physische COM-Ports geben, die richtige COM-Port-ID hängt also vom jeweiligen System ab. 
 
-![Windows-Geräte-Manager - Erkennung des COM-Ports der CAS-USB-Waage](/assets/2026-01-30/windows-device-manager-cas-com-port.png)
+![Windows-Geräte-Manager, Ports COM und LPT, mit der CAS-Waage als USB Serial Port COM9, dem Port für die Peakboard-Datenquelle](/assets/2026-01-30/windows-device-manager-cas-com-port.png)
 
 Anschließend tragen wir die Port-ID im Dialog der Datenquelle ein und klicken auf den Vorschau-Button.
 
 Hinweis: Die Waage sendet das aktuelle Gewicht fortlaufend an die Datenquelle. Deshalb steht der Reload-Status auf *Push Only*.
 
-![Parameter der CAS-Extension - COM-Port-Konfiguration in Peakboard](/assets/2026-01-30/cas-extension-com-port-settings.png)
+![Peakboard-Dialog Custom list PdnEcr14 für MyPDNScale mit SerialPort COM9, Baudrate 9600, Parity Odd und Push Only](/assets/2026-01-30/cas-extension-com-port-settings.png)
 
 Hinweis: Die Waage lässt sich auch an einen physischen COM-Port anschließen, sofern die Peakboard-Anwendung auf einem Rechner mit physischem COM-Port läuft.
 
@@ -79,13 +79,13 @@ Für unsere Demo verwenden wir ECR 14. ECR 14 ist ein einfaches Protokoll, bei d
 
 Das ausgefeiltere Protokoll ECR 12 (das die CAS-Extension ebenfalls unterstützt) streamt das Gewicht nicht fortlaufend. Stattdessen muss das Host-Gerät die Waage aktiv nach dem aktuellen Gewicht fragen. Im Peakboard Designer geht das mit der Funktion `GetData`. (Noch einmal: Das gilt nur für ECR 12. Bei ECR 14 ist das **nicht** nötig.) Mit der Funktion `SetZero` lässt sich die Waage außerdem auf null stellen.
 
-![Protokollauswahl der CAS-PDN-Waage - Konfiguration ECR 12 vs. ECR 14](/assets/2026-01-30/cas-scale-ecr-protocol-selection.png)
+![Peakboard Building Block run function auf der Datenquelle MyECR12Scale mit Dropdown für die Funktionen SetZero und GetData](/assets/2026-01-30/cas-scale-ecr-protocol-selection.png)
 
 ## Eine einfache Demo-Anwendung
 
 Jetzt bauen wir eine einfache Demo-Anwendung, die das von der Waage gemessene Gewicht anzeigt. Dafür müssen wir nur die Datenquelle an ein Textfeld binden und die Zahl passend formatieren:
 
-![Gewichtsanzeige in Peakboard - Datenbindung eines Textfelds an die CAS-Waage](/assets/2026-01-30/peakboard-weight-data-binding.png)
+![Peakboard-Textcontrol unter Scale Weight zeigt 0 Kg und ist über Data Text an MyPDNScale, Weight, Zeile 0 gebunden](/assets/2026-01-30/peakboard-weight-data-binding.png)
 
 Das folgende Video zeigt unsere Anwendung in Aktion. Wie zu sehen ist, erfolgt die Datenübertragung ohne Verzögerung.
 
@@ -97,11 +97,11 @@ Zum Schluss sehen wir uns eine Backwaagen-Anwendung an. Mit dieser Anwendung wie
 
 Sehen wir uns an, wie die Anwendung funktioniert. **Zuerst wählt der Benutzer ein Rezept aus.** Standardmäßig sind das Rezepte für österreichische Desserts. Es ist aber leicht vorstellbar, dass sich die "Rezepte" durch alles Mögliche ersetzen lassen. Ein Rezept könnte zum Beispiel 2 kg Schrauben und 0,5 kg O-Ringe verlangen.
 
-![Rezeptauswahl in Peakboard - Backanwendung für österreichische Desserts](/assets/2026-01-30/peakboard-recipe-selection-interface.png)
+![Peakboard-Backwaagen-App, Ansicht Today's Orders mit Kaiserschmarrn, Apfelstrudel, Marillenknödel und Start weighing](/assets/2026-01-30/peakboard-recipe-selection-interface.png)
 
 **Nachdem der Benutzer ein Rezept ausgewählt hat,** zeigt die Anwendung die erste Zutat und das dafür benötigte Gewicht an. Die Waage auf dem Bildschirm zeigt das aktuell von der Waage gemessene Gewicht. Der Benutzer legt nun die passende Menge der Zutat auf die Waage. Ist er fertig, bestätigt er und geht zur nächsten Zutat über. Das wiederholt sich, bis alle Zutaten abgewogen sind.
 
-![Abwiegen der Zutaten in Echtzeit mit der CAS-Waage - Rezeptanleitung in Peakboard](/assets/2026-01-30/cas-scale-ingredient-weighing-recipe.png)
+![Peakboard-Backwaagen-App beim Abwiegen für Kaiserschmarrn: Eggs mit 20 g von 40 g auf der Waage samt Fortschrittsbalken](/assets/2026-01-30/cas-scale-ingredient-weighing-recipe.png)
 
 ## Fazit
 

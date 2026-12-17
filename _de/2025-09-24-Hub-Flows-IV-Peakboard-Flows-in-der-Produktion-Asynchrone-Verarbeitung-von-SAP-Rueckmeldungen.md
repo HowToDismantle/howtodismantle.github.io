@@ -77,7 +77,7 @@ Die letzten beiden Spalten (`State` und `Message`) haben mit der Auftragsrückme
 
 Der folgende Screenshot zeigt, wie diese Liste aussehen könnte. Sie enthält zwei Rückmeldungen: Eine wurde vom Flow erfolgreich verarbeitet (`State = D`), bei der anderen ist ein Fehler aufgetreten (`State = E`).
 
-![Hub-Liste mit Rückmeldestatus für die Verarbeitung von SAP-Aufträgen](/assets/2025-09-24/peakboard-hub-list-confirmations-status.png)
+![Peakboard-Hub-Liste SAPConfirmations mit zwei Zeilen: eine mit State D gespeichert, eine mit State E und SAP-Fehlermeldung](/assets/2025-09-24/peakboard-hub-list-confirmations-status.png)
 
 ## Den Hub Flow bauen
 
@@ -88,7 +88,7 @@ Als Nächstes fügen wir eine Datenquelle für unsere Hub-Liste hinzu. Wir verwe
 
 Anders gesagt: Die Datenquelle enthält alle Zeilen mit dem `State` `N` (neue Rückmeldungen, die der Flow noch nicht angefasst hat) oder `E` (Rückmeldungen, deren Verarbeitung der Flow versucht hat, die aber mit einem Fehler endete). So enthält die Datenquelle nur Auftragsrückmeldungen, die wir noch verarbeiten müssen.
 
-![Datenquelle im Peakboard Hub Flow, die offene Rückmeldungen filtert](/assets/2025-09-24/peakboard-hub-flow-data-source-filter.png)
+![Peakboard-Hub-Datenquelle OpenConfirmations auf SAPConfirmations mit Filter State ~= D und einer Vorschau mit zwei Zeilen](/assets/2025-09-24/peakboard-hub-flow-data-source-filter.png)
 
 
 ### Variablen anlegen
@@ -98,7 +98,7 @@ Wir legen vier neue Variablen an, die wir in unserer SAP-XQL-Anweisung verwenden
 * `ScrapQuantity`
 * `MachineTime`
 
-![Variablen im Peakboard Hub Flow für die Daten der SAP-Rückmeldung](/assets/2025-09-24/peakboard-hub-flow-confirmation-variables.png)
+![Peakboard-Hub-Flow-Variablen ConfirmationNo, MachineTime, ScrapQuantity und YieldQuantity mit geöffnetem Dialog Edit variable](/assets/2025-09-24/peakboard-hub-flow-confirmation-variables.png)
 
 ### Die SAP-Datenquelle anlegen
 Jetzt legen wir unsere SAP-Datenquelle an. Über diese Datenquelle senden wir die Auftragsrückmeldungen an SAP.
@@ -117,7 +117,7 @@ EXECUTE FUNCTION 'BAPI_PRODORDCONF_CREATE_TT'
 EXECUTE FUNCTION 'BAPI_TRANSACTION_COMMIT'
 {% endhighlight %}
 
-![SAP-Datenquelle im Peakboard Hub Flow mit XQL-Anweisung](/assets/2025-09-24/peakboard-hub-flow-sap-data-source.png)
+![Peakboard-Dialog Edit SAP data für SAPSendConfirmation mit XQL, das BAPI_PRODORDCONF_CREATE_TT und den Commit aufruft](/assets/2025-09-24/peakboard-hub-flow-sap-data-source.png)
 
 
 
@@ -125,7 +125,7 @@ EXECUTE FUNCTION 'BAPI_TRANSACTION_COMMIT'
 
 Zum Schluss schreiben wir das Building-Blocks-Skript, das die Rückmeldungen in der Hub-Liste verarbeitet:
 
-![Building-Blocks-Skript im Peakboard Hub Flow für die Rückmeldungen](/assets/2025-09-24/peakboard-hub-flow-confirmation-script.png)
+![Peakboard-Funktion ProcessConfirmations durchläuft OpenConfirmations in Building Blocks und setzt pro Zeile State D oder E](/assets/2025-09-24/peakboard-hub-flow-confirmation-script.png)
 
 So funktioniert das Skript:
 1. Es durchläuft jede Zeile in unserer Datenquelle für die Hub-Liste. (Die Datenquelle filtert ja bereits auf die Rückmeldungen, die wir noch verarbeiten müssen.) Für jede Zeile:
@@ -143,18 +143,18 @@ Als Nächstes fügen wir zwei Schritte hinzu, die bei jeder Ausführung des Flow
 1. Die Datenquelle `OpenConfirmations` neu laden. Damit wird unsere Datenquelle für die Hub-Liste aktualisiert, sodass wir die neuesten Daten haben.
 1. Unsere Funktion zur Verarbeitung der Liste ausführen.
 
-![Konfiguration der Schritte für den periodischen Trigger im Peakboard Hub Flow](/assets/2025-09-24/peakboard-hub-flow-periodic-trigger-steps.png)
+![Peakboard Hub Flow ProcessConfirmations mit Trigger Periodic alle 60 Sekunden, Reload von OpenConfirmations und Run function](/assets/2025-09-24/peakboard-hub-flow-periodic-trigger-steps.png)
 
 Danach deployen wir unseren Flow auf eine Hub-Instanz. Wie zu sehen ist, läuft unser Flow jetzt regelmäßig:
 
-![Deployment des Peakboard Hub Flows mit Ausführungsplan](/assets/2025-09-24/peakboard-hub-flow-execution-status.png)
+![Seite Flows im Peakboard Hub für ProcessConfirmations mit grünen Schritten Periodic 60 sec, LoadList und RunFunction](/assets/2025-09-24/peakboard-hub-flow-execution-status.png)
 
 
 ## Ergebnis und Fazit
 
 Der folgende Screenshot zeigt unsere Hub-Liste nach der ersten Ausführung des Flows. Eine der Rückmeldungen wurde erfolgreich an SAP übermittelt, bei der anderen ist ein Fehler aufgetreten (der Flow versucht es bei seiner nächsten Ausführung automatisch erneut).
 
-![Hub-Liste mit Rückmeldestatus für die Verarbeitung von SAP-Aufträgen](/assets/2025-09-24/peakboard-hub-list-confirmations-status.png)
+![Peakboard-Hub-Liste SAPConfirmations mit zwei Zeilen: eine mit State D gespeichert, eine mit State E und SAP-Fehlermeldung](/assets/2025-09-24/peakboard-hub-list-confirmations-status.png)
 
 Um unser Beispiel einfach zu halten, haben wir keine aufwendige Fehlerbehandlung eingebaut; fehlgeschlagene Auftragsrückmeldungen senden wir einfach endlos erneut. Eine mögliche Verbesserung wäre also ein Zähler, der festhält, wie oft das Senden einer Auftragsrückmeldung an SAP fehlgeschlagen ist. Schlägt ein Auftrag zehnmal fehl, geben wir auf und schicken eine E-Mail-Benachrichtigung an eine zuständige Person. Eine weitere Verbesserung wäre, bei jedem auftretenden Fehler eine E-Mail zu verschicken.
 
