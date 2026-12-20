@@ -2,7 +2,7 @@
 layout: post
 title: "2026 in Review - The Year the Box Left the Box"
 description: "Our 2026 year in review: 48 articles on Peakboard LINK, vibe coding, SAP, hardware and UI, plus the releases 4.2, 4.3, 4.4 and Hub 2.3 at a glance."
-date: 2023-03-01 00:00:00 +0000
+date: 2026-12-21 00:00:00 +0000
 tags: basics
 image: /assets/2026-12-21/title.jpg
 image_header: /assets/2026-12-21/title.jpg

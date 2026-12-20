@@ -10,7 +10,7 @@ redirect_from:
   - /Its-Christmas-time-to-look-back.html
 permalink: /basics/year-in-review/2025/
 ---
-2025 was the best year for Peakboard so far, and in this year in review, we look back at the articles published on this blog: the Hub Flows series from first steps to production-ready patterns, the Peakboard Hub API, SAP from inventory to BTP, hardware and sensors, Office 365, extensions and the jump to Peakboard 4.1. The previous review is [2024](/basics/year-in-review/2024/).
+2025 was the best year for Peakboard so far, and in this year in review, we look back at the articles published on this blog: the Hub Flows series from first steps to production-ready patterns, the Peakboard Hub API, SAP from inventory to BTP, hardware and sensors, Office 365, extensions and the jump to Peakboard 4.1. The previous review is [2024](/basics/year-in-review/2024/), the following one is [2026](/basics/year-in-review/2026/).
 
 Dear readers, wherever you are in the world: 2025 is almost over! So, let's take a step back and reflect on all the articles that we published this year. So many topics and so many new ideas. This has been the best year for Peakboard (at least so far)!
 

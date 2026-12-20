@@ -10,4 +10,4 @@ lang: de
 en_url: /basics/year-in-review/
 permalink: /de/grundlagen/jahresrueckblick/
 ---
-Am Ende jedes Jahres schauen wir zurück auf das, was in diesem Blog und in der Peakboard-Welt passiert ist: die Artikel, die neuen Funktionen und die Themen, die uns beschäftigt haben. Bisher gibt es Rückblicke auf [2024](/de/grundlagen/jahresrueckblick/2024/) und [2025](/de/grundlagen/jahresrueckblick/2025/). Was sich in jeder Peakboard-Version geändert hat, steht in unserem Ordner [Releases](/de/administration/releases/).
+Am Ende jedes Jahres schauen wir zurück auf das, was in diesem Blog und in der Peakboard-Welt passiert ist: die Artikel, die neuen Funktionen und die Themen, die uns beschäftigt haben. Bisher gibt es Rückblicke auf [2024](/de/grundlagen/jahresrueckblick/2024/), [2025](/de/grundlagen/jahresrueckblick/2025/) und [2026](/de/grundlagen/jahresrueckblick/2026/). Was sich in jeder Peakboard-Version geändert hat, steht in unserem Ordner [Releases](/de/administration/releases/).

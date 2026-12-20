@@ -1,7 +1,7 @@
 ---
 title: "Jahresrückblick 2026 - Das Jahr, in dem die Box verschwand"
 description: "Unser Jahresrückblick 2026: 48 Artikel zu Peakboard LINK, Vibe Coding, SAP, Hardware und UI sowie die Releases 4.2, 4.3, 4.4 und Hub 2.3 im Überblick."
-date: 2023-03-01 00:00:00 +0000
+date: 2026-12-21 00:00:00 +0000
 en_url: /basics/year-in-review/2026/
 tags: basics
 image: /assets/2026-12-21/title.jpg
