@@ -53,7 +53,7 @@ The combination is popular because both fit well together: RS485 connects many d
 
 ## How to wire an RS485 bus for Modbus
 
-![Wiring diagram of an RS485 bus with a gateway to Modbus TCP for Peakboard, three Modbus RTU devices and 120 ohm termination](/assets/2027-03-01/rs485-modbus-wiring-en.svg)
+![Wiring diagram of an RS485 bus with a gateway to Modbus TCP for Peakboard, three Modbus RTU devices and 120 ohm termination](/assets/2027-07-19/rs485-modbus-wiring-en.svg)
 
 A few rules decide whether a bus works reliably:
 

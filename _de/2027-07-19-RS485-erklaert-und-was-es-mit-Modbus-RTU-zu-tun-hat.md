@@ -53,7 +53,7 @@ Die Kombination ist beliebt, weil beides gut zusammenpasst: RS485 verbindet viel
 
 ## Modbus über RS485 richtig verkabeln
 
-![Schaubild eines RS485-Busses mit Gateway auf Modbus TCP für Peakboard, drei Modbus-RTU-Geräten und 120-Ohm-Abschluss](/assets/2027-03-01/rs485-modbus-wiring-de.svg)
+![Schaubild eines RS485-Busses mit Gateway auf Modbus TCP für Peakboard, drei Modbus-RTU-Geräten und 120-Ohm-Abschluss](/assets/2027-07-19/rs485-modbus-wiring-de.svg)
 
 Ein paar Regeln entscheiden, ob ein Bus zuverlässig läuft:
 
