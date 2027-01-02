@@ -4,6 +4,9 @@ title: "MQTT client tools for Windows compared"
 description: "MQTT clients for Windows compared: free tools such as MQTT Explorer, MQTTX and mosquitto_sub, and how the MQTT Tester in Peakboard shows live messages."
 date: 2023-03-01 00:00:00 +0000
 tags: mqtt
+image: /assets/2027-05-10/title.jpg
+image_header: /assets/2027-05-10/title.jpg
+bg_alternative: true
 read_more_links:
   - name: MQTT broker explained
     url: /mqtt/mqtt-broker/

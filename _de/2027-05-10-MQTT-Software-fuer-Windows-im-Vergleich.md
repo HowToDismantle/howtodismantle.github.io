@@ -4,6 +4,9 @@ description: "MQTT-Software für Windows im Vergleich: kostenlose Clients wie MQ
 date: 2023-03-01 00:00:00 +0000
 en_url: /mqtt/mqtt-client/
 tags: mqtt
+image: /assets/2027-05-10/title.jpg
+image_header: /assets/2027-05-10/title.jpg
+bg_alternative: true
 read_more_links:
   - name: MQTT-Broker erklärt
     url: /de/mqtt/mqtt-broker/
