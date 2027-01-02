@@ -4,6 +4,9 @@ title: "MQTT QoS levels 0, 1 and 2 explained"
 description: "MQTT QoS 0, 1 and 2 compared: what each quality of service level guarantees, how the handshakes work and which level fits sensor values, events and counters."
 date: 2023-03-01 00:00:00 +0000
 tags: mqtt
+image: /assets/2027-03-22/title.jpg
+image_header: /assets/2027-03-22/title.jpg
+bg_alternative: true
 read_more_links:
   - name: MQTT broker explained
     url: /mqtt/mqtt-broker/

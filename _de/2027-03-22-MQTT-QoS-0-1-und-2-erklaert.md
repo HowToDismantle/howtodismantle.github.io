@@ -4,6 +4,9 @@ description: "MQTT QoS 0, 1 und 2 im Vergleich: was jede Quality-of-Service-Stuf
 date: 2023-03-01 00:00:00 +0000
 en_url: /mqtt/mqtt-qos/
 tags: mqtt
+image: /assets/2027-03-22/title.jpg
+image_header: /assets/2027-03-22/title.jpg
+bg_alternative: true
 read_more_links:
   - name: MQTT-Broker erklärt
     url: /de/mqtt/mqtt-broker/
