@@ -4,6 +4,9 @@ title: "MQTT topics and wildcards explained"
 description: "MQTT topics explained: how topic levels work, how the wildcards + and # match many topics at once, and what a clear topic structure for a plant looks like."
 date: 2023-03-01 00:00:00 +0000
 tags: mqtt
+image: /assets/2027-02-01/title.jpg
+image_header: /assets/2027-02-01/title.jpg
+bg_alternative: true
 read_more_links:
   - name: MQTT QoS levels explained
     url: /mqtt/mqtt-qos/

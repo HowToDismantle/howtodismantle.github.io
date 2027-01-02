@@ -4,6 +4,9 @@ description: "MQTT-Topics erklärt: wie Topic-Ebenen funktionieren, wie die Wild
 date: 2023-03-01 00:00:00 +0000
 en_url: /mqtt/mqtt-topics/
 tags: mqtt
+image: /assets/2027-02-01/title.jpg
+image_header: /assets/2027-02-01/title.jpg
+bg_alternative: true
 read_more_links:
   - name: MQTT QoS erklärt
     url: /de/mqtt/mqtt-qos/
